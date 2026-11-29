@@ -633,6 +633,19 @@ body.play-on .bubbles{display:none}
 .ca-t.lv{border-color:#F0D48A;background:#FFF9EA}
 .ca-t.lv b{color:#8A5A00}
 .ca-t.nt{border-color:#A9DCC0;background:#F1FAF5}
+.ca-t.rp{border-color:#D3C4F0;background:#F6F2FD}
+.ca-t.rp b{color:#5B3FA8}
+.rp-go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.rp-go-h{grid-column:1/-1;font-size:15px;font-weight:800;color:var(--muted);margin:0 4px -2px}
+.rp-go-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border-radius:18px;border:1.5px solid #D3C4F0;
+  background:linear-gradient(180deg,#F8F4FF,#EFE8FC);color:#4A2F94;font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  box-shadow:0 2px 8px rgba(91,63,168,.10);transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.rp-go-b:active{transform:scale(.97)}
+.rp-go-b .ic{font-size:30px;line-height:1}
+.rp-go-b b{font-size:18px}
+.rp-go-b small{font-size:14px;color:var(--muted);white-space:nowrap}
+.rp-go-b.nt{border-color:#A9DCC0;background:linear-gradient(180deg,#F3FBF6,#E6F6EC);color:var(--ok)}
+.rp-go-b.nt.hot small{color:#B8860B;font-weight:800}
 .ca-t.nt b{color:var(--ok)}
 .meet-tip{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FFF4E5;border-left:5px solid #E9A23B;font-size:15px;font-weight:700;color:#7A4A00;line-height:1.5}
 @media (hover:hover) and (pointer:fine){.ca-t:not([disabled]):hover{border-color:var(--brand-line)}}
@@ -5603,7 +5616,7 @@ async function drawAcademy(main, cs){
         ${showOnline&&isUp&&c.zoom?(zoomOpen(c, T)?link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id):`<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`):''}
         ${showOnline&&isUp&&c.zoom ? openNowHTML(c, T) : ''}
         ${c.sprintOnly?`<div class="notice info small">🔒 衝刺班專屬：有報名衝刺班的夥伴才進得去${S.reg&&S.reg.canApply?'<br><button class="link-btn" data-act="reg-apply">我要報名衝刺班 ›</button>':''}</div>`:''}
-        ${showOnline&&!c.sprintOnly?(c.replayGone?'<div class="hint">回放已下架（影片只保留 14 天）</div>':c.replay?`<button class="btn btn-ghost" data-act="replay-open" data-id="${esc(c.id)}">▶ 觀看回放</button><div class="hint">保留到 ${mdZh(rpUntil(c))}</div>`:(isUp?'':'<div class="hint">回放整理中</div>')):''}
+        ${''/* 看回放：在課卡下面那一排（2026-11-30） */}
         ${showOnline ? '' : c.date > T ? '' : c.myNoteAt ? `<div class="row" style="justify-content:center"><span class="pill ok">✓ 已交課後心得（${mdZh(c.myNoteAt)}）</span></div>`
           : `<button class="btn btn-outline" data-act="share-course" data-id="${c.id}" data-title="${esc(c.title)}">✍️ 寫課後心得</button>`}
         ${showOnsite && isUp && canShare(c) ? `<button class="btn btn-ghost btn-sm" data-act="c-share" data-id="${esc(c.id)}">📤 分享給朋友</button>` : ''}
@@ -5641,7 +5654,9 @@ async function drawAcademy(main, cs){
     ${sw}
     ${view==='onsite'&&hasTk&&!mine.length?'<button class="link-btn" data-act="my-tickets">🎫 我的票券 ›</button>':''}
     ${up.length?up.map(item).join(''):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">${empty}</div></div>`}
-    ${view==='online' ? `<button class="link-btn rp-more" data-act="acad-view" data-v="replay">${nNote?`📝 上過的課在「回放專區」：還有 ${nNote} 堂可以補課後心得 ›`:'▶️ 上過的課、錄影都在「回放專區」 ›'}</button>` : ''}`;
+    ${view==='online' ? `<div class="rp-go rp-more"><div class="rp-go-h">上過的課</div>
+      <button class="rp-go-b" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">▶️</span><b>看回放</b><small>${nRp ? nRp + ' 部影片' : '上過的課錄影'}</small></button>
+      <button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button></div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
   acadFocus(main);
 }
 let ACAD = [], ACAD_FOCUS = '';
@@ -5650,13 +5665,18 @@ let ACAD = [], ACAD_FOCUS = '';
 const canShare = c => GUEST_ON && !c.must && !c.sprintOnly && !S.guest;
 function courseActsHTML(c, T){
   const tiles = [], lv = c.myLeave, t = (cls, act, ic, b, sm, dis, extra='') => `<button type="button" class="ca-t ${cls}"${act?` data-act="${act}"`:''} data-id="${esc(c.id)}"${extra}${dis?' disabled':''}><span class="ca-ic" aria-hidden="true">${ic}</span><b>${b}</b><small>${sm}</small></button>`;
-  if (canShare(c)) tiles.push(t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請'));
+  // 順序（2026-11-30 02:25 使用者：「上課、請假、看回放、補心得還是寫心得」）：上課＝上面的大按鈕；下面 請假 → 看回放 → 寫／補心得 → 分享
   if (lv) tiles.push(c.leaveOpen && !lv.byAdmin ? t('on', 'leave-off', '🙋', '已請假', '點一下取消') : t('on', '', '🙋', '已請假', lv.byAdmin ? '管理員登記' : '已經開課了', true));
   else if (c.leaveOpen !== undefined) tiles.push(c.leaveOpen ? t('lv', 'leave-on', '🙋', '我要請假', c.mustMe ? '開課前請假' : '不能來說一聲') : t('lv', '', '🙋', '請假', '已經開課了', true));
+  tiles.push(c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true)
+    : c.replay ? t('rp', 'replay-open', '▶️', '看回放', '點一下就播')
+    : t('rp', '', '▶️', '看回放', '上完課才有', true));
+  const makeup = !!lv && c.date <= T;   // 請假的人：上完課看回放「補心得」
   tiles.push(c.myNoteAt ? t('done', '', '✓', '已交心得', mdZh(c.myNoteAt), true)
-    : c.date > T ? t('nt', '', '✍️', '寫心得', '上完課再寫', true)
-    : t('nt', 'share-course', '✍️', '寫心得', '上完課寫', false, ` data-title="${esc(c.title)}"`));
-  return `<div class="c-acts" style="--n:${tiles.length}">${tiles.join('')}</div>`;
+    : c.date > T ? t('nt', '', '✍️', makeup ? '補心得' : '寫心得', '上完課再寫', true)
+    : t('nt', 'share-course', '✍️', makeup ? '補心得' : '寫心得', makeup ? '看完回放寫' : '上完課寫', false, ` data-title="${esc(c.title)}"`));
+  if (canShare(c)) tiles.push(t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請'));
+  return `<div class="c-acts" style="--n:${tiles.length === 4 ? 2 : tiles.length}">${tiles.join('')}</div>`;   // 4 顆排成 2×2，字不會擠
 }
 /** 🔓 管理員：現在打開教室（Zoom 提早開的時候；上課當天才出現） */
 function openNowHTML(c, T){
