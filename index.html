@@ -505,12 +505,13 @@ body.play-on .bubbles{display:none}
 .acct-head .ah-l1 .pill{font-size:12px;padding:2px 8px;line-height:1.4}
 .acct-head .ah-tw{font-size:14px}
 .acct-head .ah-go{font-size:24px}
-.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 4px;padding:16px 0 12px}
-.app-tile{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;color:var(--text);text-decoration:none;cursor:pointer;font:inherit;min-width:0;-webkit-tap-highlight-color:transparent}
+.app-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 2px;padding:10px 0 8px}   /* 2026-11-29 21:28 使用者：「把整個功能選單的頁面都縮小一點就好了，圖示只是好看的」→ 一排 5 個（原本 4 個） */
+@media (max-width:359px){.app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}   /* 很窄的手機：一排 4 個，字才不會擠 */
+.app-tile{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--text);text-decoration:none;cursor:pointer;font:inherit;min-width:0;-webkit-tap-highlight-color:transparent}
 .app-tile .ai.img{padding:0;overflow:hidden;background:#fff}.app-tile .ai.img img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);pointer-events:none}
-.app-tile .ai{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:31px;line-height:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:transform .12s}
+.app-tile .ai{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;line-height:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:transform .12s}
 .app-tile:active .ai{transform:scale(.92)}
-.app-tile .al{font-size:16px;font-weight:700;line-height:1.2}
+.app-tile .al{font-size:14.5px;font-weight:700;line-height:1.2;white-space:nowrap}
 .app-tile.off .ai,.app-tile.off .al{opacity:.42}
 .app-tile{position:relative}
 .flags{display:inline-flex;gap:5px;margin-left:3px;vertical-align:-2px;position:relative}   /* 活動國旗徽章（2026-11-26）；11-28 每面國旗間距一樣：組內 5px＝組和組之間（.bdgs 的 2px＋這裡的 3px） */
@@ -994,6 +995,94 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .cs-poster .cs-pv{width:96px;height:128px;flex:none;border-radius:10px;overflow:hidden;background:#EEF2F8;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center}
 .cs-poster .cs-pv img{width:100%;height:100%;object-fit:cover;object-position:top}
 .cs-poster .btns2{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* 📅 皇家行事曆（2026-11-29）：年曆 → 月曆 → 日曆 */
+:root{--cal-gov:#D2394B;--cal-gov-soft:#FDE8EB;--cal-co:#0B72C4;--cal-ro:#B8860B;--cal-te:#7A4FC4;--cal-ot:#17894F}
+.rc-wrap.in-r{animation:rc-in-r 220ms cubic-bezier(.23,1,.32,1)}.rc-wrap.in-l{animation:rc-in-l 220ms cubic-bezier(.23,1,.32,1)}.rc-wrap.zoom{animation:rc-zoom 240ms cubic-bezier(.23,1,.32,1)}
+@keyframes rc-in-r{from{opacity:0;transform:translateX(24px)}}@keyframes rc-in-l{from{opacity:0;transform:translateX(-24px)}}@keyframes rc-zoom{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.rc-wrap.in-r,.rc-wrap.in-l,.rc-wrap.zoom{animation:fade-in 200ms ease}}
+@keyframes fade-in{from{opacity:0}}
+.rc-bar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.rc-bar b{font-size:20px;letter-spacing:-.02em}
+.rc-back{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--brand-soft);color:var(--brand);font-size:16px;font-weight:800;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rc-back:active{transform:scale(.97)}
+.rc-card{padding:12px 10px}
+.rc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rc-nav h2{margin:0;font-size:23px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rc-nav button{width:48px;height:48px;border-radius:14px;border:0;background:var(--brand-soft);color:var(--brand);font-size:26px;font-weight:900;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rc-nav button:active{transform:scale(.95)}.rc-nav button:disabled{opacity:.3}
+.rc-f{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.rc-f::-webkit-scrollbar{display:none}
+.rc-f button{flex:none;min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--muted);touch-action:manipulation}
+.rc-f button.on{background:var(--text);border-color:var(--text);color:#fff}
+.rc-yr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.rc-mm{display:block;padding:5px 3px 6px;border:0;border-radius:12px;background:#F7F9FC;text-align:center;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rc-mm:active{transform:scale(.96)}
+.rc-mm>b{display:flex;justify-content:space-between;align-items:center;gap:2px;background:var(--cal-gov);color:#fff;border-radius:999px;padding:1px 6px;margin-bottom:3px;min-height:20px}
+.rc-mm>b.plain{background:#8FA0B3}
+.rc-mm>b em{font-style:normal;font-size:12.5px}.rc-mm>b small{font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-mg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:1px}
+.rc-mg i{font-style:normal;font-size:8.5px;color:var(--muted);font-weight:700}
+.rc-mg span{font-size:10px;font-weight:800;line-height:15px;height:15px;border-radius:50%;font-variant-numeric:tabular-nums}
+.rc-mg span.we{color:var(--cal-gov)}
+.rc-mg span.sp{background:#FFF1CC;border-radius:0}
+.rc-mg span.h{background:var(--cal-gov);color:#fff;border-radius:50%}
+.rc-mg span.ev{box-shadow:inset 0 0 0 1.6px var(--ev);border-radius:50%}
+.rc-mg span.h.ev{box-shadow:inset 0 0 0 1.6px #fff,0 0 0 1.4px var(--ev)}
+.rc-mg span.td{background:var(--brand);color:#fff;border-radius:50%}
+.rc-mg span.past{opacity:.45}
+.rc-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);margin:10px 2px 0}
+.rc-legend span{display:inline-flex;align-items:center;gap:5px}
+.rc-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.rc-legend i.td{background:var(--brand)}
+.rc-legend i.sp{width:16px;height:5px;border-radius:3px;background:#F3D27A}
+.rc-tip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;color:var(--muted);margin:10px 2px 0}
+.rc-today{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--brand);color:#fff;font-size:15px;font-weight:800;touch-action:manipulation}
+.rc-h3{margin:0 0 6px;font-size:18px}
+.rc-note{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.rc-row{display:flex;gap:10px;align-items:center;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;touch-action:manipulation}
+.rc-row:first-of-type{border-top:0}
+.rc-row:active{background:#F4F7FB}
+.rc-row.past{opacity:.5}
+.rc-db{flex:none;width:58px;border-radius:12px;padding:5px 0;text-align:center;color:#fff;line-height:1.2}
+.rc-db b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.rc-db small{font-size:12px;font-weight:700}
+.rc-rt{min-width:0}.rc-rt b{display:block;font-size:16.5px;line-height:1.35}.rc-rt small{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.rc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.rc-grid>i{font-style:normal;text-align:center;font-size:13px;font-weight:800;color:var(--muted);padding-bottom:2px}
+.rc-grid>i:first-child,.rc-grid>i:nth-child(7){color:var(--cal-gov)}
+.rcd{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;height:66px;padding:4px 1px 0;border:0;border-radius:10px;background:#F7F9FC;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rcd:active{transform:scale(.95)}
+.rcd.out{visibility:hidden}
+.rcd b{font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums}
+.rcd.we b{color:var(--cal-gov)}
+.rcd.h{background:var(--cal-gov-soft)}.rcd.h b{color:var(--cal-gov)}
+.rcd.sp{box-shadow:inset 0 -4px 0 #F3D27A}
+.rcd.td b{background:var(--brand);color:#fff;border-radius:999px;min-width:28px}
+.rcd.past{opacity:.5}
+.rcd .hn{font-size:10.5px;font-weight:800;color:var(--cal-gov);line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden}
+.rcd .ch{display:block;max-width:100%;font-size:10px;font-weight:800;color:#fff;border-radius:5px;line-height:15px;padding:0 2px;margin-top:1px;white-space:nowrap;overflow:hidden}
+.rcd .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px}
+.rcd .dots i{width:6px;height:6px;border-radius:50%}
+.rc-day{padding:14px}
+.rc-dhead{display:flex;align-items:center;gap:14px}
+.rc-dbig{flex:none;width:76px;height:76px;border-radius:18px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+.rc-dbig.h{background:var(--cal-gov)}
+.rc-dbig b{font-size:40px;font-variant-numeric:tabular-nums}
+.rc-dtx b{display:block;font-size:21px;letter-spacing:-.02em}.rc-dtx span{font-size:16px;color:var(--muted);font-weight:700}
+.rc-dtx em{font-style:normal;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--ok);color:#fff;font-size:13px}
+.rc-dnav{display:flex;gap:8px;margin-top:12px}.rc-dnav .btn{flex:1}
+.rc-it{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);border-left:6px solid var(--k)}
+.rc-it-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rc-tag{font-size:13px;font-weight:900;color:#fff;border-radius:999px;padding:3px 10px}
+.rc-src{font-size:13px;color:var(--muted);font-weight:700}
+.rc-it-t{display:block;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.rc-ln{font-size:15.5px;color:#334;margin-top:3px}
+.rc-it-note{white-space:pre-line;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.rc-poster{display:block;position:relative;width:100%;margin-top:10px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#E8EEF8;aspect-ratio:16/10;touch-action:manipulation}
+.rc-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.rc-poster span{position:absolute;right:8px;bottom:8px;padding:6px 12px;border-radius:999px;background:rgba(7,13,26,.72);color:#fff;font-size:14px;font-weight:800}
+.rc-url,.rc-it .btn-ghost{margin-top:8px}
+.rc-empty{text-align:center;color:var(--muted);font-size:16px;padding:24px 14px}.rc-empty div{font-size:40px}
+.sched-head .rc-link{margin-top:8px}
 .acad-switch{grid-template-columns:repeat(4,1fr);gap:6px}   /* 2026-11-28 多了「回放專區」：四個一排，圖示放上面 */
 .acad-switch button{font-size:16px;padding:8px 2px;line-height:1.25}
 .acad-switch .sw-ic{display:block;font-size:22px;line-height:1.15;margin-bottom:2px}
@@ -2455,6 +2544,15 @@ const MockApi = {
       myTickets: MockDB.tickets.filter(t=>t.courseId===c.id && t.memberId===me.id && t.status==='active').map(t=>mockTicketView(t)), payInfo: MOCK_PAYINFO,
       myTicket: mockTicketView(MockDB.tickets.find(t=>t.courseId===c.id && t.memberId===me.id && t.status==='active')) }));
   },
+  async calendarGet(){   // 📅 示範版行事曆：衝刺班＋幾個公司／皇家／道場／其他的活動（正式版在試算表 CalEvents）
+    await this._wait(); const T = todayStr(), a = MockDB.activity, P = (MockDB.courses.find(c=>c.id==='C003')||{}).poster || '';
+    MockDB.calEvents = MockDB.calEvents || [
+      { id:'E1', kind:'company', title:'如新年度表揚大會', date:addDays(T,6), end:addDays(T,6), time:'13:30～17:30', place:'台北國際會議中心', note:'公司年度表揚，請穿正式服裝。', poster:'', url:'' },
+      { id:'E2', kind:'royal', title:'皇家年終感恩餐會', date:addDays(T,13), end:addDays(T,13), time:'18:30 開始', place:'高雄皇家會場', note:'一年辛苦了！一起吃飯、抽獎。', poster:P, url:'' },
+      { id:'E3', kind:'temple', title:'虛空無極殿 年度法會', date:addDays(T,20), end:addDays(T,22), time:'全天', place:'虛空無極殿', note:'三天法會，歡迎一起參加。', poster:'', url:'' },
+      { id:'E4', kind:'other', title:'愛河晨間健走', date:addDays(T,27), end:addDays(T,27), time:'07:00', place:'高雄愛河之心', note:'', poster:'', url:'https://example.com/' } ];
+    return { acts:[a].map(x=>({ id:x.id, name:x.name, start:x.start, end:x.end, regStart: x.joinMode==='list' ? (x.regStart||'') : '', regDeadline: x.joinMode==='list' ? (x.regDeadline||'') : '' })), events: MockDB.calEvents };
+  },
   async getSchedule(){
     await this._wait();
     const d = parseYmd(todayStr()), y = d.getFullYear(), m = d.getMonth(), last = new Date(y, m+1, 0).getDate(), WDZ = ['週日','週一','週二','週三','週四','週五','週六'];
@@ -2940,6 +3038,7 @@ const GasApi = {
   async markRead(ids){ await this.call('read.batch', {ids}); return {}; },   // 人數由後端每 15 分鐘彙整
   getCourses(){ return this.call('course.list'); },
   getSchedule(){ return this.call('schedule.get'); },
+  calendarGet(){ return this.call('calendar.get'); },   // 📅 行事曆：活動重要日子＋CalEvents（2026-11-29）
   getHonors(){ return this.call('honor.list'); },
   getGrowth(memberId){ return this.call('growth.get', {memberId}); },
   dreamSave(p){ return this.call('dream.save', p, {retry:0}); },
@@ -4100,6 +4199,7 @@ function go(tab, opts={}){
   if (S.sub==='adminVoteEdit') return renderAdminVoteEdit(main);
   if (S.sub==='voteScreen') return renderVoteScreen(main);
   if (S.sub==='vote') return renderVote(main);
+  if (S.sub==='cal') return renderCal(main);   // 📅 行事曆（2026-11-29）
   if (S.sub==='settings') return renderSettings(main);
   if (S.sub==='walk') return renderWalk(main);
   if (S.sub==='walkAdmin') return renderWalkAdmin(main);
@@ -5380,7 +5480,7 @@ async function drawSchedule(box, d){
   const isPast = dt => { if (!sameMonth) return false; const m = String(dt).match(/^(\d{1,2})\/(\d{1,2})/); return m && (+m[1]===d.month) && (+m[2] < now.getDate()); };
   const isToday = dt => { if (!sameMonth) return false; const m = String(dt).match(/^(\d{1,2})\/(\d{1,2})/); return m && +m[1]===d.month && +m[2]===now.getDate(); };
   const icon = { onsite:'📍', hybrid:'💻📍', event:'★' };
-  box.innerHTML = `<div class="sched-head"><h2>${d.year} 年 ${d.month} 月課表</h2>${d.headline?`<div class="muted">${esc(d.headline)}</div>`:''}
+  box.innerHTML = `<div class="sched-head"><h2>${d.year} 年 ${d.month} 月課表</h2>${d.headline?`<div class="muted">${esc(d.headline)}</div>`:''}<button class="btn btn-outline btn-sm rc-link" data-act="rc-open" data-from="academy">📅 全年行事曆（放假・活動）</button>
       ${d.stale?'<div class="hint">目前顯示的是稍早的版本，網路恢復後會自動更新。</div>':''}</div>
     ${d.sections.filter(s=>s.rows.length).map(s=>`<div class="card sched sched-${s.key}">
       <div class="sched-title"><b>${icon[s.kind]||''} ${esc(s.title)}</b><span>${esc(s.sub)}</span></div>
@@ -5427,12 +5527,13 @@ function schedPosters(d, s, r){
     .sort((a,b) => (classTimes(a).st??0) - (classTimes(b).st??0));
 }
 function openPosters(ids){
-  const list = String(ids||'').split(',').map(id => (ACAD||[]).find(c => c.id===id)).filter(c => c && c.poster);
+  const pool = [...(ACAD||[]), ...((CAL.data && CAL.data.cs) || []), ...((CAL.data && CAL.data.evs) || [])];   // 行事曆裡的課、活動也能打開（2026-11-29）
+  const list = String(ids||'').split(',').map(id => pool.find(c => c.id===id)).filter(c => c && c.poster);
   if (!list.length) return;
   const bg = document.createElement('div'); bg.className = 'pv-bg'; bg.id = 'poster-view';
   bg.innerHTML = `<div class="pv-top"><span class="pv-n" aria-live="polite">${list.length>1?`1 / ${list.length}・左右滑看下一張`:''}</span><button class="rp-x" data-x>✕ 關閉</button></div>
     <div class="pv-strip" role="dialog" aria-modal="true" aria-label="課程海報">${list.map(c=>`<div class="pv-slide"><img src="${esc(posterSrc(c.poster, 1600))}" alt="${esc(c.title)} 海報" decoding="async" referrerpolicy="no-referrer">
-      <div class="pv-cap"><b>${esc(c.title)}</b><small>${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?'・'+esc(c.teacher):''}</small></div></div>`).join('')}</div>
+      <div class="pv-cap"><b>${esc(c.title)}</b><small>${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?'・'+esc(c.teacher):c.place?'・'+esc(c.place):''}</small></div></div>`).join('')}</div>
     <div class="pv-foot"><a href="${esc(posterSrc(list[0].poster, 2000))}" target="_blank" rel="noopener" data-big>🔍 放大看</a></div>
     <div class="pv-hint">打開大圖後，可以兩指放大、長按存到手機</div>`;
   const strip = bg.querySelector('.pv-strip'), n = bg.querySelector('.pv-n'), big = bg.querySelector('[data-big]');
@@ -5445,6 +5546,240 @@ function openPosters(ids){
   document.body.appendChild(bg);
   const x = bg.querySelector('[data-x]'); if (x) x.focus({ preventScroll:true });
 }
+/* =====================================================================
+   📅 皇家行事曆（2026-11-29 20:44 使用者傳 2027 連假年曆：「我想到了。幫我做行事曆」；
+   20:47「我想要按進去就是這樣年曆 月曆 日曆」；20:49「我丟給你各式各樣的課程資訊，你幫我秀出來：有公司的活動、皇家的活動、
+   其他的活動（道場 虛空無極殿的活動），然後政府機關宣布的放假：雖然我們沒有跟著政府放假，但是還是幫我標示出來，如果要補假的也是」）
+   ・功能選單「行事曆」（皇家學院本月課表上面也有入口）→ 年曆（12 個月）→ 點月份＝月曆 → 點日期＝日曆。
+   ・政府放假（紅色）：TW_HOL＝人事總處辦公日曆表（2025 年起只補假、不補班）。週末接著放的也標紅（連假）。
+     每年 6 月底人事總處公布下一年後：把那一年的國定假日、補假加進 TW_HOL，TW_HOL_YEARS 加上那一年。
+   ・活動：後端 CalEvents（公司／皇家／道場／其他；使用者把資訊丟給 Claude 填）＋皇家學院的課＋本月課表＋活動（衝刺班開放報名、截止、開始、最後一天）。
+   ・手勢：月曆、日曆左右滑換上／下一個月（天）。
+   ===================================================================== */
+const TW_HOL = {
+  '2026-01-01':'元旦',
+  '2026-02-15':'小年夜','2026-02-16':'除夕','2026-02-17':'初一','2026-02-18':'初二','2026-02-19':'初三','2026-02-20':'補假',
+  '2026-02-27':'補假','2026-02-28':'228','2026-04-03':'補假','2026-04-04':'兒童節','2026-04-05':'清明','2026-04-06':'補假',
+  '2026-05-01':'勞動節','2026-06-19':'端午節','2026-09-25':'中秋節','2026-09-28':'教師節',
+  '2026-10-09':'補假','2026-10-10':'國慶日','2026-10-25':'光復節','2026-10-26':'補假','2026-12-25':'行憲紀念日',
+  '2027-01-01':'元旦',
+  '2027-02-04':'小年夜','2027-02-05':'除夕','2027-02-06':'初一','2027-02-07':'初二','2027-02-08':'初三','2027-02-09':'補假','2027-02-10':'補假',
+  '2027-02-28':'228','2027-03-01':'補假','2027-04-04':'兒童節','2027-04-05':'清明','2027-04-06':'補假',
+  '2027-04-30':'補假','2027-05-01':'勞動節','2027-06-09':'端午節','2027-09-15':'中秋節','2027-09-28':'教師節',
+  '2027-10-10':'國慶日','2027-10-11':'補假','2027-10-25':'光復節','2027-12-24':'補假','2027-12-25':'行憲紀念日','2027-12-31':'補假',
+  '2028-01-01':'元旦',
+  // ↓ 2028～2030「預估」（2026-11-29 21:06 使用者：「年有辦法做到 2030 年嗎？」）：政府還沒公布，照《紀念日及節日實施條例》和補假規則推算：
+  //   逢六→前一個上班日補、逢日→後一個上班日補；除夕、春節逢週末→春節後補；兒童節和清明同一天→兒童節提前一天。
+  //   農曆日期：2028 中央氣象署日曆表（春節 1/26、端午 5/28、中秋 10/3、清明 4/4）；2029 春節 2/13、端午 6/16、中秋 9/22、清明 4/4；2030 春節 2/3、端午 6/5、中秋 9/12、清明 4/5。
+  //   人事總處每年 6 月底公布下一年後：換成正式的，把年份加進 TW_HOL_YEARS。
+  '2028-01-24':'小年夜','2028-01-25':'除夕','2028-01-26':'初一','2028-01-27':'初二','2028-01-28':'初三',
+  '2028-02-28':'228','2028-04-03':'兒童節','2028-04-04':'清明','2028-05-01':'勞動節','2028-05-28':'端午節','2028-05-29':'補假',
+  '2028-09-28':'教師節','2028-10-03':'中秋節','2028-10-10':'國慶日','2028-10-25':'光復節','2028-12-25':'行憲紀念日',
+  '2029-01-01':'元旦','2029-02-11':'小年夜','2029-02-12':'除夕','2029-02-13':'初一','2029-02-14':'初二','2029-02-15':'初三','2029-02-16':'補假',
+  '2029-02-28':'228','2029-04-03':'兒童節','2029-04-04':'清明','2029-05-01':'勞動節','2029-06-15':'補假','2029-06-16':'端午節',
+  '2029-09-21':'補假','2029-09-22':'中秋節','2029-09-28':'教師節','2029-10-10':'國慶日','2029-10-25':'光復節','2029-12-25':'行憲紀念日',
+  '2030-01-01':'元旦','2030-02-01':'小年夜','2030-02-02':'除夕','2030-02-03':'初一','2030-02-04':'初二','2030-02-05':'初三','2030-02-06':'補假','2030-02-07':'補假',
+  '2030-02-28':'228','2030-04-04':'兒童節','2030-04-05':'清明','2030-05-01':'勞動節','2030-06-05':'端午節','2030-09-12':'中秋節',
+  '2030-09-27':'補假','2030-09-28':'教師節','2030-10-10':'國慶日','2030-10-25':'光復節','2030-12-25':'行憲紀念日'
+};
+const TW_HOL_YEARS = [2026, 2027];   // 政府正式公布的年份；其他有資料的年份（2028～2030）標「預估」
+const CAL_MAX_Y = 2030;              // 年曆最多翻到哪一年（有活動排得更後面也會跟著延長）
+const calEst = s => !TW_HOL_YEARS.includes(+String(s).slice(0,4));   // 這一年的政府放假是預估的
+const TW_FULL = { '元旦':'開國紀念日（元旦）', '228':'和平紀念日', '清明':'清明節', '光復節':'臺灣光復暨金門古寧頭大捷紀念日', '教師節':'教師節（孔子誕辰紀念日）',
+  '小年夜':'春節・小年夜', '除夕':'春節・除夕', '初一':'春節・初一', '初二':'春節・初二', '初三':'春節・初三' };
+const CAL_K = { gov:{ t:'政府放假', ic:'🏛️', c:'var(--cal-gov)' }, company:{ t:'公司', ic:'🏢', c:'var(--cal-co)' }, royal:{ t:'皇家', ic:'👑', c:'var(--cal-ro)' },
+  temple:{ t:'道場', ic:'🙏', c:'var(--cal-te)' }, other:{ t:'其他', ic:'📌', c:'var(--cal-ot)' } };
+const CAL_F = ['all','company','royal','temple','other'];
+const CAL = { view:'year', y:0, m:0, d:'', f:'all', back:'', data:null, at:0, runs:new Map(), anim:'' };
+const calYmd = (y, m, d) => `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const calDow = s => parseYmd(s).getDay();
+const calMD = s => `${+s.slice(5,7)}/${+s.slice(8,10)}`;
+const calMDW = s => `${calMD(s)}（${WD[calDow(s)]}）`;
+const calDiff = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);
+const calIsOff = s => { const w = calDow(s); return w===0 || w===6 || s in TW_HOL; };
+const calSpring = n => ['小年夜','除夕','初一','初二','初三'].includes(n) ? '春節' : n;
+/** 這天在不在政府的「連續放假」裡（週末接國定假日、補假）：整段從哪天到哪天、叫什麼 */
+function calRun(s){
+  if (!calIsOff(s)) return null;
+  if (CAL.runs.has(s)) return CAL.runs.get(s);
+  let a = s, b = s; while (calIsOff(addDays(a,-1))) a = addDays(a,-1); while (calIsOff(addDays(b,1))) b = addDays(b,1);
+  const days = []; for (let x = a; x <= b; x = addDays(x,1)) days.push(x);
+  let r = null;
+  if (days.some(x => x in TW_HOL)) {
+    const names = [...new Set(days.map(x => TW_HOL[x]).filter(n => n && n!=='補假').map(calSpring))];
+    r = { from:a, to:b, days:days.length, name: names.join('＋') || '補假', label: (names.join('＋') || '補假') + (days.length >= 3 ? '連假' : ''), off: days.filter(x => TW_HOL[x]==='補假') };
+  }
+  days.forEach(x => CAL.runs.set(x, r));
+  return r;
+}
+/** 政府放假：國定假日、補假，還有連假裡的週末 */
+const calGov = s => s in TW_HOL || (r => !!(r && r.days >= 3))(calRun(s));
+function calInit(reset){
+  if (CAL.y && !reset) return;
+  const t = todayStr(), y = +t.slice(0,4), m = +t.slice(5,7);
+  Object.assign(CAL, { view:'year', y: m >= 11 ? y + 1 : y, m, d:t, f:'all', anim:'' });   // 11、12 月打開：直接看明年
+}
+async function calLoad(force){
+  if (CAL.data && !force && Date.now() - CAL.at < 300000) return CAL.data;
+  const [cs0, sc, cg0] = await Promise.all([api.getCourses().catch(()=>[]), api.getSchedule().catch(()=>null), api.calendarGet().catch(()=>null)]);
+  const cg = cg0 || { acts:[], events:[] }, items = new Map(), add = (d, x) => { if (!items.has(d)) items.set(d, []); items.get(d).push(x); };
+  const cs = (Array.isArray(cs0) ? cs0 : (cs0 && cs0.courses) || []).filter(c => c && c.date && !c.hidden);
+  (cg.acts||[]).forEach(a => [[a.regStart,'開放報名'],[a.regDeadline,'報名截止'],[a.start,'開始'],[a.end,'最後一天']]
+    .forEach(([d,t]) => { if (d) add(d, { k:'royal', src:'act', id:a.id, title:`${a.name} ${t}`, mile:t }); }));
+  cs.forEach(c => add(c.date, { k:'royal', src:'course', id:c.id, title:c.title, time:c.time||'', who:c.teacher||'', poster:c.poster||'',
+    place: c.mode==='onsite' ? (c.venue||'現場') : c.mode==='hybrid' ? `${c.venue||'現場'}＋線上 Zoom` : '線上 Zoom' }));
+  if (sc && sc.available) (sc.sections||[]).forEach(s => (s.rows||[]).forEach(r => {
+    const m = String(r.date||'').match(/^(\d{1,2})\/(\d{1,2})/); if (!m || !r.topic || !sc.year) return;
+    const d = calYmd(sc.year, +m[1], +m[2]);
+    if (cs.some(c => c.date===d && normTitle(c.title)===normTitle(r.topic))) return;   // 皇家學院已經有這堂課：不要重複
+    const tm = String(s.sub||'').match(/\d{1,2}:\d{2}\s*(?:[ap]m)?/i);
+    add(d, { k: s.key==='c' ? 'company' : 'royal', src:'sched', title:r.topic, place:s.title, time: tm ? tm[0] : '', who:r.speaker||'' });
+  }));
+  (cg.events||[]).forEach(e => { const n = calDiff(e.date, e.end) + 1;
+    for (let d = e.date, i = 1; d <= e.end && i <= 62; d = addDays(d,1), i++) add(d, { ...e, k:e.kind, src:'event', day:i, days:n }); });
+  const rank = { act:0, event:1, course:2, sched:3 };
+  items.forEach(L => L.sort((a,b) => (rank[a.src]-rank[b.src]) || String(a.time).localeCompare(String(b.time))));
+  CAL.data = { items, acts: cg.acts||[], evs: cg.events||[], cs }; CAL.at = Date.now();
+  return CAL.data;
+}
+/** 這天要顯示的活動（照上面的分類篩選；年曆不算每週課表，不然每個星期一、二都會有圈） */
+function calShown(s, withSched){
+  const L = (CAL.data && CAL.data.items.get(s)) || [];
+  return L.filter(x => (CAL.f==='all' || x.k===CAL.f) && (withSched || x.src!=='sched'));
+}
+const calInAct = s => !!(CAL.data && CAL.data.acts.some(a => a.start <= s && s <= a.end)) && (CAL.f==='all' || CAL.f==='royal');
+const calMaxYear = () => Math.max(CAL_MAX_Y, ...((CAL.data && CAL.data.evs) || []).map(e => +e.end.slice(0,4)));
+function calBar(back){
+  return `<div class="rc-bar"><button class="rc-back" data-act="back">‹ ${back}</button><b>📅 皇家行事曆</b></div>`;
+}
+function calChips(){
+  return `<div class="rc-f" role="group" aria-label="只看哪一種">${CAL_F.map(k=>`<button data-act="rc-f" data-k="${k}" class="${CAL.f===k?'on':''}" aria-pressed="${CAL.f===k}">${k==='all'?'全部':CAL_K[k].ic+' '+CAL_K[k].t}</button>`).join('')}</div>`;
+}
+function calLegend(){
+  return `<div class="rc-legend"><span><i style="background:var(--cal-gov)"></i>政府放假・補假</span>${['company','royal','temple','other'].map(k=>`<span><i style="background:${CAL_K[k].c}"></i>${CAL_K[k].t}</span>`).join('')}<span><i class="td"></i>今天</span>${CAL.data && CAL.data.acts.length && (CAL.f==='all' || CAL.f==='royal') ? '<span><i class="sp"></i>衝刺班等活動期間</span>' : ''}</div>`;
+}
+/** 一列：日期方塊＋分類＋標題 */
+function calRowHTML(d, k, title, sub, past){
+  return `<button class="rc-row${past?' past':''}" data-act="rc-day" data-d="${d}"><span class="rc-db" style="background:${CAL_K[k].c}"><b>${calMD(d)}</b><small>星期${WD[calDow(d)]}</small></span>
+    <span class="rc-rt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;
+}
+function calYearHTML(){
+  const y = CAL.y, T = todayStr();
+  let months = '';
+  for (let m = 1; m <= 12; m++) {
+    const first = new Date(y, m-1, 1).getDay(), last = new Date(y, m, 0).getDate(), pre = calYmd(y, m, 1).slice(0, 8);
+    const names = [...new Set(Object.keys(TW_HOL).filter(d => d.startsWith(pre) && TW_HOL[d] !== '補假').sort().map(d => calSpring(TW_HOL[d])))];
+    let g = [...WD].map(x => `<i>${x}</i>`).join('') + '<span></span>'.repeat(first);
+    for (let d = 1; d <= last; d++) {
+      const s = calYmd(y, m, d), it = calShown(s), c = [];
+      if (calGov(s)) c.push('h'); else if (calDow(s) % 6 === 0) c.push('we');
+      if (it.length) c.push('ev');
+      if (calInAct(s)) c.push('sp');
+      if (s === T) c.push('td'); else if (s < T) c.push('past');
+      g += `<span class="${c.join(' ')}"${it.length ? ` style="--ev:${CAL_K[it[0].k].c}"` : ''}>${d}</span>`;
+    }
+    months += `<button class="rc-mm" data-act="rc-month" data-m="${m}" aria-label="${y} 年 ${m} 月${names.length?'，'+names.join('、'):''}"><b class="${names.length?'':'plain'}"><em>${m}月</em><small>${esc(names.join('・'))}</small></b><span class="rc-mg">${g}</span></button>`;
+  }
+  // 這一年的政府放假（每段連假一列）
+  const seen = new Set(), gov = [];
+  Object.keys(TW_HOL).filter(d => d.startsWith(y + '-')).sort().forEach(d => { const r = calRun(d), key = r ? r.from : d; if (seen.has(key)) return; seen.add(key);
+    if (r && r.days >= 3) gov.push(calRowHTML(r.from, 'gov', `${r.label}・${r.days} 天`, `${calMDW(r.from)}～${calMDW(r.to)}${r.off.length?`（補假 ${r.off.map(calMD).join('、')}）`:''}`, r.to < T));
+    else gov.push(calRowHTML(d, 'gov', TW_FULL[TW_HOL[d]] || TW_HOL[d], '只放這一天', d < T)); });
+  // 這一年的活動（不含每週課表）
+  const ev = [], D = CAL.data;
+  if (D) [...D.items.keys()].filter(d => d.startsWith(y + '-')).sort().forEach(d => calShown(d).filter(x => x.src!=='event' || x.day===1).forEach(x =>
+    ev.push(calRowHTML(d, x.k, x.title, [x.days>1?`${calMD(x.date)}～${calMD(x.end)}・${x.days} 天`:'', x.time, x.place].filter(Boolean).join('・'), d < T))));
+  const minY = 2026, maxY = calMaxYear();
+  return `${calBar(CAL.back==='academy' ? '皇家學院' : '功能選單')}
+    <div class="card rc-card"><div class="rc-nav"><button data-act="rc-year" data-n="-1" ${y<=minY?'disabled':''} aria-label="前一年">‹</button>
+      <h2>${y} 年</h2><button data-act="rc-year" data-n="1" ${y>=maxY?'disabled':''} aria-label="下一年">›</button></div>
+      ${calChips()}<div class="rc-yr">${months}</div>${calLegend()}
+      <div class="rc-tip">👉 點月份，看那個月的月曆<button class="rc-today" data-act="rc-today">今天</button></div></div>
+    <div class="card"><h3 class="rc-h3">🏛️ ${y} 政府放假・補假${calEst(y+'')?'（預估）':''}</h3>
+      <div class="rc-note">${calEst(y+'') ? '政府還沒公布這一年，先照放假規則推算；正式公布後會更新。' : '政府機關的放假日；'}皇家不一定跟著放，以公告為準。</div>
+      ${gov.length ? gov.join('') : '<div class="muted center" style="padding:14px">政府還沒公布這一年的放假日</div>'}</div>
+    <div class="card"><h3 class="rc-h3">📌 ${y} 活動${CAL.f==='all'?'':'・'+CAL_K[CAL.f].t}</h3>
+      ${!D ? '<div class="muted center" style="padding:14px">讀取中…</div>' : ev.length ? ev.join('') : '<div class="muted center" style="padding:14px">這一年還沒有排活動</div>'}</div>`;
+}
+function calMonthHTML(){
+  const y = CAL.y, m = CAL.m, T = todayStr(), first = new Date(y, m-1, 1).getDay(), last = new Date(y, m, 0).getDate();
+  let g = [...WD].map(x => `<i>${x}</i>`).join('') + '<span class="rcd out"></span>'.repeat(first);
+  for (let d = 1; d <= last; d++) {
+    const s = calYmd(y, m, d), it = calShown(s, true), hn = TW_HOL[s] || '', ks = [...new Set(it.map(x => x.k))], chip = it.find(x => x.src !== 'sched');
+    g += `<button class="rcd${calGov(s)?' h':''}${calDow(s)%6===0?' we':''}${s===T?' td':''}${s<T?' past':''}${calInAct(s)?' sp':''}" data-act="rc-day" data-d="${s}" aria-label="${m}月${d}日${hn?'，'+hn:''}${it.length?`，${it.length} 件事`:''}">
+      <b>${d}</b>${hn?`<small class="hn">${esc(hn)}</small>`:''}${chip?`<small class="ch" style="background:${CAL_K[chip.k].c}">${esc(chip.mile||chip.title)}</small>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<i style="background:${CAL_K[k].c}"></i>`).join('')}</span>`:''}</button>`;
+  }
+  const rows = [], seen = new Set();
+  for (let d = 1; d <= last; d++) {
+    const s = calYmd(y, m, d), r = calRun(s);
+    if (s in TW_HOL || (r && r.days >= 3)) { const key = r ? r.from : s; if (!seen.has(key)) { seen.add(key);
+      rows.push(r && r.days >= 3 ? calRowHTML(s, 'gov', `${r.label}・${r.days} 天`, `${calMDW(r.from)}～${calMDW(r.to)}${r.off.length?`（補假 ${r.off.map(calMD).join('、')}）`:''}`, r.to < T)
+        : calRowHTML(s, 'gov', TW_FULL[TW_HOL[s]] || TW_HOL[s], '政府機關放假', s < T)); } }
+    calShown(s).filter(x => x.src!=='event' || x.day===1 || d===1).forEach(x =>
+      rows.push(calRowHTML(s, x.k, x.title, [x.days>1?`${calMD(x.date)}～${calMD(x.end)}・${x.days} 天`:'', x.time, x.place].filter(Boolean).join('・'), (x.end||s) < T)));
+  }
+  const nWeekly = [...Array(last)].reduce((n, _, i) => n + calShown(calYmd(y, m, i+1), true).filter(x => x.src==='sched').length, 0);
+  return `${calBar('年曆')}
+    <div class="card rc-card"><div class="rc-nav"><button data-act="rc-mnav" data-n="-1" aria-label="上個月">‹</button>
+      <h2>${y} 年 ${m} 月</h2><button data-act="rc-mnav" data-n="1" aria-label="下個月">›</button></div>
+      ${calChips()}<div class="rc-grid">${g}</div>${calLegend()}
+      <div class="rc-tip">👉 點日期，看那天的詳細內容<button class="rc-today" data-act="rc-today">今天</button></div></div>
+    <div class="card"><h3 class="rc-h3">${m} 月有什麼</h3>${calEst(y+'') && rows.length ? '<div class="rc-note">紅色的政府放假是預估的（政府還沒公布這一年）。</div>' : ''}${!CAL.data ? '<div class="muted center" style="padding:14px">讀取中…</div>'
+      : rows.length ? rows.join('') : '<div class="muted center" style="padding:14px">這個月沒有放假，也還沒有排活動</div>'}
+      ${nWeekly ? `<div class="rc-note" style="margin-top:8px">另外有 ${nWeekly} 堂每週課表（月曆上的小圓點），點日期就看得到。</div>` : ''}</div>`;
+}
+function calItemHTML(x){
+  const K = CAL_K[x.k], lines = [];
+  if (x.days > 1) lines.push(`🗓️ 第 ${x.day} 天，共 ${x.days} 天（${calMDW(x.date)}～${calMDW(x.end)}）`);
+  if (x.time) lines.push(`🕖 ${esc(x.time)}`);
+  if (x.place) lines.push(`📍 ${esc(x.place)}`);
+  if (x.who) lines.push(`🎤 ${esc(x.who)}`);
+  const pid = x.poster ? (x.src==='course' ? x.id : x.src==='event' ? x.id : '') : '';
+  return `<div class="rc-it" style="--k:${K.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${K.c}">${K.ic} ${K.t}</span>${x.src==='course'?'<span class="rc-src">皇家學院</span>':x.src==='sched'?'<span class="rc-src">本月課表</span>':''}</div>
+    <b class="rc-it-t">${esc(x.title)}</b>${lines.map(l => `<div class="rc-ln">${l}</div>`).join('')}
+    ${x.note ? `<div class="rc-it-note">${esc(x.note)}</div>` : ''}
+    ${pid ? `<button class="rc-poster" data-act="poster-open" data-ids="${esc(pid)}" aria-label="看海報：${esc(x.title)}"><img src="${esc(posterSrc(x.poster, 600))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>🔍 看海報</span></button>` : ''}
+    ${x.url ? `<a class="btn btn-outline btn-sm rc-url" href="${esc(x.url)}" target="_blank" rel="noopener">看詳情・報名 ↗</a>` : ''}
+    ${x.src==='course' ? `<button class="btn btn-ghost btn-sm" data-act="rc-academy">到皇家學院看這堂課 ›</button>` : ''}</div>`;
+}
+function calDayHTML(){
+  const s = CAL.d, T = todayStr(), w = calDow(s), r = calRun(s), hn = TW_HOL[s], D = CAL.data, out = [];
+  if (hn || (r && r.days >= 3)) {
+    const t = hn ? (hn==='補假' ? `補假（${r ? r.name : ''}）` : (TW_FULL[hn] || hn)) : `${r.label}・週末`;
+    const sub = r && r.days >= 3 ? `${r.label} ${calMDW(r.from)}～${calMDW(r.to)}，共 ${r.days} 天${r.off.length?`（補假 ${r.off.map(calMD).join('、')}）`:''}` : '只放這一天';
+    out.push(`<div class="rc-it gov" style="--k:var(--cal-gov)"><div class="rc-it-top"><span class="rc-tag" style="background:var(--cal-gov)">🏛️ 政府放假${calEst(s)?'（預估）':''}</span></div>
+      <b class="rc-it-t">${esc(t)}</b><div class="rc-ln">${esc(sub)}</div><div class="rc-note">${calEst(s)?'政府還沒公布這一年，這是照放假規則推算的。':'政府機關的放假日；'}皇家不一定跟著放，以公告為準。</div></div>`);
+  }
+  if (D) D.acts.forEach(a => {
+    if (a.regStart && a.regDeadline && a.regStart <= s && s <= a.regDeadline && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
+      out.push(`<div class="rc-it" style="--k:var(--cal-ro)"><div class="rc-it-top"><span class="rc-tag" style="background:var(--cal-ro)">👑 皇家</span></div><b class="rc-it-t">📝 ${esc(a.name)} 報名中</b><div class="rc-ln">報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(s, a.regDeadline)} 天</div></div>`);
+    if (a.start <= s && s <= a.end && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
+      out.push(`<div class="rc-it" style="--k:var(--cal-ro)"><div class="rc-it-top"><span class="rc-tag" style="background:var(--cal-ro)">👑 皇家</span></div><b class="rc-it-t">🔥 ${esc(a.name)} 第 ${calDiff(a.start, s) + 1} 天</b><div class="rc-ln">活動 ${calMDW(a.start)}～${calMDW(a.end)}</div></div>`);
+  });
+  ((D && D.items.get(s)) || []).forEach(x => out.push(calItemHTML(x)));
+  const y = +s.slice(0,4), m = +s.slice(5,7);
+  return `${calBar(`${m} 月月曆`)}
+    <div class="card rc-day"><div class="rc-dhead"><div class="rc-dbig${calGov(s)?' h':''}"><b>${+s.slice(8,10)}</b></div>
+      <div class="rc-dtx"><b>${y} 年 ${m} 月 ${+s.slice(8,10)} 日</b><span>星期${WD[w]}${s===T?'<em>今天</em>':''}</span></div></div>
+      <div class="rc-dnav"><button class="btn btn-outline btn-sm" data-act="rc-dnav" data-n="-1">‹ 前一天</button><button class="btn btn-outline btn-sm" data-act="rc-dnav" data-n="1">後一天 ›</button></div></div>
+    ${!D ? '<div class="card muted center">讀取中…</div>' : out.length ? out.join('') : `<div class="card rc-empty"><div>☀️</div>這天沒有放假，也沒有排課程或活動${w%6===0?'（週末）':''}</div>`}`;
+}
+function renderCal(main){
+  calInit();
+  const html = CAL.view==='day' ? calDayHTML() : CAL.view==='month' ? calMonthHTML() : calYearHTML();
+  main.innerHTML = `<div class="rc-wrap ${CAL.anim}" id="rcal">${html}</div>`;
+  CAL.anim = '';
+  const box = $('#rcal');
+  let x0 = null, y0 = 0;
+  box.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive:true });
+  box.addEventListener('touchend', e => { if (x0 === null || CAL.view==='year') return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50 || e.target.closest('.rc-f,.pv-bg')) return;
+    if (CAL.view==='month') calShiftMonth(dx < 0 ? 1 : -1); else calShiftDay(dx < 0 ? 1 : -1); }, { passive:true });
+  if (!CAL.data) calLoad().then(() => { if (S.sub==='cal') { const sy = window.scrollY; renderCal($('#main')); window.scrollTo(0, sy); } })
+    .catch(() => toast('行事曆的活動讀不到，請稍後再試','err'));
+}
+function calShiftMonth(n){ let y = CAL.y, m = CAL.m + n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } CAL.y = y; CAL.m = m; CAL.anim = n > 0 ? 'in-r' : 'in-l'; renderCal($('#main')); }
+function calShiftDay(n){ CAL.d = addDays(CAL.d, n); CAL.y = +CAL.d.slice(0,4); CAL.m = +CAL.d.slice(5,7); CAL.anim = n > 0 ? 'in-r' : 'in-l'; renderCal($('#main')); }
 function ticketPills(t){
   if (t.checkedInAt) return '<span class="pill ok">✓ 已入場</span>';
   if (t.cancelReqAt) return '<span class="pill bad">已申請取消・等管理員處理</span>';
@@ -5727,11 +6062,11 @@ function tripTile(kind){
 /** 圖示圖片（2026-11-25 09:12 使用者請 GPT 做的一整套：藍底金線；新享購用它自己的 APP 圖示；09:35 會員卡＝金色皇冠卡）。 */
 const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:'tiles/travel.jpg', hsr:'tiles/hsr.jpg', meal:'tiles/meal.jpg',
   team:'tiles/team.jpg', tickets:'tiles/tickets.jpg', card:'tiles/card.jpg', settings:'tiles/settings.jpg', nushop:'tiles/nushop.jpg', manual:'tiles/manual.jpg', play:'tiles/play.jpg', walk:'tiles/walk.jpg', catalog:'tiles/catalog.jpg',
-  rules:'tiles/rules.webp', vote:'tiles/vote.webp' };   // rules：活動辦法（卷軸＋終點旗＋碼錶）、vote：投票（投票箱＋打勾選票）（2026-11-29 11:16 使用者請 GPT 做的，同一套藍底金線；webp 檔案小一半）   // catalog：目錄（2026-11-28 00:35 使用者請 GPT 做的：產品型錄＋金色放大鏡書籤）   // walk：一起走走（2026-11-27 16:10 使用者請 GPT 做的鞋子＋地圖）   // manual：手冊（2026-11-26 12:51 使用者請 GPT 做的）
+  rules:'tiles/rules.webp', vote:'tiles/vote.webp', cal:'tiles/cal.webp' };   // cal：行事曆（立式桌曆＋紅圈＋小皇冠；2026-11-29 20:58 使用者請 GPT 做的）   // rules：活動辦法（卷軸＋終點旗＋碼錶）、vote：投票（投票箱＋打勾選票）（2026-11-29 11:16 使用者請 GPT 做的，同一套藍底金線；webp 檔案小一半）   // catalog：目錄（2026-11-28 00:35 使用者請 GPT 做的：產品型錄＋金色放大鏡書籤）   // walk：一起走走（2026-11-27 16:10 使用者請 GPT 做的鞋子＋地圖）   // manual：手冊（2026-11-26 12:51 使用者請 GPT 做的）
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
-const TILE_DEFAULT = ['dreams','honors','rules','vote','travel','hsr','meal','nushop','catalog','manual','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
+const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
 /** 如新「新享購」APP（2026-11-25 08:53 使用者：「還要一個串到如新新享購 APP，傳到他自己的新享購」）
  *  打開手機裡的新享購 APP，每個人登入的就是自己的帳號。iPhone 到 App Store、安卓到 Google Play：有裝就按「打開」，沒裝就下載。 */
 const NUSHOP_URL = () => /Android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.nuskin.shoppingcart' : 'https://apps.apple.com/tw/app/id1448081635';
@@ -6454,7 +6789,8 @@ function appTilesHTML(){
     travel: tripTile('travel'), hsr: tripTile('hsr'), meal: tripTile('meal'),
     team:{ act:'team', ic:'👥', t:'團隊', c:'#E2F5EE' }, tickets:{ act:'my-tickets', ic:'🎫', t:'票券', c:'#FCE9F1' },
     card:{ act:'member-card', ic:'🪪', t:'會員卡', c:'#E6ECF8' }, settings:{ act:'acct-settings', ic:'⚙️', t:'設定', c:'#EDF0F3' },
-    catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile() };
+    catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile(),
+    cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
   return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
 }
 /** 💪 健康遊樂場（2026-11-27 14:53 使用者：「這是遊樂區還是休閒區？幫我想個名稱，我不只這個遊戲而已」→ 選「健康遊樂場」；15:04 給了 GPT 做的摩天輪圖示）
@@ -8631,6 +8967,9 @@ document.addEventListener('click', async e=>{
     /* 導覽 */
     case 'tab': if (el.dataset.tab==='compose' && !S.draft){ S.draft=newDraft(); const dr=store('royal_draft'); if(dr&&dr.text) S.draft.text=dr.text; } go(el.dataset.tab); break;
     case 'back': { if (S.sub==='tmember' && S.tmBack==='team'){ go(S.tab,{sub:'team'}); break; }
+      if (S.sub==='cal') { if (CAL.view==='day') { CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }   // 📅 日曆 → 月曆 → 年曆 → 來的地方
+        if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
+        go(CAL.back==='academy' ? 'academy' : 'account'); break; }
       if (S.sub==='walk') { go('account',{sub:'play'}); break; }   // 走路 → 回遊樂場
       if (S.sub==='walkAdmin') { go('account',{sub:'walk'}); break; }
       if (S.sub==='manualView') { go('account',{sub:'manualCat'}); break; }   // 手冊：閱讀 → 這一類 → 手冊 → 功能選單
@@ -8833,6 +9172,16 @@ document.addEventListener('click', async e=>{
     case 'replay': toast('正式上線後，這裡會開啟回放影片'); break;
     case 'replay-open': openReplay(ACAD.find(x=>x.id===el.dataset.id)); break;
     case 'poster-open': openPosters(el.dataset.ids); break;   // 🖼 課程海報（2026-11-29）
+    /* 📅 行事曆（2026-11-29）：年曆 → 月曆 → 日曆 */
+    case 'rc-open': calInit(true); CAL.back = el.dataset.from || ''; CAL.anim = 'zoom'; go(CAL.back==='academy' ? 'academy' : 'account', {sub:'cal'}); break;
+    case 'rc-year': CAL.y += +el.dataset.n; CAL.anim = +el.dataset.n > 0 ? 'in-r' : 'in-l'; renderCal($('#main')); break;
+    case 'rc-month': CAL.m = +el.dataset.m; CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break;
+    case 'rc-mnav': calShiftMonth(+el.dataset.n); break;
+    case 'rc-day': CAL.d = el.dataset.d; CAL.y = +CAL.d.slice(0,4); CAL.m = +CAL.d.slice(5,7); CAL.view = 'day'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break;
+    case 'rc-dnav': calShiftDay(+el.dataset.n); break;
+    case 'rc-f': { const sy = window.scrollY; CAL.f = el.dataset.k; renderCal($('#main')); window.scrollTo(0, sy); break; }
+    case 'rc-today': { const t = todayStr(); CAL.y = +t.slice(0,4); CAL.m = +t.slice(5,7); CAL.d = t; CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
+    case 'rc-academy': go('academy'); break;
     case 'leave-on': await leaveAsk(el.dataset.id); break;
     case 'leave-off': { if (!await confirmBox('確定要取消請假嗎？取消後這堂課就要出席。', '取消請假')) break;
       try { await api.leaveSet(el.dataset.id, false); toast('已取消請假', 'ok'); renderAcademy($('#main')); } catch(err){ toast(errText(err), 'err'); } break; }
