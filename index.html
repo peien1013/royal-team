@@ -1084,6 +1084,147 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .pick-grid button.on span::before{content:'✓ ';color:var(--ok)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .confetti i{position:absolute;top:-40px;font-style:normal;font-size:28px;animation:rt-fall 1.8s ease-in forwards}
+/* 🗳️ 投票（2026-11-29） */
+:root{--v-ease:cubic-bezier(0.23,1,0.32,1)}
+.vote-banner{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;margin:0 0 12px;padding:12px 16px;border:0;border-radius:18px;text-align:left;color:#fff;
+  background:linear-gradient(135deg,#4B2A8C 0%,#6A3FB8 55%,#B8860B 140%);box-shadow:0 6px 18px rgba(75,42,140,.28);transition:transform 160ms var(--v-ease);touch-action:manipulation;user-select:none}
+.vote-banner:active{transform:scale(.97)}
+.vote-banner.mine{background:linear-gradient(135deg,#3C2A66,#5B4790)}
+.vote-banner.done{background:linear-gradient(135deg,#5C4511,#B8860B 70%,#E8C766)}
+.vote-banner.wait{background:linear-gradient(135deg,#34415A,#55657F)}
+.vb-ic{font-size:32px;line-height:1;flex:none}
+.vb-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.vb-t small{font-size:14px;opacity:.9;font-weight:700}
+.vb-t b{font-size:19px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb-go{flex:none;font-weight:800;font-size:16px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px}
+.vb-only{display:inline-block;font-size:12px;font-weight:700;background:#FFF3D6;color:#7A5A00;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
+.vote-banner .vb-only{position:absolute;top:-9px;right:12px;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.vote-head{text-align:center;padding:18px 16px 16px;margin-bottom:12px;border-radius:var(--r);color:#fff;background:linear-gradient(160deg,#3C2A66,#6A3FB8 70%,#8C5CD6);box-shadow:var(--shadow)}
+.vote-head h2{margin:4px 0 6px;font-size:24px;letter-spacing:-0.01em;line-height:1.3}
+.vh-ic{font-size:40px;line-height:1}
+.vh-note{font-size:17px;opacity:.95;white-space:pre-line;margin-bottom:8px}
+.vh-rule{display:inline-block;font-size:15px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px}
+.vs-step{display:inline-block;font-size:14px;font-weight:800;color:#5B3FA0;background:#EFE8FB;border-radius:999px;padding:2px 12px}
+.vote-mine{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote-mine button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:19px;font-weight:800;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform 160ms var(--v-ease);touch-action:manipulation}
+.vote-mine button small{font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+.vote-mine button:active{transform:scale(.97)}
+.vote-mine .none{grid-column:1/-1;background:var(--gray-soft)}
+.vote-link{border:0;background:none;color:var(--brand);font-weight:800;font-size:16px;text-decoration:underline;min-height:40px;padding:0 6px}
+.vote-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.vg{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0 0 10px;border-radius:18px;border:3px solid var(--line);background:#fff;overflow:hidden;
+  transition:transform 160ms var(--v-ease),border-color 160ms ease,box-shadow 160ms ease;touch-action:manipulation;user-select:none;font:inherit;color:inherit}
+.vg:active{transform:scale(.97)}
+.vg.on{border-color:#B8860B;box-shadow:0 0 0 3px #FFE9A8,0 6px 16px rgba(184,134,11,.25)}
+.vg-ph{position:relative;display:block;aspect-ratio:4/3;background:#EEF1F4}
+.vg-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.vg-ph.none{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#6A3FB8;background:linear-gradient(135deg,#EFE8FB,#FFF6DC)}
+.vg-zoom{position:absolute;right:6px;bottom:6px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.vg-n{font-size:19px;font-weight:800;padding:8px 10px 0;line-height:1.3}
+.vg-who{font-size:14px;color:var(--muted);padding:2px 10px 0;line-height:1.4}
+.vg-ck{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#B8860B;color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:scale(.6);transition:opacity 160ms var(--v-ease),transform 200ms var(--v-ease)}
+.vg.on .vg-ck{opacity:1;transform:scale(1)}
+.vg.own{opacity:.55;filter:grayscale(.8)}
+.vg-tag{position:absolute;top:8px;left:8px;background:#34415A;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px}
+.vote-submit .btn[disabled]{background:#C9BFA6;box-shadow:none;color:#fff}
+.vote-done{text-align:center}
+.vd-ic{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:var(--ok);color:#fff;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center;animation:v-pop 420ms var(--v-ease)}
+.vote-done h3{margin:4px 0 10px}
+.vd-picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vd-picks .pill{font-size:17px;padding:4px 14px}
+.ve-big{font-size:48px;line-height:1.2}
+.vote-res{display:flex;flex-direction:column;gap:10px}
+.vr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#F7F8FA;animation:v-rise 360ms var(--v-ease) both;animation-delay:calc(var(--i) * 50ms)}
+.vr.r1{background:linear-gradient(90deg,#FFF3C4,#FFFBEE)}.vr.r2{background:linear-gradient(90deg,#EEF1F6,#F8F9FB)}.vr.r3{background:linear-gradient(90deg,#FBE9DC,#FFF8F2)}
+.vr-rank{flex:none;width:40px;text-align:center;font-size:24px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+.vr-ph{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover}
+.vr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vr-main b{font-size:18px;line-height:1.3}.vr-main small{font-size:13px;color:var(--muted)}
+.vr-bar{display:block;height:8px;border-radius:99px;background:rgba(0,0,0,.07);overflow:hidden;margin-top:4px}
+.vr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6A3FB8,#B8860B);transform-origin:left;animation:v-grow 700ms var(--v-ease) both;animation-delay:calc(var(--i) * 50ms + 120ms)}
+.vr-v{flex:none;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}.vr-v small{font-size:14px;font-weight:700;color:var(--muted)}
+.va-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.va-groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.va-g{display:inline-flex;align-items:center;gap:6px;background:var(--gray-soft);border-radius:999px;padding:3px 12px 3px 4px;font-size:15px;font-weight:700}
+.va-g:not(:has(img)){padding-left:12px}
+.va-g img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.va-h{margin:16px 0 10px;font-size:18px}
+.va-voters{margin-top:12px}.va-voters summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--brand-dark)}
+.va-void{width:auto;flex:none;padding:0 14px}
+.ve .lbl{display:block;font-weight:700;margin:16px 0 8px;font-size:19px}
+.ve-rules{border:0;margin:0;padding:0;min-width:0}
+.ve-rules[disabled]{opacity:.55}
+.ve-seg5{grid-template-columns:repeat(5,1fr)}.ve-seg5 button{font-size:17px;padding:0 2px}
+.ve-seg2{grid-template-columns:1fr 1fr}.ve-seg2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;line-height:1.25}
+.ve-seg2 button small{font-size:13px;font-weight:600;color:var(--muted)}
+.ve-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FFF6DC;border-radius:14px;padding:10px 12px;font-weight:700;margin-bottom:10px}
+.ve-quick .inp{width:84px;min-height:50px;text-align:center}.ve-quick .btn{width:auto;flex:1}
+.ve-g{display:flex;gap:10px;align-items:stretch;padding:10px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff}
+.ve-ph{flex:none;width:84px;border:2px dashed var(--brand-line);border-radius:12px;background:var(--brand-soft);overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--brand-dark)}
+.ve-ph span{display:flex;flex-direction:column;align-items:center}.ve-ph small{font-size:13px;font-weight:700}
+.ve-ph img{width:100%;height:100%;object-fit:cover}
+.ve-f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.ve-f .inp{min-height:50px;font-size:17px}
+.ve-side{flex:none;display:flex;flex-direction:column;gap:6px}
+.ve-x{width:44px;height:44px;border-radius:12px;border:0;background:var(--gray-soft);font-size:18px;font-weight:800}
+.ve-x[disabled]{opacity:.3}
+@keyframes v-pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes v-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes v-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 大螢幕（投影） */
+.fv.vscr{background:radial-gradient(1200px 700px at 50% -10%,#6A3FB8 0%,#2B1B4E 55%,#140C26 100%);color:#fff;overflow:auto}
+.vscr .fv-back{position:fixed;background:rgba(255,255,255,.16);color:#fff}
+.vs-in{max-width:1160px;margin:0 auto;padding:76px 20px 40px;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:22px}
+.vs-wait{margin-top:30vh;font-size:22px;opacity:.8}
+.vs-title{text-align:center}
+.vs-title small{font-size:clamp(16px,2vw,24px);font-weight:800;color:#FFE9A8;letter-spacing:.08em}
+.vs-title h1{margin:6px 0 8px;font-size:clamp(30px,5.4vw,64px);letter-spacing:-0.02em;line-height:1.15}
+.vs-title.sm h1{font-size:clamp(24px,3.6vw,42px)}
+.vs-rule{font-size:clamp(15px,1.8vw,22px);opacity:.85}
+.vs-count{display:flex;align-items:baseline;gap:12px}
+.vs-count b{font-size:clamp(72px,13vw,170px);font-weight:900;line-height:1;color:#FFE9A8;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(255,200,80,.35)}
+.vs-count b.bump{animation:vs-bump 460ms var(--v-ease)}
+.vs-count span{font-size:clamp(20px,2.6vw,34px);font-weight:800}
+.vs-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
+.vs-g{width:min(200px,calc(50% - 7px))}
+.vs-g{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:18px;padding:12px;text-align:center}
+.vs-g img,.vs-g0{width:100%;aspect-ratio:4/3;border-radius:12px;object-fit:cover}
+.vs-g0{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;background:rgba(255,255,255,.1)}
+.vs-g b{font-size:clamp(17px,1.8vw,22px)}
+.vote-res.big{width:100%;max-width:900px}
+.vote-res.big .vr{background:rgba(255,255,255,.1);color:#fff}
+.vote-res.big .vr-main b{font-size:clamp(18px,2.2vw,28px)}.vote-res.big .vr-v{font-size:clamp(24px,3vw,40px)}
+.vote-res.big .vr-rank,.vote-res.big .vr-v small,.vote-res.big .vr-main small{color:rgba(255,255,255,.75)}
+.vs-ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.vs-btn{width:auto;min-width:220px;min-height:64px;font-size:clamp(18px,2vw,24px);padding:0 28px}
+.vscr .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.vs-pub{font-size:20px;font-weight:800;color:#B8F5C8;display:flex;align-items:center}
+.vs-hero{width:100%;max-width:720px;text-align:center;padding:26px 20px 22px;border-radius:28px;background:rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.35);
+  animation:vs-in 560ms var(--v-ease) both}
+.vs-hero.r1{background:linear-gradient(160deg,rgba(255,215,90,.35),rgba(255,255,255,.08));box-shadow:0 0 0 3px rgba(255,220,120,.7),0 24px 80px rgba(255,190,60,.35)}
+.vs-hero.r2{background:linear-gradient(160deg,rgba(220,228,240,.28),rgba(255,255,255,.06))}
+.vs-hero.r3{background:linear-gradient(160deg,rgba(230,160,110,.28),rgba(255,255,255,.06))}
+.vs-rk{font-size:clamp(26px,4vw,52px);font-weight:900;color:#FFE9A8}
+.vs-hp{width:min(100%,520px);max-height:46vh;object-fit:contain;border-radius:18px;margin:14px auto 6px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vs-hn{font-size:clamp(30px,5vw,64px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin-top:6px}
+.vs-hw{font-size:clamp(16px,2vw,24px);opacity:.85;margin-top:4px}
+.vs-hv{font-size:clamp(22px,3vw,34px);font-weight:800;margin-top:8px}.vs-hv b{font-size:clamp(44px,7vw,90px);color:#FFE9A8;font-variant-numeric:tabular-nums}
+.vs-hero.drum{padding:50px 20px;animation:none}
+.vs-drum{font-size:clamp(70px,11vw,140px);line-height:1;animation:vs-drum 260ms ease-in-out infinite alternate}
+.vs-rest{width:100%;max-width:720px;display:flex;flex-direction:column;gap:8px}
+.vs-ri{display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:14px;background:rgba(255,255,255,.08);font-size:clamp(17px,2vw,24px);animation:v-rise 320ms var(--v-ease) both}
+.vs-ri span{width:44px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}.vs-ri b{flex:1}.vs-ri em{font-style:normal;font-weight:800;color:#FFE9A8;font-variant-numeric:tabular-nums}
+@keyframes vs-bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes vs-in{from{opacity:0;transform:translateY(26px) scale(.95);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vs-drum{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.06)}}
+@media (min-width:720px){.vote-mine{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){
+  .vr,.vr-bar i,.vs-ri{animation:none}.vd-ic{animation:none}
+  .vs-hero{animation:vs-fade 300ms ease both}.vs-count b.bump,.vs-drum{animation:none}
+  .vg,.vote-banner,.vote-mine button,.vg-ck{transition:opacity 160ms ease}
+}
+@keyframes vs-fade{from{opacity:0}to{opacity:1}}
 @keyframes rt-fall{to{transform:translateY(115vh) rotate(420deg)}}
 /* 榮譽名人榜 */
 :root{--gold:#B8860B;--gold-dark:#7A5A00;--gold-soft:#FFF6DC;--gold-line:#E8C766}
@@ -2023,7 +2164,7 @@ function mockClassSeed(c){
   ['蘇小姐（朋友）','訪客 Amy'].forEach((n,i)=>MockDB.classJoins.push({ id:'CJG'+c.id+i, courseId:c.id, memberId:'', name:n, zoomName:n, minutes:60+i, source:'zoom', at:c.date+' 21:30:00', status:'' }));
 }
 function mockMe(m){
-  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', events: m.events || [],
+  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', voteOn: MockDB.voteOn==='Y', events: m.events || [],
     sameTw: MockDB.members.filter(x=>x.tw===m.tw && x.id!==m.id).map(x=>x.name) };
 }
 
@@ -2492,7 +2633,64 @@ const MockApi = {
     const p = ro.find(x=>x.no===no); if (!p) throw new Error('NOT_FOUND'); if (memberId && ro.some(x=>x.no!==no && x.memberId===memberId)) throw new Error('DUP'); p.memberId = memberId || ''; return { ok:true }; },
   async adminTravelTrip(tripId, hidden){ await this._wait(); const t = mockTravel().trips.find(x=>x.id===tripId); if (!t) throw new Error('NOT_FOUND'); t.hidden = !!hidden; return { ok:true }; },
   async adminLinkAll(){ await this._wait(); return { links: MockDB.links.map(l=>({...l})) }; },
-  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'] }[key];
+  // 🗳️ 投票（2026-11-29；跟後端 92_Vote.gs 同一套規則）
+  _mv(){ return MockDB.vote || (MockDB.vote = { polls:[], ballots:[], seq:0 }); },
+  _mvPub(p){ return { id:p.id, title:p.title, note:p.note, votesPer:p.votesPer, noOwn:p.noOwn, reveal:p.reveal, status:p.status, revealed:p.revealed,
+    groups:p.groups.map(g=>({ id:g.id, name:g.name, who:g.who||'', photo:g.photo||'' })), openedAt:p.openedAt||'', closedAt:p.closedAt||'' }; },
+  _mvBallots(id){ return this._mv().ballots.filter(b=>b.pollId===id && b.status!=='void'); },
+  _mvTally(p, bs){ const n = {}; p.groups.forEach(g=>{ n[g.id] = 0; }); bs.forEach(b=>b.picks.forEach(id=>{ if (id in n) n[id]++; }));
+    const list = p.groups.map((g,i)=>({ id:g.id, name:g.name, who:g.who||'', photo:g.photo||'', votes:n[g.id], _i:i })).sort((a,b)=>b.votes-a.votes || a._i-b._i);
+    list.forEach((x,i)=>{ x.rank = i && x.votes===list[i-1].votes ? list[i-1].rank : i+1; delete x._i; }); return list; },
+  _mvPoll(id){ const p = this._mv().polls.find(x=>x.id===id && x.status!=='deleted'); if (!p) throw new Error('NOT_FOUND'); return p; },
+  _mvAdmin(){ if (S.role!=='admin') throw new Error('FORBIDDEN'); },
+  async voteCurrent(pollId){ await this._wait(); const on = MockDB.voteOn==='Y', admin = S.role==='admin', me = this._me();
+    if (!on && !admin) return { on:false, poll:null };
+    const live = this._mv().polls.filter(p=>p.status!=='deleted'), now = Date.now();
+    let p = admin && pollId ? live.find(x=>x.id===pollId) : null;
+    if (!p) p = live.find(x=>x.status==='open');
+    if (!p) p = live.filter(x=>x.status==='closed' && now - x.closedMs < (x.revealed ? 7 : 1)*86400e3).sort((a,b)=>b.closedMs-a.closedMs)[0];
+    if (!p) return { on, poll:null };
+    const bs = this._mvBallots(p.id), mine = bs.find(b=>b.memberId===me.id), show = p.revealed || (p.reveal==='live' && p.status!=='draft');
+    return { on, poll:this._mvPub(p), count:bs.length, mine: mine ? { myGroup:mine.myGroup, picks:mine.picks.slice(), at:mine.at } : null, results: show ? this._mvTally(p, bs) : null }; },
+  async voteCast(pollId, myGroup, picks){ await this._wait(); if (MockDB.voteOn!=='Y' && S.role!=='admin') throw new Error('FORBIDDEN');
+    const p = this._mvPoll(pollId), me = this._me(); if (p.status!=='open') throw new Error('VOTE_CLOSED');
+    const ids = new Set(p.groups.map(g=>g.id)); myGroup = p.noOwn ? String(myGroup||'') : '';
+    if (p.noOwn && myGroup!=='none' && !ids.has(myGroup)) throw new Error('VOTE_MY_GROUP');
+    const seen = new Set(); (picks||[]).forEach(g=>{ if (!ids.has(g) || seen.has(g)) throw new Error('VOTE_BAD_PICK'); if (p.noOwn && g===myGroup) throw new Error('VOTE_OWN_GROUP'); seen.add(g); });
+    if ((picks||[]).length !== Math.min(p.votesPer, p.groups.length - (p.noOwn && myGroup && myGroup!=='none' ? 1 : 0))) throw new Error('VOTE_COUNT');
+    if (this._mvBallots(p.id).some(b=>b.memberId===me.id)) throw new Error('VOTE_DONE');
+    const at = tvNow(); this._mv().ballots.push({ id:uid('BL'), pollId:p.id, memberId:me.id, name:me.name, myGroup, picks:picks.slice(), at, status:'ok' });
+    return { ok:true, mine:{ myGroup, picks:picks.slice(), at } }; },
+  async adminVoteList(){ await this._wait(); this._mvAdmin();
+    return { on: MockDB.voteOn==='Y', polls: this._mv().polls.filter(p=>p.status!=='deleted').slice().reverse().map(p=>({ ...this._mvPub(p), count:this._mvBallots(p.id).length })) }; },
+  async adminVoteSave(x){ await this._wait(); this._mvAdmin(); const V = this._mv();
+    const title = String(x.title||'').trim().slice(0,40), note = String(x.note||'').trim().slice(0,300); if (!title) throw new Error('VOTE_TITLE');
+    const cur = x.pollId ? this._mvPoll(x.pollId) : null;
+    if (cur && cur.status!=='draft') { cur.title = title; cur.note = note; return { ok:true, pollId:cur.id }; }
+    const raw = x.groups || [], per = Math.round(+x.votesPer||0);
+    if (raw.length < 2 || raw.length > 30) throw new Error('VOTE_GROUPS');
+    if (per < 1 || per > 5 || per > raw.length - (x.noOwn ? 1 : 0)) throw new Error('VOTE_PER');
+    const old = {}; let maxN = 0; (cur ? cur.groups : []).forEach(g=>{ old[g.id] = g; const m = String(g.id).match(/^g(\d+)$/); if (m) maxN = Math.max(maxN, +m[1]); });
+    const groups = raw.map(g=>{ const name = String(g.name||'').trim().slice(0,20); if (!name) throw new Error('VOTE_GROUP_NAME');
+      const ph = String(g.photo||''), id = old[g.id] ? g.id : 'g' + (++maxN);
+      return { id, name, who:String(g.who||'').trim().slice(0,60), photo: ph==='keep' ? ((old[g.id]||{}).photo || '') : ph.indexOf('data:image/jpeg')===0 ? ph : '' }; });
+    if (cur) Object.assign(cur, { title, note, votesPer:per, noOwn:!!x.noOwn, reveal:x.reveal==='live'?'live':'end', groups });
+    else V.polls.push({ id:'PL-' + (++V.seq), title, note, votesPer:per, noOwn:!!x.noOwn, reveal:x.reveal==='live'?'live':'end', status:'draft', revealed:false, groups, createdAt:tvNow() });
+    return { ok:true, pollId: cur ? cur.id : V.polls[V.polls.length-1].id }; },
+  async adminVoteState(id, to){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), V = this._mv(), bs = this._mvBallots(id);
+    if (to==='open') { if (p.status==='open') return { ok:true, same:true }; if (V.polls.some(x=>x.status==='open' && x.id!==id)) throw new Error('VOTE_ONE_OPEN'); p.status = 'open'; p.closedAt = ''; p.openedAt = p.openedAt || tvNow(); }
+    else if (to==='close') { if (p.status!=='open') throw new Error('VOTE_CLOSED'); p.status = 'closed'; p.closedAt = tvNow(); p.closedMs = Date.now(); }
+    else if (to==='reveal' || to==='hide') { if (p.status==='draft') throw new Error('VOTE_NOT_STARTED'); p.revealed = to==='reveal'; }
+    else if (to==='draft') { if (p.status==='open') throw new Error('VOTE_STILL_OPEN'); if (bs.length) throw new Error('VOTE_HAS_BALLOTS'); Object.assign(p, { status:'draft', revealed:false, openedAt:'', closedAt:'' }); }
+    else if (to==='clear') { bs.forEach(b=>{ b.status = 'void'; }); return { ok:true, cleared:bs.length }; }
+    else if (to==='delete') { if (p.status==='open') throw new Error('VOTE_STILL_OPEN'); p.status = 'deleted'; }
+    else throw new Error('BAD_REQUEST');
+    return { ok:true }; },
+  async adminVoteVoid(id){ await this._wait(); this._mvAdmin(); const b = this._mv().ballots.find(x=>x.id===id); if (!b) throw new Error('NOT_FOUND'); b.status = 'void'; return { ok:true }; },
+  async adminVoteResults(id){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), bs = this._mvBallots(id), nm = Object.fromEntries(p.groups.map(g=>[g.id, g.name]));
+    return { poll:{ ...this._mvPub(p), count:bs.length }, count:bs.length, results:this._mvTally(p, bs),
+      voters: bs.slice().reverse().map(b=>({ id:b.id, name:b.name, at:b.at, myGroup: b.myGroup==='none' ? '沒有參賽' : (nm[b.myGroup]||''), picks:b.picks.map(g=>nm[g]||g) })) }; },
+  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
     if (!ok || !ok.includes(value)) throw new Error('BAD_REQUEST'); MockDB[key] = value; return { ok:true, key, value }; },
   async meTilesSet(order){ await this._wait(); const m = this._me(); m.tiles = order.slice(); return { ok:true, tiles:m.tiles }; },
   async walkSave(days){ await this._wait(); const W = MockDB.walk || (MockDB.walk = {}), id = this._me().id, mine = W[id] || (W[id] = {}), T = todayStr();   // 跟後端一樣的規則
@@ -2688,6 +2886,13 @@ const GasApi = {
   getTeamFeed({cursor=0, limit=CONFIG.PAGE_SIZE, rootId=''}={}){ return this.call('team.feed', {cursor, limit, rootId}); },
   teamHeads(){ return this.call('team.heads', {}); },                                     // 首頁選團隊看（2026-11-28）
   adminTeamPicker(memberId, on){ return this.call('admin.teamPicker', {memberId, on}); },
+  voteCurrent(pollId){ return this.call('vote.current', pollId ? {pollId} : {}, {retry:1}); },          // 🗳️ 投票（2026-11-29）
+  voteCast(pollId, myGroup, picks){ return this.call('vote.cast', {pollId, myGroup, picks}, {retry:0}); },   // 不重試：送兩次會變「已經投過了」
+  adminVoteList(){ return this.call('admin.vote.list', {}, {retry:1}); },
+  adminVoteSave(p){ return this.call('admin.vote.save', p, {retry:0}); },
+  adminVoteState(pollId, to){ return this.call('admin.vote.state', {pollId, to}, {retry:0}); },
+  adminVoteVoid(ballotId){ return this.call('admin.vote.void', {ballotId}, {retry:0}); },
+  adminVoteResults(pollId){ return this.call('admin.vote.results', {pollId}, {retry:1}); },
   adminSetUpline(memberId, uplineId){ return this.call('admin.setUpline', {memberId, uplineId}, {retry:0}); },
   adminRename(memberId, name){ return this.call('admin.rename', {memberId, name}, {retry:0}); },
   adminSetTw(memberId, tw){ return this.call('admin.member.tw', {memberId, tw}, {retry:0}); },
@@ -2888,7 +3093,8 @@ function errText(e){
     CODE_WRONG:'驗證碼不對，請再輸入一次。', CODE_EXPIRED:'驗證碼過期了，請重新寄一次。', CODE_LOCKED:'錯太多次了，請重新寄驗證碼。',
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
-    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', DUP:'這位夥伴已經對到名單上的另一個人了。' }[k]) || '發生問題，請稍後再試一次。';
+    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', DUP:'這位夥伴已經對到名單上的另一個人了。',
+    VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
 /* =====================================================================
@@ -3807,7 +4013,8 @@ function go(tab, opts={}){
   S.tab = tab; S.sub = opts.sub || null; S.navSeq = (S.navSeq || 0) + 1;
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
-  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView'].includes(S.sub));   // 目錄、手冊閱讀：滿版（上面標題列、下面導覽列先藏起來）
+  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen'].includes(S.sub));
+  if (S.sub !== 'voteScreen') clearInterval(VOTE.timer);   // 大螢幕每 4 秒更新：離開就停   // 目錄、手冊閱讀：滿版（上面標題列、下面導覽列先藏起來）
   const main = $('#main');
   if (S.sub==='admin') return renderAdmin(main);
   if (S.sub==='adminMember') return renderAdminMember(main);
@@ -3819,6 +4026,10 @@ function go(tab, opts={}){
   if (S.sub==='adminTravel') return renderAdminTravel(main);
   if (S.sub==='adminTravelPeople') return renderAdminTravelPeople(main);
   if (S.sub==='adminClass') return renderAdminClass(main);
+  if (S.sub==='adminVote') return renderAdminVote(main);
+  if (S.sub==='adminVoteEdit') return renderAdminVoteEdit(main);
+  if (S.sub==='voteScreen') return renderVoteScreen(main);
+  if (S.sub==='vote') return renderVote(main);
   if (S.sub==='settings') return renderSettings(main);
   if (S.sub==='walk') return renderWalk(main);
   if (S.sub==='walkAdmin') return renderWalkAdmin(main);
@@ -3974,12 +4185,12 @@ function renderHome(main){
     return;
   }
   const canTeam = S.teamCount > 0 || teamPickOn(), team = canTeam && S.scope==='team';
-  main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
+  main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
     ${team && teamPickOn() ? '<div id="team-pick" class="team-pick"><div class="skeleton" style="height:58px"></div></div>' : ''}
     ${team && !teamRootOther() ? '<div id="team-sum"><div class="skeleton" style="height:110px"></div></div>' : ''}
     <div class="feed-head" style="margin-top:4px"><h2>${team?'我的團隊動態':'團隊動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
     <div id="feed"></div><div id="feed-foot"></div>`;
-  fillClassBanner();
+  fillClassBanner(); fillVoteBanner();
   if (team && teamPickOn()) { drawTeamPick(); if (isAdminMe() && !S.teamCount && !S.teamRoot) return; }   // 管理員自己沒有線：等選單拿到第一個團隊再載動態
   if (team && !teamRootOther()) drawTeamSummary();
   if (!S.feed.items.length || S.feed.scope !== feedScopeKey()) loadFeed(true); else { drawFeed(); }
@@ -5391,6 +5602,341 @@ function renderCatalog(main){
       <button class="fv-btn fv-back" data-act="back" aria-label="回到功能選單">‹ 返回</button>
       <a class="fv-btn fv-ext" href="${CATALOG_URL}" target="_blank" rel="noopener" aria-label="用瀏覽器開">↗</a></div>`;
   fvWire();
+}
+
+/* =====================================================================
+   🗳️ 投票（2026-11-29 使用者：「如果我以後要辦一些活動時的投票 是不是也可以即時 在app玩？」
+   「有時候是比賽見證照的 如10組。每組人數不一定。一人兩票？還是一人三票。每一組最多投一張」「有時候很臨時的說」
+   「你幫我做起來放 先不要開啟 有需要我在跟你說」）
+   ・開關 voteOn 關著：夥伴完全看不到；管理員看得到（標「只有你看得到」），可以先建、試投、開大螢幕。
+   ・夥伴：首頁最上面「🗳️ 投票進行中」→（不能投自己的組時）先選我是哪一組 → 點選剛好 N 組 → 送出，送出後不能改。
+   ・管理員：後台「🗳️ 投票」建組別（名稱、成員、照片）→ 開始 → 結束 → 公布；大螢幕頁從最後一名一名一名揭曉。
+   ===================================================================== */
+const VOTE = { cur:null, draft:{}, edit:null, list:null, open:'', scr:null, preview:'', back:'', timer:0, phIdx:-1, busy:false };
+const voteRules = p => [`每人 ${p.votesPer} 票`, '每組最多 1 票', p.noOwn ? '不能投自己的組' : '', p.reveal==='live' ? '票數即時公開' : '結束後揭曉結果'].filter(Boolean).join('・');
+const voteNeed = (p, my) => Math.max(0, Math.min(p.votesPer, p.groups.length - (p.noOwn && my && my!=='none' ? 1 : 0)));
+const voteVisible = () => !!(S.me && (S.me.voteOn || isAdminMe()));
+const voteGName = (p, id) => id==='none' ? '沒有參賽' : ((p.groups.find(g=>g.id===id) || {}).name || '');
+const MEDAL = r => r===1 ? '🥇' : r===2 ? '🥈' : r===3 ? '🥉' : '';
+const voteBadge = n => (String(n).match(/\d+/) || [String(n).replace(/\s/g, '').slice(0, 2)])[0];   // 沒有照片：「第 3 組」顯示 3
+function voteZoom(src){ const lb = document.createElement('div'); lb.className = 'lightbox'; lb.innerHTML = `<img src="${esc(src)}" alt=""><button>關閉 ✕</button>`; lb.addEventListener('click', ()=>lb.remove()); document.body.appendChild(lb); }
+
+/* ---------- 首頁提醒 ---------- */
+function voteBannerHTML(v){
+  if (!v || !v.poll) return '';
+  const p = v.poll, only = v.on ? '' : '<span class="vb-only">只有你看得到</span>';
+  const row = (cls, ic, small, go) => `<button class="vote-banner ${cls}" data-act="vote-open">${only}<span class="vb-ic" aria-hidden="true">${ic}</span><span class="vb-t"><small>${small}</small><b>${esc(p.title)}</b></span><span class="vb-go">${go}</span></button>`;
+  if (p.status==='open') return v.mine ? row('mine', '🗳️', '投票進行中・你已經投好了 ✓', '看看 ›') : row('', '🗳️', '投票進行中', '去投票 ›');
+  if (p.status==='closed') return p.revealed ? row('done', '🏆', '結果出爐', '看結果 ›') : row('wait', '⏳', '投票結束・等待揭曉', '›');
+  return '';
+}
+async function fillVoteBanner(){
+  if (!$('#vote-banner') || !voteVisible()) return;
+  const seq = S.navSeq;
+  try {
+    const v = await qget('vote:cur', () => api.voteCurrent(), () => fillVoteBanner());
+    if (S.navSeq !== seq) return;
+    VOTE.cur = v; const b = $('#vote-banner'); if (b) b.innerHTML = voteBannerHTML(v);
+  } catch(_){}
+}
+
+/* ---------- 夥伴：投票頁 ---------- */
+async function renderVote(main){
+  if (!VOTE.cur || !VOTE.cur.poll) main.innerHTML = SKEL;
+  let v; try { v = await api.voteCurrent(VOTE.preview); } catch(e){ main.innerHTML = `<div class="notice err">${esc(errText(e))}</div>`; return; }
+  if (S.sub !== 'vote') return;
+  VOTE.cur = v; if (!VOTE.preview) QuickCache.put('vote:cur', v);
+  drawVote(main);
+}
+function voteResHTML(rs, big){
+  const max = Math.max(1, ...rs.map(x=>x.votes));
+  return `<div class="vote-res${big?' big':''}">${rs.map((x,i)=>`<div class="vr${x.rank<=3?' r'+x.rank:''}" style="--i:${Math.min(i,8)}">
+    <span class="vr-rank">${MEDAL(x.rank) || x.rank}</span>${x.photo?`<img class="vr-ph" src="${esc(x.photo)}" alt="" data-vt="zoom" data-src="${esc(x.photo)}">`:''}
+    <span class="vr-main"><b>${esc(x.name)}</b>${x.who?`<small>${esc(x.who)}</small>`:''}<span class="vr-bar"><i style="width:${Math.round(x.votes/max*100)}%"></i></span></span>
+    <span class="vr-v">${x.votes}<small> 票</small></span></div>`).join('')}</div>`;
+}
+function drawVote(main){
+  const v = VOTE.cur, p = v && v.poll;
+  if (!p) { main.innerHTML = `<div class="card center vote-empty"><div class="ve-big" aria-hidden="true">🗳️</div><h2>目前沒有投票</h2><div class="muted">有投票的時候，首頁最上面會出現提醒。</div></div>`; return; }
+  const flags = [!v.on ? '開關還沒打開・只有你看得到' : '', p.status==='draft' ? '草稿預覽・還不能投' : ''].filter(Boolean).map(t=>`<span class="vb-only">${t}</span>`).join('');
+  const head = `<section class="vote-head">${flags}<div class="vh-ic" aria-hidden="true">${p.revealed ? '🏆' : '🗳️'}</div><h2>${esc(p.title)}</h2>
+    ${p.note ? `<div class="vh-note">${esc(p.note)}</div>` : ''}<div class="vh-rule">${esc(voteRules(p))}</div></section>`;
+  const mineHTML = v.mine ? `<div class="card vote-done"><div class="vd-ic" aria-hidden="true">✓</div><h3>你已經投好了，謝謝！</h3>
+    <div class="vd-picks">${v.mine.picks.map(id=>`<span class="pill brand">${esc(voteGName(p, id))}</span>`).join('')}</div>
+    ${p.noOwn && v.mine.myGroup ? `<div class="muted small mt">你是：${esc(voteGName(p, v.mine.myGroup))}</div>` : ''}
+    <div class="muted small mt">送出後不能改；投錯了請找管理員。</div></div>` : '';
+  let body = '';
+  if (v.results && (p.revealed || p.status!=='open' || v.mine)) {
+    body = `${p.revealed ? '' : mineHTML}<div class="card"><h3 style="margin-top:0">${p.revealed ? '🏆 結果出爐' : '📊 目前票數'}</h3><div class="muted small mb">共 ${v.count} 人投票</div>${voteResHTML(v.results)}</div>${p.revealed ? mineHTML : ''}`;
+  } else if (p.status==='closed') {
+    body = `<div class="card center vote-wait"><div class="ve-big" aria-hidden="true">⏳</div><h3>投票結束了</h3><div class="muted">結果等一下揭曉，敬請期待 🎉</div></div>${mineHTML}`;
+  } else if (v.mine) {
+    body = mineHTML + `<div class="muted small center">目前 ${v.count} 人投票・結束後揭曉結果</div>`;
+  } else {
+    const d = VOTE.draft[p.id] || (VOTE.draft[p.id] = { my:'', picks:[] });
+    if (p.noOwn && !d.my) {
+      body = `<div class="card"><div class="vs-step">第 1 步</div><h3 style="margin-top:4px">你是哪一組？</h3><div class="muted mb">自己的組不能投，先告訴我們你是哪一組。</div>
+        <div class="vote-mine">${p.groups.map(g=>`<button data-vt="my" data-id="${g.id}">${esc(g.name)}${g.who?`<small>${esc(g.who)}</small>`:''}</button>`).join('')}
+        <button data-vt="my" data-id="none" class="none">我沒有參賽<small>只是來投票</small></button></div></div>`;
+    } else {
+      const need = voteNeed(p, d.my);
+      body = `<div class="card"><div class="vs-step">${p.noOwn ? '第 2 步' : '請投票'}</div><h3 style="margin-top:4px">選出你最喜歡的 ${need} 組</h3>
+        ${p.noOwn ? `<div class="muted">你是：<b>${esc(voteGName(p, d.my))}</b> <button class="vote-link" data-vt="restep">改</button></div>` : ''}
+        <div class="muted small">點一下選，再點一下取消。照片右下角 🔍 可以放大看。</div>
+        <div class="vote-grid" role="group" aria-label="組別">${p.groups.map(g=>{ const own = p.noOwn && g.id===d.my, on = d.picks.includes(g.id);
+          return `<button class="vg${on?' on':''}${own?' own':''}" data-vt="pick" data-id="${g.id}" ${own?'disabled':''} aria-pressed="${on}">
+            ${g.photo ? `<span class="vg-ph"><img src="${esc(g.photo)}" alt="" loading="lazy"><span class="vg-zoom" data-vt="zoom" data-src="${esc(g.photo)}" aria-label="放大看照片">🔍</span></span>` : `<span class="vg-ph none" aria-hidden="true">${esc(voteBadge(g.name))}</span>`}
+            <span class="vg-n">${esc(g.name)}</span>${g.who?`<span class="vg-who">${esc(g.who)}</span>`:''}${own?'<span class="vg-tag">你的組</span>':''}<span class="vg-ck" aria-hidden="true">✓</span></button>`; }).join('')}</div></div>
+        <div class="sticky-submit vote-submit"><button class="btn btn-gold" data-vt="send" ${d.picks.length===need?'':'disabled'}>${voteSendText(d.picks.length, need)}</button></div>`;
+    }
+  }
+  main.innerHTML = head + body;
+  main.onclick = voteClick;
+}
+const voteSendText = (n, need) => n===need ? `送出投票（${need} 組）✓` : `已選 ${n} / ${need} 組`;
+async function voteClick(e){
+  const el = e.target.closest('[data-vt]'); if (!el) return;
+  const a = el.dataset.vt, v = VOTE.cur, p = v && v.poll; if (!p) return;
+  if (a==='zoom') { e.stopPropagation(); voteZoom(el.dataset.src); return; }
+  const d = VOTE.draft[p.id] || (VOTE.draft[p.id] = { my:'', picks:[] });
+  if (a==='my') { d.my = el.dataset.id; d.picks = d.picks.filter(x=>x!==d.my); drawVote($('#main')); window.scrollTo(0,0); return; }
+  if (a==='restep') { d.my = ''; drawVote($('#main')); window.scrollTo(0,0); return; }
+  if (a==='pick') {
+    const id = el.dataset.id, need = voteNeed(p, d.my), i = d.picks.indexOf(id);
+    if (i >= 0) d.picks.splice(i, 1);
+    else if (d.picks.length >= need) { toast(need===1 ? '只能選 1 組：要換的話，先把選好的那組取消' : `最多選 ${need} 組：要換的話，先取消一組`); return; }
+    else d.picks.push(id);
+    el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', String(i < 0));
+    const b = $('[data-vt="send"]'); if (b) { b.disabled = d.picks.length !== need; b.textContent = voteSendText(d.picks.length, need); }
+    return;
+  }
+  if (a==='send') {
+    const need = voteNeed(p, d.my); if (d.picks.length !== need || VOTE.busy) return;
+    if (!await confirmBox(`確定送出嗎？\n你投給：${d.picks.map(id=>voteGName(p, id)).join('、')}\n送出後就不能改了。`, '送出')) return;
+    VOTE.busy = true; el.disabled = true; el.textContent = '送出中…';
+    try {
+      const r = await api.voteCast(p.id, p.noOwn ? d.my : '', d.picks.slice());
+      v.mine = r.mine; v.count = (v.count || 0) + 1; delete VOTE.draft[p.id]; QuickCache.drop(['vote:cur']);
+      confetti(); toast('投票成功，謝謝你！', 'ok'); renderVote($('#main')); window.scrollTo(0,0);
+    } catch(err){
+      toast(errText(err), 'err');
+      if (['VOTE_DONE','VOTE_CLOSED','VOTE_BAD_PICK','VOTE_COUNT','NOT_FOUND'].includes(err.message)) renderVote($('#main'));
+      else { el.disabled = false; el.textContent = voteSendText(d.picks.length, need); }
+    } finally { VOTE.busy = false; }
+  }
+}
+
+/* ---------- 管理員：投票管理 ---------- */
+const VSTAT = { draft:['gray','草稿'], open:['ok','投票中'], closed:['brand','已結束'] };
+function pollCardHTML(p){
+  const [c, t] = VSTAT[p.status] || ['gray', p.status];
+  const b = (vt, label, cls) => `<button class="btn ${cls||'btn-ghost'} btn-sm" data-vt="${vt}" data-id="${p.id}">${label}</button>`;
+  const acts = p.status==='draft' ? [b('open','▶ 開始投票','btn-primary'), b('edit','✏️ 修改'), b('preview','👀 看夥伴畫面'), b('del','刪除')]
+    : p.status==='open' ? [b('screen','📺 大螢幕','btn-primary'), b('res','📊 開票結果'), b('vote','🗳️ 我也投'), b('close','⏹ 結束投票'), b('edit','✏️ 改題目')]
+    : [b('screen','📺 大螢幕揭曉','btn-primary'), b('res','📊 開票結果'), p.revealed ? b('hide','收回公布') : b('reveal','📣 公布給夥伴看'), b('open','▶ 再開放投票'), p.count ? b('clear','作廢全部的票') : b('draft','改回草稿'), b('del','刪除')];
+  return `<div class="card vote-adm" id="va-${p.id}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start"><h3 style="margin:0">${esc(p.title)}</h3>
+      <span class="nw"><span class="pill ${c}">${t}</span>${p.revealed?' <span class="pill ok">已公布</span>':''}</span></div>
+    <div class="muted small mt">${esc(voteRules(p))}<br>${p.groups.length} 組・<b>${p.count}</b> 人投了</div>
+    <div class="va-groups">${p.groups.map(g=>`<span class="va-g">${g.photo?`<img src="${esc(g.photo)}" alt="">`:''}${esc(g.name)}</span>`).join('')}</div>
+    <div class="va-acts mt">${acts.join('')}</div><div class="va-res" id="vr-${p.id}"></div></div>`;
+}
+async function renderAdminVote(main){
+  if (!VOTE.list) main.innerHTML = SKEL;
+  let L; try { L = await api.adminVoteList(); } catch(e){ main.innerHTML = `<div class="notice err">${esc(errText(e))}</div>`; return; }
+  if (S.sub !== 'adminVote') return;
+  VOTE.list = L; if (S.me) S.me.voteOn = L.on;
+  const on = L.on;
+  main.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h2 style="margin:0">🗳️ 投票</h2>
+      ${on ? '<span class="pill ok">夥伴看得到</span>' : '<span class="pill gray">還沒開放・夥伴看不到</span>'}</div>
+      <div class="muted small mt">比賽、票選都可以：建好組別 → 按「開始投票」→ 大家在 APP 首頁就能投。<br>開關關著的時候只有你看得到，可以先自己試投、開大螢幕看看。</div>
+      <div class="va-acts mt"><button class="btn btn-primary btn-sm" data-vt="new">＋ 新增投票</button>
+        <button class="btn ${on?'btn-outline':'btn-ghost'} btn-sm" data-vt="flag" data-on="${on?'0':'1'}">${on?'關掉（夥伴看不到）':'開放給夥伴'}</button></div></div>
+    ${L.polls.length ? L.polls.map(pollCardHTML).join('') : '<div class="card"><div class="muted">還沒有投票。<br>按「＋ 新增投票」建第一個。</div></div>'}`;
+  main.onclick = voteAdminClick;
+  if (VOTE.open && L.polls.some(p=>p.id===VOTE.open)) loadVoteRes(VOTE.open); else VOTE.open = '';
+}
+async function loadVoteRes(id){
+  const box = $('#vr-'+id); if (!box) return;
+  box.innerHTML = '<div class="skeleton" style="height:90px;margin-top:12px"></div>';
+  let r; try { r = await api.adminVoteResults(id); } catch(e){ box.innerHTML = `<div class="notice err mt">${esc(errText(e))}</div>`; return; }
+  if (!$('#vr-'+id)) return;
+  box.innerHTML = `<h4 class="va-h">📊 開票結果（${r.count} 人投票）</h4>${voteResHTML(r.results)}
+    <details class="va-voters"><summary>誰投了誰（${r.voters.length} 人）・只有你看得到</summary>
+      ${r.voters.length ? r.voters.map(x=>`<div class="mrow"><div class="info"><b>${esc(x.name)}</b>${x.myGroup?` <span class="muted small">（${esc(x.myGroup)}）</span>`:''}
+        <div class="muted small">${esc(x.picks.join('、'))}・${esc(tvTime(x.at))}</div></div>
+        <button class="btn btn-ghost btn-sm va-void" data-vt="void" data-id="${x.id}" data-name="${esc(x.name)}">作廢</button></div>`).join('') : '<div class="muted">還沒有人投。</div>'}</details>
+    ${r.count && r.poll.status==='open' ? `<button class="btn btn-ghost btn-sm mt" data-vt="clear" data-id="${id}">作廢全部的票（試投完用）</button>` : ''}`;
+}
+const VOTE_ASK = {
+  open: () => ['開始投票？\n開始後組別和規則就不能改了。' + (VOTE.list && VOTE.list.on ? '' : '\n（開關還關著：只有你看得到，可以先試投）'), '開始', false],
+  close: () => ['結束投票？\n結束後就不能再投了。', '結束', false],
+  reveal: () => ['公布結果？\n夥伴在 APP 就看得到名次和票數。', '公布', false],
+  hide: () => ['收回公布？\n夥伴就看不到結果了。', '收回', false],
+  draft: () => ['改回草稿？\n改回去就可以再改組別和規則。', '改回草稿', false],
+  clear: () => ['作廢這個投票的全部票？\n紀錄會留著，但都不算票，大家可以重投。\n（試投完、正式開始前用）', '全部作廢', true],
+  del: () => ['刪除這個投票？\n夥伴就看不到了（紀錄還留著）。', '刪除', true] };
+async function voteAdminClick(e){
+  const el = e.target.closest('[data-vt]'); if (!el) return;
+  const a = el.dataset.vt, id = el.dataset.id, P = VOTE.list && VOTE.list.polls.find(x=>x.id===id);
+  if (a==='zoom') { voteZoom(el.dataset.src); return; }
+  if (a==='flag') {
+    const on = el.dataset.on==='1';
+    if (!await confirmBox(on ? '開放投票給夥伴？\n有進行中的投票時，夥伴首頁最上面會出現「🗳️ 投票進行中」。' : '關掉？\n夥伴就看不到投票（票都還在）。', on ? '開放' : '關掉', !on)) return;
+    try { await api.adminSettingSet('voteOn', on ? 'Y' : 'N'); if (S.me) S.me.voteOn = on; QuickCache.drop(['vote:cur']); toast(on ? '已開放給夥伴' : '已關掉', 'ok'); renderAdminVote($('#main')); } catch(err){ toast(errText(err), 'err'); }
+    return;
+  }
+  if (a==='new') { VOTE.edit = { id:'', title:'', note:'', votesPer:2, noOwn:true, reveal:'end', status:'draft', groups:[] }; go('account', {sub:'adminVoteEdit'}); return; }
+  if (a==='edit' && P) { VOTE.edit = { id:P.id, title:P.title, note:P.note, votesPer:P.votesPer, noOwn:P.noOwn, reveal:P.reveal, status:P.status,
+      groups:P.groups.map(g=>({ id:g.id, name:g.name, who:g.who, photo:g.photo ? 'keep' : '', url:g.photo })) }; go('account', {sub:'adminVoteEdit'}); return; }
+  if (a==='preview' || a==='vote') { VOTE.preview = a==='preview' ? id : ''; VOTE.back = 'adminVote'; go('account', {sub:'vote'}); return; }
+  if (a==='screen') { VOTE.scr = { id, step:-1, r:null }; go('account', {sub:'voteScreen'}); return; }
+  if (a==='res') { VOTE.open = VOTE.open===id ? '' : id; if (VOTE.open) loadVoteRes(id); else { const b = $('#vr-'+id); if (b) b.innerHTML = ''; } return; }
+  if (a==='void') {
+    if (!await confirmBox(`作廢 ${el.dataset.name} 的票？\n作廢後他可以重新投一次。`, '作廢', true)) return;
+    try { await api.adminVoteVoid(id); toast('已作廢', 'ok'); renderAdminVote($('#main')); } catch(err){ toast(errText(err), 'err'); }
+    return;
+  }
+  const ask = VOTE_ASK[a]; if (!ask) return;
+  const [msg, ok, danger] = ask(); if (!await confirmBox(msg, ok, danger)) return;
+  try {
+    const r = await api.adminVoteState(id, a==='del' ? 'delete' : a);
+    QuickCache.drop(['vote:cur']); toast(a==='clear' ? `已作廢 ${r.cleared || 0} 張票` : '好了 ✓', 'ok'); renderAdminVote($('#main'));
+  } catch(err){ toast(errText(err), 'err'); }
+}
+
+/* ---------- 管理員：新增、修改投票 ---------- */
+const veGroupHTML = (g, i, n) => `<div class="ve-g">
+  <button type="button" class="ve-ph" data-ve="photo" data-i="${i}" aria-label="第 ${i+1} 組的照片">${g.photo ? `<img src="${esc(g.photo==='keep' ? g.url : g.photo)}" alt="">` : '<span>📷<small>照片</small></span>'}</button>
+  <div class="ve-f"><input class="inp" data-vf="name" data-i="${i}" maxlength="20" placeholder="組名，例如：第 ${i+1} 組" value="${esc(g.name)}" aria-label="第 ${i+1} 組的名稱">
+    <input class="inp" data-vf="who" data-i="${i}" maxlength="60" placeholder="成員（可以不寫）" value="${esc(g.who||'')}" aria-label="第 ${i+1} 組的成員"></div>
+  <div class="ve-side"><button type="button" class="ve-x" data-ve="up" data-i="${i}" aria-label="往上移" ${i?'':'disabled'}>↑</button>
+    ${g.photo ? `<button type="button" class="ve-x" data-ve="nophoto" data-i="${i}" aria-label="拿掉照片">🚫</button>` : ''}
+    <button type="button" class="ve-x" data-ve="del" data-i="${i}" aria-label="刪掉這一組" ${n<=1?'disabled':''}>✕</button></div></div>`;
+function renderAdminVoteEdit(main){
+  const E = VOTE.edit; if (!E) { go('account', {sub:'adminVote'}); return; }
+  const lock = E.status !== 'draft';
+  main.innerHTML = `<div class="card ve"><h2 style="margin-top:0">${E.id ? '修改投票' : '新增投票'}</h2>
+    ${lock ? '<div class="notice info small mb">投票已經開始了：只能改題目和說明。<br>組別、規則不能改（不然票會亂掉）。</div>' : ''}
+    <label class="lbl" for="ve-title">題目</label><input class="inp" id="ve-title" maxlength="40" placeholder="例如：見證照比賽" value="${esc(E.title)}">
+    <label class="lbl" for="ve-note">說明（可以不寫）</label><textarea class="inp" id="ve-note" maxlength="300" style="min-height:96px" placeholder="例如：選出最感動的見證照">${esc(E.note)}</textarea>
+    <fieldset class="ve-rules" ${lock?'disabled':''}>
+      <div class="lbl">每人幾票</div><div class="seg ve-seg5">${[1,2,3,4,5].map(n=>`<button type="button" data-ve="per" data-n="${n}" class="${E.votesPer===n?'on':''}">${n} 票</button>`).join('')}</div>
+      <div class="lbl">可以投自己的組嗎？</div><div class="seg ve-seg2"><button type="button" data-ve="own" data-v="1" class="${E.noOwn?'on':''}">不行<small>先選自己是哪組</small></button><button type="button" data-ve="own" data-v="0" class="${E.noOwn?'':'on'}">可以<small>不分組的票選</small></button></div>
+      <div class="lbl">什麼時候看得到結果？</div><div class="seg ve-seg2"><button type="button" data-ve="rev" data-v="end" class="${E.reveal==='end'?'on':''}">結束後我公布<small>大螢幕揭曉</small></button><button type="button" data-ve="rev" data-v="live" class="${E.reveal==='live'?'on':''}">投票中就看得到<small>即時票數</small></button></div>
+      <div class="lbl">組別（${E.groups.length} 組）</div>
+      ${E.groups.length ? '' : `<div class="ve-quick"><span>快速建立</span><input class="inp" id="ve-qn" type="number" inputmode="numeric" min="2" max="30" value="10" aria-label="幾組"><span>組</span><button type="button" class="btn btn-outline btn-sm" data-ve="quick">建好「第 1 組～」</button></div>`}
+      <div id="ve-groups">${E.groups.map((g,i)=>veGroupHTML(g, i, E.groups.length)).join('')}</div>
+      <button type="button" class="btn btn-ghost btn-sm mt" data-ve="add" ${E.groups.length>=30?'disabled':''}>＋ 加一組</button>
+    </fieldset>
+    <input type="file" id="ve-file" accept="image/*" hidden>
+    <div class="sticky-submit"><button class="btn btn-primary" data-ve="save">儲存</button></div></div>`;
+  main.onclick = veClick;
+  main.oninput = e => { const t = e.target, f = t.dataset.vf;
+    if (f) E.groups[+t.dataset.i][f] = t.value; else if (t.id==='ve-title') E.title = t.value; else if (t.id==='ve-note') E.note = t.value; };
+  $('#ve-file').onchange = async e => {
+    const f = e.target.files && e.target.files[0], i = VOTE.phIdx; e.target.value = ''; if (!f || !E.groups[i]) return;
+    try { const out = await compressImage(f, 1080, 0.82); E.groups[i].photo = out.dataUrl; veRedraw(); } catch(_){ toast(errText(new Error('PHOTO_READ')), 'err'); }
+  };
+}
+function veRedraw(){ const y = window.scrollY; renderAdminVoteEdit($('#main')); window.scrollTo(0, y); }
+async function veClick(e){
+  const el = e.target.closest('[data-ve]'); if (!el || el.disabled) return;
+  const a = el.dataset.ve, E = VOTE.edit, i = +el.dataset.i;
+  if (a==='per') { E.votesPer = +el.dataset.n; return veRedraw(); }
+  if (a==='own') { E.noOwn = el.dataset.v==='1'; return veRedraw(); }
+  if (a==='rev') { E.reveal = el.dataset.v; return veRedraw(); }
+  if (a==='quick') { const n = Math.max(2, Math.min(30, Math.round(+($('#ve-qn').value) || 0))); E.groups = Array.from({length:n}, (_,k)=>({ id:'', name:`第 ${k+1} 組`, who:'', photo:'' })); return veRedraw(); }
+  if (a==='add') { E.groups.push({ id:'', name:`第 ${E.groups.length+1} 組`, who:'', photo:'' }); veRedraw(); const ins = $$('[data-vf="name"]'); if (ins.length) ins[ins.length-1].focus(); return; }
+  if (a==='del') { const g = E.groups[i]; if (!g) return; if ((g.name || g.photo) && !await confirmBox(`刪掉「${g.name || '這一組'}」？`, '刪掉', true)) return; E.groups.splice(i, 1); return veRedraw(); }
+  if (a==='up' && i > 0) { [E.groups[i-1], E.groups[i]] = [E.groups[i], E.groups[i-1]]; return veRedraw(); }
+  if (a==='nophoto') { E.groups[i].photo = ''; return veRedraw(); }
+  if (a==='photo') { VOTE.phIdx = i; $('#ve-file').click(); return; }
+  if (a==='save') {
+    E.title = $('#ve-title').value.trim(); E.note = $('#ve-note').value.trim();
+    if (!E.title) { toast(errText(new Error('VOTE_TITLE')), 'err'); $('#ve-title').focus(); return; }
+    if (E.status==='draft') {
+      if (E.groups.length < 2) { toast(errText(new Error('VOTE_GROUPS')), 'err'); return; }
+      if (E.groups.some(g=>!String(g.name).trim())) { toast(errText(new Error('VOTE_GROUP_NAME')), 'err'); return; }
+      if (E.votesPer > E.groups.length - (E.noOwn ? 1 : 0)) { toast(errText(new Error('VOTE_PER')), 'err'); return; }
+    }
+    el.disabled = true; el.textContent = E.groups.some(g=>String(g.photo).indexOf('data:')===0) ? '儲存中…（上傳照片）' : '儲存中…';
+    try {
+      const r = await api.adminVoteSave({ pollId:E.id, title:E.title, note:E.note, votesPer:E.votesPer, noOwn:E.noOwn, reveal:E.reveal,
+        groups:E.groups.map(g=>({ id:g.id || '', name:String(g.name).trim(), who:String(g.who||'').trim(), photo:g.photo==='keep' ? 'keep' : (g.photo || '') })) });
+      VOTE.edit = null; QuickCache.drop(['vote:cur']); toast('已儲存 ✓', 'ok'); VOTE.open = ''; go('account', {sub:'adminVote'});
+      return r;
+    } catch(err){ toast(errText(err), 'err'); el.disabled = false; el.textContent = '儲存'; }
+  }
+}
+
+/* ---------- 管理員：大螢幕（投影用）：投票中看人數一直跳；結束後從最後一名一名一名揭曉，第 1～3 名先打鼓 ---------- */
+async function renderVoteScreen(main){
+  if (!VOTE.scr) { go('account', {sub:'adminVote'}); return; }
+  main.innerHTML = `<div class="fv vscr" id="fv"><button class="fv-btn fv-back" data-act="back" aria-label="回投票管理">‹ 返回</button><div class="vs-in" id="vs-in"><div class="vs-wait">讀取中…</div></div></div>`;
+  fvWire(); main.onclick = vsClick;
+  await vsLoad();
+  clearInterval(VOTE.timer);
+  VOTE.timer = setInterval(() => { if (S.sub !== 'voteScreen') { clearInterval(VOTE.timer); return; } if (VOTE.scr && VOTE.scr.step < 0 && !VOTE.busy) vsLoad(); }, 4000);
+}
+async function vsLoad(){
+  const sc = VOTE.scr; if (!sc) return;
+  let r; try { r = await api.adminVoteResults(sc.id); } catch(e){ if (!sc.r) { const b = $('#vs-in'); if (b) b.innerHTML = `<div class="vs-wait">${esc(errText(e))}</div>`; } return; }
+  if (S.sub !== 'voteScreen' || VOTE.scr !== sc) return;
+  const prev = sc.r; sc.r = r;
+  if (sc.step < 0 && prev && prev.count === r.count && prev.poll.status === r.poll.status && JSON.stringify(prev.results) === JSON.stringify(r.results)) return;   // 沒變：不重畫（不會一直閃）
+  drawVoteScreen(prev);
+}
+function vsCountUp(el, to){
+  if (!el) return; if (reducedMotion() || to <= 0) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = Math.min(900, 300 + to * 40);
+  const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function drawVoteScreen(prev){
+  const sc = VOTE.scr, r = sc && sc.r, box = $('#vs-in'); if (!r || !box) return;
+  const p = r.poll, rs = r.results, n = rs.length;
+  if (sc.step < 0) {
+    box.innerHTML = `<div class="vs-title"><small>${p.status==='open' ? '🗳️ 投票進行中' : '🗳️ 投票結束'}</small><h1>${esc(p.title)}</h1><div class="vs-rule">${esc(voteRules(p))}</div></div>
+      <div class="vs-count"><b class="${prev && prev.count < r.count ? 'bump' : ''}">${r.count}</b><span>人已投票</span></div>
+      ${p.reveal==='live' ? voteResHTML(rs, true) : `<div class="vs-groups">${p.groups.map(g=>`<div class="vs-g">${g.photo ? `<img src="${esc(g.photo)}" alt="">` : `<span class="vs-g0">${esc(voteBadge(g.name))}</span>`}<b>${esc(g.name)}</b></div>`).join('')}</div>`}
+      <div class="vs-ctl">${p.status==='open' ? '<button class="btn btn-outline vs-btn" data-vs="close">⏹ 結束投票</button>' : ''}<button class="btn btn-gold vs-btn" data-vs="go" ${n?'':'disabled'}>🎉 開始揭曉</button></div>`;
+    return;
+  }
+  const order = rs.slice().reverse(), shown = order.slice(0, sc.step), hero = sc.drum ? null : shown[shown.length - 1];
+  const rest = (sc.drum ? shown : shown.slice(0, -1)).slice().reverse(), next = order[sc.step], done = sc.step >= n;
+  box.innerHTML = `<div class="vs-title sm"><small>🏆 揭曉</small><h1>${esc(p.title)}</h1><div class="vs-rule">共 ${r.count} 人投票</div></div>
+    ${sc.drum ? `<div class="vs-hero drum"><div class="vs-drum" aria-hidden="true">🥁</div><div class="vs-rk">第 ${sc.drum} 名是……</div></div>`
+      : hero ? `<div class="vs-hero r${hero.rank}"><div class="vs-rk">${MEDAL(hero.rank) ? MEDAL(hero.rank) + ' ' : ''}第 ${hero.rank} 名</div>
+        ${hero.photo ? `<img class="vs-hp" src="${esc(hero.photo)}" alt="">` : ''}<div class="vs-hn">${esc(hero.name)}</div>${hero.who ? `<div class="vs-hw">${esc(hero.who)}</div>` : ''}
+        <div class="vs-hv"><b id="vs-hv">0</b> 票</div></div>` : ''}
+    ${rest.length ? `<div class="vs-rest">${rest.map(x=>`<div class="vs-ri"><span>${MEDAL(x.rank) || x.rank}</span><b>${esc(x.name)}</b><em>${x.votes} 票</em></div>`).join('')}</div>` : ''}
+    <div class="vs-ctl">${done ? `<button class="btn btn-outline vs-btn" data-vs="again">🔁 重新揭曉</button>${p.revealed ? '<span class="vs-pub">✓ 已公布給夥伴</span>' : '<button class="btn btn-gold vs-btn" data-vs="pub">📣 公布給夥伴看</button>'}`
+      : sc.drum ? '' : `${n - sc.step > 3 ? '<button class="btn btn-outline vs-btn" data-vs="top3">⏩ 直接到前三名</button>' : ''}<button class="btn btn-gold vs-btn" data-vs="next">揭曉第 ${next.rank} 名 ›</button>`}</div>`;
+  if (hero) vsCountUp($('#vs-hv'), hero.votes);
+}
+async function vsClick(e){
+  const el = e.target.closest('[data-vs]'); if (!el || el.disabled || VOTE.busy) return;
+  const a = el.dataset.vs, sc = VOTE.scr; if (!sc || !sc.r) return;
+  if (a==='close' || (a==='go' && sc.r.poll.status==='open')) {
+    if (!await confirmBox(a==='go' ? '要先結束投票才能揭曉。\n現在結束投票嗎？結束後就不能再投了。' : '結束投票？\n結束後就不能再投了。', a==='go' ? '結束並揭曉' : '結束')) return;
+    VOTE.busy = true;
+    try { await api.adminVoteState(sc.id, 'close'); QuickCache.drop(['vote:cur']); } catch(err){ toast(errText(err), 'err'); VOTE.busy = false; return; }
+    VOTE.busy = false; await vsLoad(); if (a==='close') return;
+  }
+  if (a==='go') { VOTE.busy = true; await vsLoad(); VOTE.busy = false; sc.step = 0; return vsNext(); }
+  if (a==='next') return vsNext();
+  if (a==='top3') { sc.step = Math.max(0, sc.r.results.length - 3); drawVoteScreen(); return; }
+  if (a==='again') { sc.step = -1; drawVoteScreen(); return; }
+  if (a==='pub') {
+    try { await api.adminVoteState(sc.id, 'reveal'); sc.r.poll.revealed = true; QuickCache.drop(['vote:cur']); toast('已公布，夥伴看得到結果了', 'ok'); drawVoteScreen(); } catch(err){ toast(errText(err), 'err'); }
+  }
+}
+function vsNext(){
+  const sc = VOTE.scr, rs = sc.r.results, n = rs.length; if (sc.step >= n || sc.drum) return;
+  const x = rs[n - 1 - sc.step];
+  const show = () => { sc.drum = 0; sc.step++; drawVoteScreen(); if (sc.step >= n) confetti(); };
+  if (x.rank <= 3 && !reducedMotion()) { sc.drum = x.rank; drawVoteScreen(); setTimeout(() => { if (VOTE.scr === sc && S.sub === 'voteScreen') show(); }, 1200); }
+  else show();
 }
 
 /* ---------- 📘 產品手冊（2026-11-27 使用者：「各個產品的手冊歸類到手冊裡面」「我不希望他們下載和把連結傳給別人」「我提供閱讀而已」）
@@ -7319,6 +7865,7 @@ async function renderAdmin(main){
   const ak = 'adm:' + (S.admin.actId || ''); skelIfNew(main, ak);
   let cs = [];
   try { [ADM, cs] = await Promise.all([qget(ak, () => api.adminDashboard(S.admin.actId), () => renderAdmin(main)), qget('courses', () => api.getCourses()).catch(()=>[])]); } catch(e) { main.innerHTML = `<div class="notice err">${esc(errText(e))}</div>`; return; }
+  if (S.sub !== 'admin') return;   // 讀取中已經換到別頁（例如按返回再馬上按首頁）：不要蓋掉新的那一頁（2026-11-29）
   const T0 = todayStr(), onsite = cs.filter(c=>(c.mode==='onsite'||c.mode==='hybrid') && diffDays(c.date,T0)<=30)
     .sort((a,b)=>{ const ua=a.date>=T0, ub=b.date>=T0; return ua!==ub ? (ua?-1:1) : (ua ? (a.date<b.date?-1:1) : (a.date<b.date?1:-1)); });
   const s = ADM.stats, act = ADM.act, rate = s.registered ? Math.round(s.todayDone/s.registered*100) : 0;
@@ -7360,6 +7907,8 @@ async function renderAdmin(main){
       <button class="btn btn-primary btn-sm" data-act="admin-links">公告・入口設定</button></div>
     <div class="card"><h3>🧳 旅遊收件 ${S.me && S.me.travelRecv ? '<span class="pill ok">夥伴看得到</span>' : '<span class="pill gray">還沒開放</span>'}</h3><div class="muted mb">護照、尾款、小費、訂金，<br>點名字就收好，時間自動記。<br>夥伴可以在「旅遊」看到<br>自己哪一天交了什麼。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-travel">旅遊收件</button></div>
+    <div class="card"><h3>🗳️ 投票 ${S.me && S.me.voteOn ? '<span class="pill ok">夥伴看得到</span>' : '<span class="pill gray">還沒開放</span>'}</h3><div class="muted mb">比賽、票選，臨時要投也可以。<br>建好組別、按開始，<br>大家在首頁就能投；<br>大螢幕一名一名揭曉。</div>
+      <button class="btn btn-primary btn-sm" data-act="admin-vote">投票管理</button></div>
     <div class="card"><h3>🎫 課程收費與入場</h3><div class="mlist">
       ${onsite.length ? onsite.map(c=>`<button class="mrow" data-act="admin-course" data-id="${c.id}">
         <div class="info"><b>${esc(c.title)}</b><div class="muted small">${mdZh(c.date)} ${esc(c.time)}・${c.fee?'NT$'+c.fee.toLocaleString():'免費'}</div>
@@ -7876,7 +8425,9 @@ document.addEventListener('click', async e=>{
       if (S.sub==='adminLinkEdit') { go('account',{sub:'adminLinks'}); break; }
       if (S.sub==='adminTravelPeople') { go('account',{sub:'adminTravel'}); break; }
       if (S.sub==='adminClass') { go('account',{sub:'adminCourses'}); break; }
-      const toAdmin = S.sub==='adminMember' || S.sub==='adminCourse' || S.sub==='adminRoster' || S.sub==='adminCourses' || S.sub==='adminLinks' || S.sub==='adminTravel' || (S.sub==='honors' && S.honBack==='admin'); go(toAdmin?'account':S.tab, toAdmin?{sub:'admin'}:{}); break; }
+      if (S.sub==='vote') { const b = VOTE.back; VOTE.back = ''; VOTE.preview = ''; if (b==='adminVote') go('account',{sub:'adminVote'}); else go(S.tab); break; }   // 投票：從後台來就回後台
+      if (S.sub==='adminVoteEdit' || S.sub==='voteScreen') { go('account',{sub:'adminVote'}); break; }
+      const toAdmin = S.sub==='adminMember' || S.sub==='adminCourse' || S.sub==='adminRoster' || S.sub==='adminCourses' || S.sub==='adminLinks' || S.sub==='adminTravel' || S.sub==='adminVote' || (S.sub==='honors' && S.honBack==='admin'); go(toAdmin?'account':S.tab, toAdmin?{sub:'admin'}:{}); break; }
     case 'compose-today': if (S.editing || !S.draft || S.draft.courseId) S.draft=newDraft(); S.editing=null; S.draft.actionDate=todayStr(); S.draft.dateMode='today'; go('compose'); break;
     case 'compose-date': S.editing=null; S.draft = newDraft({actionDate:el.dataset.d, dateMode: el.dataset.d===addDays(todayStr(),-1)?'yday':'other'}); go('compose'); break;
     /* 動態牆 */
@@ -8091,6 +8642,8 @@ document.addEventListener('click', async e=>{
     case 'admin-courses': go('account', {sub:'adminCourses'}); break;
     case 'admin-links': go('account', {sub:'adminLinks'}); break;
     case 'admin-travel': go('account', {sub:'adminTravel'}); break;
+    case 'admin-vote': VOTE.list = null; VOTE.open = ''; go('account', {sub:'adminVote'}); break;   // 🗳️ 投票（2026-11-29）
+    case 'vote-open': VOTE.preview = ''; VOTE.back = ''; go(S.tab, {sub:'vote'}); break;
     case 'acct-settings': go('account', {sub:'settings'}); break;
     case 'member-card': go('account', {sub:'memberCard'}); break;
     case 'manual-open': go('account', {sub:'manual'}); break;
