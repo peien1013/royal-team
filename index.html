@@ -967,6 +967,33 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rp-ann{background:rgba(255,213,74,.14);color:#FFE7A3;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:16px}
 .rp-open{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;min-height:56px;border-radius:16px;background:#fff;color:#15284A;font-weight:800;text-decoration:none}
 .rp-hint{color:rgba(255,255,255,.6);font-size:14px;margin-top:8px;text-align:center}
+/* 🖼 課程海報（2026-11-29）：課程卡露出海報上半部，點了看整張；課表那一行右邊小縮圖 */
+.c-poster{display:block;position:relative;width:100%;aspect-ratio:16/10;margin:12px 0 2px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#E8EEF8;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 2px 10px rgba(21,40,74,.10);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.c-poster:active{transform:scale(.98)}
+.c-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.c-poster .cp-tag{position:absolute;right:10px;bottom:10px;padding:7px 14px;border-radius:999px;background:rgba(7,13,26,.72);color:#fff;font-size:15px;font-weight:800;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cf-pic{font-size:15px}
+.sched-row.has-poster{cursor:pointer;touch-action:manipulation;transition:background-color 160ms ease}
+.sched-row.has-poster:active{background:#EEF4FC}
+.sp-th{position:relative;flex:none;width:48px;height:64px;align-self:center;border-radius:8px;overflow:hidden;background:#E8EEF8;box-shadow:0 1px 6px rgba(21,40,74,.18)}
+.sp-th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sp-th b{position:absolute;right:2px;bottom:2px;min-width:20px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.pv-bg{position:fixed;inset:0;z-index:72;background:#070D1A;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);animation:rp-in 200ms cubic-bezier(.23,1,.32,1)}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;color:#fff}
+.pv-n{font-size:16px;font-weight:700;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+.pv-strip{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.pv-strip::-webkit-scrollbar{display:none}
+.pv-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:0}
+.pv-slide img{max-width:100%;max-height:calc(100% - 64px);object-fit:contain;border-radius:8px;background:#0E1A33}
+.pv-cap{color:#fff;text-align:center;padding:10px 8px 0;line-height:1.4}
+.pv-cap b{display:block;font-size:18px}.pv-cap small{color:rgba(255,255,255,.7);font-size:15px}
+.pv-foot{display:flex;justify-content:center;gap:10px;padding:8px 12px 14px}
+.pv-foot a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;text-decoration:none}
+.pv-hint{color:rgba(255,255,255,.55);font-size:14px;text-align:center;padding:0 12px 6px}
+.cs-poster{display:flex;gap:12px;align-items:center;margin-top:4px}
+.cs-poster .cs-pv{width:96px;height:128px;flex:none;border-radius:10px;overflow:hidden;background:#EEF2F8;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center}
+.cs-poster .cs-pv img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cs-poster .btns2{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .acad-switch{grid-template-columns:repeat(4,1fr);gap:6px}   /* 2026-11-28 多了「回放專區」：四個一排，圖示放上面 */
 .acad-switch button{font-size:16px;padding:8px 2px;line-height:1.25}
 .acad-switch .sw-ic{display:block;font-size:22px;line-height:1.15;margin-bottom:2px}
@@ -1882,19 +1909,23 @@ const MockDB = (() => {
     threshold:85, lateDays:3, fee:3000, feeMode:'personal', note:'', courseNotes:true, noteDays:7, joinMode:'list', regDeadline:'',
     photoReq:false, meetReq:false, strikeMax:3, caseGoal:0 };   // 2026-11-28 衝刺班：打卡要附照片、週一會議必到（示範版預設關著，測試會打開）
 
+  // 示範海報（2026-11-29）：用 SVG 畫，正式版是管理員上傳的圖
+  const demoPoster = (t1, t2, who, when, w, h, c1, c2) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w*.82}" cy="${h*.42}" r="${Math.min(w,h)*.22}" fill="#fff" opacity=".18"/><text x="50%" y="${h*.2}" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="${w*.085}" fill="#15284A">${t1}</text><text x="50%" y="${h*.2 + w*.11}" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="${w*.085}" fill="#B8860B">${t2}</text><text x="50%" y="${h*.72}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="${w*.055}" fill="#15284A">主講 ${who}</text><rect x="${w*.08}" y="${h*.82}" width="${w*.84}" height="${h*.1}" rx="${h*.05}" fill="#15284A"/><text x="50%" y="${h*.885}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="${w*.045}" fill="#fff">${when}</text></svg>`);
   const courses = [
     {id:'C001', title:'如何用一句話打開話題', teacher:'林老師（外聘講師）', date:addDays(T,-12), time:'20:00–21:30',
       intro:'從日常寒暄到真誠關心，練習自然開啟對話的方法。', zoom:'#', replay:'https://us02web.zoom.us/rec/share/DEMO-replay-0001', replayPass:'Ab3#2026', announce:'回放已上傳，請勿轉傳給團隊以外的人。'},
     {id:'C002', title:'行動日誌怎麼寫最有力量', teacher:'陳老師（外聘講師）', date:addDays(T,-4), time:'20:00–21:00',
       intro:'寫下行動、看見進步：記錄的三個小技巧。', zoom:'#', replay:'https://youtu.be/DEMOreplay1', announce:''},
     {id:'C003', title:'年終衝刺：照顧好自己的節奏', teacher:'張老師（外聘講師）', date:addDays(T,3), time:'20:00–21:30',
-      intro:'忙碌季節裡的時間安排與身心照顧。', zoom:'#', replay:'', announce:'當天 19:50 開放進場，請先更新 Zoom。'},
+      intro:'忙碌季節裡的時間安排與身心照顧。', zoom:'#', replay:'', announce:'當天 19:50 開放進場，請先更新 Zoom。',
+      poster: demoPoster('年終衝刺', '照顧好自己的節奏', '張老師', '晚上 8:00 開始・線上 Zoom', 1055, 1491, '#E7F0FF', '#BFD6FF')},
     {id:'C004', title:'實體課：年終行動力工作坊', teacher:'林老師（外聘講師）', date:addDays(T,5), time:'14:00–17:00', mode:'onsite',
       venue:'台北市中山區・皇家會議室（詳細地址報名後通知）', fee:500, capacity:80,
       intro:'面對面練習：一起訂下年終目標、分組演練。現場備茶點。', zoom:'', replay:'', announce:'入場請出示 APP 裡的「入場 QR」。'},
     {id:'C005', title:'新年啟動大會（線上同步直播）', teacher:'皇家團隊講師群', date:addDays(T,8), time:'19:30–21:30', mode:'hybrid',
       venue:'台中市西屯區・皇家教室', fee:300, capacity:40,
-      intro:'可以到現場，也可以在家看直播。到現場的夥伴請先報名。', zoom:'#', replay:'', announce:''}
+      intro:'可以到現場，也可以在家看直播。到現場的夥伴請先報名。', zoom:'#', replay:'', announce:'',
+      poster: demoPoster('新年啟動大會', '一起站上新起點', '皇家團隊講師群', '晚上 7:30・台中皇家教室｜線上直播', 1491, 1055, '#FFF7E6', '#FCE3B0')}
   ];
   const TCH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const newTicket = (courseId, memberId, r=Math.random) => { let id='T'; for(let k=0;k<11;k++) id+=TCH[Math.floor(r()*TCH.length)];
@@ -2560,7 +2591,7 @@ const MockApi = {
     ms.forEach(k=>{ if (to==='none') delete f[k]; else f[k] = to; }); return { ok:true, state:to, states:Object.fromEntries(ms.map(k=>[k, to])) }; },
   async adminCourseAll(){ await this._wait();
     const list = MockDB.courses.map(c=>({ id:c.id, title:c.title, teacher:c.teacher||'', date:c.date, time:c.time||'', intro:c.intro||'', zoomUrl:c.zoom||'', replayUrl:c.replay||'', replayPass:c.replayPass||'', mustAttend:!!c.mustAttend,
-      mode:c.mode||'online', venue:c.venue||'', fee:c.fee||0, capacity:c.capacity||0, hidden:!!c.hidden, taken:MockDB.tickets.filter(t=>t.courseId===c.id && t.status==='active').length }))
+      mode:c.mode||'online', venue:c.venue||'', fee:c.fee||0, capacity:c.capacity||0, hidden:!!c.hidden, taken:MockDB.tickets.filter(t=>t.courseId===c.id && t.status==='active').length, poster:c.poster||'' }))
       .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
     return { courses:list, lastZoom:(list.find(c=>c.zoomUrl && c.zoomUrl!=='#')||{}).zoomUrl||'' }; },
   async adminCourseSave(p){ await this._wait();
@@ -2569,8 +2600,9 @@ const MockApi = {
     const mode = ['online','onsite','hybrid'].includes(p.mode) ? p.mode : 'online';
     const c = { title:t, teacher:p.teacher||'', date:p.date, time:p.time||'', intro:p.intro||'', zoom:mode==='onsite'?'':(p.zoomUrl||''), replay:p.replayUrl||'', replayPass:p.replayUrl?String(p.replayPass||'').slice(0,40):'', mustAttend:!!p.mustAttend, mode,
       venue:mode==='online'?'':(p.venue||''), fee:mode==='online'?0:(+p.fee||0), capacity:mode==='online'?0:(+p.capacity||0) };
+    if (typeof p.poster === 'string') { if (p.poster && !/^data:image\/jpeg;base64,/.test(p.poster) && p.poster.indexOf('data:')===0) throw new Error('PHOTO_READ'); if (!p.poster || p.poster.indexOf('data:')===0) c.poster = p.poster; }   // 海報：新上傳／拿掉；帶回原本的網址＝不動
     if (p.id) { const x = MockDB.courses.find(y=>y.id===p.id); if (!x) throw new Error('NOT_FOUND'); Object.assign(x, c); return { ok:true, id:p.id }; }
-    const id = uid('C'); MockDB.courses.push({ id, announce:'', ...c }); return { ok:true, id }; },
+    const id = uid('C'); MockDB.courses.push({ id, announce:'', poster:'', ...c }); return { ok:true, id }; },
   async adminCourseHide(id, hidden){ await this._wait(); const x = MockDB.courses.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND'); x.hidden = hidden!==false; return { ok:true, hidden:x.hidden }; },
   /* 旅遊收件（示範；跟後端 85_Travel.gs 同樣的規則，資料只在這個畫面） */
   async travelMine(){ await this._wait(); const T = mockTravel(), on = MockDB.travelRecvOn==='Y', me = this._me();
@@ -5144,6 +5176,7 @@ async function drawAcademy(main, cs){
         <h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>
         ${c.time?`<div class="c-meta"><span class="k">時間</span><b class="nw">${esc(c.time)}</b></div>`:''}
         ${c.teacher?`<div class="c-meta"><span class="k">講師</span><span>${esc(c.teacher)}</span></div>`:''}</div>${tp}</div>
+      ${c.poster?posterBtnHTML(c):''}
       ${showOnsite&&onsiteIntro(c.intro)?`<div class="c-intro">${introBlocks(onsiteIntro(c.intro))}</div>`:''}
       ${showOnsite?`<div class="onsite-info"><div>📍 ${esc(c.venue||'地點另行通知')}</div><div>💰 ${c.fee?'單場 NT$'+c.fee.toLocaleString():'免費'}</div>
         <div>👥 已報名 ${c.taken} 人${c.capacity?`（名額 ${c.capacity} 人）`:''}</div></div>`:''}
@@ -5175,7 +5208,7 @@ async function drawAcademy(main, cs){
   const firstDay = up.length ? up[0].date : '', open = S.acadOpen || (S.acadOpen = new Set());
   const fold = c => `<button class="card course-fold" data-act="acad-fold" data-id="${esc(c.id)}" aria-expanded="false">
       <span class="cf-when"><b>${mdZh(c.date)}</b>${c.time?`<small>${esc(c.time)}</small>`:''}</span>
-      <span class="cf-title">${esc(c.title)}${c.mustMe?' <span class="pill must">📌 必到</span>':c.sprintOnly?' <span class="pill gray">衝刺班</span>':''}</span><span class="cf-plus" aria-hidden="true">＋</span></button>`;
+      <span class="cf-title">${c.poster?'<span class="cf-pic" aria-label="有海報">🖼️</span> ':''}${esc(c.title)}${c.mustMe?' <span class="pill must">📌 必到</span>':c.sprintOnly?' <span class="pill gray">衝刺班</span>':''}</span><span class="cf-plus" aria-hidden="true">＋</span></button>`;
   const item = c => c.date===firstDay ? card(c) : open.has(c.id) ? card(c).replace(/<\/div>$/, `<button class="link-btn cf-close" data-act="acad-fold" data-id="${esc(c.id)}">－ 收起來</button></div>`) : fold(c);
   const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = noteTodo(cs, T).length;
   const empty = view==='online' ? '目前沒有即將開課的線上課程。' : '目前沒有現場課程，新課程公布後會出現在這裡。';
@@ -5351,9 +5384,9 @@ async function drawSchedule(box, d){
       ${d.stale?'<div class="hint">目前顯示的是稍早的版本，網路恢復後會自動更新。</div>':''}</div>
     ${d.sections.filter(s=>s.rows.length).map(s=>`<div class="card sched sched-${s.key}">
       <div class="sched-title"><b>${icon[s.kind]||''} ${esc(s.title)}</b><span>${esc(s.sub)}</span></div>
-      ${s.rows.map(r=>`<div class="sched-row ${isPast(r.date)?'past':''} ${isToday(r.date)?'today':''}">
+      ${s.rows.map(r=>{ const ps = schedPosters(d, s, r); return `<div class="sched-row ${isPast(r.date)?'past':''} ${isToday(r.date)?'today':''}${ps.length?' has-poster':''}"${ps.length?` data-act="poster-open" data-ids="${esc(ps.map(c=>c.id).join(','))}" role="button" tabindex="0" aria-label="看海報：${esc(r.topic||ps[0].title)}"`:''}>
         <div class="d"><b>${esc(r.date)}</b><small>${esc(r.dow)}</small>${isToday(r.date)?'<em>今天</em>':''}</div>
-        <div class="t">${r.topic?`<span class="tp fit1">${esc(r.topic)}</span>`:'<span class="muted">待公布</span>'}${r.speaker?`<div class="sp">🎤 ${esc(r.speaker.split(/[、,，]/).map(x=>x.trim()).filter(Boolean).join('、'))}</div>`:''}</div></div>`).join('')}
+        <div class="t">${r.topic?`<span class="tp fit1">${esc(r.topic)}</span>`:'<span class="muted">待公布</span>'}${r.speaker?`<div class="sp">🎤 ${esc(r.speaker.split(/[、,，]/).map(x=>x.trim()).filter(Boolean).join('、'))}</div>`:''}</div>${ps.length?`<span class="sp-th" aria-hidden="true"><img src="${esc(posterSrc(ps[0].poster, 240))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">${ps.length>1?`<b>${ps.length}</b>`:''}</span>`:''}</div>`; }).join('')}
     </div>`).join('')}
     ${d.venues.length?`<div class="card"><h3 style="margin:0 0 6px">📍 上課地點</h3>${d.venues.map(v=>`<div class="venue">${esc(v)}</div>`).join('')}</div>`:''}`;
   watchFit(box);
@@ -5374,6 +5407,43 @@ function watchFit(box){
   let last = box.clientWidth;
   box._fitRO = new ResizeObserver(()=>{ if (box.clientWidth !== last) { last = box.clientWidth; fitOneLine(box); } });
   box._fitRO.observe(box);
+}
+/* =====================================================================
+   🖼 課程海報（2026-11-29 18:18 使用者：「在我串一個課程海報」「看你覺得要怎麼呈現？點課程有海報？」）
+   ・後台「課程管理」每堂課可以放一張海報（存雲端硬碟，跟日誌照片一樣）。
+   ・皇家學院課程卡：露出海報上半部，點了看整張；收起來的課標題前面有 🖼️。
+   ・本月課表：那一天、同一個會場（或課名一樣）的課有海報 → 右邊小縮圖，點那一行看海報；同一天兩堂就左右滑（11/30 晚上兩堂）。
+   ・看海報：黑底整張，左右滑換下一張；「放大看」另開大圖，可以兩指放大、長按存到手機。
+   ===================================================================== */
+const posterSrc = (u, w) => /^https:\/\/drive\.google\.com\/thumbnail\?/.test(u||'') ? String(u).replace(/([?&]sz=)w\d+/, '$1w' + w) : (u || '');
+const posterBtnHTML = c => `<button class="c-poster" data-act="poster-open" data-ids="${esc(c.id)}" aria-label="看海報：${esc(c.title)}">
+    <img src="${esc(posterSrc(c.poster, 800))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-tag">🔍 看完整海報</span></button>`;
+const normTitle = t => String(t||'').replace(/[／]/g,'/').replace(/[\s　、，,.。:：!！?？「」『』（）()]/g,'').toLowerCase();
+/** 課表這一行要配哪幾堂課的海報：同一天，而且課名一樣、或課的地點跟這個會場同一個地方（高雄會場 ↔ 高雄皇家會場） */
+function schedPosters(d, s, r){
+  const m = String(r.date||'').match(/^(\d{1,2})\/(\d{1,2})/); if (!m) return [];
+  const ymd = `${d.year}-${String(+m[1]).padStart(2,'0')}-${String(+m[2]).padStart(2,'0')}`, tn = normTitle(r.topic), place = String(s.title||'').slice(0,2);
+  return (ACAD||[]).filter(c => c.poster && c.date===ymd && ((tn && normTitle(c.title)===tn) || (s.kind!=='event' && place && String(c.venue||'').includes(place))))
+    .sort((a,b) => (classTimes(a).st??0) - (classTimes(b).st??0));
+}
+function openPosters(ids){
+  const list = String(ids||'').split(',').map(id => (ACAD||[]).find(c => c.id===id)).filter(c => c && c.poster);
+  if (!list.length) return;
+  const bg = document.createElement('div'); bg.className = 'pv-bg'; bg.id = 'poster-view';
+  bg.innerHTML = `<div class="pv-top"><span class="pv-n" aria-live="polite">${list.length>1?`1 / ${list.length}・左右滑看下一張`:''}</span><button class="rp-x" data-x>✕ 關閉</button></div>
+    <div class="pv-strip" role="dialog" aria-modal="true" aria-label="課程海報">${list.map(c=>`<div class="pv-slide"><img src="${esc(posterSrc(c.poster, 1600))}" alt="${esc(c.title)} 海報" decoding="async" referrerpolicy="no-referrer">
+      <div class="pv-cap"><b>${esc(c.title)}</b><small>${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?'・'+esc(c.teacher):''}</small></div></div>`).join('')}</div>
+    <div class="pv-foot"><a href="${esc(posterSrc(list[0].poster, 2000))}" target="_blank" rel="noopener" data-big>🔍 放大看</a></div>
+    <div class="pv-hint">打開大圖後，可以兩指放大、長按存到手機</div>`;
+  const strip = bg.querySelector('.pv-strip'), n = bg.querySelector('.pv-n'), big = bg.querySelector('[data-big]');
+  strip.addEventListener('scroll', () => { const i = Math.max(0, Math.min(list.length-1, Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth))));
+    if (list.length>1) n.textContent = `${i+1} / ${list.length}`; big.href = posterSrc(list[i].poster, 2000); }, { passive:true });
+  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  bg.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === bg || e.target.classList.contains('pv-slide')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(bg);
+  const x = bg.querySelector('[data-x]'); if (x) x.focus({ preventScroll:true });
 }
 function ticketPills(t){
   if (t.checkedInAt) return '<span class="pill ok">✓ 已入場</span>';
@@ -7727,10 +7797,22 @@ async function attJoinMenu(jid){
 /** 新增／修改表單。base：要修改的課（或要複製的課）；copy：複製到下星期 */
 function openCourseEdit(base, copy){
   const last = (ADMCS && ADMCS.courses || [])[0] || {};
-  S.csDraft = base ? { ...base, id: copy ? '' : base.id, date: copy ? addDays(base.date, 7) : base.date, replayUrl: copy ? '' : (base.replayUrl||''), replayPass: copy ? '' : (base.replayPass||'') }
-    : { id:'', title:'', teacher:'', date:nextMonday(), time:last.time||'', intro:'', zoomUrl:(ADMCS&&ADMCS.lastZoom)||'', replayUrl:'', replayPass:'', mustAttend:false, mode:'online', venue:'', fee:0, capacity:0 };
+  S.csDraft = base ? { ...base, id: copy ? '' : base.id, date: copy ? addDays(base.date, 7) : base.date, replayUrl: copy ? '' : (base.replayUrl||''), replayPass: copy ? '' : (base.replayPass||''), poster: copy ? '' : (base.poster||''), posterSet: false }
+    : { id:'', title:'', teacher:'', date:nextMonday(), time:last.time||'', intro:'', zoomUrl:(ADMCS&&ADMCS.lastZoom)||'', replayUrl:'', replayPass:'', mustAttend:false, mode:'online', venue:'', fee:0, capacity:0, poster:'', posterSet:false };
   S.csCopy = !!copy;
   go('account', {sub:'adminCourseEdit'});
+}
+/** 課程表單的海報區（2026-11-29）：選圖 → 在手機上縮成長邊 1600、JPG → 存檔時一起送；拿掉＝送空白 */
+function drawCsPoster(){
+  const c = S.csDraft, box = $('#cs-poster-box'); if (!c || !box) return;
+  box.innerHTML = `<div class="cs-poster"><div class="cs-pv">${c.poster ? `<img src="${esc(posterSrc(c.poster, 400))}" alt="海報預覽" referrerpolicy="no-referrer">` : '還沒有<br>海報'}</div>
+    <div class="btns2"><label class="btn btn-outline btn-sm">🖼️ ${c.poster ? '換一張' : '選海報圖片'}<input type="file" accept="image/*" id="cs-poster-f" hidden></label>
+      ${c.poster ? '<button type="button" class="btn btn-ghost btn-sm" id="cs-poster-del">拿掉海報</button>' : ''}
+      ${c.posterSet && c.poster ? '<span class="pill ok">新海報・按儲存才會換上</span>' : ''}</div></div>`;
+  $('#cs-poster-f').onchange = async e => { const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { if (f.size > 40*1024*1024) throw new Error('PHOTO_BIG'); const out = await compressImage(f, 1600, 0.86); c.poster = out.dataUrl; c.posterSet = true; drawCsPoster(); }
+    catch(err){ toast(errText(err), 'err'); } };
+  const del = $('#cs-poster-del'); if (del) del.onclick = () => { c.poster = ''; c.posterSet = true; drawCsPoster(); };
 }
 function renderAdminCourseEdit(main){
   const c = S.csDraft; if (!c) { go('account',{sub:'adminCourses'}); return; }
@@ -7752,6 +7834,8 @@ function renderAdminCourseEdit(main){
     <label class="lbl" for="cs-intro">課程說明<span class="muted small" style="font-weight:400">（可不填）</span></label>
     <textarea class="inp" id="cs-intro" maxlength="600" placeholder="一行寫一件事，例如：&#10;會議 ID：925 7414 0214&#10;密碼：123456">${esc(c.intro)}</textarea>
     <div class="hint">一行寫一件事，按 Enter 換行；夥伴看到的會照你分的行。</div>
+    <label class="lbl">課程海報<span class="muted small" style="font-weight:400">（可不放；夥伴點課程、看課表就看得到）</span></label>
+    <div id="cs-poster-box"></div>
     <label class="lbl" for="cs-replay">錄影回放連結<span class="muted small" style="font-weight:400">（上完課再貼；Zoom 分享錄影的整段文字直接貼進來也可以）</span></label><textarea class="inp" id="cs-replay" rows="2" placeholder="https://…">${esc(c.replayUrl||'')}</textarea>
     <label class="lbl" for="cs-replay-pass">錄影密碼<span class="muted small" style="font-weight:400">（Zoom 錄影有密碼才填；整段貼上會自動抓）</span></label><input class="inp" id="cs-replay-pass" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.replayPass||'')}">
     <div class="hint">貼上後會出現在皇家學院的「▶️ 回放專區」，保留 14 天（上課日＋14 天）就自動從 APP 下架。連結和密碼只有登入 APP 的夥伴看得到；Zoom 錄影建議打開「密碼保護」、關掉「允許下載」。</div>
@@ -7759,6 +7843,7 @@ function renderAdminCourseEdit(main){
     <button class="btn btn-primary mt" data-act="cs-save">${isNew ? '新增這堂課' : '儲存修改'}</button>
     <button class="btn btn-outline" data-act="back">取消</button>
     ${isNew ? '' : `<button class="link-btn ${c.hidden?'':'danger'} mt" data-act="cs-hide" data-id="${c.id}" data-on="${c.hidden?'0':'1'}">${c.hidden ? '恢復顯示這堂課' : '隱藏這堂課（夥伴就看不到）'}</button>`}</div>`;
+  drawCsPoster();
   $('#cs-mode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; c.mode = b.dataset.m;
     $$('#cs-mode [data-m]').forEach(x=>x.classList.toggle('on', x===b));
     $('#cs-on').classList.toggle('hidden', c.mode==='onsite'); $('#cs-site').classList.toggle('hidden', c.mode==='online'); };
@@ -8747,6 +8832,7 @@ document.addEventListener('click', async e=>{
     case 'zoom': api.classJoin(el.dataset.id).catch(()=>{}); toast('正式上線後，這裡會直接開啟 Zoom 會議（同時自動點名）'); break;
     case 'replay': toast('正式上線後，這裡會開啟回放影片'); break;
     case 'replay-open': openReplay(ACAD.find(x=>x.id===el.dataset.id)); break;
+    case 'poster-open': openPosters(el.dataset.ids); break;   // 🖼 課程海報（2026-11-29）
     case 'leave-on': await leaveAsk(el.dataset.id); break;
     case 'leave-off': { if (!await confirmBox('確定要取消請假嗎？取消後這堂課就要出席。', '取消請假')) break;
       try { await api.leaveSet(el.dataset.id, false); toast('已取消請假', 'ok'); renderAcademy($('#main')); } catch(err){ toast(errText(err), 'err'); } break; }
@@ -8866,7 +8952,8 @@ document.addEventListener('click', async e=>{
       if (!c.date) { x.textContent = '請選上課日期。'; x.classList.remove('hidden'); break; }
       if (c.mode!=='onsite' && !c.zoomUrl && !await confirmBox('還沒放 Zoom 連結，夥伴會看不到「按此進入」。先存起來，之後再補嗎？', '先存起來')) break;
       el.disabled = true; el.textContent = '儲存中…';
-      try { await api.adminCourseSave({ id:c.id, title:c.title, teacher:c.teacher, date:c.date, time:c.time, intro:c.intro, zoomUrl:c.zoomUrl, replayUrl:c.replayUrl, replayPass:c.replayPass||'', mustAttend:!!c.mustAttend, mode:c.mode, venue:c.venue, fee:c.fee, capacity:c.capacity });
+      try { await api.adminCourseSave({ id:c.id, title:c.title, teacher:c.teacher, date:c.date, time:c.time, intro:c.intro, zoomUrl:c.zoomUrl, replayUrl:c.replayUrl, replayPass:c.replayPass||'', mustAttend:!!c.mustAttend, mode:c.mode, venue:c.venue, fee:c.fee, capacity:c.capacity,
+          ...(c.posterSet ? { poster: c.poster || '' } : {}) });   // 海報有換才送（沒動＝後端保留原本的）
         toast(c.id ? '已儲存' : '✅ 已新增，夥伴在皇家學院就看得到', 'ok'); S.csDraft = null; go('account', {sub:'adminCourses'}); }
       catch(err){ el.disabled = false; el.textContent = c.id ? '儲存修改' : '新增這堂課'; x.textContent = errText(err); x.classList.remove('hidden'); }
       break; }
