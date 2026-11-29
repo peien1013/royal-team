@@ -1019,7 +1019,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rc-f button{flex:none;min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--muted);touch-action:manipulation}
 .rc-f button.on{background:var(--text);border-color:var(--text);color:#fff}
 .rc-yr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.rc-mm{display:block;padding:5px 3px 6px;border:0;border-radius:12px;background:#F7F9FC;text-align:center;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rc-mm{display:flex;flex-direction:column;justify-content:flex-start;padding:5px 3px 6px;border:0;border-radius:12px;background:#F7F9FC;text-align:center;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 .rc-mm:active{transform:scale(.96)}
 .rc-mm>b{display:flex;justify-content:space-between;align-items:center;gap:2px;background:var(--cal-gov);color:#fff;border-radius:999px;padding:1px 6px;margin-bottom:3px;min-height:20px}
 .rc-mm>b.plain{background:#8FA0B3}
@@ -5748,6 +5748,7 @@ function calYearHTML(){
       if (s === T) c.push('td'); else if (s < T) c.push('past');
       g += `<span class="${c.join(' ')}"${it.length ? ` style="--ev:${CAL_K[it[0].k].c}"` : ''}>${d}</span>`;
     }
+    g += '<span aria-hidden="true"></span>'.repeat(42 - first - last);   // 一律排滿 6 週：每個月一樣大（2026-11-29 22:28 使用者：「可以每個月都等比例大小嗎」）
     months += `<button class="rc-mm" data-act="rc-month" data-m="${m}" aria-label="${y} 年 ${m} 月${names.length?'，'+names.join('、'):''}"><b class="${names.length?'':'plain'}"><em>${m}月</em><small>${esc(names.join('・'))}</small></b><span class="rc-mg">${g}</span></button>`;
   }
   // 這一年的政府放假（每段連假一列）
