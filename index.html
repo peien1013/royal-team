@@ -2696,6 +2696,7 @@ const MockApi = {
     if (this._mvBallots(p.id).some(b=>b.memberId===me.id)) throw new Error('VOTE_DONE');
     const at = tvNow(); this._mv().ballots.push({ id:uid('BL'), pollId:p.id, memberId:me.id, name:me.name, myGroup, picks:picks.slice(), at, status:'ok' });
     return { ok:true, mine:{ myGroup, picks:picks.slice(), at } }; },
+  async adminNotifyTest(){ await this._wait(); return { ok:false, reason:'NO_TOKEN', targets:1, hasToken:false }; },   // 🔔 示範版：還沒設定
   async adminVoteList(){ await this._wait(); this._mvAdmin();
     return { on: MockDB.voteOn==='Y', polls: this._mv().polls.filter(p=>p.status!=='deleted').slice().reverse().map(p=>({ ...this._mvPub(p), count:this._mvBallots(p.id).length })) }; },
   async adminVoteSave(x){ await this._wait(); this._mvAdmin(); const V = this._mv();
@@ -2928,6 +2929,7 @@ const GasApi = {
   adminVoteState(pollId, to){ return this.call('admin.vote.state', {pollId, to}, {retry:0}); },
   adminVoteVoid(ballotId){ return this.call('admin.vote.void', {ballotId}, {retry:0}); },
   adminVoteResults(pollId){ return this.call('admin.vote.results', {pollId}, {retry:1}); },
+  adminNotifyTest(){ return this.call('admin.notify.test', {}, {retry:0}); },   // 🔔 LINE 通知測試（2026-11-29）
   adminSetUpline(memberId, uplineId){ return this.call('admin.setUpline', {memberId, uplineId}, {retry:0}); },
   adminRename(memberId, name){ return this.call('admin.rename', {memberId, name}, {retry:0}); },
   adminSetTw(memberId, tw){ return this.call('admin.member.tw', {memberId, tw}, {retry:0}); },
@@ -8018,6 +8020,8 @@ async function renderAdmin(main){
       <button class="btn btn-primary btn-sm" data-act="admin-travel">旅遊收件</button></div>
     <div class="card"><h3>🗳️ 投票 ${S.me && S.me.voteOn ? '<span class="pill ok">夥伴看得到</span>' : '<span class="pill gray">還沒開放</span>'}</h3><div class="muted mb">比賽、票選，臨時要投也可以。<br>建好組別、按開始，<br>大家在首頁就能投；<br>大螢幕一名一名揭曉。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-vote">投票管理</button></div>
+    <div class="card"><h3>🔔 LINE 通知</h3><div class="muted mb">有人申請加入、報名衝刺班、<br>回報繳月費，就傳 LINE 給你，<br>Email 也照寄。</div>
+      <button class="btn btn-primary btn-sm" data-act="notify-test">傳一則測試到我的 LINE</button><div class="small mt" id="ntf-msg"></div></div>
     <div class="card"><h3>🎫 課程收費與入場</h3><div class="mlist">
       ${onsite.length ? onsite.map(c=>`<button class="mrow" data-act="admin-course" data-id="${c.id}">
         <div class="info"><b>${esc(c.title)}</b><div class="muted small">${mdZh(c.date)} ${esc(c.time)}・${c.fee?'NT$'+c.fee.toLocaleString():'免費'}</div>
@@ -8752,6 +8756,20 @@ document.addEventListener('click', async e=>{
     case 'admin-courses': go('account', {sub:'adminCourses'}); break;
     case 'admin-links': go('account', {sub:'adminLinks'}); break;
     case 'admin-travel': go('account', {sub:'adminTravel'}); break;
+    case 'notify-test': {   // 🔔 LINE 通知測試（2026-11-29 使用者：「如果任何通知可以傳 LINE 讓我知道嗎」）
+      const box = $('#ntf-msg'); el.disabled = true; if (box) box.innerHTML = '<span class="muted">傳送中…</span>';
+      let r; try { r = await api.adminNotifyTest(); } catch(e){ r = { ok:false, reason:'ERR', message: errText(e) }; }
+      el.disabled = false;
+      const say = r.ok ? `✓ 已經傳到 ${r.sent || r.targets} 位管理員的 LINE，去看看有沒有收到。`
+        : ({ NO_TOKEN:'還沒設定 LINE 官方帳號的金鑰。照交接說明「LINE 通知」那幾步做一次就好。',
+             NO_TARGET:'找不到可以傳的管理員：要先用「LINE 登入」進過 APP 一次。',
+             OFF:'LINE 通知被關掉了（試算表「設定」的 notifyLine 是 N）。',
+             LINE_401:'金鑰不對：請重新複製 LINE 官方帳號的金鑰，再貼一次。',
+             LINE_400:'LINE 收不到：先把官方帳號加為好友；還是不行，可能官方帳號和 APP 的 LINE 登入不在同一個提供者底下。',
+             LINE_403:'LINE 收不到：先把官方帳號加為好友；還是不行，可能官方帳號和 APP 的 LINE 登入不在同一個提供者底下。',
+             LINE_429:'這個月的免費則數用完了，下個月 1 號會恢復（Email 照常寄）。' })[r.reason] || ('沒有傳成功：' + (r.message || r.reason || '請稍後再試'));
+      if (box) box.innerHTML = `<div class="notice ${r.ok ? 'ok' : 'err'}">${esc(say)}</div>`;
+      break; }
     case 'admin-vote': VOTE.list = null; VOTE.open = ''; VOTE.home = false; go('account', {sub:'adminVote'}); break;   // 🗳️ 投票（2026-11-29）
     case 'vote-tile': if (isAdminMe()) { VOTE.list = null; VOTE.open = ''; VOTE.home = true; go('account', {sub:'adminVote'}); } else { VOTE.preview = ''; VOTE.back = ''; go('account', {sub:'vote'}); } break;   // 功能選單的投票圖示
     case 'vote-open': VOTE.preview = ''; VOTE.back = ''; go(S.tab, {sub:'vote'}); break;
