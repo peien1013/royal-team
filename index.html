@@ -5549,7 +5549,7 @@ const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
-const TILE_DEFAULT = ['dreams','honors','rules','travel','hsr','meal','nushop','catalog','manual','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
+const TILE_DEFAULT = ['dreams','honors','rules','vote','travel','hsr','meal','nushop','catalog','manual','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
 /** 如新「新享購」APP（2026-11-25 08:53 使用者：「還要一個串到如新新享購 APP，傳到他自己的新享購」）
  *  打開手機裡的新享購 APP，每個人登入的就是自己的帳號。iPhone 到 App Store、安卓到 Google Play：有裝就按「打開」，沒裝就下載。 */
 const NUSHOP_URL = () => /Android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.nuskin.shoppingcart' : 'https://apps.apple.com/tw/app/id1448081635';
@@ -5572,6 +5572,13 @@ function rulesTile(){
   const { open, all } = tripLinks('rules'), admin = isAdminMe();
   if (!open.length && !admin) return null;
   return { act: open.length || all.length ? 'rules-open' : 'admin-links', ic:'📜', t:'活動辦法', c:'#FFF1D6', off: !open.length };
+}
+/** 🗳️ 投票圖示（2026-11-29 10:37 使用者：「我以為投票會在功能選單？」）：跟手冊一樣，開關 voteOn 關著時夥伴看不到、管理員看得到（右上角「未開放」）。
+ *  管理員點：直接到投票管理（返回回到功能選單）；夥伴點：投票頁（沒有投票時顯示「目前沒有投票」）。 */
+function voteTile(){
+  const on = !!(S.me && S.me.voteOn);
+  if (!on && !isAdminMe()) return null;
+  return { act:'vote-tile', ic:'🗳️', t:'投票', c:'#EFE8FB', off: !on };
 }
 /** Canva 公開檢視連結 → 嵌入用網址（加 ?embed）；其他網址照用 */
 function rulesEmbedUrl(u){
@@ -5612,7 +5619,7 @@ function renderCatalog(main){
    ・夥伴：首頁最上面「🗳️ 投票進行中」→（不能投自己的組時）先選我是哪一組 → 點選剛好 N 組 → 送出，送出後不能改。
    ・管理員：後台「🗳️ 投票」建組別（名稱、成員、照片）→ 開始 → 結束 → 公布；大螢幕頁從最後一名一名一名揭曉。
    ===================================================================== */
-const VOTE = { cur:null, draft:{}, edit:null, list:null, open:'', scr:null, preview:'', back:'', timer:0, phIdx:-1, busy:false };
+const VOTE = { cur:null, draft:{}, edit:null, list:null, open:'', scr:null, preview:'', back:'', home:false, timer:0, phIdx:-1, busy:false };   // home：從功能選單的圖示進投票管理（返回回到功能選單）
 const voteRules = p => [`每人 ${p.votesPer} 票`, '每組最多 1 票', p.noOwn ? '不能投自己的組' : '', p.reveal==='live' ? '票數即時公開' : '結束後揭曉結果'].filter(Boolean).join('・');
 const voteNeed = (p, my) => Math.max(0, Math.min(p.votesPer, p.groups.length - (p.noOwn && my && my!=='none' ? 1 : 0)));
 const voteVisible = () => !!(S.me && (S.me.voteOn || isAdminMe()));
@@ -6265,7 +6272,7 @@ function appTilesHTML(){
     travel: tripTile('travel'), hsr: tripTile('hsr'), meal: tripTile('meal'),
     team:{ act:'team', ic:'👥', t:'團隊', c:'#E2F5EE' }, tickets:{ act:'my-tickets', ic:'🎫', t:'票券', c:'#FCE9F1' },
     card:{ act:'member-card', ic:'🪪', t:'會員卡', c:'#E6ECF8' }, settings:{ act:'acct-settings', ic:'⚙️', t:'設定', c:'#EDF0F3' },
-    catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile() };
+    catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile() };
   return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
 }
 /** 💪 健康遊樂場（2026-11-27 14:53 使用者：「這是遊樂區還是休閒區？幫我想個名稱，我不只這個遊戲而已」→ 選「健康遊樂場」；15:04 給了 GPT 做的摩天輪圖示）
@@ -8427,6 +8434,7 @@ document.addEventListener('click', async e=>{
       if (S.sub==='adminClass') { go('account',{sub:'adminCourses'}); break; }
       if (S.sub==='vote') { const b = VOTE.back; VOTE.back = ''; VOTE.preview = ''; if (b==='adminVote') go('account',{sub:'adminVote'}); else go(S.tab); break; }   // 投票：從後台來就回後台
       if (S.sub==='adminVoteEdit' || S.sub==='voteScreen') { go('account',{sub:'adminVote'}); break; }
+      if (S.sub==='adminVote' && VOTE.home) { VOTE.home = false; go('account'); break; }   // 從功能選單的投票圖示來：回功能選單
       const toAdmin = S.sub==='adminMember' || S.sub==='adminCourse' || S.sub==='adminRoster' || S.sub==='adminCourses' || S.sub==='adminLinks' || S.sub==='adminTravel' || S.sub==='adminVote' || (S.sub==='honors' && S.honBack==='admin'); go(toAdmin?'account':S.tab, toAdmin?{sub:'admin'}:{}); break; }
     case 'compose-today': if (S.editing || !S.draft || S.draft.courseId) S.draft=newDraft(); S.editing=null; S.draft.actionDate=todayStr(); S.draft.dateMode='today'; go('compose'); break;
     case 'compose-date': S.editing=null; S.draft = newDraft({actionDate:el.dataset.d, dateMode: el.dataset.d===addDays(todayStr(),-1)?'yday':'other'}); go('compose'); break;
@@ -8642,7 +8650,8 @@ document.addEventListener('click', async e=>{
     case 'admin-courses': go('account', {sub:'adminCourses'}); break;
     case 'admin-links': go('account', {sub:'adminLinks'}); break;
     case 'admin-travel': go('account', {sub:'adminTravel'}); break;
-    case 'admin-vote': VOTE.list = null; VOTE.open = ''; go('account', {sub:'adminVote'}); break;   // 🗳️ 投票（2026-11-29）
+    case 'admin-vote': VOTE.list = null; VOTE.open = ''; VOTE.home = false; go('account', {sub:'adminVote'}); break;   // 🗳️ 投票（2026-11-29）
+    case 'vote-tile': if (isAdminMe()) { VOTE.list = null; VOTE.open = ''; VOTE.home = true; go('account', {sub:'adminVote'}); } else { VOTE.preview = ''; VOTE.back = ''; go('account', {sub:'vote'}); } break;   // 功能選單的投票圖示
     case 'vote-open': VOTE.preview = ''; VOTE.back = ''; go(S.tab, {sub:'vote'}); break;
     case 'acct-settings': go('account', {sub:'settings'}); break;
     case 'member-card': go('account', {sub:'memberCard'}); break;
