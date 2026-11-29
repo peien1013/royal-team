@@ -981,8 +981,9 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .sched-row{display:flex;gap:12px;padding:12px 16px;border-top:1px solid #eef2f6;align-items:flex-start}
 .sched-row .d{width:64px;flex:none;text-align:center;line-height:1.2}.sched-row .d b{display:block;font-size:19px}.sched-row .d small{color:var(--muted)}
 .sched-row .d em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;margin-top:4px;padding:1px 0}
-.sched-row .t{flex:1;font-size:17px;font-weight:700;line-height:1.5}.sched-row .sp{font-size:15px;font-weight:500;color:var(--muted);margin-top:2px}
+.sched-row .t{flex:1;min-width:0;font-size:17px;font-weight:700;line-height:1.5}.sched-row .sp{font-size:15px;font-weight:500;color:var(--muted);margin-top:2px}
 .sched-row.past{opacity:.45}.sched-row.today{background:var(--ok-soft)}
+.sched-row .tp{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 課名一定一行，字多就縮小（fitOneLine） */
 .venue{padding:6px 0;border-top:1px dashed #e3e8ee;line-height:1.6}.venue:first-of-type{border-top:0}
 .my-learn .ml-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef2f6}
 .my-learn .ml-row:first-of-type{border-top:0}.my-learn .ml-row .info{flex:1;min-width:0}
@@ -2427,7 +2428,7 @@ const MockApi = {
     await this._wait();
     const d = parseYmd(todayStr()), y = d.getFullYear(), m = d.getMonth(), last = new Date(y, m+1, 0).getDate(), WDZ = ['週日','週一','週二','週三','週四','週五','週六'];
     const days = wd => { const out=[]; for(let i=1;i<=last;i++){ const x=new Date(y,m,i); if (x.getDay()===wd) out.push((m+1)+'/'+i); } return out; };
-    const T1 = ['目標設定與行動計畫','新人起步：第一個 30 天','分享的技巧','產品體驗實作','團隊經營心法'], S1 = ['林老師','陳講師','王大哥','李姐','張老師'];
+    const T1 = ['目標設定與行動計畫','新人起步：第一個 30 天','透過線上/線下 發展大健康產業商機','產品體驗實作','團隊經營心法'], S1 = ['林老師','陳講師','王大哥','李姐','張老師'];
     const rows = (wd, list) => days(wd).map((dt,i)=>({ date:dt, dow:WDZ[wd], topic: i<3 ? list[i] : '', speaker: i<3 ? S1[(i+wd)%5] : '' }));
     return { available:true, year:y, month:m+1, headline:'燃燒這個月，全力出擊！', fetchedAt:Date.now(),
       venues:['◆台北如新生活體驗館－北市信義區忠孝東路四段 555 號 1F','◆台北古亭教室－北市中正區（詳細地址請洽上手）','◆高雄會場－高雄市前鎮區（詳細地址請洽上手）'],
@@ -5352,9 +5353,27 @@ async function drawSchedule(box, d){
       <div class="sched-title"><b>${icon[s.kind]||''} ${esc(s.title)}</b><span>${esc(s.sub)}</span></div>
       ${s.rows.map(r=>`<div class="sched-row ${isPast(r.date)?'past':''} ${isToday(r.date)?'today':''}">
         <div class="d"><b>${esc(r.date)}</b><small>${esc(r.dow)}</small>${isToday(r.date)?'<em>今天</em>':''}</div>
-        <div class="t">${r.topic?esc(r.topic):'<span class="muted">待公布</span>'}${r.speaker?`<div class="sp">🎤 ${esc(r.speaker.split(/[、,，]/).map(x=>x.trim()).filter(Boolean).join('、'))}</div>`:''}</div></div>`).join('')}
+        <div class="t">${r.topic?`<span class="tp fit1">${esc(r.topic)}</span>`:'<span class="muted">待公布</span>'}${r.speaker?`<div class="sp">🎤 ${esc(r.speaker.split(/[、,，]/).map(x=>x.trim()).filter(Boolean).join('、'))}</div>`:''}</div></div>`).join('')}
     </div>`).join('')}
     ${d.venues.length?`<div class="card"><h3 style="margin:0 0 6px">📍 上課地點</h3>${d.venues.map(v=>`<div class="venue">${esc(v)}</div>`).join('')}</div>`:''}`;
+  watchFit(box);
+}
+/** 一定一行：放不下就把字縮小（2026-11-29 18:15 使用者看課表：「課程名稱是不是跳行了…字太多時可以縮小沒關係，就是在同一行就對了」）
+ *  .fit1 要是 display:block＋nowrap＋overflow:hidden。最小 10px，再放不下才出現「…」。手機轉橫、視窗變寬窄會重新量。 */
+function fitOneLine(root){
+  root.querySelectorAll('.fit1').forEach(el=>{
+    el.style.fontSize = ''; const w = el.clientWidth; if (!w || el.scrollWidth <= w + 1) return;
+    let f = Math.max(10, Math.floor(parseFloat(getComputedStyle(el).fontSize) * w / el.scrollWidth * 10) / 10);
+    el.style.fontSize = f + 'px';
+    for (let i = 0; i < 8 && f > 10 && el.scrollWidth > el.clientWidth + 1; i++) { f = Math.max(10, f - 0.5); el.style.fontSize = f + 'px'; }
+  });
+}
+function watchFit(box){
+  fitOneLine(box);
+  if (!window.ResizeObserver || box._fitRO) return;
+  let last = box.clientWidth;
+  box._fitRO = new ResizeObserver(()=>{ if (box.clientWidth !== last) { last = box.clientWidth; fitOneLine(box); } });
+  box._fitRO.observe(box);
 }
 function ticketPills(t){
   if (t.checkedInAt) return '<span class="pill ok">✓ 已入場</span>';
