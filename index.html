@@ -1225,6 +1225,41 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
   .vg,.vote-banner,.vote-mine button,.vg-ck{transition:opacity 160ms ease}
 }
 @keyframes vs-fade{from{opacity:0}to{opacity:1}}
+/* 🏁 衝刺班三件事（2026-11-29 14:12 使用者選「方案一＋三」：首頁三格、報名時三項都要按「我知道了」） */
+.s3{padding:14px 12px}
+.s3-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 10px}
+.s3-h b{font-size:19px;letter-spacing:-0.01em}
+.s3-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s3-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:16px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;min-height:150px;text-align:center;
+  transition:transform 160ms var(--v-ease);touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.s3-c:active{transform:scale(.97)}
+.s3-c.todo{border-color:#E0A23B;background:#FFF6E3}
+.s3-c.ok{border-color:#9AD3B0;background:#EEF9F2}
+.s3-c.bad{border-color:#E7A3A3;background:#FDECEC}
+.s3-ic{font-size:28px;line-height:1.1}
+.s3-k{font-size:16px;font-weight:800}
+.s3-v{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}.s3-v b{font-size:30px;color:var(--text);letter-spacing:-0.02em}
+.s3-v.when{font-size:14px;color:var(--text);font-weight:700;line-height:1.35;margin-top:6px}
+.s3-s{font-size:13px;font-weight:700;color:#9A5B00;line-height:1.3}
+.s3-c.ok .s3-s{color:#17894A}.s3-c.bad .s3-s,.s3-warn{color:var(--bad)}
+.s3-warn{font-size:12px;font-weight:800}
+.s3-go{margin-top:auto;font-size:15px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.s3-c.ok .s3-go{background:transparent;color:var(--brand);padding:6px 0}
+.must3{border:3px solid #E0A23B;background:#FFF8E8;border-radius:18px;padding:12px 14px 4px;margin:12px 0 16px}
+.must3-h{font-size:19px;font-weight:900;color:#8A5200;margin-bottom:4px}
+.must3-i{display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px 0;border:0;border-top:1px dashed #E8C98A;background:none;font:inherit;color:inherit;text-align:left;
+  transition:transform 160ms var(--v-ease);touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.must3-h+.must3-i{border-top:0}
+.must3-i:active{transform:scale(.98)}
+.must3-i .ic{font-size:28px;line-height:1.1;flex:none}
+.must3-i .tx{flex:1;font-size:15px;line-height:1.5}.must3-i .tx b{font-size:17px;display:block}
+.must3-i .ck{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;color:#8A5200;gap:3px}
+.must3-i .ck i{position:relative;width:36px;height:36px;border-radius:10px;border:2px solid #E0A23B;background:#fff;display:block;font-style:normal;transition:background-color 160ms ease,border-color 160ms ease}
+.must3-i .ck i:after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;opacity:0;transform:scale(.6);transition:opacity 160ms var(--v-ease),transform 200ms var(--v-ease)}
+.must3-i.on .ck i{background:#17894A;border-color:#17894A}.must3-i.on .ck i:after{opacity:1;transform:none}
+.must3-i.on .ck{color:#17894A}
+.big-check.off{opacity:.5}
+@media (prefers-reduced-motion:reduce){.s3-c,.must3-i{transition:none}.must3-i .ck i:after{transition:opacity 160ms ease;transform:none}}
 @keyframes rt-fall{to{transform:translateY(115vh) rotate(420deg)}}
 /* 榮譽名人榜 */
 :root{--gold:#B8860B;--gold-dark:#7A5A00;--gold-soft:#FFF6DC;--gold-line:#E8C766}
@@ -1842,7 +1877,7 @@ const MockDB = (() => {
   ];
 
   // 示範活動：開始於 40 天前，共 90 天，門檻 85 天（後台可改，非正式規則）
-  const activity = { id:'ACT-DEMO', name:'2027 皇家巴塞隆納早鳥衝刺班', start:addDays(T,-40), end:addDays(T,49),
+  const activity = { id:'ACT-DEMO', name:'2027 皇家早鳥衝刺班', start:addDays(T,-40), end:addDays(T,49),
     threshold:85, lateDays:3, fee:3000, feeMode:'personal', note:'', courseNotes:true, noteDays:7, joinMode:'list', regDeadline:'',
     photoReq:false, meetReq:false, strikeMax:3, caseGoal:0 };   // 2026-11-28 衝刺班：打卡要附照片、週一會議必到（示範版預設關著，測試會打開）
 
@@ -4156,6 +4191,14 @@ async function fillClassBanner(){
     else cs = await api.getCourses();
   } catch(_){ return; }
   const b = $('#class-banner'); if (b && S.tab==='home' && !S.sub) b.innerHTML = classBannerHTML(cs);
+  const s3 = $('#sprint3'); if (s3 && S.tab==='home' && !S.sub) s3.innerHTML = sprint3HTML(cs);
+}
+/** 「衝刺班三件事」：課表（下次週一會議、請假）拿到後再畫一次。首頁、我的進度、我的成長都有（2026-11-29 14:17 使用者：「有參加衝刺班的夥伴也可以在我的成長看到」） */
+async function fillSprint3(){
+  if (!$('#sprint3') || !S.joined) return;
+  let cs = QuickCache.get('courses');
+  try { cs = CONFIG.MODE==='live' ? (QuickCache.fresh('courses', 60000) ? cs : await QuickCache.fetch('courses', () => api.getCourses())) : await api.getCourses(); } catch(_){}
+  const b = $('#sprint3'); if (b) b.innerHTML = sprint3HTML(cs);
 }
 /* 首頁「我的團隊」選團隊看（2026-11-28 19:10 使用者：王人美可以看以頭為單位的各個團隊；選許怡節＝她和她底下所有人的動態）
    誰有選單：管理員、後台夥伴頁打開「可以選團隊看動態」的人（王人美、王昱程）。選單只列有下線的人（團隊的頭），照樹狀縮排。 */
@@ -4185,7 +4228,7 @@ function renderHome(main){
     return;
   }
   const canTeam = S.teamCount > 0 || teamPickOn(), team = canTeam && S.scope==='team';
-  main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
+  main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
     ${team && teamPickOn() ? '<div id="team-pick" class="team-pick"><div class="skeleton" style="height:58px"></div></div>' : ''}
     ${team && !teamRootOther() ? '<div id="team-sum"><div class="skeleton" style="height:110px"></div></div>' : ''}
     <div class="feed-head" style="margin-top:4px"><h2>${team?'我的團隊動態':'團隊動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
@@ -4927,6 +4970,7 @@ async function drawProgress(main){
   const pct = Math.min(100, Math.round(pr.valid/Math.max(1,act.threshold)*100));
   main.innerHTML = `
     ${actChips(joinedActs, act, 'prog-act')}
+    ${act === S.act ? `<div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>` : ''}
     ${pr.todayDone?'':'<button class="btn btn-primary mb" data-act="compose-today">＋ 今天還沒打卡，現在打卡</button>'}
     <div class="card"><h2 class="act-name">${esc(act.name)}</h2>
       <div class="muted small"><span class="nw">${mdZh(act.start)} ～ ${mdZh(act.end)}</span><wbr><span class="nw">${act.threshold?`・門檻 ${act.threshold} 天`:'・只統計打卡天數'}</span></div>
@@ -4946,6 +4990,7 @@ async function drawProgress(main){
     <div id="my-dream"></div>
     <div class="card"><h3>打卡日曆</h3><div id="cal">${calendarHTML(dayMap(pr), act, S.calMonth, S.calSel)}</div><div id="day-detail"></div></div>
     <div class="card"><h3>我的歷史日誌</h3><div id="my-posts"><div class="skeleton"></div></div></div>`;
+  fillSprint3();
   { const show = g => { GROW = g; const b = $('#my-dream'); if (b) b.innerHTML = dreamCardHTML(g.dream, true); };
     const old = QuickCache.get('growth:me'); if (old) show(old);
     QuickCache.fetch('growth:me', () => api.getGrowth()).then(show).catch(()=>{}); }
@@ -4988,6 +5033,49 @@ function notesHTML(n, act, admin){
       <div class="muted small"><span class="nw">${mdShort(it.date)} 上課</span><wbr><span class="nw">・${it.status==='done'||it.status==='late'?mdShort(it.at)+' 交':'期限 '+mdShort(it.due)}</span></div>
       ${it.status==='open'&&!admin?`<button class="btn btn-primary btn-sm" data-act="share-course" data-id="${it.id}" data-title="${esc(it.title)}">寫心得</button>`:`<span class="pill ${NOTE_ST[it.status][1]}">${NOTE_ST[it.status][0]}</span>`}</div></div>`).join('')}
   </div>`;
+}
+/* =====================================================================
+   🏁 首頁「衝刺班三件事」（2026-11-29 14:06 使用者：「把 case60/60 和課後心得和請假這三件事加強提示」→ 14:12 選方案一＋三）
+   ・有參加這個活動、活動還沒結束才出現；活動沒設的那一項就不放（CASE 目標 0、沒有週一會議、不用交心得）。
+   ・每一格整格都可以按：CASE → 發日誌；課後心得 → 寫最急的那一堂；週一會議 → 我要請假（已請假就到皇家學院看）。
+   ・資料：S.progress（cases、notes、meet）＋課表（mustMe、leaveOpen、myLeave），課表拿到後 fillClassBanner 會再畫一次。
+   ===================================================================== */
+const s3Cell = (st, ic, k, v, sub, go, attrs, extra) => `<button class="s3-c ${st}" ${attrs}><span class="s3-ic" aria-hidden="true">${ic}</span><span class="s3-k">${k}</span>${v}<span class="s3-s">${sub}</span>${extra||''}<span class="s3-go">${go}</span></button>`;
+let S3CS = null;   // 三格最後用的課表（請假時從這裡找那堂課）
+function sprint3HTML(cs){
+  if (cs) S3CS = cs;
+  const a = S.act, pr = S.progress, T = todayStr();
+  if (!a || !pr || !S.joined || (a.end && T > a.end)) return '';
+  const cells = [], m = pr.meet && pr.meet.total ? pr.meet : null, n = pr.notes && pr.notes.required ? pr.notes : null;
+  if (a.caseGoal > 0 && pr.cases) { const c = pr.cases;
+    cells.push(s3Cell(c.reached ? 'ok' : 'todo', '💼', 'CASE', `<span class="s3-v"><b>${c.total}</b> / ${c.goal}</span>`, c.reached ? '🎉 已達標' : `還差 ${c.left} 個`, '發日誌 ›', 'data-act="compose-today"')); }
+  if (n || a.meetReq) {
+    const seen = {}, todo = [...(n ? n.items : []), ...(m ? m.items : [])].filter(i => i.status==='open' && !seen[i.id] && (seen[i.id] = 1)).sort((x,y) => x.due < y.due ? -1 : x.due > y.due ? 1 : 0);
+    const over = (n ? n.missed + n.late : 0) + (m ? m.items.filter(i=>i.status==='nomakeup').length : 0);
+    if (todo.length) cells.push(s3Cell('todo', '📚', '課後心得', `<span class="s3-v"><b>${todo.length}</b> 堂沒交</span>`, `${mdShort(todo[0].due)} 前要交`, '寫心得 ›',
+      `data-act="share-course" data-id="${esc(todo[0].id)}" data-title="${esc(todo[0].title)}"`, over ? `<span class="s3-warn">有 ${over} 堂過期了</span>` : ''));
+    else cells.push(s3Cell(over ? 'bad' : 'ok', '📚', '課後心得', n ? `<span class="s3-v"><b>${n.done}</b> / ${n.required}</span>` : '<span class="s3-v"><b>✓</b></span>',
+      over ? `有 ${over} 堂過期了` : '都交了 👍', '看進度 ›', 'data-act="tab" data-tab="progress"'));
+  }
+  if (a.meetReq) {
+    const now = new Date(), hm = now.getHours()*60 + now.getMinutes();
+    const next = cs ? cs.filter(c => c.mustMe && !c.attended && (c.date > T || (c.date === T && (x => x.en == null || hm <= x.en)(classTimes(c)))))
+      .sort((x,y) => x.date < y.date ? -1 : x.date > y.date ? 1 : String(x.time||'') < String(y.time||'') ? -1 : 1)[0] : null;
+    const warn = m && m.strikes ? `<span class="s3-warn">違規 ${m.strikes} / ${m.max}</span>` : '';
+    if (m && m.out) cells.push(s3Cell('bad', '👥', '週一會議', `<span class="s3-v"><b>${m.strikes}</b> / ${m.max}</span>`, '已經失去資格', '看紀錄 ›', 'data-act="tab" data-tab="progress"'));
+    else if (!cs) cells.push(s3Cell('ok', '👥', '週一會議', '<span class="s3-v when">讀取中…</span>', '', '看課程 ›', 'data-act="tab" data-tab="academy"'));
+    else if (next) {
+      const day = next.date === T ? '今天' : next.date === addDays(T, 1) ? '明天' : mdZh(next.date), tm = String(next.time||'').split(/[–~～-]/)[0].trim();
+      const when = `<span class="s3-v when">${day}${tm ? '<br>' + esc(tm) : ''}</span>`;
+      if (next.myLeave) cells.push(s3Cell('ok', '👥', '週一會議', when, '已請假・記得補心得', '看課程 ›', 'data-act="tab" data-tab="academy"', warn));
+      else if (next.leaveOpen) cells.push(s3Cell('ok', '👥', '週一會議', when, '不能來要先請假', '🙋 請假 ›', `data-act="leave-on" data-id="${esc(next.id)}"`, warn));
+      else cells.push(s3Cell('ok', '👥', '週一會議', when, '開始了，快進教室', '看課程 ›', 'data-act="tab" data-tab="academy"', warn));
+    } else cells.push(s3Cell(m && m.strikes ? 'bad' : 'ok', '👥', '週一會議', `<span class="s3-v">違規 <b>${m ? m.strikes : 0}</b> / ${m ? m.max : a.strikeMax}</span>`,
+      m && m.strikes ? `還剩 ${m.left} 次機會` : '保持下去 👍', '看紀錄 ›', 'data-act="tab" data-tab="progress"'));
+  }
+  if (!cells.length) return '';
+  const k = cells.length === 1 ? '衝刺班要做的事' : `衝刺班${['', '', '兩', '三'][cells.length]}件事`;
+  return `<div class="card s3"><div class="s3-h"><b>🏁 ${k}</b><span class="muted small">點一下就能做</span></div><div class="s3-g" style="grid-template-columns:repeat(${cells.length},1fr)">${cells.join('')}</div></div>`;
 }
 async function loadMyPosts(){
   let r;
@@ -5125,14 +5213,16 @@ function meetCardHTML(c, T){
   return `<div class="meet-st bad">⚠️ 缺席（沒請假），記 1 次違規</div>`;
 }
 async function leaveAsk(id){
-  const c = (ACAD||[]).find(x=>x.id===id); if (!c) return;
+  const c = (ACAD||[]).find(x=>x.id===id) || (QuickCache.get('courses')||[]).find(x=>x.id===id) || (S3CS||[]).find(x=>x.id===id); if (!c) return;   // 首頁「衝刺班三件事」也可以請假（2026-11-29）
   const v = await choiceBox(`${mdZh(c.date)}「${c.title}」要請假嗎？請假後記得看回放、寫心得補課。請選原因：`, [
     { v:'工作', label:'💼 工作', cls:'btn-ghost' }, { v:'家裡有事', label:'🏠 家裡有事', cls:'btn-ghost' },
     { v:'身體不舒服', label:'🤒 身體不舒服', cls:'btn-ghost' }, { v:'其他', label:'✏️ 其他（自己寫）', cls:'btn-ghost' }]);
   if (!v) return;
   let reason = v;
   if (v === '其他') { reason = await promptBox('請假原因（簡短寫就好）', '', '送出請假', 'text', 60); if (reason == null) return; reason = String(reason).trim() || '其他'; }
-  try { await api.leaveSet(id, true, reason); toast('已請假 ✓ 上完課記得看回放、寫心得補課', 'ok'); renderAcademy($('#main')); }
+  try { await api.leaveSet(id, true, reason); toast('已請假 ✓ 上完課記得看回放、寫心得補課', 'ok'); if (!$('#sprint3')) renderAcademy($('#main'));
+    else if (S.tab==='progress' && !S.sub) loadHome().then(() => { if (S.tab==='progress' && !S.sub) drawProgress($('#main')); }).catch(()=>{});
+    else fillSprint3(); }
   catch(err){ toast(errText(err), 'err'); }
 }
 /* =====================================================================
@@ -6736,20 +6826,29 @@ function renderRegApply(main){
   const nav = (next, label) => `<div id="rg-err" class="notice err hidden mt"></div>
     <button class="btn btn-primary mt" data-rg="${next}" ${R.step===1&&!R.agree?'disabled':''}>${label}</button>
     ${R.step>1?'<button class="btn btn-outline mt" data-rg="prev">上一步</button>':''}`;
+  // 這三件事要特別強調（2026-11-29 14:12 使用者選方案三）：每一項都按「我知道了」，才能勾「同意」
+  const MUST = [a.caseGoal > 0 && ['case', '💼', `CASE 累計 ${a.caseGoal} 個`, '每天發日誌時，選「這天談了幾個 CASE」'],
+    a.courseNotes && ['note', '📚', `課後心得 ${a.noteDays} 天內交`, `每堂線上課上完 ${a.noteDays} 天內交，才算達標`],
+    a.meetReq && ['leave', '🙋', '週一會議不能來，先請假', `開課前在 APP 請假，${a.noteDays} 天內看回放、寫心得補課；沒請假缺席或沒補，滿 ${a.strikeMax} 次失去資格`]].filter(Boolean);
+  const must = R.must || (R.must = {}), has = k => MUST.some(x=>x[0]===k), mustOk = MUST.every(x=>must[x[0]]);
+  if (!mustOk) R.agree = false;
+  const mustBox = MUST.length ? `<div class="must3"><div class="must3-h">⚠️ ${MUST.length===1 ? '這件事' : `這${['', '', '兩', '三'][MUST.length]}件事`}一定要做到</div>
+      ${MUST.map(([k, ic, t, d]) => `<button type="button" class="must3-i${must[k]?' on':''}" data-must="${k}" aria-pressed="${!!must[k]}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${t}</b>${d}</span><span class="ck"><i></i>${must[k]?'知道了':'我知道了'}</span></button>`).join('')}</div>` : '';
   let body = '';
   if (R.step===1) body = `<div class="card"><h2 class="act-name">🏁 ${esc(a.name)}</h2>
       <div class="muted small"><span class="nw">${mdZh(a.start)} ～ ${mdZh(a.end)}</span>${r.deadline?`<wbr><span class="nw">・報名截止 ${mdZh(r.deadline)}</span>`:''}</div>
-      <h3 class="mt">活動規則</h3><ol class="rg-rules">
+      ${mustBox}<h3 class="mt">${MUST.length ? '其他規則' : '活動規則'}</h3><ol class="rg-rules">
         ${a.threshold>0?`<li>活動期間，有效打卡滿 <b>${a.threshold} 天</b>就達標</li>`:''}
         ${String(a.note||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}
         <li>每天發行動日誌就算打卡${a.photoReq?'（<b>要附照片</b>）':''}；忘了發，<b>${a.lateDays} 天內</b>補發還算數</li>
-        ${a.caseGoal>0?`<li>發文時選「這天談了幾個 CASE」，活動期間累計 <b>${a.caseGoal} 個</b></li>`:''}
-        ${a.meetReq?`<li>每週一的衝刺班會議一定要參加；不能來，請在<b>開課前請假</b>，請假的人 <b>${a.noteDays} 天內</b>看回放、寫心得補課</li>
+        ${a.caseGoal>0 && !has('case')?`<li>發文時選「這天談了幾個 CASE」，活動期間累計 <b>${a.caseGoal} 個</b></li>`:''}
+        ${a.meetReq && !has('leave')?`<li>每週一的衝刺班會議一定要參加；不能來，請在<b>開課前請假</b>，請假的人 <b>${a.noteDays} 天內</b>看回放、寫心得補課</li>
           <li>沒請假又缺席、或請假沒補心得，累計 <b>${a.strikeMax} 次</b>就失去資格</li>`:''}
-        ${a.courseNotes?`<li>活動期間每一堂<b>線上課</b>，上完 <b>${a.noteDays} 天內</b>要交課後心得</li>`:''}
+        ${a.courseNotes && !has('note')?`<li>活動期間每一堂<b>線上課</b>，上完 <b>${a.noteDays} 天內</b>要交課後心得</li>`:''}
         ${fee?(a.feeMode==='deposit'?`<li>保證金 <b>NT$${fee.toLocaleString()}</b>：<b>達標就全額退還</b>（退了還是在班上，可以繼續激勵夥伴）；沒達標不退</li>`:`<li>報名費 <b>NT$${fee.toLocaleString()}</b></li>`):''}</ol>
       ${rulesLink()?'<button class="btn btn-ghost" data-act="rules-open">📜 看完整活動辦法</button>':''}
-      <label class="big-check ${R.agree?'on':''}"><input type="checkbox" id="rg-agree" ${R.agree?'checked':''}><span>我已看完，同意以上活動規則</span></label>
+      <label class="big-check ${R.agree?'on':''}${mustOk?'':' off'}"><input type="checkbox" id="rg-agree" ${R.agree?'checked':''} ${mustOk?'':'disabled'}><span>我已看完，同意以上活動規則</span></label>
+      ${mustOk ? '' : `<div class="hint center" id="rg-must-hint">先把上面${MUST.length===1?'這件事':'每一件事'}都按「我知道了」，才能勾同意</div>`}
       ${nav(fee?'next':'confirm','下一步')}</div>`;
   else if (R.step===2 && fee) body = `<div class="card"><h2 class="act-name">${fw} NT$${fee.toLocaleString()}</h2>
       <label class="lbl">怎麼付？</label>
@@ -6772,6 +6871,7 @@ function renderRegApply(main){
   main.innerHTML = dots + body;
   const ag = $('#rg-agree'); if (ag) ag.addEventListener('change', e=>{ R.agree = e.target.checked; renderRegApply(main); });
   main.onclick = async e => {
+    const mu = e.target.closest('[data-must]'); if (mu){ const y = window.scrollY; must[mu.dataset.must] = !must[mu.dataset.must]; renderRegApply(main); window.scrollTo(0, y); return; }
     const pm = e.target.closest('[data-pm]'); if (pm){ const l = $('#rg-last5'); if (l) R.last5 = l.value; R.payMethod = pm.dataset.pm; return renderRegApply(main); }
     const b = e.target.closest('[data-rg]'); if (!b) return;
     const l = $('#rg-last5'); if (l) R.last5 = l.value.replace(/\D/g,'');
@@ -6810,6 +6910,7 @@ async function drawGrowth(main, g){
   if (!S.gMonth) S.gMonth = T.slice(0,7);
   main.innerHTML = `
     <div id="reg-card">${regCardHTML()}</div>
+    <div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>
     ${st.todayDone?'':'<button class="btn btn-primary mb" data-act="compose-today">＋ 發布今天的行動日誌</button>'}
     <div id="my-dream">${dreamCardHTML(g.dream, true)}</div>
     <div class="card"><h2 class="act-name">🌱 我的成長</h2>
@@ -6825,7 +6926,7 @@ async function drawGrowth(main, g){
     ${g.pastActs.length?`<div class="card"><h3>🏁 參加過的衝刺班</h3>${g.pastActs.map(a=>`<div class="past-row"><div><b>${esc(a.name)}</b><div class="muted small"><span class="nw">有效打卡 ${a.valid} / ${a.threshold} 天</span></div></div>
       ${a.reached?'<span class="pill ok">✓ 達標</span>':'<span class="pill gray">未達標</span>'}</div>`).join('')}</div>`:''}
     <div class="card"><h3>我的歷史日誌</h3><div id="my-posts"><div class="skeleton"></div></div></div>`;
-  drawGrowthCal();
+  drawGrowthCal(); fillSprint3();
   await loadMyPosts();
 }
 function drawGrowthCal(){
