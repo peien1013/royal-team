@@ -589,6 +589,10 @@ body.play-on .bubbles{display:none}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:flex;align-items:center;justify-content:center}
 .lightbox img{max-height:92vh;max-width:96vw}
 .lightbox button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 16px;font-size:18px}
+.upd-bar{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:120;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);min-height:52px;padding:10px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#1683D8,#0B72C4 55%,#085A9B);color:#fff;font:inherit;font-size:17px;font-weight:800;white-space:nowrap;box-shadow:0 10px 28px rgba(8,40,80,.30),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;animation:upd-in .34s cubic-bezier(.23,1,.32,1) backwards;transition:transform .16s cubic-bezier(.23,1,.32,1)}   /* 有新版本（2026-11-29） */
+.upd-bar:active{transform:translateX(-50%) scale(.97)}
+@keyframes upd-in{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
+@media (prefers-reduced-motion: reduce){.upd-bar{animation:upd-fade .2s ease backwards}@keyframes upd-fade{from{opacity:0}}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));z-index:90;
   background:#17212B;color:#fff;padding:14px 20px;border-radius:14px;font-size:18px;font-weight:600;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
 .toast.ok{background:var(--ok)} .toast.err{background:var(--bad)}
@@ -3713,18 +3717,13 @@ async function openFeeSheet(){
 function applyBannerHTML(){
   return isAdminMe() && S.newApplicants ? `<button class="card entry-card apply-banner" data-act="open-admin"><span>🔔 有 <b>${S.newApplicants}</b> 位新夥伴申請加入</span><span>去審核 ›</span></button>` : '';
 }
-/** 管理員：APP 從背景切回來時，順便看看有沒有新的申請（最多一分鐘問一次） */
-let lastAdminPeek = 0;
-document.addEventListener('visibilitychange', async ()=>{
-  if (document.visibilityState!=='visible' || CONFIG.MODE!=='live' || !S.session || !isAdminMe() || Date.now()-lastAdminPeek < 60000) return;
-  lastAdminPeek = Date.now();
-  const before = S.newApplicants;
-  try { await loadHome(); } catch(_){ return; }
-  setNav();
+/** 管理員：APP 從背景切回來時，順便看看有沒有新的申請 → 併進 freshResume()（2026-11-29：切回來大家都會重拿首頁，一起問一次就好） */
+function adminPeekAfter(before){
+  if (!isAdminMe()) return;
   if (S.newApplicants !== before && S.tab==='home' && !S.sub) { const b = $('.apply-banner'), html = applyBannerHTML();
-    if (b) b.outerHTML = html || ''; else if (html) $('#main').insertAdjacentHTML('afterbegin', html); }
+    if (b) b.outerHTML = html || ''; else if (html && $('#main')) $('#main').insertAdjacentHTML('afterbegin', html); }
   if (S.newApplicants > before) toast(`有 ${S.newApplicants} 位新夥伴申請加入`, 'ok');
-});
+}
 /** 首頁最上面的提醒：這個月還沒繳（還在期限內）、月底提醒下個月 */
 function feeBannerHTML(){
   const f = S.fee; if (!f || f.state==='off') return '';
@@ -4007,12 +4006,83 @@ async function maybePair(){
   document.body.appendChild(bg);
 }
 function goStart(){
-  setTimeout(maybePair, 900);
+  setTimeout(maybePair, 900); freshInit();
+  let rs = null; try { rs = JSON.parse(sessionStorage.getItem('royal_resume') || 'null'); sessionStorage.removeItem('royal_resume'); } catch(_){}
+  if (rs && Date.now() - rs.at < 120000 && (FRESH_TABS.includes(rs.tab) || rs.tab === 'compose')) { const sub = FRESH_SUBS.includes(rs.sub) ? rs.sub : null; go(rs.tab === 'compose' ? 'home' : rs.tab, sub ? {sub} : {}); setTimeout(() => toast('已換成最新版 ✨', 'ok'), 700); return; }   // 剛剛自動換新版：回到原本那一頁
   const wantAdmin = isAdminMe() && (location.hash==='#admin' || (!isStandalone() && window.matchMedia && matchMedia('(min-width: 900px) and (pointer: fine)').matches));
   if (location.hash==='#admin') history.replaceState(null, '', location.pathname + location.search);
   go(wantAdmin ? 'account' : 'home', wantAdmin ? {sub:'admin'} : {});
 }
-async function loadHome(){ const h = await api.getHome(); S.homeStale = false; applyHome(h); if (CONFIG.MODE==='live') store('royal_home_last', h); }
+/* 沒關掉 APP 也收得到更新（2026-11-29 22:01 使用者：「我一直在更新、一直在增加東西，如果他還沒有關閉重啟 APP，這樣收得到訊息和更新嗎」；
+ *  22:02「更新是 1.2.3」）
+ *  1 從 LINE／別的 APP 切回來：首頁資料（跑馬燈、公告、課程…）自動換最新的（一分鐘內不重複問）
+ *  2 有新版本（GitHub 的 index.html 換了）：在首頁、我的進度、皇家學院、功能選單這幾頁，而且沒在打字、沒開視窗 → 直接換新版，回到原本那一頁；
+ *    正在打字、發日誌、上傳、走路、開著視窗 → 上面出現「有新版本，點一下更新」，不打斷他
+ *  3 往下拉更新（和「↻ 更新」）：新版本、跑馬燈、動態一起更新
+ *  新版本怎麼知道：問一次 index.html 的「檔案指紋」（只拿標頭，不下載整個網頁，很省流量），跟打開 APP 時的比。 */
+const FRESH = { ver:'', at:0, homeJ:'' };
+const FRESH_GAP = 60000, FRESH_TABS = ['home','progress','academy','account'];
+const FRESH_SUBS = ['admin','adminCourses','adminLinks','adminVote','cal','settings','play','manual','memberCard','tickets','honors','dreams','team','vote'];   // 按「點一下更新」後可以直接回去的頁（不用帶別的資料）
+async function loadHome(){ const h = await api.getHome(); S.homeStale = false; const j = JSON.stringify(h), changed = j !== FRESH.homeJ; FRESH.homeJ = j; applyHome(h); if (CONFIG.MODE==='live') store('royal_home_last', h); return changed; }
+async function appVer(){
+  if (CONFIG.MODE !== 'live') return (typeof MockDB !== 'undefined' && MockDB.appVer) || '';   // 示範版：測試改 MockDB.appVer 假裝有新版
+  const r = await fetch(new URL('index.html', location.href).href, { method:'HEAD', cache:'no-store' });
+  return r.ok ? (r.headers.get('etag') || r.headers.get('last-modified') || '') : '';
+}
+function freshInit(){ FRESH.at = Date.now(); appVer().then(v => { if (v) FRESH.ver = v; }).catch(()=>{}); }
+/** 畫面上沒有正在做的事：沒開視窗、沒在打字、輸入框沒有打到一半的字 */
+function freshQuiet(){
+  if (document.querySelector('.sheet-bg,.dialog-bg,.lightbox')) return false;
+  const a = document.activeElement; if (a && a.matches && a.matches('input,textarea,select,[contenteditable="true"]')) return false;
+  return ![...document.querySelectorAll('#main input, #main textarea')].some(el => el.type === 'file' ? !!(el.files && el.files.length)
+    : !['hidden','checkbox','radio','button','submit','range'].includes(el.type) && el.value !== el.defaultValue);
+}
+/** 可以直接換新版：在「看的頁面」（首頁、我的進度、皇家學院、功能選單），沒在打字、沒在走路 */
+const freshCanReload = () => !!S.session && !S.feeLocked && !S.sub && FRESH_TABS.includes(S.tab) && !(typeof WALK !== 'undefined' && WALK.on) && freshQuiet();
+function freshReload(){
+  try { sessionStorage.setItem('royal_resume', JSON.stringify({ tab:S.tab, sub:S.sub || '', at:Date.now() })); sessionStorage.setItem('royal_vreload', String(Date.now())); } catch(_){}
+  location.reload();
+}
+function freshBar(){
+  if ($('#upd-bar')) return;
+  const b = document.createElement('button'); b.id = 'upd-bar'; b.className = 'upd-bar'; b.type = 'button'; b.dataset.act = 'app-reload';
+  b.innerHTML = '<span aria-hidden="true">✨</span>有新版本，點一下更新'; document.body.appendChild(b);
+}
+/** 有新版本嗎？有：可以換就直接換（回傳 true），不能換就出現提示條 */
+async function freshVersion(){
+  let v = ''; try { v = await appVer(); } catch(_){}
+  if (!v) return false;
+  if (!FRESH.ver) { FRESH.ver = v; return false; }
+  if (v === FRESH.ver) return false;
+  let recent = false; try { recent = Date.now() - (+sessionStorage.getItem('royal_vreload') || 0) < 180000; } catch(_){}   // 剛換過還是舊的（網站還在換）：不要一直重開
+  if (freshCanReload() && !recent) { freshReload(); return true; }
+  freshBar(); return false;
+}
+/** 1＋2：切回 APP */
+async function freshResume(){
+  if (document.visibilityState !== 'visible' || !S.session || Date.now() - FRESH.at < FRESH_GAP) return;
+  FRESH.at = Date.now();
+  if (await freshVersion()) return;
+  const before = S.newApplicants; let changed = false;
+  try { changed = await loadHome(); } catch(_){ return; }
+  setNav(); adminPeekAfter(before);
+  const main = $('#main'); if (!main) return;
+  if (S.tab === 'home' && !S.sub && changed && S.feed.items.length <= CONFIG.PAGE_SIZE && freshQuiet()) {   // 首頁：有新東西就整頁換新（捲到很下面、載入過更多動態的不動）
+    const y = window.scrollY; S.feed = { items:[], cursor:0, done:false, loading:false }; renderHome(main); window.scrollTo(0, y);
+  } else if (S.tab === 'academy' && !S.sub) {   // 皇家學院：課程有變才重畫（正在打字不重畫）
+    const seq = S.navSeq; qget('courses', () => api.getCourses(), () => { if (main.isConnected && S.navSeq === seq) drawAcademy(main, QuickCache.get('courses')); }).catch(()=>{});
+  }
+  prefetchPages(1500);   // 其他頁先準備好最新的
+}
+document.addEventListener('visibilitychange', () => { freshResume().catch(()=>{}); });
+/** 3：往下拉更新、「↻ 更新」：新版本、跑馬燈、動態一起。回傳 true＝正在換新版 */
+async function homeRefresh(){
+  FRESH.at = Date.now();
+  if (await freshVersion()) return true;
+  try { await loadHome(); setNav(); } catch(_){ api._prefetch = null; }
+  await loadFeed(true);
+  return false;
+}
 function applyHome(h){ S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop';
   S.acts = h.acts || []; S.joined = h.joined !== false; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); setTopTitle(); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
@@ -4389,7 +4459,7 @@ function ptrDraw(){
 }
 async function ptrRefresh(){
   PTR.busy = true; ptrDraw();
-  try { api._prefetch = null; await loadFeed(true); toast('已更新'); } finally { PTR.busy = false; PTR.d = 0; ptrDraw(); }
+  try { if (!await homeRefresh()) toast('已更新'); } finally { PTR.busy = false; PTR.d = 0; ptrDraw(); }   // 2026-11-29：跑馬燈、新版本一起
 }
 document.addEventListener('touchstart', e => {
   PTR.y0 = null; if (PTR.busy || e.touches.length !== 1 || !ptrOk()) return;
@@ -8989,7 +9059,8 @@ document.addEventListener('click', async e=>{
     case 'compose-date': S.editing=null; S.draft = newDraft({actionDate:el.dataset.d, dateMode: el.dataset.d===addDays(todayStr(),-1)?'yday':'other'}); go('compose'); break;
     /* 動態牆 */
     case 'feed-more': loadFeed(); break;
-    case 'feed-refresh': api._prefetch = null; await loadFeed(true); toast('已更新'); break;
+    case 'feed-refresh': if (!await homeRefresh()) toast('已更新'); break;   // 2026-11-29：跑馬燈、新版本一起
+    case 'app-reload': freshReload(); break;   // 「有新版本，點一下更新」
     case 'honors': S.honBack = S.sub; go(S.tab, {sub:'honors'}); break;
     case 'person': if (el.dataset.id === (S.me && S.me.id)) { go('progress'); break; } S.personId = el.dataset.id; S.personBack = S.sub; go(S.tab, {sub:'person'}); break;
     case 'dreams': go(S.tab, {sub:'dreams'}); break;
