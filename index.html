@@ -296,6 +296,17 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .nw-lrow{background:var(--gray-soft);border-radius:14px;padding:8px 8px 2px;margin-bottom:8px}.nw-lrow .nw-lt{margin-bottom:6px;width:100%}
 .nw-chk{display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:700;margin:6px 0}
 .nw-chk input{width:24px;height:24px;flex:none}
+/* 雲端硬碟檔案在 APP 裡打開（全畫面） */
+.dv{position:fixed;inset:0;z-index:9000;background:#1E2630;display:flex;flex-direction:column;animation:fade-in 180ms ease}
+.dv-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#0A4E8C;color:#fff;flex:none}
+.dv-bar b{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-back{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-size:17px;font-weight:800;touch-action:manipulation}
+.dv-back:active{transform:scale(0.97)}
+.dv-out{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;text-decoration:none}
+.dv iframe{flex:1;width:100%;border:0;background:#fff}
+.dv-load{position:absolute;top:50%;left:0;right:0;text-align:center;color:#fff;font-size:17px;font-weight:700;pointer-events:none}
+.dv.ok .dv-load{display:none}
+body.dv-on{overflow:hidden}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -2733,7 +2744,7 @@ function mockNews(){
   if (MockDB.news) return MockDB.news;
   const T = todayStr(), at = d => d + ' 09:00:00';
   MockDB.news = [
-    { id:'N-demo-1', kind:'msg', title:'12 月聖誕特惠 EDM、產品效期表', body:'親愛的領導人，早上好💮\n12 月聖誕特惠開跑，記得跟客人分享！', links:[{ t:'12 月聖誕特惠 EDM', u:'https://example.com/edm' }, { t:'12 月所有活動產品效期表', u:'https://example.com/list' }],
+    { id:'N-demo-1', kind:'msg', title:'12 月聖誕特惠 EDM、產品效期表', body:'親愛的領導人，早上好💮\n12 月聖誕特惠開跑，記得跟客人分享！', links:[{ t:'12 月聖誕特惠 EDM', u:'https://drive.google.com/file/d/1iG8wjtfe-Wp99GiPNrYd7nNGMvlRR6RY/view' }, { t:'12 月所有活動產品效期表', u:'https://example.com/list' }],
       date:T, time:'', place:'', pin:true, until:addDays(T, 30), hidden:false, createdAt:at(T), updatedAt:at(T) },
     { id:'N-demo-2', kind:'msg', title:'11 月業績獎勵說明', body:'11 月獎勵已經公布，詳細請看連結。', links:[{ t:'獎勵說明', u:'https://example.com/bonus' }],
       date:addDays(T, -5), time:'', place:'', pin:false, until:'', hidden:false, createdAt:at(addDays(T, -5)), updatedAt:at(addDays(T, -5)) },
@@ -5062,7 +5073,7 @@ function watchNavVisible(){
 }
 
 function go(tab, opts={}){
-  stopReadTracking(); if (WALK.on && opts.sub !== 'walk') walkStop(true); manClose();
+  stopReadTracking(); if (WALK.on && opts.sub !== 'walk') walkStop(true); manClose(); driveClose();
   { const m = $('#main'); if (m) { m.onclick = null; m.oninput = null; m.onchange = null; } }
   S.tab = tab; S.sub = opts.sub || null; S.navSeq = (S.navSeq || 0) + 1;
   setNav(); window.scrollTo(0,0);
@@ -6847,7 +6858,26 @@ function calMonthHTML(){
     ${nWeekly ? `<div class="rc-note" style="margin:-4px 4px 12px">另外有 ${nWeekly} 堂每週課表（月曆上的小圓點），點日期就看得到。</div>` : ''}`;
 }
 /** 行事曆說明裡的網址可以直接點（2026-11-30 如新 12 月 EP LIVE TALK 有三個連結：抓手 PPT、效期表、EDM） */
-const calLinkify = s => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => `<a class="rc-link" href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const calLinkify = s => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => { const pv = drivePreview(u.replace(/&amp;/g, '&'));
+  return `<a class="rc-link" href="${u}" target="_blank" rel="noopener"${pv ? ` data-act="drive-view" data-u="${esc(pv)}"` : ''}>${u}</a>`; });
+/** 雲端硬碟、Google 文件的連結：在 APP 裡直接打開（2026-12-01 01:23 使用者：「三個都叫我要登入..」）
+ *  iPhone 點雲端硬碟網址會跳去雲端硬碟 App（要刷臉、要登入）；改成 APP 裡開一個全畫面視窗，裡面放雲端硬碟的「預覽」頁（公開的檔案不用登入）。 */
+function drivePreview(u){
+  const m = String(u || '').match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&(?:amp;)?)?id=)([\w-]{20,})/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  const d = String(u || '').match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{20,})/);
+  return d ? `https://docs.google.com/${d[1]}/d/${d[2]}/preview` : '';
+}
+function driveView(pv, orig, title){
+  driveClose();
+  const d = document.createElement('div'); d.className = 'dv'; d.id = 'dv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', title || '檔案');
+  d.innerHTML = `<div class="dv-bar"><button type="button" class="dv-back" data-dv="close">‹ 返回</button><b>${esc(title || '檔案')}</b>${orig ? `<a class="dv-out" href="${esc(orig)}" target="_blank" rel="noopener" aria-label="用別的方式打開">↗</a>` : ''}</div>
+    <div class="dv-load">檔案打開中…</div><iframe src="${esc(pv)}" title="${esc(title || '檔案')}" allow="fullscreen"></iframe>`;
+  d.querySelector('iframe').onload = () => d.classList.add('ok');
+  d.addEventListener('click', e => { if (e.target.closest('[data-dv="close"]')) driveClose(); });
+  document.body.appendChild(d); document.body.classList.add('dv-on');
+}
+function driveClose(){ const d = document.getElementById('dv'); if (d) d.remove(); document.body.classList.remove('dv-on'); }
 function calItemHTML(x){
   const K = CAL_K[x.k], lines = [];
   if (x.days > 1) lines.push(`🗓️ 第 ${x.day} 天，共 ${x.days} 天（${calMDW(x.date)}～${calMDW(x.end)}）`);
@@ -8568,7 +8598,8 @@ function nwSort(list, T){
     course: course.filter(x => !nwOld(x, T)).sort(byDate), courseOld: course.filter(x => nwOld(x, T)).sort(byDate).reverse() };
 }
 function nwLinksHTML(x){
-  return x.links.length ? `<div class="nw-links">${x.links.map(l => `<a class="nw-link" href="${esc(l.u)}" target="_blank" rel="noopener"><span>📎 ${esc(l.t || '打開連結')}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>` : '';
+  return x.links.length ? `<div class="nw-links">${x.links.map(l => { const pv = drivePreview(l.u);
+    return `<a class="nw-link" href="${esc(l.u)}" target="_blank" rel="noopener"${pv ? ` data-act="drive-view" data-u="${esc(pv)}" data-t="${esc(l.t || '')}"` : ''}><span>📎 ${esc(l.t || '打開連結')}</span><i aria-hidden="true">${pv ? '📄' : '↗'}</i></a>`; }).join('')}</div>` : '';
 }
 function nwCard(x, admin){
   const edit = admin ? `<button class="btn btn-ghost btn-sm nw-edit" data-nw="edit" data-id="${esc(x.id)}">✏️ 修改</button>` : '';
@@ -11223,6 +11254,7 @@ document.addEventListener('click', async e=>{
     case 'health-open': HL.list = null; go('account', {sub:'health'}); break;   // ⚖️ 健康評量
     case 'venue-open': go('account', {sub:'venue'}); break;   // 🏛 會場租借
     case 'news-open': go('account', {sub:'news'}); break;   // 🏢 公司專區
+    case 'drive-view': e.preventDefault(); driveView(el.dataset.u, el.getAttribute('href'), el.dataset.t || (el.closest('.rc-it') && (el.closest('.rc-it').querySelector('.rc-it-t') || {}).textContent) || ''); break;   // 雲端硬碟檔案在 APP 裡打開
     case 'admin-venue': go('account', {sub:'venueAdmin'}); break;
     case 'admin-health-pkgs': go('account', {sub:'healthPkgs'}); break;
     case 'catalog-open': go('account', {sub:'catalog'}); break;
