@@ -1432,6 +1432,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rc-it-t{display:block;font-size:19px;line-height:1.35;letter-spacing:-.01em}
 .rc-ln{font-size:15.5px;color:#334;margin-top:3px}
 .rc-it-note{white-space:pre-line;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.rc-link{color:var(--brand);font-weight:700;word-break:break-all;text-decoration:underline;text-underline-offset:3px}
 .rc-poster{display:block;position:relative;width:100%;margin-top:10px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#E8EEF8;aspect-ratio:16/10;touch-action:manipulation}
 .rc-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .rc-poster span{position:absolute;right:8px;bottom:8px;padding:6px 12px;border-radius:999px;background:rgba(7,13,26,.72);color:#fff;font-size:14px;font-weight:800}
@@ -6772,6 +6773,8 @@ function calMonthHTML(){
     ${calCatsHTML(calYmd(y, m, 1), calYmd(y, m, last), m + ' 月')}
     ${nWeekly ? `<div class="rc-note" style="margin:-4px 4px 12px">另外有 ${nWeekly} 堂每週課表（月曆上的小圓點），點日期就看得到。</div>` : ''}`;
 }
+/** 行事曆說明裡的網址可以直接點（2026-11-30 如新 12 月 EP LIVE TALK 有三個連結：抓手 PPT、效期表、EDM） */
+const calLinkify = s => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => `<a class="rc-link" href="${u}" target="_blank" rel="noopener">${u}</a>`);
 function calItemHTML(x){
   const K = CAL_K[x.k], lines = [];
   if (x.days > 1) lines.push(`🗓️ 第 ${x.day} 天，共 ${x.days} 天（${calMDW(x.date)}～${calMDW(x.end)}）`);
@@ -6781,7 +6784,7 @@ function calItemHTML(x){
   const pid = x.poster ? (x.src==='course' ? x.id : x.src==='event' ? x.id : '') : '';
   return `<div class="rc-it" style="--k:${K.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${K.c}">${K.ic} ${K.t}</span>${x.src==='course'?'<span class="rc-src">皇家學院</span>':x.src==='sched'?'<span class="rc-src">本月課表</span>':''}</div>
     <b class="rc-it-t">${esc(x.title)}</b>${lines.map(l => `<div class="rc-ln">${l}</div>`).join('')}
-    ${x.note ? `<div class="rc-it-note">${esc(x.note)}</div>` : ''}
+    ${x.note ? `<div class="rc-it-note">${calLinkify(x.note)}</div>` : ''}
     ${pid ? `<button class="rc-poster" data-act="poster-open" data-ids="${esc(pid)}" aria-label="看海報：${esc(x.title)}"><img src="${esc(posterSrc(x.poster, 600))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>🔍 看海報</span></button>` : ''}
     ${x.url ? `<a class="btn btn-outline btn-sm rc-url" href="${esc(x.url)}" target="_blank" rel="noopener">看詳情・報名 ↗</a>` : ''}
     ${x.src==='course' ? `<button class="btn btn-ghost btn-sm" data-act="rc-academy">到皇家學院看這堂課 ›</button>` : ''}</div>`;
