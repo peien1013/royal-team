@@ -650,6 +650,8 @@ body.play-on .bubbles{display:none}
 .rp-go-b small{font-size:14px;color:var(--muted);white-space:nowrap}
 .rp-go-b.nt{border-color:#A9DCC0;background:linear-gradient(180deg,#F3FBF6,#E6F6EC);color:var(--ok)}
 .rp-go-b.nt.hot small{color:#B8860B;font-weight:800}
+.rp-go.one{grid-template-columns:minmax(0,1fr)}
+.rp-go.one .rp-go-b{flex-direction:row;min-height:64px;gap:10px}.rp-go.one .rp-go-b .ic{font-size:26px}
 .ca-t.nt b{color:var(--ok)}
 .meet-tip{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FFF4E5;border-left:5px solid #E9A23B;font-size:15px;font-weight:700;color:#7A4A00;line-height:1.5}
 @media (hover:hover) and (pointer:fine){.ca-t:not([disabled]):hover{border-color:var(--brand-line)}}
@@ -5660,7 +5662,7 @@ async function drawAcademy(main, cs){
       <span class="cf-when"><b>${mdZh(c.date)}</b>${c.time?`<small>${esc(c.time)}</small>`:''}</span>
       <span class="cf-title">${c.poster?'<span class="cf-pic" aria-label="有海報">🖼️</span> ':''}${esc(c.title)}${c.mustMe?' <span class="pill must">📌 必到</span>':c.sprintOnly?' <span class="pill gray">衝刺班</span>':''}</span><span class="cf-plus" aria-hidden="true">＋</span></button>`;
   const item = c => c.date===firstDay ? card(c) : open.has(c.id) ? card(c).replace(/<\/div>$/, `<button class="link-btn cf-close" data-act="acad-fold" data-id="${esc(c.id)}">－ 收起來</button></div>`) : fold(c);
-  const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = noteTodo(cs, T).length;
+  const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = inSprint() ? noteTodo(cs, T).length : 0;   // 不用寫心得的人：不算「可補心得」
   const empty = view==='online' ? '目前沒有即將開課的線上課程。' : '目前沒有現場課程，新課程公布後會出現在這裡。';
   const sw = `<div class="acad-switch${canReplay() ? '' : ' n3'}" role="tablist">
       <button role="tab" class="${view==='online'?'on':''}" data-act="acad-view" data-v="online"><span class="sw-ic" aria-hidden="true">💻</span>${two2('線上課程')}${nOn?`<small>${nOn} 堂將開課</small>`:''}</button>
@@ -5675,9 +5677,9 @@ async function drawAcademy(main, cs){
     ${sw}
     ${view==='onsite'&&hasTk&&!mine.length?'<button class="link-btn" data-act="my-tickets">🎫 我的票券 ›</button>':''}
     ${up.length?up.map(item).join(''):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">${empty}</div></div>`}
-    ${view==='online' && inSprint() ? `<div class="rp-go"><div class="rp-go-h">上過的課</div>
+    ${view==='online' && canReplay() ? `<div class="rp-go${inSprint() ? '' : ' one'}"><div class="rp-go-h">上過的課</div>
       <button class="rp-go-b" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">▶️</span><b>看回放</b><small>${nRp ? nRp + ' 部影片' : '上過的課錄影'}</small></button>
-      <button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button></div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
+      ${inSprint() ? `<button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button>` : ''}</div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
   acadFocus(main);
 }
 let ACAD = [], ACAD_FOCUS = '';
@@ -5689,13 +5691,16 @@ const inSprint = () => { const T = todayStr(), list = (S.acts && S.acts.length) 
   if (S.guest) return false;
   if (T < (S.lockFrom || '2027-01-01')) return true;   // 試營運到 12/31：全部開放（2026-11-30 11:05 使用者：「12/31 後才分類，該鎖的鎖起來」）
   return list.some(a => a && a.joined && (!a.end || a.end >= T)); };
-/** 回放專區分頁：有參加活動的人（試營運期間大家都有）；管理員、工作人員、公司專員也看得到（2026-11-30 11:04「沒參加的人不用看」） */
-const canReplay = () => inSprint() || isAdminMe() || S.role === 'staff' || !!(S.me && S.me.title);
+/** 回放專區：夥伴都看得到（2026-11-30 11:22 使用者：「有繳場地費用者都可以用到這些功能」「但是不需要回報心得和請假」）；
+ *  沒繳場地費的人本來就只看得到動態（feeLocked）；訪客另外一套。請假、寫心得、補心得才只給衝刺班（試營運到 12/31 大家都有）。 */
+const canReplay = () => !S.guest;
 function courseActsHTML(c, T){
   const tiles = [], lv = c.myLeave, t = (cls, act, ic, b, sm, dis, extra='') => `<button type="button" class="ca-t ${cls}"${act?` data-act="${act}"`:''} data-id="${esc(c.id)}"${extra}${dis?' disabled':''}><span class="ca-ic" aria-hidden="true">${ic}</span><b>${b}</b><small>${sm}</small></button>`;
   // 順序（2026-11-30 02:25 使用者：「上課、請假、看回放、補心得還是寫心得」）：上課＝上面的大按鈕；下面 請假 → 看回放 → 寫／補心得 → 分享
-  const sp = c.mustMe || inSprint();   // 沒參加衝刺班：只有「分享給朋友」
-  if (!sp) { if (!canShare(c)) return ''; return `<div class="c-acts one">${t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請朋友來上課')}</div>`; }
+  const sp = c.mustMe || inSprint();   // 沒參加衝刺班（試營運後）：只有 看回放＋分享，不用請假、寫心得（11:23 使用者）
+  if (!sp) { const two = [c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true) : c.replay ? t('rp', 'replay-open', '▶️', '看回放', '點一下就播') : t('rp', '', '▶️', '看回放', '上完課才有', true)];
+    if (canShare(c)) two.push(t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請'));
+    return `<div class="c-acts" style="--n:${two.length}">${two.join('')}</div>`; }
   if (lv) tiles.push(c.leaveOpen && !lv.byAdmin ? t('on', 'leave-off', '🙋', '已請假', '點一下取消') : t('on', '', '🙋', '已請假', lv.byAdmin ? '管理員登記' : '已經開課了', true));
   else if (c.leaveOpen !== undefined) tiles.push(c.leaveOpen ? t('lv', 'leave-on', '🙋', '我要請假', c.mustMe ? '開課前請假' : '不能來說一聲') : t('lv', '', '🙋', '請假', '已經開課了', true));
   tiles.push(c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true)
@@ -5879,7 +5884,7 @@ function rpMark(id){ const s = rpSeen(); if (s.has(id)) return; s.add(id); store
 function replayHTML(cs, T){
   const vids = replayList(cs, T), seen = rpSeen(), admin = isAdminNow();
   const wait = admin ? (cs||[]).filter(c => !c.replay && !c.replayGone && isOnline(c) && c.date <= T && diffDays(c.date, T) <= 14).sort((a,b) => a.date<b.date ? 1 : -1) : [];   // 管理員：還沒貼錄影的課
-  const todo = noteTodo(cs, T), nd = (S.act && S.act.noteDays != null) ? S.act.noteDays : 7;
+  const notes = inSprint(), todo = notes ? noteTodo(cs, T) : [], nd = (S.act && S.act.noteDays != null) ? S.act.noteDays : 7;   // 沒參加衝刺班（試營運後）：只看影片，不用補心得
   const todoCard = c => `<div class="card course rp-todo"><div class="c-head">${dateTile(c.date, true)}<div class="c-main">
       <div class="c-tags"><span class="pill ended">已結束</span>${c.mustMe?'<span class="pill must">📌 衝刺班必到</span>':''}</div>
       <h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>
@@ -5893,13 +5898,13 @@ function replayHTML(cs, T){
       <button class="rp-th" data-act="replay-open" data-id="${esc(c.id)}" aria-label="播放回放：${esc(c.title)}"><span class="rp-ph">${esc(c.title)}</span>${k.thumb?`<img src="${esc(k.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
         <span class="rp-play" aria-hidden="true">▶</span>${sn?'<span class="rp-seen">✓ 看過了</span>':''}${k.k==='link'?'<span class="rp-ext">另開</span>':''}</button>
       <div class="rp-info"><b class="rp-title">${esc(c.title)}</b><div class="rp-sub">${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?`・${esc(c.teacher)}`:''}</div>
-        <div class="rp-row">${rpKeepHTML(c, T)}${rpNoteHTML(c)}</div></div></div>`; };
+        <div class="rp-row">${rpKeepHTML(c, T)}${notes ? rpNoteHTML(c) : ''}</div></div></div>`; };
   let html = '', lastM = '';
   vids.forEach(c => { const m = c.date.slice(0,7);
     if (m !== lastM) { html += `${lastM?'</div>':''}<h2 class="acad-h">${+m.slice(0,4)} 年 ${+m.slice(5)} 月</h2><div class="rp-grid">`; lastM = m; }
     html += card(c); });
   if (lastM) html += '</div>';
-  const top = `<div class="card rp-intro"><div class="rp-intro-t"><b>▶️ 回放專區</b><div class="muted small">上過的線上會議、課程錄影，點一下就能看；看完記得寫心得。影片只保留 14 天。</div></div>
+  const top = `<div class="card rp-intro"><div class="rp-intro-t"><b>▶️ 回放專區</b><div class="muted small">上過的線上會議、課程錄影，點一下就能看${notes ? '；看完記得寫心得' : ''}。影片只保留 14 天。</div></div>
     ${admin?'<button class="btn btn-outline btn-sm" data-act="rp-admin">✏️ 貼回放連結</button>':''}</div>`;
   const waitHTML = wait.length ? `<div class="card rp-wait"><b>⏳ 還沒貼錄影的課（只有管理員看得到）</b>${wait.map(c=>`<div class="rp-w"><span>${esc(c.title)}</span><span class="muted nw">${mdZh(c.date)}</span></div>`).join('')}
     <div class="hint">貼上錄影連結後，就會出現在下面的影片。</div></div>` : '';
