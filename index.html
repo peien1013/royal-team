@@ -258,6 +258,44 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .va-blk{background:var(--gray-soft);border-radius:14px;padding:8px 8px 2px;margin-bottom:8px}
 .va-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.va-g2 .hl-in em{min-width:1.2em}
 .va-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-size:18px;font-weight:800}
+/* 🏢 公司專區（2026-12-01）：公司訊息（藍）、公司課程（綠，日期方塊）；連結＝整條大按鈕 */
+.nw-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 16px;margin-bottom:12px;color:#fff;text-align:center;
+  background:radial-gradient(120% 90% at 85% 0%,#8FC7FF 0%,rgba(143,199,255,0) 55%),linear-gradient(150deg,#0B72C4 0%,#0A4E8C 100%);box-shadow:0 10px 26px rgba(10,78,140,.25)}
+.nw-hero h2{margin:4px 0 4px;font-size:26px;letter-spacing:-.02em}.nw-hero p{margin:0;font-size:16px;opacity:.95}
+.nw-hero-ic{font-size:42px;line-height:1}
+.nw-seg{display:flex;gap:6px;background:#E3ECF6;border-radius:16px;padding:5px;margin-bottom:10px}
+.nw-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;background:none;min-height:52px;font:inherit;font-size:17px;font-weight:800;color:var(--muted);
+  touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease}
+.nw-seg button small{font-size:13px;font-weight:800;background:rgba(0,0,0,.07);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.nw-seg button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px rgba(20,40,60,.14)}.nw-seg button:active{transform:scale(0.97)}
+.nw-add{margin-bottom:10px}
+.nw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.nw-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);border-top:5px solid #6FA8E0}
+.nw-card.pin{border-top-color:#E0A21B;background:linear-gradient(180deg,#FFFBEF,#fff 120px)}
+.nw-card.hid{opacity:.7}
+.nw-card h3{margin:4px 0 6px;font-size:19px;line-height:1.45;word-break:break-word}
+.nw-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nw-date{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.nw-pin{font-size:13px;font-weight:800;color:#9A6700;background:#FFF1CC;border-radius:999px;padding:2px 10px}
+.nw-body{white-space:pre-line;font-size:16px;line-height:1.65;color:#2A3642;word-break:break-word}
+.nw-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.nw-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border-radius:14px;background:#EAF3FC;color:#0A4E8C;font-weight:800;font-size:16px;
+  text-decoration:none;border:1px solid #CFE2F6;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.nw-link span{flex:1;min-width:0;word-break:break-word}.nw-link i{font-style:normal;font-size:18px;flex:none}
+.nw-link:active{transform:scale(0.97)}
+.nw-edit{margin-top:8px}
+.nw-card.course{display:flex;gap:12px;border-top-color:#1E9E62}
+.nw-cdate{flex:none;width:60px;align-self:flex-start;display:flex;flex-direction:column;align-items:center;background:#E3F6EC;border-radius:12px;padding:6px 0;line-height:1.2}
+.nw-cdate b{font-size:28px;color:#0F6A3C;font-variant-numeric:tabular-nums}.nw-cdate small{font-size:12px;color:var(--muted);font-weight:700}
+.nw-cm{flex:1;min-width:0}.nw-cm h3{margin-top:0}
+.nw-ln{font-size:15px;font-weight:700;color:#2A3642;margin:2px 0}
+.nw-cm .nw-body{margin-top:6px}
+.nw-form .hl-two{margin-bottom:12px}
+.nw-paste{background:#F3F8FD;border:2px dashed #B9D6F0;border-radius:16px;padding:12px;margin-bottom:14px}
+.nw-paste .hl-fl{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.nw-form .hl-f .inp{width:100%}
+.nw-lrow{background:var(--gray-soft);border-radius:14px;padding:8px 8px 2px;margin-bottom:8px}.nw-lrow .nw-lt{margin-bottom:6px;width:100%}
+.nw-chk{display:flex;align-items:center;gap:10px;min-height:52px;font-size:17px;font-weight:700;margin:6px 0}
+.nw-chk input{width:24px;height:24px;flex:none}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -2390,6 +2428,7 @@ const TXT = {
   'tile.manual':     ['account', '圖示：手冊', '手冊'],
   'tile.health':     ['account', '圖示：健康評量', '健康評量'],
   'tile.venue':      ['account', '圖示：會場租借', '會場租借'],
+  'tile.news':       ['account', '圖示：公司專區', '公司專區'],
   'tile.play':       ['account', '圖示：遊樂場', '遊樂場'],
   'tile.team':       ['account', '圖示：團隊', '團隊'],
   'tile.tickets':    ['account', '圖示：票券', '票券'],
@@ -2689,6 +2728,20 @@ function mockHonorBoard(){
 }
 /** 示範：有沒有參加衝刺班（名單是空的＝全部都算） */
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
+/** 🏢 公司專區的示範資料：兩則公司訊息（一則置頂）＋一堂公司課程 */
+function mockNews(){
+  if (MockDB.news) return MockDB.news;
+  const T = todayStr(), at = d => d + ' 09:00:00';
+  MockDB.news = [
+    { id:'N-demo-1', kind:'msg', title:'12 月聖誕特惠 EDM、產品效期表', body:'親愛的領導人，早上好💮\n12 月聖誕特惠開跑，記得跟客人分享！', links:[{ t:'12 月聖誕特惠 EDM', u:'https://example.com/edm' }, { t:'12 月所有活動產品效期表', u:'https://example.com/list' }],
+      date:T, time:'', place:'', pin:true, until:addDays(T, 30), hidden:false, createdAt:at(T), updatedAt:at(T) },
+    { id:'N-demo-2', kind:'msg', title:'11 月業績獎勵說明', body:'11 月獎勵已經公布，詳細請看連結。', links:[{ t:'獎勵說明', u:'https://example.com/bonus' }],
+      date:addDays(T, -5), time:'', place:'', pin:false, until:'', hidden:false, createdAt:at(addDays(T, -5)), updatedAt:at(addDays(T, -5)) },
+    { id:'N-demo-3', kind:'course', title:'12 月 EP LIVE TALK', body:'鎖定如新 V人生，不見不散 🥰', links:[{ t:'抓手 PPT 搶先看', u:'https://example.com/ppt' }],
+      date:addDays(T, 1), time:'12:30', place:'如新 V人生（線上直播）', pin:false, until:'', hidden:false, createdAt:at(T), updatedAt:at(T) }];
+  return MockDB.news;
+}
+function mockNewsAt(){ return mockNews().filter(x => !x.deleted && !x.hidden).reduce((m, x) => x.updatedAt > m ? x.updatedAt : m, ''); }
 /** 🏛 會場租借的示範資料：別人借了兩段（一段已核准、一段等核准），我借了一段 */
 const VENUE_RANKS = ['TE','藍鑽','鑽石','綠寶','紅寶','青金','黃金','主任'];
 function mockVenue(){
@@ -2853,7 +2906,7 @@ function mockClassSeed(c){
   ['蘇小姐（朋友）','訪客 Amy'].forEach((n,i)=>MockDB.classJoins.push({ id:'CJG'+c.id+i, courseId:c.id, memberId:'', name:n, zoomName:n, minutes:60+i, source:'zoom', at:c.date+' 21:30:00', status:'' }));
 }
 function mockMe(m){
-  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', venue: { on: MockDB.venueOn==='Y', can: mockVenueCan(m) }, voteOn: MockDB.voteOn==='Y', events: m.events || [],
+  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', venue: { on: MockDB.venueOn==='Y', can: mockVenueCan(m) }, newsAt: mockNewsAt(), voteOn: MockDB.voteOn==='Y', events: m.events || [],
     sameTw: MockDB.members.filter(x=>x.tw===m.tw && x.id!==m.id).map(x=>x.name) };
 }
 
@@ -3102,7 +3155,9 @@ const MockApi = {
       { id:'E2', kind:'royal', title:'皇家年終感恩餐會', date:addDays(T,13), end:addDays(T,13), time:'18:30 開始', place:'高雄皇家會場', note:'一年辛苦了！一起吃飯、抽獎。', poster:P, url:'' },
       { id:'E3', kind:'temple', title:'虛空無極殿 年度法會', date:addDays(T,20), end:addDays(T,22), time:'全天', place:'虛空無極殿', note:'三天法會，歡迎一起參加。', poster:'', url:'' },
       { id:'E4', kind:'other', title:'愛河晨間健走', date:addDays(T,27), end:addDays(T,27), time:'07:00', place:'高雄愛河之心', note:'', poster:'', url:'https://example.com/' } ];
-    return { acts:[a].map(x=>({ id:x.id, name:x.name, start:x.start, end:x.end, regStart: x.joinMode==='list' ? (x.regStart||'') : '', regDeadline: x.joinMode==='list' ? (x.regDeadline||'') : '' })), events: MockDB.calEvents };
+    const nc = mockNews().filter(x => x.kind === 'course' && !x.deleted && !x.hidden).map(x => ({ id:x.id, kind:'company', title:x.title, date:x.date, end:x.date, time:x.time, place:x.place,
+      note:[x.body].concat(x.links.map(l => '📎 ' + l.t + '\n' + l.u)).filter(Boolean).join('\n\n'), poster:'', url: x.links.length ? x.links[0].u : '' }));   // 🏢 公司課程也放進行事曆
+    return { acts:[a].map(x=>({ id:x.id, name:x.name, start:x.start, end:x.end, regStart: x.joinMode==='list' ? (x.regStart||'') : '', regDeadline: x.joinMode==='list' ? (x.regDeadline||'') : '' })), events: [...MockDB.calEvents, ...nc].sort((p, q) => p.date < q.date ? -1 : p.date > q.date ? 1 : 0) };
   },
   async getSchedule(){
     await this._wait();
@@ -3389,6 +3444,19 @@ const MockApi = {
     const H = mockHealth(this._me().id), k = H.pkgs.find(x => x.key === p.key); if (!k) throw new Error('NOT_FOUND');
     Object.assign(k, { name: String(p.name).trim(), items: String(p.items || ''), price: Math.round(+p.price), days: Math.round(+p.days), fromKg: +p.fromKg, note: String(p.note || ''), hidden: !!p.hidden });
     return { ok: true, pkgs: H.pkgs.map(x => ({ ...x })) }; },
+  // 🏢 公司專區（示範版；跟後端 96_News.gs 同一套規則）
+  async newsList(){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
+    return { items: mockNews().filter(x => !x.deleted && (S.role === 'admin' || !x.hidden)).map(x => ({ ...x, links: x.links.map(l => ({ ...l })) })), today: todayStr(), isAdmin: S.role === 'admin' }; },
+  async adminNewsSave(p){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN');
+    const title = String(p.title || '').trim(); if (!title) throw new Error('BAD_REQUEST'); if (p.kind === 'course' && !p.date) throw new Error('NEWS_DATE');
+    const t = new Date().toISOString().replace('T', ' ').slice(0, 19), L = mockNews();
+    const row = { kind: p.kind === 'course' ? 'course' : 'msg', title, body: String(p.body || '').trim(), links: (p.links || []).filter(l => /^https?:\/\/\S+$/i.test(l.u)).slice(0, 12).map(l => ({ t: l.t, u: l.u })),
+      date: p.date || todayStr(), time: p.time || '', place: p.place || '', pin: !!p.pin, until: p.until || '', hidden: !!p.hidden, updatedAt: t };
+    let id = p.id; if (id) { const x = L.find(y => y.id === id && !y.deleted); if (!x) throw new Error('NOT_FOUND'); Object.assign(x, row); }
+    else { id = uid('N'); L.push({ id, createdAt: t, ...row }); }
+    const r = await this.newsList(); return { ok: true, id, ...r }; },
+  async adminNewsDelete(id){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN'); const x = mockNews().find(y => y.id === id && !y.deleted); if (!x) throw new Error('NOT_FOUND');
+    x.deleted = true; const r = await this.newsList(); return { ok: true, ...r }; },
   // 🏛 會場租借（示範版；跟後端 99_Venue.gs 同一套規則）
   async venueGet(){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
     const V = mockVenue(), c = V.cfg, T = todayStr(), last = addDays(T, c.days);
@@ -3782,6 +3850,9 @@ const GasApi = {
   healthDelete(evalId){ return this.call('health.delete', {evalId}, {retry:0}); },
   adminHealthPkgs(){ return this.call('admin.health.pkgs', {}, {retry:1}); },
   adminHealthPkgSave(k){ return this.call('admin.health.pkgSave', k, {retry:0}); },
+  newsList(){ return this.call('news.list', {}, {retry:1}); },   // 🏢 公司專區（2026-12-01）
+  adminNewsSave(n){ return this.call('admin.news.save', n, {retry:0}); },
+  adminNewsDelete(id){ return this.call('admin.news.delete', {id}, {retry:0}); },
   venueGet(){ return this.call('venue.get', {}, {retry:1}); },   // 🏛 會場租借（2026-11-30）
   venueBook(b){ return this.call('venue.book', b, {retry:0}); },
   venueCancel(bookingId){ return this.call('venue.cancel', {bookingId}, {retry:0}); },
@@ -3908,7 +3979,7 @@ const twOk = tw => /^TW\d{5,9}$/.test(tw);
 function errText(e){
   const k = e && e.message;
   return ({ NETWORK:'網路不穩，沒有送出成功。內容已幫你保留，請再按一次。', TEXT_REQUIRED:'請先寫下今天做了什麼。', PHOTO_REQUIRED:'衝刺班打卡要附至少 1 張照片。', VIDEO_TYPE:'這個檔案不是影片，請從相簿選影片。', VIDEO_BIG:'影片太大了（超過 80 MB），請先在相簿剪短一點再選。', VIDEO_LONG:'影片超過 1 分鐘，請先在相簿剪短再選。', VIDEO_FAIL:'影片上傳失敗，請再試一次。', VIDEO_EXPIRED:'影片放太久沒傳完，請按 ✕ 拿掉，再選一次。', VIDEO_READ:'這支影片讀不出來，請換一支試試看。', NOT_JOINED:'你沒有參加這個衝刺班，這堂不用請假。', LEAVE_CLOSED:'已經開課了，不能自己請假；請直接跟管理員說。',
-    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', VENUE_RANK:'紅寶以上的夥伴才能借會場。', VENUE_DATE:'這個日期不能借了（已經過了，或太久以後），請換一天。', VENUE_BLOCKED:'這段時間會場固定不能借，請換一個時間。', VENUE_TAKEN:'這段時間剛剛被別人借走了，請換一個時間。', VENUE_TOO_MANY:'你已經有 10 筆還沒用的預約，先用完或取消一些再借。', VENUE_DONE:'這個預約已經處理過了，請重新整理。', VENUE_STARTED:'已經開始了，不能自己取消；請直接跟管理員說。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
+    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', VENUE_RANK:'紅寶以上的夥伴才能借會場。', NEWS_DATE:'公司課程要選日期。', VENUE_DATE:'這個日期不能借了（已經過了，或太久以後），請換一天。', VENUE_BLOCKED:'這段時間會場固定不能借，請換一個時間。', VENUE_TAKEN:'這段時間剛剛被別人借走了，請換一個時間。', VENUE_TOO_MANY:'你已經有 10 筆還沒用的預約，先用完或取消一些再借。', VENUE_DONE:'這個預約已經處理過了，請重新整理。', VENUE_STARTED:'已經開始了，不能自己取消；請直接跟管理員說。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
     PHOTO_BIG:'照片太大了，請換一張。', TOO_MANY_PHOTOS:'每篇最多 3 張照片。', TEXT_TOO_LONG:'字數太多了，請精簡一點。',
     BUSY:'現在使用的人很多，請等幾秒再按一次。', TOO_MANY_POSTS:'今天已經發很多篇了，明天再分享吧。',
     LOGIN_REQUIRED:'請重新登入。', LOGIN_EXPIRED:'登入已過期，請重新登入。', NOT_APPROVED:'你的帳號還沒有通過審核或已停用，請洽管理員。',
@@ -5022,6 +5093,8 @@ function go(tab, opts={}){
   if (S.sub==='healthEdit') return renderHealthEdit(main);
   if (S.sub==='healthView') return renderHealthView(main);
   if (S.sub==='healthPkgs') return renderHealthPkgs(main);
+  if (S.sub==='news') return renderNews(main);   // 🏢 公司專區（2026-12-01）
+  if (S.sub==='newsEdit') return renderNewsEdit(main);
   if (S.sub==='venue') return renderVenue(main);   // 🏛 會場租借（2026-11-30）
   if (S.sub==='venueBook') return renderVenueBook(main);
   if (S.sub==='venueAdmin') return renderVenueAdmin(main);
@@ -7121,7 +7194,7 @@ const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
-const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','health','venue','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
+const TILE_DEFAULT = ['dreams','honors','cal','news','rules','vote','travel','hsr','meal','nushop','catalog','manual','health','venue','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
 /** 如新「新享購」APP（2026-11-25 08:53 使用者：「還要一個串到如新新享購 APP，傳到他自己的新享購」）
  *  打開手機裡的新享購 APP，每個人登入的就是自己的帳號。iPhone 到 App Store、安卓到 Google Play：有裝就按「打開」，沒裝就下載。 */
 const NUSHOP_URL = () => /Android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.nuskin.shoppingcart' : 'https://apps.apple.com/tw/app/id1448081635';
@@ -7847,6 +7920,7 @@ function appTilesHTML(){
     catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile(),
     health: healthTile(),   // ⚖️ 健康評量（2026-11-30）
     venue: venueTile(),   // 🏛 會場租借（2026-11-30）
+    news: newsTile(),   // 🏢 公司專區（2026-12-01）
     cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
   return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
 }
@@ -8475,6 +8549,160 @@ async function vaClick(e){
     return run(() => api.adminVenueConfig({ price: +v('#va-price'), minRank: v('#va-rank'), days: +v('#va-days'), open: o, block, equip: v('#va-equip').split('\n').map(x => x.trim()).filter(Boolean) }), '✅ 規則存好了');
   }
 }
+
+/* =====================================================================
+   🏢 公司專區（2026-12-01 00:47 使用者：「如新先幫我po吧」→ 選「做『📣 公司訊息』專區」；00:48「還有公司課程」）
+   ・兩頁：📣 公司訊息（PPT、EDM、效期表…）／🎓 公司課程（日期、時間、地點或平台；自動出現在行事曆）
+   ・管理員：把公司傳來的訊息整段貼上 →「✨ 自動整理」把網址整理成連結按鈕（網址上面那一行當按鈕名稱）
+   ・有新的：功能選單圖示右上角亮「新」（看過就消失，記在這支手機）
+   ===================================================================== */
+const NW = { data:null, tab:'msg', editId:'', paste:'' };
+const newsNew = () => { const at = S.me && S.me.newsAt; return !!at && at > (store('royal_news_seen') || ''); };
+function newsTile(){ return { act:'news-open', ic:'🏢', t:'公司專區', c:'#E7F1FB', tag: newsNew() ? '新' : '' }; }
+const nwOld = (x, T) => x.kind === 'course' ? x.date < T : !!(x.until && x.until < T);
+function nwSort(list, T){
+  const msg = list.filter(x => x.kind === 'msg'), course = list.filter(x => x.kind === 'course');
+  const byNew = (a, b) => (b.pin - a.pin) || (a.date !== b.date ? (a.date < b.date ? 1 : -1) : (a.createdAt < b.createdAt ? 1 : -1));
+  const byDate = (a, b) => a.date !== b.date ? (a.date < b.date ? -1 : 1) : (a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+  return { msg: msg.filter(x => !nwOld(x, T)).sort(byNew), msgOld: msg.filter(x => nwOld(x, T)).sort(byNew),
+    course: course.filter(x => !nwOld(x, T)).sort(byDate), courseOld: course.filter(x => nwOld(x, T)).sort(byDate).reverse() };
+}
+function nwLinksHTML(x){
+  return x.links.length ? `<div class="nw-links">${x.links.map(l => `<a class="nw-link" href="${esc(l.u)}" target="_blank" rel="noopener"><span>📎 ${esc(l.t || '打開連結')}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>` : '';
+}
+function nwCard(x, admin){
+  const edit = admin ? `<button class="btn btn-ghost btn-sm nw-edit" data-nw="edit" data-id="${esc(x.id)}">✏️ 修改</button>` : '';
+  const hid = x.hidden ? '<span class="pill gray">藏起來了（夥伴看不到）</span>' : '';
+  if (x.kind === 'course') { const d = parseYmd(x.date);
+    return `<article class="nw-card course${x.hidden ? ' hid' : ''}"><div class="nw-cdate"><small>${d.getMonth() + 1} 月</small><b>${d.getDate()}</b><small>星期${WD[d.getDay()]}</small></div>
+      <div class="nw-cm">${hid}<h3>${esc(x.title)}</h3>${x.time ? `<div class="nw-ln">🕖 ${esc(x.time)}</div>` : ''}${x.place ? `<div class="nw-ln">📍 ${esc(x.place)}</div>` : ''}
+      ${x.body ? `<div class="nw-body">${calLinkify(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</div></article>`; }
+  return `<article class="nw-card msg${x.pin ? ' pin' : ''}${x.hidden ? ' hid' : ''}"><div class="nw-top">${x.pin ? '<span class="nw-pin">📌 置頂</span>' : ''}${hid}<span class="nw-date">${mdZh(x.date)}</span></div>
+    <h3>${esc(x.title)}</h3>${x.body ? `<div class="nw-body">${calLinkify(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</article>`;
+}
+async function renderNews(main){
+  main.onclick = nwClick; main.oninput = null; main.onchange = null;
+  if (!NW.data) main.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
+  try { NW.data = await api.newsList(); }
+  catch(err){ if (S.sub !== 'news') return;
+    main.innerHTML = `<div class="card center"><div style="font-size:40px">🏢</div><div class="muted mt">${esc(errText(err))}</div><button class="btn btn-outline mt" data-nw="reload">再試一次</button></div>${PLAY_BACK('回到功能選單')}`; return; }
+  if (S.sub !== 'news') return;
+  const D = NW.data, G = nwSort(D.items, D.today), admin = D.isAdmin;
+  const latest = D.items.filter(x => !x.hidden).reduce((m, x) => x.updatedAt > m ? x.updatedAt : m, '');
+  if (latest) { store('royal_news_seen', latest > (S.me && S.me.newsAt || '') ? latest : S.me.newsAt); }   // 看過了：圖示的「新」拿掉
+  const tab = NW.tab === 'course' ? 'course' : 'msg', cur = G[tab], old = G[tab + 'Old'];
+  main.innerHTML = `<section class="nw-hero"><div class="nw-hero-ic" aria-hidden="true">🏢</div><h2>公司專區</h2><p>如新公司的訊息和課程，都在這裡</p></section>
+    <div class="nw-seg" role="tablist"><button role="tab" class="${tab === 'msg' ? 'on' : ''}" data-nw="tab" data-t="msg">📣 公司訊息<small>${G.msg.length}</small></button>
+      <button role="tab" class="${tab === 'course' ? 'on' : ''}" data-nw="tab" data-t="course">🎓 公司課程<small>${G.course.length}</small></button></div>
+    ${admin ? `<button class="btn btn-gold nw-add" data-nw="new">➕ 新增${tab === 'course' ? '公司課程' : '公司訊息'}</button>` : ''}
+    <div class="nw-list">${cur.length ? cur.map(x => nwCard(x, admin)).join('') : `<div class="card center muted" style="padding:22px">${tab === 'course' ? '目前沒有公司課程' : '目前沒有公司訊息'}</div>`}</div>
+    ${old.length ? `<details class="vn-old"><summary>${tab === 'course' ? '上過的課' : '以前的訊息'}（${old.length}）</summary><div class="nw-list">${old.map(x => nwCard(x, admin)).join('')}</div></details>` : ''}
+    ${tab === 'course' && cur.length ? '<div class="muted small center mt">公司課程也會出現在「📅 行事曆」</div>' : ''}
+    ${PLAY_BACK('回到功能選單')}`;
+}
+
+/** 把公司傳來的訊息整段貼上：網址整理成連結按鈕（網址上面那一行當按鈕名稱），也順便抓日期、時間 */
+function nwParse(raw){
+  const urlRe = /https?:\/\/[^\s<>"'，。、）)]+/g, keep = [], links = [];
+  String(raw || '').replace(/\r/g, '').split('\n').forEach(l0 => {
+    const l = l0.replace(/\s+$/, ''), urls = l.match(urlRe);
+    if (!urls) { keep.push(l); return; }
+    let label = l.replace(urlRe, '').replace(/[：:\s]+$/, '').trim();
+    if (!label && keep.length && keep[keep.length - 1].trim()) label = keep.pop().trim();
+    label = label.replace(/[：:]\s*$/, '').trim();
+    urls.forEach((u, j) => links.push({ t: (label || '打開連結') + (urls.length > 1 ? ' ' + (j + 1) : ''), u }));
+  });
+  const body = keep.join('\n').replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
+  const greet = /親愛的|早安|早上好|午安|晚安|大家好|您好|哈囉/;
+  const title = (links[0] && links[0].t !== '打開連結' ? links[0].t : '') || (body.split('\n').find(x => x.trim() && !greet.test(x)) || body.split('\n')[0] || '').trim();
+  let date = '', time = '';
+  const m = String(raw).match(/(\d{1,2})\s*[\/月]\s*(\d{1,2})/);
+  if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) { const now = parseYmd(todayStr()); let y = now.getFullYear(); if (+m[1] < now.getMonth() + 1 - 2) y++;
+    date = `${y}-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}`; }
+  const t = String(raw).match(/(\d{1,2})\s*[:：]\s*(\d{2})/); if (t && +t[1] < 24) time = `${String(t[1]).padStart(2, '0')}:${t[2]}`;
+  return { title: title.slice(0, 80), body, links, date, time };
+}
+function nwOpenEdit(id, kind){
+  const x = id && NW.data && NW.data.items.find(y => y.id === id);
+  NW.editId = x ? x.id : ''; NW.paste = '';
+  NW.form = x ? { ...x, links: x.links.map(l => ({ ...l })) } : { kind: kind || NW.tab || 'msg', title:'', body:'', links:[], date: kind === 'course' ? '' : todayStr(), time:'', place:'', pin:false, until:'', hidden:false };
+  go('account', { sub:'newsEdit' });
+}
+const nwLinkRow = l => `<div class="nw-lrow"><input class="inp nw-lt" maxlength="60" placeholder="按鈕名稱（例如：抓手 PPT）" value="${esc(l.t || '')}" aria-label="連結名稱">
+  <div class="va-brow"><input class="inp nw-lu" type="url" inputmode="url" placeholder="https://…" value="${esc(l.u || '')}" aria-label="網址"><button type="button" class="va-x" data-nw="ldel" aria-label="刪掉這個連結">✕</button></div></div>`;
+function renderNewsEdit(main){
+  const f = NW.form; if (!f) return go('account', { sub:'news' });
+  main.onclick = nwClick; main.oninput = null; main.onchange = null;
+  const c = f.kind === 'course';
+  main.innerHTML = `<div class="card nw-form"><h2 style="margin:0 0 10px">${NW.editId ? '✏️ 修改' : '➕ 新增'}</h2>
+      <div class="hl-two"><button type="button" class="${!c ? 'on' : ''}" data-nw="kind" data-k="msg">📣 公司訊息</button><button type="button" class="${c ? 'on' : ''}" data-nw="kind" data-k="course">🎓 公司課程</button></div>
+      <div class="nw-paste"><label class="hl-fl" for="nw-paste">把公司傳來的訊息整段貼上<small>貼好按「自動整理」，網址會變成按鈕</small></label>
+        <textarea class="inp" id="nw-paste" rows="5" placeholder="在這裡長按 → 貼上">${esc(NW.paste)}</textarea>
+        <button type="button" class="btn btn-outline btn-sm mt" data-nw="parse">✨ 自動整理</button></div>
+      <label class="hl-f"><span class="hl-fl">標題</span><input class="inp" id="nw-title" maxlength="80" value="${esc(f.title)}" placeholder="${c ? '例如：12 月 EP LIVE TALK' : '例如：12 月聖誕特惠 EDM'}"></label>
+      ${c ? `<div class="va-g2"><label class="hl-f"><span class="hl-fl">日期</span><input class="inp" id="nw-date" type="date" value="${esc(f.date)}"></label>
+        <label class="hl-f"><span class="hl-fl">時間<em>可不填</em></span><input class="inp" id="nw-time" maxlength="40" value="${esc(f.time)}" placeholder="12:30～13:30"></label></div>
+        <label class="hl-f"><span class="hl-fl">地點或平台<em>可不填</em></span><input class="inp" id="nw-place" maxlength="80" value="${esc(f.place)}" placeholder="例如：如新 V人生、台北國際會議中心"></label>` : ''}
+      <label class="hl-f"><span class="hl-fl">內容<em>可不填</em></span><textarea class="inp" id="nw-body" rows="8">${esc(f.body)}</textarea></label>
+      <div class="hl-fl">連結按鈕<small>夥伴點一下就打開</small></div><div id="nw-links">${f.links.map(nwLinkRow).join('')}</div>
+      <button type="button" class="btn btn-outline btn-sm" data-nw="ladd">＋ 加一個連結</button>
+      ${c ? '' : `<label class="nw-chk"><input type="checkbox" id="nw-pin"${f.pin ? ' checked' : ''}> 📌 放在最上面（置頂）</label>
+        <label class="hl-f"><span class="hl-fl">放到哪一天<em>可不填</em><small>過了這天收到「以前的訊息」</small></span><input class="inp" id="nw-until" type="date" value="${esc(f.until)}"></label>`}
+      <label class="nw-chk"><input type="checkbox" id="nw-hidden"${f.hidden ? ' checked' : ''}> 🙈 先藏起來（夥伴看不到）</label>
+      <div class="hl-err" id="nw-err" role="alert"></div></div>
+    <button class="btn btn-gold" data-nw="save">✅ 存起來</button>
+    ${NW.editId ? '<button class="btn btn-ghost mt" data-nw="del">🗑 刪除這一則</button>' : ''}
+    <button class="btn btn-ghost mt" data-nw="cancel">取消，回到公司專區</button>`;
+}
+/** 表單現在填的（切換訊息／課程、整理之前先記下來） */
+function nwRead(){
+  const f = NW.form, v = id => { const e = $('#' + id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : undefined; };
+  ['title', 'body', 'date', 'time', 'place', 'until'].forEach(k => { const x = v('nw-' + k); if (x !== undefined) f[k] = x; });
+  ['pin', 'hidden'].forEach(k => { const x = v('nw-' + k); if (x !== undefined) f[k] = x; });
+  const P = $('#nw-paste'); if (P) NW.paste = P.value;
+  f.links = [...document.querySelectorAll('#nw-links .nw-lrow')].map(r => ({ t: r.querySelector('.nw-lt').value.trim(), u: r.querySelector('.nw-lu').value.trim() }));
+  return f;
+}
+async function nwClick(e){
+  const el = e.target.closest('[data-nw]'); if (!el) return;
+  const a = el.dataset.nw;
+  if (a === 'reload') return renderNews($('#main'));
+  if (a === 'tab') { NW.tab = el.dataset.t; renderNews($('#main')); return; }
+  if (a === 'new') return nwOpenEdit('', NW.tab);
+  if (a === 'edit') return nwOpenEdit(el.dataset.id);
+  if (a === 'cancel') { NW.form = null; return go('account', { sub:'news' }); }
+  const f = NW.form; if (!f) return;
+  if (a === 'kind') { nwRead(); f.kind = el.dataset.k; if (f.kind === 'course' && f.date === todayStr() && !NW.editId) f.date = ''; return renderNewsEdit($('#main')); }
+  if (a === 'ladd') { nwRead(); f.links.push({ t:'', u:'' }); renderNewsEdit($('#main')); const L = $$('#nw-links .nw-lt'); if (L.length) L[L.length - 1].focus(); return; }
+  if (a === 'ldel') { el.closest('.nw-lrow').remove(); return; }
+  if (a === 'parse') {
+    nwRead(); if (!NW.paste.trim()) { $('#nw-err').textContent = '請先把訊息貼在上面的框框裡。'; return; }
+    const r = nwParse(NW.paste);
+    f.body = r.body; f.links = r.links; if (!f.title.trim()) f.title = r.title;
+    if (f.kind === 'course') { if (r.date && !f.date) f.date = r.date; if (r.time && !f.time) f.time = r.time; }
+    renderNewsEdit($('#main')); toast(`✨ 整理好了：${r.links.length} 個連結，請看一下標題對不對`, 'ok'); return;
+  }
+  if (a === 'save') {
+    nwRead();
+    const bad = f.links.find(l => (l.u || l.t) && !/^https?:\/\/\S+$/i.test(l.u));
+    const msg = !f.title.trim() ? '請寫標題。' : f.kind === 'course' && !f.date ? '公司課程要選日期。' : bad ? `「${bad.t || '連結'}」的網址不對，要 https:// 開頭。` : '';
+    if (msg) { $('#nw-err').textContent = msg; return; }
+    el.disabled = true; el.textContent = '存檔中…';
+    try {
+      const r = await api.adminNewsSave({ id: NW.editId, kind: f.kind, title: f.title.trim(), body: f.body, links: f.links.filter(l => l.u), date: f.date, time: f.time, place: f.place,
+        pin: f.kind === 'msg' && !!f.pin, until: f.kind === 'msg' ? f.until : '', hidden: !!f.hidden });
+      NW.data = { items: r.items, today: r.today, isAdmin: true }; NW.tab = f.kind; NW.form = null; QuickCache.dropPrefix('calendar');
+      toast('✅ 存好了', 'ok'); go('account', { sub:'news' });
+    } catch(err){ el.disabled = false; el.textContent = '✅ 存起來'; $('#nw-err').textContent = errText(err); }
+    return;
+  }
+  if (a === 'del' && NW.editId) {
+    if (!await confirmBox(`刪掉「${f.title}」？夥伴就看不到了。`, '刪除', true)) return;
+    try { const r = await api.adminNewsDelete(NW.editId); NW.data = { items: r.items, today: r.today, isAdmin: true }; NW.form = null; QuickCache.dropPrefix('calendar'); toast('已刪除', 'ok'); go('account', { sub:'news' }); }
+    catch(err){ toast(errText(err), 'err'); }
+  }
+}
+
 
 
 /* ---------- 自己排圖示（2026-11-25 08:06 使用者：「讓使用者自己排列順序，像手機這樣可以自己排列和移動」）----------
@@ -10684,6 +10912,7 @@ document.addEventListener('click', async e=>{
       if (S.sub==='healthPkgs') { go('account',{sub:'admin'}); break; }
       if (S.sub==='venueBook') { if (VN.step > 1) { VN.step--; VN.err = ''; renderVenueBook($('#main')); window.scrollTo(0,0); } else { VN.d = null; go('account',{sub:'venue'}); } break; }   // 🏛 會場租借
       if (S.sub==='venueAdmin') { go('account',{sub:'admin'}); break; }
+      if (S.sub==='newsEdit') { NW.form = null; go('account',{sub:'news'}); break; }   // 🏢 公司專區
       if (S.sub==='walkAdmin') { go('account',{sub:'walk'}); break; }
       if (S.sub==='manualView') { go('account',{sub:'manualCat'}); break; }   // 手冊：閱讀 → 這一類 → 手冊 → 功能選單
       if (S.sub==='rulesView' && S.rulesBack) { const b = S.rulesBack; S.rulesBack = null; go(b.tab, b.sub ? {sub:b.sub} : {}); break; }   // 活動辦法：回到打開它的地方（報名卡、功能選單）
@@ -10993,6 +11222,7 @@ document.addEventListener('click', async e=>{
     case 'play-open': go('account', {sub:'play'}); break;
     case 'health-open': HL.list = null; go('account', {sub:'health'}); break;   // ⚖️ 健康評量
     case 'venue-open': go('account', {sub:'venue'}); break;   // 🏛 會場租借
+    case 'news-open': go('account', {sub:'news'}); break;   // 🏢 公司專區
     case 'admin-venue': go('account', {sub:'venueAdmin'}); break;
     case 'admin-health-pkgs': go('account', {sub:'healthPkgs'}); break;
     case 'catalog-open': go('account', {sub:'catalog'}); break;
