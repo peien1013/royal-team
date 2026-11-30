@@ -64,6 +64,46 @@ img{max-width:100%;display:block}
 .nt-item.nt-auto{border:0;background:linear-gradient(135deg,#EEF4FC,#F6F9FE);box-shadow:inset 0 0 0 1px #D6E4F5}.nt-item.nt-auto.event{background:linear-gradient(135deg,#FFF6E0,#FFFBF0);box-shadow:inset 0 0 0 1px #F2DFA8}
 .nt-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;font-weight:800;color:var(--brand-dark);margin-bottom:4px;word-break:keep-all}.nt-auto.event .nt-tag{color:#8A6100}
 .nt-tag small{font-size:12px;font-weight:600;color:var(--muted)}
+/* ✏️ 改字後台（網頁版，?texts=1；2026-11-30）：電腦上左邊改字、右邊手機畫面 */
+body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
+.txc{min-height:100vh;display:flex;flex-direction:column}
+.txc-top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:#fff;box-shadow:0 1px 0 rgba(20,40,60,.08),0 4px 14px rgba(20,40,60,.05);position:sticky;top:0;z-index:5}
+.txc-logo{width:42px;height:42px;border-radius:12px}
+.txc-h{flex:1;min-width:0;display:flex;flex-direction:column}.txc-h b{font-size:21px;letter-spacing:-.01em}.txc-h small{color:var(--muted);font-size:14px}
+.txc-top .btn{width:auto;min-height:42px;white-space:nowrap}
+.txc-body{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:24px;padding:18px 24px 40px;align-items:start;max-width:1320px;margin:0 auto;width:100%;box-sizing:border-box}
+.txc-left{min-width:0}
+.txc-right{position:sticky;top:84px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.txc-ph{width:390px;height:min(844px,calc(100vh - 150px));border:10px solid #17212B;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 14px 36px rgba(15,40,80,.2)}
+.txc-ph iframe{width:100%;height:100%;border:0;display:block}
+.txc-ph-cap{font-size:13px;line-height:1.6;color:var(--muted);text-align:center;max-width:400px}
+.txc-tip{background:#FFF8E6;border:1px solid #F2DFA8;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.7;margin-bottom:12px}
+.txc-tools{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.txc-q{flex:1;min-width:0;min-height:46px;border:1px solid var(--brand-line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff}
+.txc-n{color:var(--muted);font-size:14px;white-space:nowrap}
+.txc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.txc-tabs button{border:1px solid var(--brand-line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.txc-tabs button:active{transform:scale(0.97)}
+.txc-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.txc-tabs button small{font-weight:600;opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+.txc-grp{margin:18px 0 8px;font-size:15px;font-weight:800;color:var(--brand-dark);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.txc-grp::after{content:'';flex:1;height:1px;background:var(--brand-line)}
+.txc-it{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);border-left:6px solid #D6E4F5}
+.txc-it.changed{border-left-color:var(--ok)}.txc-it.dirty{border-left-color:#F5B301;background:#FFFDF4}
+.txc-lb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.txc-lb b{font-size:15px;word-break:keep-all}
+.txc-in{display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--brand-line);border-radius:10px;padding:9px 12px;font:inherit;font-size:17px;line-height:1.5;resize:vertical;background:#fff;color:var(--text)}
+.txc-in:focus{outline:3px solid rgba(11,114,196,.22);border-color:var(--brand)}
+.txc-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.txc-note{color:var(--brand-dark)}.txc-warn{color:var(--pend);font-weight:700}
+.txc-btns{display:flex;gap:8px;margin-top:8px}.txc-btns .btn{width:auto;min-height:40px;padding-left:18px;padding-right:18px}
+.txc-msg{max-width:480px;margin:12vh auto;text-align:center;padding:28px 22px}
+.txc-entry{background:linear-gradient(135deg,#FFF8E6,#FFFDF6);box-shadow:inset 0 0 0 1px #F2DFA8,var(--shadow)}
+.txe-t{font-size:18px;font-weight:800;margin-bottom:4px;word-break:keep-all}
+.txc-entry .btn{width:auto}
+@media (max-width:1000px){.txc-body{grid-template-columns:1fr;padding:14px}.txc-right{display:none}.txc-top{padding:10px 14px}}
+/* 手機預覽裡：左邊點到的那句黃框框起來 */
+.tx-hl{outline:3px solid #F5B301;outline-offset:2px;border-radius:6px;background-color:rgba(245,179,1,.28)!important;box-shadow:inset 0 0 0 2px #F5B301}
+.txp-demo{margin-bottom:6px}.txp-lbl{font-size:13px;font-weight:700;color:var(--pend);margin:0 4px 4px}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -2109,6 +2149,130 @@ function todayStr(){return ymd(new Date());}
 function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; }}
+/* =====================================================================
+   ✏️ APP 上的字可以在「改字後台」自己改（2026-11-30 18:54 使用者：「所有後台的設定（內容、標題那些）你可以做一個網頁式的給我嗎？
+      我從裡面進行改內容文字」「因為現在大小基本上沒有太大問題，只會一直新增功能而已」「我從網頁式進去調整比較理想」）
+   TXT：可以改的字（代號 → [哪一頁, 在哪裡, 原本的字, 小提醒]）。改過的字存在後端 Texts 分頁（97_Texts.gs），
+   跟首頁資料一起帶回來，手機記一份（royal_txo），下次打開馬上用；還沒登入的畫面用 texts.get。
+   **兩個星號**＝粗體、換行＝換行、{費用}{名字} 會換成真的資料。以後新功能的標題、說明也加進這張清單（國際版也會用同一張）。
+   ===================================================================== */
+const TXT_PAGES = [['shell','上下選單'],['login','登入頁'],['home','首頁'],['academy','皇家學院'],['share','分享給朋友'],['invite','朋友收到的邀請頁'],['guest','訪客'],['account','功能選單圖示'],['notice','跑馬燈公告']];
+const TXT = {
+  'nav.home':        ['shell', '下面選單：第 1 顆', '首頁'],
+  'nav.progress':    ['shell', '下面選單：第 2 顆（有參加衝刺班）', '我的進度'],
+  'nav.growth':      ['shell', '下面選單：第 2 顆（沒參加衝刺班）', '我的成長'],
+  'nav.checkin':     ['shell', '下面選單：中間的大按鈕', '打卡'],
+  'nav.checked':     ['shell', '下面選單：中間（今天打過卡）', '已打卡'],
+  'nav.academy':     ['shell', '下面選單：第 4 顆', '皇家學院'],
+  'nav.menu':        ['shell', '下面選單：第 5 顆', '功能選單'],
+  'nav.guestMenu':   ['shell', '下面選單：第 5 顆（訪客看到的）', '我的帳號'],
+  'login.title':     ['login', '大標題', '皇家團隊 APP'],
+  'login.sub':       ['login', '大標題下面的小字', '行動日誌・團隊動態・皇家學院'],
+  'login.installT':  ['login', '第 1 步：標題', '先把 APP 放到手機桌面'],
+  'login.installD':  ['login', '第 1 步：說明', '放好之後，從桌面的金色「皇家」圖示打開再登入'],
+  'login.line':      ['login', '綠色按鈕', '用 LINE 登入'],
+  'login.guest':     ['login', '訪客按鈕', '👥 其他團隊（訪客）'],
+  'login.guestHint': ['login', '訪客按鈕下面的說明', '其他團隊的朋友：用 LINE 註冊，就能看大家的動態、報名課程'],
+  'login.email':     ['login', 'Email 按鈕', '沒有 LINE？用 Email 登入'],
+  'login.first':     ['login', '最下面的提醒', '第一次使用也是按這裡，登入後填資料申請加入。'],
+  'home.feed':       ['home', '動態牆標題', '團隊動態'],
+  'home.feedTeam':   ['home', '動態牆標題（看自己團隊時）', '我的團隊動態'],
+  'home.feedAll':    ['home', '動態牆標題（訪客、還沒繳月費的人）', '全部動態'],
+  'home.classBtn':   ['home', '上課當天的大按鈕', '▶ 進入教室'],
+  'home.classSoon':  ['home', '上課當天：快開始了的標籤', '⏰ 快開始了'],
+  'home.classLive':  ['home', '上課當天：上課中的標籤', '🔴 上課中'],
+  'acad.tabOnline':  ['academy', '上面切換：第 1 顆', '線上課程'],
+  'acad.tabOnsite':  ['academy', '上面切換：第 2 顆', '現場課程'],
+  'acad.tabMonth':   ['academy', '上面切換：第 3 顆', '本月課表'],
+  'acad.tabMonthSub':['academy', '上面切換：第 3 顆的小字', '各會場'],
+  'acad.tabReplay':  ['academy', '上面切換：第 4 顆', '回放專區'],
+  'acad.emptyOnline':['academy', '沒有線上課的時候', '目前沒有即將開課的線上課程。'],
+  'acad.emptyOnsite':['academy', '沒有現場課的時候', '目前沒有現場課程，新課程公布後會出現在這裡。'],
+  'acad.tagToday':   ['academy', '課程卡標籤：今天', '今天上課'],
+  'acad.tagSoon':    ['academy', '課程卡標籤：還沒到', '即將開課'],
+  'acad.tagMust':    ['academy', '課程卡標籤：衝刺班必到', '📌 衝刺班必到'],
+  'acad.btnLeave':   ['academy', '課程卡按鈕：請假', '我要請假'],
+  'acad.btnReplay':  ['academy', '課程卡按鈕：回放', '看回放'],
+  'acad.btnReplaySub':['academy', '課程卡按鈕：回放的小字', '點一下就播'],
+  'acad.btnNote':    ['academy', '課程卡按鈕：心得', '寫心得'],
+  'acad.btnMakeup':  ['academy', '課程卡按鈕：補心得（請假的人）', '補心得'],
+  'acad.btnShare':   ['academy', '課程卡按鈕：分享', '分享給朋友'],
+  'acad.btnShareSub':['academy', '課程卡按鈕：分享的小字', '傳 LINE 邀請'],
+  'acad.pastHead':   ['academy', '線上課程最下面的小標題', '上過的課'],
+  'acad.rpTitle':    ['academy', '回放專區：標題', '▶️ 回放專區'],
+  'acad.rpIntro':    ['academy', '回放專區：說明（沒參加衝刺班的人）', '上過的線上會議、課程錄影，點一下就能看。影片只保留 14 天。'],
+  'acad.rpIntroNote':['academy', '回放專區：說明（衝刺班的人）', '上過的線上會議、課程錄影，點一下就能看；看完記得寫心得。影片只保留 14 天。'],
+  'share.title':     ['share', '視窗標題', '📤 分享給朋友'],
+  'share.line':      ['share', '綠色按鈕', '用 LINE 傳給朋友'],
+  'share.step1':     ['share', '三個步驟：第 1 步', '點連結\n看介紹'],
+  'share.step2':     ['share', '三個步驟：第 2 步', 'LINE 註冊\n報名 {費用}', '{費用} 會自動換成金額'],
+  'share.step3':     ['share', '三個步驟：第 3 步', '付款確認\n就能上課'],
+  'share.me':        ['share', '最下面的小字', '✨ 朋友報名時，會自動寫上是**你**邀請的'],
+  'share.head':      ['share', '傳出去的文字：第一行', '📚 皇家學院邀請你來上課！'],
+  'share.cta':       ['share', '傳出去的文字：連結上面那句', '點這裡看課程介紹、用 LINE 報名 👇'],
+  'share.sign':      ['share', '傳出去的文字：最後一行', '—— {名字} 邀請你', '{名字} 會自動換成分享的人'],
+  'inv.hi':          ['invite', '大標題（前面會自動加邀請人的名字）', '邀請你一起來上課'],
+  'inv.sub':         ['invite', '大標題下面的小字', '皇家團隊・皇家學院'],
+  'inv.fee':         ['invite', '費用那一行', '單堂費用'],
+  'inv.step1':       ['invite', '步驟 1', '**用 LINE 註冊**（姓名、手機）'],
+  'inv.step2':       ['invite', '步驟 2', '按「**我要報名**」，照說明付款'],
+  'inv.step3':       ['invite', '步驟 3', '確認付款後，**進教室上課**'],
+  'inv.line':        ['invite', '綠色按鈕', '用 LINE 註冊、報名'],
+  'inv.member':      ['invite', '白色按鈕', '我已經是皇家夥伴，直接登入'],
+  'guest.title':     ['guest', '首頁歡迎卡：標題', '👋 歡迎！你是「訪客」'],
+  'guest.desc':      ['guest', '首頁歡迎卡：說明', '可以看皇家夥伴每天的動態，\n也可以報名皇家學院的課程（每堂 {費用}）。', '{費用} 會自動換成金額'],
+  'guest.btn':       ['guest', '首頁歡迎卡：按鈕', '📚 看課程・我要報名'],
+  'tile.dreams':     ['account', '圖示：夢想', '夢想'],
+  'tile.honors':     ['account', '圖示：榮譽', '榮譽'],
+  'tile.cal':        ['account', '圖示：行事曆', '行事曆'],
+  'tile.rules':      ['account', '圖示：活動辦法', '活動辦法'],
+  'tile.vote':       ['account', '圖示：投票', '投票'],
+  'tile.travel':     ['account', '圖示：旅遊', '旅遊'],
+  'tile.hsr':        ['account', '圖示：高鐵', '高鐵'],
+  'tile.meal':       ['account', '圖示：便當', '便當'],
+  'tile.nushop':     ['account', '圖示：新享購', '新享購'],
+  'tile.catalog':    ['account', '圖示：目錄', '目錄'],
+  'tile.manual':     ['account', '圖示：手冊', '手冊'],
+  'tile.play':       ['account', '圖示：遊樂場', '遊樂場'],
+  'tile.team':       ['account', '圖示：團隊', '團隊'],
+  'tile.tickets':    ['account', '圖示：票券', '票券'],
+  'tile.card':       ['account', '圖示：會員卡', '會員卡'],
+  'tile.settings':   ['account', '圖示：設定', '設定'],
+  'notice.title':    ['notice', '點跑馬燈打開的視窗：標題', '📢 公告'],
+  'notice.autoCourse':['notice', '自動播：下一堂課的小標', '🔜 下一堂課'],
+  'notice.autoEvent':['notice', '自動播：活動的小標', '📅 接下來的活動'],
+  'notice.autoHint': ['notice', '自動播：小標旁邊的小字', '時間過了自動換下一個'],
+  'notice.seeCourse':['notice', '自動播：課程的按鈕', '🎓 看這堂課 ›'],
+  'notice.seeCal':   ['notice', '自動播：活動的按鈕', '📅 看行事曆 ›']
+};
+const TXPREV = (() => { try { return new URLSearchParams(location.search).get('txprev') === '1'; } catch(_){ return false; } })();   // 改字後台右邊的手機預覽
+let TXO = store('royal_txo') || {}, TXP = null;   // TXO：改過的字；TXP：改字後台還沒存、先預覽的字
+/** 這一句現在要顯示什麼（fb：程式裡原本的字，例如圖示名稱） */
+function tx(k, fb){
+  const v = TXP && k in TXP ? TXP[k] : TXO[k];
+  if (v != null && String(v).trim() !== '') return String(v);
+  const d = TXT[k]; return fb != null ? fb : d ? d[2] : k;
+}
+/** 放進畫面用：跳脫、**粗體**、換行、{名稱} 換成真的資料 */
+function txh(k, vars, fb){
+  let s = esc(tx(k, fb)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  for (const n in (vars || {})) s = s.split('{' + n + '}').join(esc(String(vars[n])));
+  return s;
+}
+/** 純文字（傳出去的訊息、按鈕上的字）：{名稱} 換掉、** 拿掉 */
+function txv(k, vars, fb){
+  let s = tx(k, fb).replace(/\*\*(.+?)\*\*/g, '$1');
+  for (const n in (vars || {})) s = s.split('{' + n + '}').join(String(vars[n]));
+  return s;
+}
+const txs = (k, vars, fb) => `<span data-tx="${k}">${txh(k, vars, fb)}</span>`;
+/** 後端帶來改過的字：有變才存（回傳 true＝有變） */
+function setTexts(o){
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+  const c = {}; for (const k in o) if (typeof o[k] === 'string' && o[k].trim() !== '') c[k] = o[k];
+  if (JSON.stringify(c) === JSON.stringify(TXO)) return false;
+  TXO = c; store('royal_txo', c); return true;
+}
 
 /* ---------- 圖示 ---------- */
 const ICON = {
@@ -2522,12 +2686,12 @@ const MockApi = {
   async login(method){ await sleep(600); return { token:uid('SESSION'), memberId:MockDB.loginAs || MockDB.ME.id, method, expiresAt: Date.now()+30*86400e3 }; },   // loginAs：示範版用訪客登入
   async getHome(){ await this._wait(); const me=this._me(), joined = mockJoined(me), T = todayStr();
     if (me.status==='guest') return { me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
-      honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null };
+      honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null, texts: { ...(MockDB.texts || {}) } };
     if (Demo.feeBlocked) return { me:mockMe(me), activity:null, joined:false, reg:null, todayDone:false, progress:null, honors:[], dreams:[], teamCount:0, links:[], badges:{},   // 示範版：沒繳月費（測試用）
       fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true };
     return { me:mockMe(me), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
-      links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y',   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
+      links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y', texts: { ...(MockDB.texts || {}) },   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
       badges: Object.fromEntries(MockDB.members.map(m=>{ const r = S.role==='admin' || RANKS.some(x=>x.k===m.rank && (x.img||x.te)) ? (m.rank||'') : '';
         const e = (m.events||[]).filter(k=>evOf(k)); return [m.id, e.length ? { r, c:m.coe||0, e } : { r, c:m.coe||0 }]; }).filter(([,b])=>b.r||b.c||b.e)) }; },
   async applyUplines(){ await this._wait(); return MockDB.members.map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color })).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')); },
@@ -2986,6 +3150,11 @@ const MockApi = {
     const p = ro.find(x=>x.no===no); if (!p) throw new Error('NOT_FOUND'); if (memberId && ro.some(x=>x.no!==no && x.memberId===memberId)) throw new Error('DUP'); p.memberId = memberId || ''; return { ok:true }; },
   async adminTravelTrip(tripId, hidden){ await this._wait(); const t = mockTravel().trips.find(x=>x.id===tripId); if (!t) throw new Error('NOT_FOUND'); t.hidden = !!hidden; return { ok:true }; },
   async adminLinkAll(){ await this._wait(); return { links: MockDB.links.map(l=>({...l})) }; },
+  async textsGet(){ await this._wait(); return { texts: { ...(MockDB.texts || {}) } }; },   // ✏️ 示範版：改字後台
+  async adminTextSet(key, text){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN');
+    if (!/^[a-z][a-z0-9_.-]{0,59}$/.test(String(key||''))) throw new Error('BAD_REQUEST');
+    text = String(text == null ? '' : text).replace(/\r/g, ''); if (text.length > 400) throw new Error('TEXT_TOO_LONG'); if (!text.trim()) text = '';
+    MockDB.texts = MockDB.texts || {}; if (text) MockDB.texts[key] = text; else delete MockDB.texts[key]; return { ok:true, key, text }; },
   // 🗳️ 投票（2026-11-29；跟後端 92_Vote.gs 同一套規則）
   _mv(){ return MockDB.vote || (MockDB.vote = { polls:[], ballots:[], seq:0 }); },
   _mvPub(p){ return { id:p.id, title:p.title, note:p.note, votesPer:p.votesPer, noOwn:p.noOwn, reveal:p.reveal, status:p.status, revealed:p.revealed,
@@ -3340,6 +3509,8 @@ const GasApi = {
   adminLinkSave(l){ return this.call('admin.link.save', l, {retry:0}); },
   adminLinkHide(id, hidden){ return this.call('admin.link.hide', {id, hidden}, {retry:0}); },
   adminLinkMode(id, mode, until, endAt){ return this.call('admin.link.mode', {id, mode, until, endAt}, {retry:0}); },
+  textsGet(){ return this.call('texts.get', {}, {retry:1}); },   // ✏️ 改過的字（不用登入；2026-11-30）
+  adminTextSet(key, text){ return this.call('admin.text.set', {key, text}, {retry:0}); },
   adminLinkMove(id, dir){ return this.call('admin.link.move', {id, dir}, {retry:0}); },
   adminDeleteMember(memberId, block){ return this.call('admin.member.delete', {memberId, block:!!block}, {retry:0}); },
   adminSecurity(){ return this.call('admin.security.get', {}, {retry:1}); },          // 安全・緊急關門（2026-11-25）
@@ -3507,7 +3678,7 @@ function confirmBox(msg, okText='確定', danger=false){
    ===================================================================== */
 function renderLogin(step='start', extra={}){
   const app = $('#app');
-  const head = `<img class="logo-big" src="${LOGO}" alt="皇家團隊"><h1>皇家團隊 APP</h1><div class="sub">行動日誌・團隊動態・皇家學院</div>`;
+  const head = `<img class="logo-big" src="${LOGO}" alt="皇家團隊"><h1 data-tx="login.title">${txh('login.title')}</h1><div class="sub" data-tx="login.sub">${txh('login.sub')}</div>`;
   const msg = extra.msg ? `<div class="notice ${extra.ok?'ok':'err'} mb">${esc(extra.msg)}</div>` : '';
   if (step==='start') {
     const inLine = CONFIG.MODE==='live' && inLineApp();
@@ -3518,16 +3689,16 @@ function renderLogin(step='start', extra={}){
       setTimeout(() => { if (!S.session && $('#line-a')) startLineLogin(); }, 300);
     }
     app.innerHTML = `<div class="login">${head}${msg}${lineTip}
-      ${cta ? `<div class="install-cta"><div class="ic-n">第 1 步</div><b>先把 APP 放到手機桌面</b><div class="muted small">放好之後，從桌面的金色「皇家」圖示打開再登入</div>
+      ${cta ? `<div class="install-cta"><div class="ic-n">第 1 步</div><b data-tx="login.installT">${txh('login.installT')}</b><div class="muted small" data-tx="login.installD">${txh('login.installD')}</div>
         <button class="btn btn-gold" data-act="install-guide">📲 教我放到手機桌面</button></div><div class="ic-n">第 2 步</div>` : ''}
-      ${(()=>{ const p = CONFIG.MODE==='live' ? prepLineLogin() : null;
-        const gh = !GUEST_ON ? '' : '<div class="guest-hint">其他團隊的朋友：用 LINE 註冊，就能看大家的動態、報名課程</div>';   // 👥 訪客（2026-11-29）：跟 LINE 登入同一個連結，先記下「我是訪客」
-        if (!p) return '<button class="btn btn-line" data-act="login-line">'+LINE_IC+'用 LINE 登入</button>' + (GUEST_ON ? '<button class="btn btn-outline guest-btn" data-act="login-guest">👥 其他團隊（訪客）</button>' : '') + gh;
-        if (p.ok) return `<a class="btn btn-line" id="line-a" href="${esc(p.url)}" data-act="login-line">${LINE_IC}用 LINE 登入</a>${GUEST_ON ? `<a class="btn btn-outline guest-btn" id="guest-a" href="${esc(p.url)}" data-act="login-guest">👥 其他團隊（訪客）</a>` : ''}` + gh;
-        p.ready.then(() => { const a = $('#line-a'), g = $('#guest-a'); if (g && p.ok) g.href = p.url; if (!a) return; if (p.ok) a.href = p.url; a.classList.remove('is-wait'); a.removeAttribute('aria-disabled'); a.innerHTML = LINE_IC + '用 LINE 登入'; });
-        return '<a class="btn btn-line is-wait" id="line-a" data-act="login-line" aria-disabled="true">LINE 準備中…</a>' + (GUEST_ON ? '<a class="btn btn-outline guest-btn" id="guest-a" data-act="login-guest">👥 其他團隊（訪客）</a>' : '') + gh; })()}
-      <button class="btn btn-outline" data-act="login-email">沒有 LINE？用 Email 登入</button>
-      ${CONFIG.MODE==='live' ? '<div class="hint center">第一次使用也是按這裡，登入後填資料申請加入。</div>'
+      ${(()=>{ const p = CONFIG.MODE==='live' && !TXPREV ? prepLineLogin() : null;   // 改字後台的手機預覽：不要真的準備 LINE 登入
+        const gh = !GUEST_ON ? '' : '<div class="guest-hint" data-tx="login.guestHint">' + txh('login.guestHint') + '</div>';   // 👥 訪客（2026-11-29）：跟 LINE 登入同一個連結，先記下「我是訪客」
+        if (!p) return '<button class="btn btn-line" data-act="login-line">'+LINE_IC+'<span data-tx="login.line">'+txh('login.line')+'</span></button>' + (GUEST_ON ? '<button class="btn btn-outline guest-btn" data-act="login-guest" data-tx="login.guest">' + txh('login.guest') + '</button>' : '') + gh;
+        if (p.ok) return `<a class="btn btn-line" id="line-a" href="${esc(p.url)}" data-act="login-line">${LINE_IC}<span data-tx="login.line">${txh('login.line')}</span></a>${GUEST_ON ? `<a class="btn btn-outline guest-btn" id="guest-a" href="${esc(p.url)}" data-act="login-guest" data-tx="login.guest">${txh('login.guest')}</a>` : ''}` + gh;
+        p.ready.then(() => { const a = $('#line-a'), g = $('#guest-a'); if (g && p.ok) g.href = p.url; if (!a) return; if (p.ok) a.href = p.url; a.classList.remove('is-wait'); a.removeAttribute('aria-disabled'); a.innerHTML = LINE_IC + '<span data-tx="login.line">' + txh('login.line') + '</span>'; });
+        return '<a class="btn btn-line is-wait" id="line-a" data-act="login-line" aria-disabled="true">LINE 準備中…</a>' + (GUEST_ON ? '<a class="btn btn-outline guest-btn" id="guest-a" data-act="login-guest" data-tx="login.guest">' + txh('login.guest') + '</a>' : '') + gh; })()}
+      <button class="btn btn-outline" data-act="login-email" data-tx="login.email">${txh('login.email')}</button>
+      ${CONFIG.MODE==='live' ? '<div class="hint center" data-tx="login.first">' + txh('login.first') + '</div>'
         : ''}</div>`;
   } else if (step==='busy') {
     app.innerHTML = `<div class="login">${head}<div class="center" style="padding:20px"><span class="spinner" style="border-color:#cfe0f0;border-top-color:var(--brand);width:36px;height:36px"></span>
@@ -4075,26 +4246,27 @@ function renderShell(){
     <div id="ptr" aria-hidden="true"><span class="ptr-ic">↓</span><span class="ptr-t">往下拉更新</span></div>
     <main id="main"></main></div>
     <nav class="nav" aria-label="主選單"><div class="nav-in">
-      <button data-act="tab" data-tab="home">${ICON.home}<span>首頁</span></button>
-      <button data-act="tab" data-tab="progress">${ICON.cal}<span id="nav-prog">${S.me && growthMode() ? '我的成長' : '我的進度'}</span></button>
-      <button data-act="tab" data-tab="compose" class="post-btn" id="nav-checkin" aria-label="打卡：發布今天的行動日誌"><span class="circle">${ICON.plus}</span><span class="lbl-txt">打卡</span></button>
-      <button data-act="tab" data-tab="academy">${ICON.school}<span>皇家學院</span></button>
-      <button data-act="tab" data-tab="account">${ICON.user}<span>功能選單</span></button>
+      <button data-act="tab" data-tab="home">${ICON.home}<span data-tx="nav.home">${txh('nav.home')}</span></button>
+      <button data-act="tab" data-tab="progress">${ICON.cal}<span id="nav-prog" data-tx="${S.me && growthMode() ? 'nav.growth' : 'nav.progress'}">${txh(S.me && growthMode() ? 'nav.growth' : 'nav.progress')}</span></button>
+      <button data-act="tab" data-tab="compose" class="post-btn" id="nav-checkin" aria-label="打卡：發布今天的行動日誌"><span class="circle">${ICON.plus}</span><span class="lbl-txt" data-tx="nav.checkin">${txh('nav.checkin')}</span></button>
+      <button data-act="tab" data-tab="academy">${ICON.school}<span data-tx="nav.academy">${txh('nav.academy')}</span></button>
+      <button data-act="tab" data-tab="account">${ICON.user}<span data-tx="nav.menu">${txh('nav.menu')}</span></button>
     </div></nav>`;
   setTimeout(watchNavVisible, 300);
 }
 function updateCheckinBtn(){
   const b = $('#nav-checkin'); if (!b) return;
   const done = !!S.todayDone;
-  const pl = $('#nav-prog'); if (pl) pl.textContent = growthMode() ? '我的成長' : '我的進度';
+  const pl = $('#nav-prog'); if (pl) { const k = growthMode() ? 'nav.growth' : 'nav.progress'; pl.dataset.tx = k; pl.textContent = tx(k); }
   b.classList.toggle('done', done);
   $('.circle', b).innerHTML = done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>' : ICON.plus;
-  $('.lbl-txt', b).textContent = done ? '已打卡' : '打卡';
+  { const lt = $('.lbl-txt', b), k = done ? 'nav.checked' : 'nav.checkin'; lt.dataset.tx = k; lt.textContent = tx(k); }
   b.setAttribute('aria-label', done ? '今天已打卡，可以再分享一篇' : '打卡：發布今天的行動日誌');
 }
 function setNav(){
   updateCheckinBtn(); setTopTitle();
-  { const a = $('.nav [data-tab="account"] span'); if (a) a.textContent = S.guest ? '我的帳號' : '功能選單'; }   // 👥 訪客
+  { const a = $('.nav [data-tab="account"] span'); if (a) { const k = S.guest ? 'nav.guestMenu' : 'nav.menu'; a.dataset.tx = k; a.textContent = tx(k); } }   // 👥 訪客
+  $$('.nav [data-tx="nav.home"],.nav [data-tx="nav.academy"]').forEach(el => { el.textContent = tx(el.dataset.tx); });   // ✏️ 改字後台改過的字
   $$('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab===S.tab && !S.sub));
   $('#tb-back').classList.toggle('hidden', !S.sub);
   { const ab = $('#tb-admin'); if (ab) ab.classList.toggle('hidden', !!S.sub || !isAdminMe()); }   // 管理員：每一頁右上角都有「後台」，一按就到
@@ -4315,7 +4487,7 @@ async function homeRefresh(){
   return false;
 }
 function applyHome(h){ S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
-  S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
+  S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); if (h.texts) setTexts(h.texts); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
 function setTopTitle(){
@@ -4437,10 +4609,10 @@ function drawMarquee(ns){
 function noticeSheet(){
   const ns = marqueeItems(); if (!ns.length) return;
   const bg = document.createElement('div'); bg.className='sheet-bg';
-  const autoBtn = n => n.auto==='course' && n.cid ? `<button class="btn btn-primary btn-sm mt" data-act="nx-course" data-id="${esc(n.cid)}">🎓 看這堂課 ›</button>`
-    : n.auto ? '<button class="btn btn-outline btn-sm mt" data-act="rc-open" data-from="">📅 看行事曆 ›</button>' : '';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>📢 公告</h3><button data-x>關閉</button></div>
-    <div class="sheet-b"><div class="notice-list">${ns.map(n=>`<div class="nt-item${n.auto?' nt-auto '+n.auto:''}">${n.auto?`<div class="nt-tag">${n.auto==='course'?'🔜 下一堂課':'📅 接下來的活動'}<small>時間過了自動換下一個</small></div>`:''}<div class="nt-t">${esc(n.title)}</div>${n.note?`<div class="nt-n">${esc(n.note)}</div>`:''}
+  const autoBtn = n => n.auto==='course' && n.cid ? `<button class="btn btn-primary btn-sm mt" data-act="nx-course" data-id="${esc(n.cid)}">${txs('notice.seeCourse')}</button>`
+    : n.auto ? `<button class="btn btn-outline btn-sm mt" data-act="rc-open" data-from="">${txs('notice.seeCal')}</button>` : '';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3 data-tx="notice.title">${txh('notice.title')}</h3><button data-x>關閉</button></div>
+    <div class="sheet-b"><div class="notice-list">${ns.map(n=>`<div class="nt-item${n.auto?' nt-auto '+n.auto:''}">${n.auto?`<div class="nt-tag">${txs(n.auto==='course'?'notice.autoCourse':'notice.autoEvent')}<small data-tx="notice.autoHint">${txh('notice.autoHint')}</small></div>`:''}<div class="nt-t">${esc(n.title)}</div>${n.note?`<div class="nt-n">${esc(n.note)}</div>`:''}
       ${n.url?`<a class="btn btn-primary btn-sm mt" href="${esc(n.url)}" target="_blank" rel="noopener">打開看看 ›</a>`:''}${autoBtn(n)}</div>`).join('')}</div>
     ${isAdminMe()?'<button class="btn btn-outline mt" data-act="admin-links">到後台改公告</button>':''}</div></div>`;
   bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]') || e.target.closest('a,[data-act]')) setTimeout(()=>bg.remove(), 0); });
@@ -4666,9 +4838,9 @@ function todayClass(cs){
 function classBannerHTML(cs){
   const x = todayClass(cs); if (!x) return '';
   const c = x.c, soon = x.st!=null && x.now >= x.st - 15, started = x.st!=null && x.now >= x.st;
-  const tag = started ? '🔴 上課中' : soon ? '⏰ 快開始了' : `📺 今天 ${esc(c.time||'')}`;
-  const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">▶ 進入教室</a>`
-    : `<button class="btn btn-class" data-act="zoom" data-id="${esc(c.id)}">▶ 進入教室</button>`;
+  const tag = started ? txs('home.classLive') : soon ? txs('home.classSoon') : `📺 今天 ${esc(c.time||'')}`;
+  const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">${txs('home.classBtn')}</a>`
+    : `<button class="btn btn-class" data-act="zoom" data-id="${esc(c.id)}">${txs('home.classBtn')}</button>`;
   return `<div class="class-banner${soon?' live':''}"><span class="cb-tag">${tag}</span><b>${esc(c.title)}</b>
     <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}</div>${btn}</div>`;
 }
@@ -4722,7 +4894,7 @@ async function drawTeamPick(){
 }
 function renderHome(main){
   if (S.feeLocked || S.guest) {   // 沒繳月費（場地費）：只看得到全部動態（2026-11-28 18:41 使用者）；👥 訪客也是（2026-11-29）
-    main.innerHTML = `${S.guest ? guestBannerHTML() : feeLockBannerHTML()}<div class="feed-head" style="margin-top:4px"><h2>全部動態</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
+    main.innerHTML = `${S.guest ? guestBannerHTML() : feeLockBannerHTML()}<div class="feed-head" style="margin-top:4px"><h2 data-tx="home.feedAll">${txh('home.feedAll')}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
       <div id="feed"></div><div id="feed-foot"></div>`;
     S.scope = 'all';
     if (!S.feed.items.length || S.feed.scope !== 'all') loadFeed(true); else drawFeed();
@@ -4732,7 +4904,7 @@ function renderHome(main){
   main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
     ${team && teamPickOn() ? '<div id="team-pick" class="team-pick"><div class="skeleton" style="height:58px"></div></div>' : ''}
     ${team && !teamRootOther() ? '<div id="team-sum"><div class="skeleton" style="height:110px"></div></div>' : ''}
-    <div class="feed-head" style="margin-top:4px"><h2>${team?'我的團隊動態':'團隊動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
+    <div class="feed-head" style="margin-top:4px"><h2 data-tx="${team?'home.feedTeam':'home.feed'}">${txh(team?'home.feedTeam':'home.feed')}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
     <div id="feed"></div><div id="feed-foot"></div>`;
   fillClassBanner(); fillVoteBanner();
   if (team && teamPickOn()) { drawTeamPick(); if (isAdminMe() && !S.teamCount && !S.teamRoot) return; }   // 管理員自己沒有線：等選單拿到第一個團隊再載動態
@@ -5629,9 +5801,9 @@ function zoomOpenText(c, T){
 const isOnsite = c => c.mode==='onsite' || c.mode==='hybrid';
 /* ---------- 👥 訪客（其他團隊）的畫面 ---------- */
 function guestBannerHTML(){
-  return `<div class="card guest-card"><div class="gc-t">👋 歡迎！你是「訪客」</div>
-    <div class="gc-d">可以看皇家夥伴每天的動態，<br>也可以報名皇家學院的課程（每堂 NT$${(S.guestFee||100).toLocaleString()}）。</div>
-    <button class="btn btn-primary mt" data-act="tab" data-tab="academy">📚 看課程・我要報名</button></div>`;
+  return `<div class="card guest-card"><div class="gc-t" data-tx="guest.title">${txh('guest.title')}</div>
+    <div class="gc-d" data-tx="guest.desc">${txh('guest.desc', { 費用: 'NT$' + (S.guestFee||100).toLocaleString() })}</div>
+    <button class="btn btn-primary mt" data-act="tab" data-tab="academy" data-tx="guest.btn">${txh('guest.btn')}</button></div>`;
 }
 function guestCourseHTML(c, T){
   const tk = (c.myTickets||[]).find(t => t.status==='active') || c.myTicket, full = c.capacity && c.taken >= c.capacity, fee = c.guestFee || S.guestFee || 100;
@@ -5694,7 +5866,7 @@ async function drawAcademy(main, cs){
     const showOnsite = view==='onsite' && isOnsite(c), showOnline = view==='online', tp = teacherPhoto(c.teacher);
     return `<div class="card course" id="crs-${esc(c.id)}">
       <div class="c-head${tp?' has-t':''}">${dateTile(c.date, !isUp)}<div class="c-main">
-        <div class="c-tags">${modeTag(c)}${isUp?(c.date===T?'<span class="pill ok">今天上課</span>':'<span class="pill brand">即將開課</span>'):'<span class="pill gray">已結束</span>'}${c.mustMe?'<span class="pill must">📌 衝刺班必到</span>':''}</div>
+        <div class="c-tags">${modeTag(c)}${isUp?(c.date===T?`<span class="pill ok" data-tx="acad.tagToday">${txh('acad.tagToday')}</span>`:`<span class="pill brand" data-tx="acad.tagSoon">${txh('acad.tagSoon')}</span>`):'<span class="pill gray">已結束</span>'}${c.mustMe?`<span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div>
         <h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>
         ${c.time?`<div class="c-meta"><span class="k">時間</span><b class="nw">${esc(c.time)}</b></div>`:''}
         ${c.teacher?`<div class="c-meta"><span class="k">講師</span><span>${esc(c.teacher)}</span></div>`:''}</div>${tp}</div>
@@ -5736,12 +5908,12 @@ async function drawAcademy(main, cs){
       <span class="cf-title">${c.poster?'<span class="cf-pic" aria-label="有海報">🖼️</span> ':''}${esc(c.title)}${c.mustMe?' <span class="pill must">📌 必到</span>':c.sprintOnly?' <span class="pill gray">衝刺班</span>':''}</span><span class="cf-plus" aria-hidden="true">＋</span></button>`;
   const item = c => c.date===firstDay ? card(c) : open.has(c.id) ? card(c).replace(/<\/div>$/, `<button class="link-btn cf-close" data-act="acad-fold" data-id="${esc(c.id)}">－ 收起來</button></div>`) : fold(c);
   const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = inSprint() ? noteTodo(cs, T).length : 0;   // 不用寫心得的人：不算「可補心得」
-  const empty = view==='online' ? '目前沒有即將開課的線上課程。' : '目前沒有現場課程，新課程公布後會出現在這裡。';
+  const emptyK = view==='online' ? 'acad.emptyOnline' : 'acad.emptyOnsite';
   const sw = `<div class="acad-switch${canReplay() ? '' : ' n3'}" role="tablist">
-      <button role="tab" class="${view==='online'?'on':''}" data-act="acad-view" data-v="online"><span class="sw-ic" aria-hidden="true">💻</span>${two2('線上課程')}${nOn?`<small>${nOn} 堂將開課</small>`:''}</button>
-      <button role="tab" class="${view==='onsite'?'on':''}" data-act="acad-view" data-v="onsite"><span class="sw-ic" aria-hidden="true">📍</span>${two2('現場課程')}${nSite?`<small>${nSite} 堂可報名</small>`:''}</button>
-      <button role="tab" class="${view==='month'?'on':''}" data-act="acad-view" data-v="month"><span class="sw-ic" aria-hidden="true">📅</span>${two2('本月課表')}<small>各會場</small></button>
-      ${canReplay() ? `<button role="tab" class="${view==='replay'?'on':''}" data-act="acad-view" data-v="replay"><span class="sw-ic" aria-hidden="true">▶️</span>${two2('回放專區')}<small>${nNote?nNote+' 堂可補心得':nRp?nRp+' 部影片':'會議錄影'}</small></button>` : ''}
+      <button role="tab" class="${view==='online'?'on':''}" data-act="acad-view" data-v="online"><span class="sw-ic" aria-hidden="true">💻</span><span class="sw-t" data-tx="acad.tabOnline">${two2(esc(tx('acad.tabOnline')))}</span>${nOn?`<small>${nOn} 堂將開課</small>`:''}</button>
+      <button role="tab" class="${view==='onsite'?'on':''}" data-act="acad-view" data-v="onsite"><span class="sw-ic" aria-hidden="true">📍</span><span class="sw-t" data-tx="acad.tabOnsite">${two2(esc(tx('acad.tabOnsite')))}</span>${nSite?`<small>${nSite} 堂可報名</small>`:''}</button>
+      <button role="tab" class="${view==='month'?'on':''}" data-act="acad-view" data-v="month"><span class="sw-ic" aria-hidden="true">📅</span><span class="sw-t" data-tx="acad.tabMonth">${two2(esc(tx('acad.tabMonth')))}</span><small data-tx="acad.tabMonthSub">${txh('acad.tabMonthSub')}</small></button>
+      ${canReplay() ? `<button role="tab" class="${view==='replay'?'on':''}" data-act="acad-view" data-v="replay"><span class="sw-ic" aria-hidden="true">▶️</span><span class="sw-t" data-tx="acad.tabReplay">${two2(esc(tx('acad.tabReplay')))}</span><small>${nNote?nNote+' 堂可補心得':nRp?nRp+' 部影片':'會議錄影'}</small></button>` : ''}
     </div>`;
   const hasTk = cs.some(c=>(c.myTickets||[]).length);
   if (view==='month'){ main.innerHTML = mineHTML + sw + '<div id="sched"><div class="skeleton"></div></div>'; return renderSchedule($('#sched')); }
@@ -5749,8 +5921,8 @@ async function drawAcademy(main, cs){
   main.innerHTML = `${mineHTML}
     ${sw}
     ${view==='onsite'&&hasTk&&!mine.length?'<button class="link-btn" data-act="my-tickets">🎫 我的票券 ›</button>':''}
-    ${up.length?up.map(item).join(''):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">${empty}</div></div>`}
-    ${view==='online' && canReplay() ? `<div class="rp-go${inSprint() ? '' : ' one'}"><div class="rp-go-h">上過的課</div>
+    ${up.length?up.map(item).join(''):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted" data-tx="${emptyK}">${txh(emptyK)}</div></div>`}
+    ${view==='online' && canReplay() ? `<div class="rp-go${inSprint() ? '' : ' one'}"><div class="rp-go-h" data-tx="acad.pastHead">${txh('acad.pastHead')}</div>
       <button class="rp-go-b" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">▶️</span><b>看回放</b><small>${nRp ? nRp + ' 部影片' : '上過的課錄影'}</small></button>
       ${inSprint() ? `<button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button>` : ''}</div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
   acadFocus(main);
@@ -5768,22 +5940,22 @@ const inSprint = () => { const T = todayStr(), list = (S.acts && S.acts.length) 
  *  沒繳場地費的人本來就只看得到動態（feeLocked）；訪客另外一套。請假、寫心得、補心得才只給衝刺班（試營運到 12/31 大家都有）。 */
 const canReplay = () => !S.guest;
 function courseActsHTML(c, T){
-  const tiles = [], lv = c.myLeave, t = (cls, act, ic, b, sm, dis, extra='') => `<button type="button" class="ca-t ${cls}"${act?` data-act="${act}"`:''} data-id="${esc(c.id)}"${extra}${dis?' disabled':''}><span class="ca-ic" aria-hidden="true">${ic}</span><b>${b}</b><small>${sm}</small></button>`;
+  const tiles = [], lv = c.myLeave, t = (cls, act, ic, b, sm, dis, extra='') => `<button type="button" class="ca-t ${cls}"${act?` data-act="${act}"`:''} data-id="${esc(c.id)}"${extra}${dis?' disabled':''}><span class="ca-ic" aria-hidden="true">${ic}</span><b>${esc(b)}</b><small>${esc(sm)}</small></button>`;
   // 順序（2026-11-30 02:25 使用者：「上課、請假、看回放、補心得還是寫心得」）：上課＝上面的大按鈕；下面 請假 → 看回放 → 寫／補心得 → 分享
   const sp = c.mustMe || inSprint();   // 沒參加衝刺班（試營運後）：只有 看回放＋分享，不用請假、寫心得（11:23 使用者）
-  if (!sp) { const two = [c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true) : c.replay ? t('rp', 'replay-open', '▶️', '看回放', '點一下就播') : t('rp', '', '▶️', '看回放', '上完課才有', true)];
-    if (canShare(c)) two.push(t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請'));
+  if (!sp) { const two = [c.replayGone ? t('rp', '', '▶️', tx('acad.btnReplay'), '已經下架了', true) : c.replay ? t('rp', 'replay-open', '▶️', tx('acad.btnReplay'), tx('acad.btnReplaySub')) : t('rp', '', '▶️', tx('acad.btnReplay'), '上完課才有', true)];
+    if (canShare(c)) two.push(t('share', 'c-share', '📤', tx('acad.btnShare'), tx('acad.btnShareSub')));
     return `<div class="c-acts" style="--n:${two.length}">${two.join('')}</div>`; }
   if (lv) tiles.push(c.leaveOpen && !lv.byAdmin ? t('on', 'leave-off', '🙋', '已請假', '點一下取消') : t('on', '', '🙋', '已請假', lv.byAdmin ? '管理員登記' : '已經開課了', true));
-  else if (c.leaveOpen !== undefined) tiles.push(c.leaveOpen ? t('lv', 'leave-on', '🙋', '我要請假', c.mustMe ? '開課前請假' : '不能來說一聲') : t('lv', '', '🙋', '請假', '已經開課了', true));
-  tiles.push(c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true)
-    : c.replay ? t('rp', 'replay-open', '▶️', '看回放', '點一下就播')
-    : t('rp', '', '▶️', '看回放', '上完課才有', true));
+  else if (c.leaveOpen !== undefined) tiles.push(c.leaveOpen ? t('lv', 'leave-on', '🙋', tx('acad.btnLeave'), c.mustMe ? '開課前請假' : '不能來說一聲') : t('lv', '', '🙋', '請假', '已經開課了', true));
+  tiles.push(c.replayGone ? t('rp', '', '▶️', tx('acad.btnReplay'), '已經下架了', true)
+    : c.replay ? t('rp', 'replay-open', '▶️', tx('acad.btnReplay'), tx('acad.btnReplaySub'))
+    : t('rp', '', '▶️', tx('acad.btnReplay'), '上完課才有', true));
   const makeup = !!lv && c.date <= T;   // 請假的人：上完課看回放「補心得」
   tiles.push(c.myNoteAt ? t('done', '', '✓', '已交心得', mdZh(c.myNoteAt), true)
-    : c.date > T ? t('nt', '', '✍️', makeup ? '補心得' : '寫心得', '上完課再寫', true)
-    : t('nt', 'share-course', '✍️', makeup ? '補心得' : '寫心得', makeup ? '看完回放寫' : '上完課寫', false, ` data-title="${esc(c.title)}"`));
-  if (canShare(c)) tiles.push(t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請'));
+    : c.date > T ? t('nt', '', '✍️', makeup ? tx('acad.btnMakeup') : tx('acad.btnNote'), '上完課再寫', true)
+    : t('nt', 'share-course', '✍️', makeup ? tx('acad.btnMakeup') : tx('acad.btnNote'), makeup ? '看完回放寫' : '上完課寫', false, ` data-title="${esc(c.title)}"`));
+  if (canShare(c)) tiles.push(t('share', 'c-share', '📤', tx('acad.btnShare'), tx('acad.btnShareSub')));
   return `<div class="c-acts" style="--n:${tiles.length === 4 ? 2 : tiles.length}">${tiles.join('')}</div>`;   // 4 顆排成 2×2，字不會擠
 }
 /** 🔓 管理員：現在打開教室（Zoom 提早開的時候；上課當天才出現） */
@@ -5805,8 +5977,8 @@ async function courseOpenNow(id, undo){
 function courseShareText(c){
   const url = `${CONFIG.APP_URL}?c=${encodeURIComponent(c.id)}&inv=${encodeURIComponent((S.me && S.me.id) || '')}`;
   const where = isOnsite(c) ? `📍 ${c.venue ? c.venue.split('（')[0] : '現場上課'}${c.mode==='hybrid' ? '（也可以線上 Zoom）' : ''}` : '💻 線上 Zoom（在家就能上）';
-  return { url, text: [`📚 皇家學院邀請你來上課！`, `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
-    '', '點這裡看課程介紹、用 LINE 報名 👇', url, '', `—— ${(S.me && S.me.name) || ''} 邀請你`].filter(x => x !== null).join('\n') };
+  return { url, text: [txv('share.head'), `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
+    '', txv('share.cta'), url, '', txv('share.sign', { 名字: (S.me && S.me.name) || '' })].filter(x => x !== null).join('\n') };
 }
 function courseShare(id){
   const c = (ACAD||[]).find(x=>x.id===id); if (!c) return;
@@ -5815,14 +5987,14 @@ function courseShare(id){
   // 一個畫面看完（2026-11-30 10:25 使用者：「可以變成一個頁面就看完嗎？」）：課程縮成一張小卡、要傳的文字收起來（想看再按）、按鈕兩顆並排、三個步驟排一排
   const fee = (S.guestFee||100).toLocaleString(), where = isOnsite(c) ? (c.mode==='hybrid' ? '📍 現場＋💻 線上' : '📍 現場') : '💻 線上 Zoom';
   bg.innerHTML = `<div class="dialog sh-box" role="dialog" aria-modal="true" aria-label="分享給朋友">
-    <div class="sh-top"><b>📤 分享給朋友</b><button class="sh-x" data-r="" aria-label="關閉">✕</button></div>
+    <div class="sh-top"><b data-tx="share.title">${txh('share.title')}</b><button class="sh-x" data-r="" aria-label="關閉">✕</button></div>
     <div class="sh-c"><div class="sh-ct">${esc(c.title)}</div>
       <div class="sh-cm"><span>🗓 ${mdZh(c.date)} ${esc(c.time||'')}</span>${c.teacher?`<span>👩‍🏫 ${esc(c.teacher)}</span>`:''}<span>${where}</span></div>
       <button class="sh-peek" data-r="peek" aria-expanded="false">👀 看要傳的文字</button><div class="sh-msg" hidden>${esc(text)}</div></div>
-    <a class="btn btn-line sh-line" href="${esc(line)}" target="_blank" rel="noopener" data-r="line">${typeof LINE_IC==='string'?LINE_IC:''}用 LINE 傳給朋友</a>
+    <a class="btn btn-line sh-line" href="${esc(line)}" target="_blank" rel="noopener" data-r="line">${typeof LINE_IC==='string'?LINE_IC:''}<span data-tx="share.line">${txh('share.line')}</span></a>
     <div class="sh-two"><button class="btn btn-outline" data-r="copy">📋 複製文字</button>${navigator.share ? '<button class="btn btn-outline" data-r="more">📱 其他方式</button>' : ''}</div>
-    <div class="sh-how"><div class="sh-st"><i>1</i><span>點連結<br>看介紹</span></div><div class="sh-st"><i>2</i><span>LINE 註冊<br>報名 $${fee}</span></div><div class="sh-st"><i>3</i><span>付款確認<br>就能上課</span></div></div>
-    <div class="sh-me">✨ 朋友報名時，會自動寫上是<b>你</b>邀請的</div></div>`;
+    <div class="sh-how"><div class="sh-st"><i>1</i><span data-tx="share.step1">${txh('share.step1')}</span></div><div class="sh-st"><i>2</i><span data-tx="share.step2">${txh('share.step2', { 費用: '$' + fee })}</span></div><div class="sh-st"><i>3</i><span data-tx="share.step3">${txh('share.step3')}</span></div></div>
+    <div class="sh-me" data-tx="share.me">${txh('share.me')}</div></div>`;
   bg.addEventListener('click', async e => {
     const b = e.target.closest('[data-r]');
     if (!b && e.target !== bg) return;
@@ -5850,8 +6022,8 @@ async function renderInvite(iv){
   const c = r && r.ok ? r.course : null, who = r && r.inviter ? esc(r.inviter.name) : '';
   const site = c && (c.mode==='onsite' || c.mode==='hybrid'), fee = (c && c.fee) || 100;
   const lineBtn = (() => {
-    const label = `${typeof LINE_IC==='string'?LINE_IC:''}用 LINE 註冊、報名`;
-    if (CONFIG.MODE !== 'live') return `<button class="btn btn-line" data-act="login-guest">${label}</button>`;
+    const label = `${typeof LINE_IC==='string'?LINE_IC:''}<span data-tx="inv.line">${txh('inv.line')}</span>`;
+    if (CONFIG.MODE !== 'live' || TXPREV) return `<button class="btn btn-line" data-act="login-guest">${label}</button>`;
     const p = prepLineLogin();
     if (!p) return `<button class="btn btn-line" data-act="inv-line">${label}</button>`;
     if (p.ok) return `<a class="btn btn-line" id="guest-a" href="${esc(p.url)}" data-act="login-guest">${label}</a>`;
@@ -5859,7 +6031,7 @@ async function renderInvite(iv){
     return `<a class="btn btn-line is-wait" id="guest-a" data-act="login-guest">LINE 準備中…</a>`;
   })();
   app.innerHTML = `<div class="login inv-page">${logo}
-    <div class="inv-hi">🎁 ${who ? who + ' 邀請你' : '邀請你'}一起來上課</div><div class="inv-sub">皇家團隊・皇家學院</div>
+    <div class="inv-hi">🎁 ${who ? who + ' ' : ''}<span data-tx="inv.hi">${txh('inv.hi')}</span></div><div class="inv-sub" data-tx="inv.sub">${txh('inv.sub')}</div>
     ${c ? `<div class="inv-card course">
         <div class="c-head">${dateTile(c.date, r.ended)}<div class="c-main">
           <div class="c-tags">${c.mode==='hybrid' ? '<span class="pill mode-both">線上＋現場</span>' : site ? '<span class="pill mode-onsite">📍 現場</span>' : '<span class="pill mode-online">💻 線上 Zoom</span>'}${r.ended?'<span class="pill gray">已結束</span>':''}</div>
@@ -5869,13 +6041,13 @@ async function renderInvite(iv){
           ${site?`<div class="c-meta"><span class="k">地點</span><span>${esc(c.venue||'地點另行通知')}</span></div>`:''}</div></div>
         ${c.poster ? `<img class="inv-poster" src="${esc(c.poster)}" alt="課程海報" loading="lazy">` : ''}
         ${c.intro ? `<div class="c-intro">${introBlocks(c.intro)}</div>` : ''}
-        <div class="inv-fee"><span>單堂費用</span><b>NT$${fee.toLocaleString()}</b></div></div>`
+        <div class="inv-fee"><span data-tx="inv.fee">${txh('inv.fee')}</span><b>NT$${fee.toLocaleString()}</b></div></div>`
       : `<div class="notice info mb">${r && r.reason==='NOT_FOUND' ? '找不到這堂課，可能已經下架了。' : '課程介紹暫時讀不到。'}註冊後可以看看所有課程。</div>`}
     ${r && r.ended ? '<div class="notice info mb">這堂課已經上完了；註冊後可以看看其他課程。</div>' : ''}
-    <ol class="inv-steps"><li><i>1</i><span><b>用 LINE 註冊</b>（姓名、手機）</span></li>
-      <li><i>2</i><span>按「<b>我要報名</b>」，照說明付款</span></li><li><i>3</i><span>確認付款後，<b>進教室上課</b></span></li></ol>
+    <ol class="inv-steps"><li><i>1</i><span data-tx="inv.step1">${txh('inv.step1')}</span></li>
+      <li><i>2</i><span data-tx="inv.step2">${txh('inv.step2')}</span></li><li><i>3</i><span data-tx="inv.step3">${txh('inv.step3')}</span></li></ol>
     ${lineBtn}
-    <button class="btn btn-outline mt" data-act="inv-member">我已經是皇家夥伴，直接登入</button>
+    <button class="btn btn-outline mt" data-act="inv-member" data-tx="inv.member">${txh('inv.member')}</button>
     <button class="link-btn mt" data-act="inv-close">回登入頁</button></div>`;
 }
 /** 從分享連結進來、登入以後：打開那堂課、捲過去、閃一下 */
@@ -5977,7 +6149,7 @@ function replayHTML(cs, T){
     if (m !== lastM) { html += `${lastM?'</div>':''}<h2 class="acad-h">${+m.slice(0,4)} 年 ${+m.slice(5)} 月</h2><div class="rp-grid">`; lastM = m; }
     html += card(c); });
   if (lastM) html += '</div>';
-  const top = `<div class="card rp-intro"><div class="rp-intro-t"><b>▶️ 回放專區</b><div class="muted small">上過的線上會議、課程錄影，點一下就能看${notes ? '；看完記得寫心得' : ''}。影片只保留 14 天。</div></div>
+  const top = `<div class="card rp-intro"><div class="rp-intro-t"><b data-tx="acad.rpTitle">${txh('acad.rpTitle')}</b><div class="muted small" data-tx="${notes ? 'acad.rpIntroNote' : 'acad.rpIntro'}">${txh(notes ? 'acad.rpIntroNote' : 'acad.rpIntro')}</div></div>
     ${admin?'<button class="btn btn-outline btn-sm" data-act="rp-admin">✏️ 貼回放連結</button>':''}</div>`;
   const waitHTML = wait.length ? `<div class="card rp-wait"><b>⏳ 還沒貼錄影的課（只有管理員看得到）</b>${wait.map(c=>`<div class="rp-w"><span>${esc(c.title)}</span><span class="muted nw">${mdZh(c.date)}</span></div>`).join('')}
     <div class="hint">貼上錄影連結後，就會出現在下面的影片。</div></div>` : '';
@@ -6639,7 +6811,7 @@ function renderAccount(main){
 /** 桌面圖示：夢想・榮譽・旅遊・高鐵・便當・團隊・票券・設定 */
 const TRIP_TILE = { travel:{ ic:'✈️', t:'旅遊', c:'#E4F0FB' }, hsr:{ ic:'🚄', t:'高鐵', c:'#FCEBE4' }, meal:{ ic:'🍽️', t:'便當', c:'#E9F5DC' } };
 function appTile(x){
-  const inner = `${x.img ? `<span class="ai img" aria-hidden="true"><img src="${x.img}" alt="" draggable="false"></span>` : `<span class="ai" style="background:${x.c}" aria-hidden="true">${x.ic}</span>`}<span class="al">${x.t}</span>${x.off?'<span class="ao">未開放</span>':x.tag?`<span class="ao tag">${x.tag}</span>`:''}`;
+  const inner = `${x.img ? `<span class="ai img" aria-hidden="true"><img src="${x.img}" alt="" draggable="false"></span>` : `<span class="ai" style="background:${x.c}" aria-hidden="true">${x.ic}</span>`}<span class="al"${x.key?` data-tx="tile.${x.key}"`:''}>${x.key && TXT['tile.'+x.key] ? txh('tile.'+x.key, null, x.t) : x.t}</span>${x.off?'<span class="ao">未開放</span>':x.tag?`<span class="ao tag">${x.tag}</span>`:''}`;
   return x.href ? `<a class="app-tile" href="${esc(x.href)}" target="_blank" rel="noopener" draggable="false" data-act="trip-link" data-key="${x.key}">${inner}</a>`
     : `<button class="app-tile${x.off?' off':''}" data-act="${x.act}"${x.k?` data-k="${x.k}"`:''} data-key="${x.key}">${inner}</button>`;
 }
@@ -9042,6 +9214,8 @@ async function renderAdmin(main){
       ${s.driveLimitGB?(()=>{ const gU = Math.round(s.driveUsedGB/1.073741824*10)/10, gL = Math.round(s.driveLimitGB/1.073741824), hi = s.driveUsedGB/s.driveLimitGB>0.8;   // 後台給的是 1000 進位；換成 Google 的算法（1024 進位），數字才跟 Google One 一樣（2026-11-27 12:42 使用者：「容量還有這麼多嗎」）
         return `<div class="notice ${hi?'err':'info'} small mt">雲端硬碟：已用 ${gU} GB／共 ${gL} GB（${Math.round(s.driveUsedGB/s.driveLimitGB*100)}%）${hi?'，快滿了，建議升級 Google One 容量':''}<br><span class="muted">只算雲端硬碟；Gmail、相簿也共用這個空間，全部用量請看 Google One。</span></div>`; })():''}
       <div class="notice info small mt">已讀人數：每 15 分鐘更新一次。<br>打卡天數：發文、修改、審核時馬上更新。</div></div>
+    <div class="card txc-entry"><div class="txe-t">✏️ 改 APP 上的字</div><div class="muted small">標題、說明、按鈕上的字，自己改、馬上生效。<br>用電腦打開最好改：左邊改字，右邊看手機畫面。</div>
+      <a class="btn btn-primary mt" href="${esc(location.pathname)}?texts=1" target="_blank" rel="noopener">✏️ 打開改字後台</a></div>
     <div class="card online-card" id="adm-online"><h3>🟢 正在線上</h3><div class="muted">讀取中…</div></div>
     ${actChips(ADM.acts, act, 'adm-act')}
     <div class="admin-grid mb">
@@ -10073,8 +10247,150 @@ function lineReturnParams(){
   if (/(^|&)code=/.test(h) && /(^|&)state=/.test(h)) { const hq = new URLSearchParams(h); if (ok(hq)) return hq; }
   return null;
 }
+/* =====================================================================
+   ✏️ 改字後台（網頁版）：網址後面加 ?texts=1（後台有按鈕）。2026-11-30 18:54 使用者要的。
+   左邊：一句一句改（可以搜尋、分頁）；右邊：手機畫面（真的 APP，用 ?txprev=1 打開），打字馬上看到樣子，按「存」才真的改。
+   存的時候跟原本一樣＝恢復原本的字（後端存空的）。
+   ===================================================================== */
+let TXC = null;
+const txcTarget = () => location.protocol === 'file:' || !location.origin || location.origin === 'null' ? '*' : location.origin;   // 示範版（file://）沒有固定的來源
+function txcPost(m){ const f = $('#txc-frame'); try { if (f && f.contentWindow) f.contentWindow.postMessage({ src:'txc', ...m }, txcTarget()); } catch(_){} }
+function renderTextConsole(){
+  document.title = '✏️ 皇家 APP 改字後台'; document.body.classList.add('txc-on'); document.body.style.background = '';
+  const app = $('#app'), last = store('royal_home_last'), me = S.me || (last && last.me);
+  const home = location.pathname;
+  if (!S.session || !me) { app.innerHTML = `<div class="card txc-msg"><div style="font-size:44px">🔑</div><h2>請先登入皇家 APP</h2>
+      <p class="muted">用這台電腦打開皇家 APP、用 LINE 登入，<br>再回後台按「✏️ 打開改字後台」。</p><a class="btn btn-primary" href="${esc(home)}">打開皇家 APP 登入</a></div>`; return; }
+  if (me.role !== 'admin') { app.innerHTML = `<div class="card txc-msg"><div style="font-size:44px">🔒</div><h2>只有管理員可以改字</h2><a class="btn btn-outline" href="${esc(home)}">回到皇家 APP</a></div>`; return; }
+  if (last && last.texts) setTexts(last.texts);
+  TXC = { page:'all', q:'', dirty:{} };
+  app.innerHTML = `<div class="txc">
+    <header class="txc-top"><img class="txc-logo" src="${LOGO}" alt=""><div class="txc-h"><b>✏️ 皇家 APP 改字後台</b><small>改好按「存」，大家下次打開 APP 就是新的字</small></div>
+      <a class="btn btn-outline btn-sm txc-back" href="${esc(home)}">回到 APP ›</a></header>
+    <div class="txc-body">
+      <section class="txc-left">
+        <div class="txc-tip">💡 用 <b>**兩個星號**</b> 包起來會變<b>粗體</b>；按 Enter 會換行。<br>有 <b>{費用}</b>、<b>{名字}</b> 的地方，會自動換成真的資料，請保留。</div>
+        <div class="txc-tools"><input class="txc-q" id="txc-q" type="search" placeholder="🔍 找字，例如：皇家學院" aria-label="找字"><span class="txc-n" id="txc-n"></span></div>
+        <div class="txc-tabs" id="txc-tabs" role="tablist" aria-label="哪一頁"></div>
+        <div class="txc-list" id="txc-list"></div>
+      </section>
+      <aside class="txc-right" aria-label="手機畫面預覽"><div class="txc-ph"><iframe id="txc-frame" src="${esc(home)}?txprev=1" title="手機畫面預覽"></iframe></div>
+        <div class="txc-ph-cap">📱 這是你的手機畫面。點左邊的字，右邊會跳到那裡、黃框框起來；<br>打字馬上看到樣子，按「存」才會真的改。</div></aside>
+    </div></div>`;
+  txcTabs(); txcList();
+  $('#txc-q').addEventListener('input', e => { TXC.q = e.target.value.trim(); txcList(); });
+  $('#txc-tabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; TXC.page = b.dataset.p; txcTabs(); txcList(); });
+  const list = $('#txc-list');
+  list.addEventListener('input', e => {
+    const ta = e.target.closest('.txc-in'); if (!ta) return;
+    const it = ta.closest('.txc-it'), k = it.dataset.k, d = TXT[k], saved = TXO[k] || d[2];
+    if (ta.value === saved) delete TXC.dirty[k]; else TXC.dirty[k] = ta.value;
+    it.classList.toggle('dirty', k in TXC.dirty); $('[data-x="save"]', it).disabled = !(k in TXC.dirty);
+    const w = $('.txc-warn', it), long = ta.value.replace(/\*\*/g, '').length > d[2].replace(/\*\*/g, '').length * 1.5 + 4;
+    w.textContent = !ta.value.trim() ? '空白＝存了會恢復原本的字' : long ? '⚠️ 字變長了，看右邊手機有沒有擠到、斷行' : '';
+    txcAuto(ta); txcPost({ t:'tx', k, v: ta.value });
+  });
+  list.addEventListener('focusin', e => { const it = e.target.closest('.txc-it'); if (it && e.target.closest('.txc-in')) txcPost({ t:'show', k: it.dataset.k }); });
+  list.addEventListener('click', async e => {
+    const b = e.target.closest('[data-x]'); if (!b) return;
+    const it = b.closest('.txc-it'), k = it.dataset.k, d = TXT[k], ta = $('.txc-in', it);
+    if (b.dataset.x === 'reset' && !await confirmBox(`「${d[1]}」恢復成原本的字嗎？\n原本：${d[2]}`, '恢復原本的字')) return;
+    let v = b.dataset.x === 'reset' ? '' : ta.value;
+    if (v.trim() === '' || v === d[2]) v = '';   // 跟原本一樣、空白＝恢復原本的字
+    b.disabled = true; const old = b.textContent; b.textContent = '存檔中…';
+    try {
+      const r = await api.adminTextSet(k, v);
+      const nx = { ...TXO }; if (r.text) nx[k] = r.text; else delete nx[k];
+      setTexts(nx); delete TXC.dirty[k];
+      const last = store('royal_home_last'); if (last) { last.texts = nx; store('royal_home_last', last); }
+      txcPost({ t:'saved', k, all: nx }); txcTabs(); txcList(k);
+      toast(r.text ? '✅ 存好了，大家下次打開 APP 就看到' : '✅ 已恢復原本的字', 'ok');
+    } catch(err){ b.disabled = false; b.textContent = old; toast(errText(err), 'err'); }
+  });
+  window.addEventListener('beforeunload', e => { if (TXC && Object.keys(TXC.dirty).length) { e.preventDefault(); e.returnValue = ''; } });
+  api.textsGet().then(r => { if (r && setTexts(r.texts || {})) { txcTabs(); txcList(); } }).catch(()=>{});   // 拿最新的（別台電腦可能改過）
+}
+function txcAuto(ta){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 260) + 'px'; }
+function txcTabs(){
+  const n = p => Object.keys(TXT).filter(k => p === 'all' || TXT[k][0] === p), ch = p => n(p).filter(k => TXO[k]).length;
+  $('#txc-tabs').innerHTML = [['all','全部'], ...TXT_PAGES].map(([p, name]) => `<button type="button" role="tab" data-p="${p}" class="${TXC.page===p?'on':''}" aria-selected="${TXC.page===p}">${esc(name)}<small>${ch(p) ? '改了 ' + ch(p) : n(p).length}</small></button>`).join('');
+}
+function txcList(focusK){
+  const q = TXC.q, pn = Object.fromEntries(TXT_PAGES);
+  const keys = Object.keys(TXT).filter(k => (TXC.page === 'all' || TXT[k][0] === TXC.page)
+    && (!q || [TXT[k][1], TXT[k][2], TXO[k] || '', pn[TXT[k][0]]].some(s => String(s).includes(q))));
+  $('#txc-n').textContent = `${keys.length} 句`;
+  let html = '', grp = '';
+  for (const k of keys) {
+    const d = TXT[k], cur = TXO[k] || '', val = k in TXC.dirty ? TXC.dirty[k] : (cur || d[2]);
+    if (d[0] !== grp) { grp = d[0]; html += `<div class="txc-grp">${esc(pn[grp] || grp)}</div>`; }
+    html += `<div class="txc-it${cur?' changed':''}${k in TXC.dirty?' dirty':''}" data-k="${k}">
+      <div class="txc-lb"><b>${esc(d[1])}</b>${cur ? '<span class="pill ok">已改過</span>' : ''}</div>
+      <textarea class="txc-in" rows="1" maxlength="400" aria-label="${esc(d[1])}">${esc(val)}</textarea>
+      <div class="txc-meta"><span>原本：${esc(d[2]).replace(/\n/g, '⏎')}</span>${d[3] ? `<span class="txc-note">${esc(d[3])}</span>` : ''}<span class="txc-warn"></span></div>
+      <div class="txc-btns"><button type="button" class="btn btn-primary btn-sm" data-x="save"${k in TXC.dirty ? '' : ' disabled'}>存</button>${cur ? '<button type="button" class="btn btn-ghost btn-sm" data-x="reset">恢復原本的字</button>' : ''}</div></div>`;
+  }
+  const list = $('#txc-list');
+  list.innerHTML = html || '<div class="card center muted" style="padding:24px">找不到這句字，換個字找找看</div>';
+  $$('.txc-in', list).forEach(txcAuto);
+  if (focusK) { const it = list.querySelector(`.txc-it[data-k="${CSS.escape(focusK)}"]`); if (it) it.classList.add('flash'); }
+}
+
+/* 右邊的手機預覽（?txprev=1）：收到左邊的字，畫出那一頁、把那句黃框起來 */
+const TXPV = { tm:0, k:'', away:false };
+function txPrevInit(){
+  document.body.classList.add('txp-on');
+  window.addEventListener('message', e => {
+    const d = e.data; if (!d || d.src !== 'txc' || !TXT[d.k]) return;
+    if (location.protocol !== 'file:' && e.origin !== location.origin) return;   // 只聽自己（同一個網站的改字後台）
+    if (d.t === 'tx') { (TXP || (TXP = {}))[d.k] = d.v; clearTimeout(TXPV.tm); TXPV.tm = setTimeout(() => txPrevShow(d.k), 300); }
+    else if (d.t === 'show') { if (d.k !== TXPV.k) txPrevShow(d.k); else txPrevMark(d.k); }
+    else if (d.t === 'saved') { setTexts(d.all || {}); if (TXP) delete TXP[d.k]; txPrevShow(d.k); }
+  });
+}
+async function txPrevShow(k){
+  const page = TXT[k][0]; TXPV.k = k;
+  for (let i = 0; i < 40 && !(S.session && S.me && $('#shell')) && !TXPV.away; i++) await sleep(150);   // 手機預覽剛打開、還在載入：等它好
+  if (!S.session || !S.me) return;
+  $$('.sheet-bg,.dialog-bg').forEach(x => x.remove());
+  if (page === 'login') { renderLogin('start'); TXPV.away = true; return txPrevMark(k); }
+  if (page === 'invite') {
+    const cs = QuickCache.get('courses') || ACAD || [], c = cs.find(x => x.date >= todayStr()) || cs[0];
+    TXPV.away = true; if (c) { await renderInvite({ c: c.id, inv: S.me.id, at: Date.now() }); store('royal_invite', null); }
+    return txPrevMark(k);
+  }
+  if (TXPV.away || !$('#shell')) { renderShell(); TXPV.away = false; }
+  const tab = ['academy','share'].includes(page) ? 'academy' : page === 'account' ? 'account' : 'home';
+  go(tab);
+  if (page === 'guest') $('#main').insertAdjacentHTML('afterbegin', `<div class="txp-demo"><div class="txp-lbl">👇 訪客的首頁會看到這張</div>${guestBannerHTML()}</div>`);
+  if (page === 'notice') { await sleep(400); if (marqueeItems().length) noticeSheet(); }
+  if (page === 'share') {
+    for (let i = 0; i < 20 && !(ACAD && ACAD.length); i++) await sleep(150);
+    const c = (ACAD || []).find(x => !x.must && !x.sprintOnly && x.date >= todayStr()) || (ACAD || [])[0];
+    if (c) { courseShare(c.id); const p = $('.sh-peek'); if (p && /^share\.(head|cta|sign)$/.test(k)) p.click(); }
+  }
+  txPrevMark(k);
+}
+async function txPrevMark(k){
+  let el = null;
+  const byText = () => {   // 沒標代號的字（例如課程卡按鈕）：找畫面上一模一樣的那幾個字
+    const v = txv(k).trim(); if (!v) return null;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) if (n.nodeValue.trim() === v && n.parentElement && n.parentElement.offsetParent) return n.parentElement;
+    return null;
+  };
+  for (let i = 0; i < 25 && !(el = document.querySelector(`[data-tx="${CSS.escape(k)}"]`) || (i > 4 ? byText() : null)); i++) await sleep(120);
+  $$('.tx-hl').forEach(x => x.classList.remove('tx-hl'));
+  if (!el) { if (/^share\.(head|cta|sign)$/.test(k)) { const m = $('.sh-msg'); if (m) { m.hidden = false; m.classList.add('tx-hl'); } } return; }
+  el.classList.add('tx-hl'); el.scrollIntoView({ block:'center' });
+}
 (async function start(){
   const params = new URLSearchParams(location.search);
+  if (TXPREV) txPrevInit();   // ✏️ 改字後台右邊的手機預覽
+  if (params.get('texts') === '1') {   // ✏️ 改字後台（2026-11-30）
+    const ss = store(SESSION_KEY); if (ss && ss.expiresAt > Date.now()) S.session = ss;
+    return renderTextConsole();
+  }
   try {   // 被手機桌面的皇家叫起來（?pair=…，LIFF 會包在 liff.state 裡）：記下來，登入後問他要不要幫桌面的皇家登入
     let pv = params.get('pair'); const ls = params.get('liff.state');
     if (!pv && ls) { const i = ls.indexOf('?'); pv = new URLSearchParams(i >= 0 ? ls.slice(i + 1) : ls).get('pair'); }
@@ -10092,6 +10408,11 @@ function lineReturnParams(){
   const pend = store('royal_line_pending');
   if (CONFIG.MODE==='live' && pend && Date.now() - pend.at < 15*60000) return pollLine(pend);
   const sess = store(SESSION_KEY);
+  if (!(sess && sess.expiresAt > Date.now())) api.textsGet().then(r => {   // ✏️ 還沒登入：拿最新改過的字，有變就重畫登入頁／邀請頁
+    if (!r || !setTexts(r.texts || {}) || S.session) return;
+    if (document.activeElement && document.activeElement.matches('input,textarea')) return;
+    if ($('.inv-page') && inviteGet()) renderInvite(inviteGet()); else if ($('.login [data-act="login-email"]')) renderLogin('start');
+  }).catch(()=>{});
   if (!(sess && sess.expiresAt > Date.now()) && GUEST_ON && inviteGet()) return renderInvite(inviteGet());   // 還沒登入：先看課程介紹，再用 LINE 註冊
   if (!(sess && sess.expiresAt > Date.now()) && liffWanted()) {   // 在 LINE 裡打開、還沒登入：直接用 LINE 的身分登入
     if (await liffLogin()) return;
