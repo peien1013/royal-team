@@ -634,6 +634,10 @@ body.play-on .bubbles{display:none}
 .ca-t.lv b{color:#8A5A00}
 .ca-t.nt{border-color:#A9DCC0;background:#F1FAF5}
 .ca-t.rp{border-color:#D3C4F0;background:#F6F2FD}
+.c-acts.one{grid-template-columns:minmax(0,1fr)}
+.c-acts.one .ca-t{flex-direction:row;min-height:60px;gap:10px}
+.c-acts.one .ca-t .ca-ic{font-size:24px}
+.c-acts.one .ca-t b{font-size:18px}
 .ca-t.rp b{color:#5B3FA8}
 .rp-go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
 .rp-go-h{grid-column:1/-1;font-size:15px;font-weight:800;color:var(--muted);margin:0 4px -2px}
@@ -653,11 +657,26 @@ body.play-on .bubbles{display:none}
 .course.flash{animation:crsFlash 1.6s cubic-bezier(0.23,1,0.32,1) both}
 @keyframes crsFlash{0%{box-shadow:0 0 0 0 rgba(11,114,196,.55)}35%{box-shadow:0 0 0 6px rgba(11,114,196,.28)}100%{box-shadow:var(--shadow)}}
 /* 📤 分享給朋友 */
-.sh-msg{white-space:pre-wrap;text-align:left;font-size:14.5px;line-height:1.55;background:var(--gray-soft);border-radius:14px;padding:12px 14px;margin:4px 0 12px;max-height:34vh;overflow:auto}
-.sh-how{display:grid;gap:6px;margin:12px 0 0;text-align:left}
-.sh-st{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--brand-soft);font-size:14.5px;font-weight:700;color:var(--brand-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-st i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
-.sh-me{padding:8px 10px;border-radius:12px;background:var(--gold-soft);color:var(--gold-dark);font-size:14.5px;font-weight:700;text-align:center}
+.sh-box{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}
+.sh-box .btn{min-width:0;white-space:nowrap}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh-top b{font-size:20px;letter-spacing:-.01em}
+.sh-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--gray-soft);color:var(--muted);font-size:18px;font-weight:800;cursor:pointer;touch-action:manipulation;flex:0 0 auto}
+.sh-x:active{transform:scale(.95)}
+.sh-c{background:var(--brand-soft);border-radius:16px;padding:12px 14px;text-align:left}
+.sh-ct{font-size:18px;font-weight:900;color:var(--brand-dark);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.sh-cm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:14.5px;color:var(--text)}.sh-cm span{white-space:nowrap}
+.sh-peek{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--brand);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.sh-msg{white-space:pre-wrap;text-align:left;font-size:13.5px;line-height:1.5;background:#fff;border-radius:12px;padding:10px 12px;margin-top:6px;max-height:26vh;overflow:auto}
+.sh-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.sh-two .btn{min-height:52px;font-size:17px;padding:0 8px}
+.sh-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.sh-st{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:var(--brand-soft);font-size:13.5px;font-weight:700;color:var(--brand-dark);line-height:1.3}
+.sh-st:nth-child(2){background:#FFF6DC;color:#8A5A00}.sh-st:nth-child(3){background:var(--ok-soft);color:var(--ok)}
+.sh-st span{white-space:nowrap}
+.sh-st i{width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sh-st:nth-child(2) i{background:var(--gold)}.sh-st:nth-child(3) i{background:var(--ok)}
+.sh-me{padding:8px 10px;border-radius:12px;background:var(--gold-soft);color:var(--gold-dark);font-size:14px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 朋友點分享連結：課程介紹頁 */
 .inv-page{justify-content:flex-start}
 .inv-page .logo-big{width:84px;height:84px}
@@ -5654,7 +5673,7 @@ async function drawAcademy(main, cs){
     ${sw}
     ${view==='onsite'&&hasTk&&!mine.length?'<button class="link-btn" data-act="my-tickets">🎫 我的票券 ›</button>':''}
     ${up.length?up.map(item).join(''):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">${empty}</div></div>`}
-    ${view==='online' ? `<div class="rp-go"><div class="rp-go-h">上過的課</div>
+    ${view==='online' && inSprint() ? `<div class="rp-go"><div class="rp-go-h">上過的課</div>
       <button class="rp-go-b" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">▶️</span><b>看回放</b><small>${nRp ? nRp + ' 部影片' : '上過的課錄影'}</small></button>
       <button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button></div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
   acadFocus(main);
@@ -5663,9 +5682,14 @@ let ACAD = [], ACAD_FOCUS = '';
 /* ---------- 課程卡下面的一排按鈕（2026-11-30 01:07 使用者：「直接在課卡提供 進入zoom、分享給朋友、我要請假、我要寫心得」）
  *  進入 Zoom 還是在上面最大顆；下面一排：📤 分享給朋友（訪客模式打開才有、衝刺班的課沒有）、🙋 我要請假、✍️ 寫心得（上完課才按得到）。 */
 const canShare = c => GUEST_ON && !c.must && !c.sprintOnly && !S.guest;
+/** 有參加衝刺班（進行中的活動）的人，才有「請假、看回放、寫心得」（2026-11-30 10:27 使用者：「訪客還是其他人就不會看到請假、寫心得、看回放，只有參加衝刺班的人需要」） */
+const inSprint = () => { const T = todayStr(), list = (S.acts && S.acts.length) ? S.acts : (S.act ? [{ ...S.act, joined: S.joined }] : []);
+  return !S.guest && list.some(a => a && a.joined && (!a.end || a.end >= T)); };
 function courseActsHTML(c, T){
   const tiles = [], lv = c.myLeave, t = (cls, act, ic, b, sm, dis, extra='') => `<button type="button" class="ca-t ${cls}"${act?` data-act="${act}"`:''} data-id="${esc(c.id)}"${extra}${dis?' disabled':''}><span class="ca-ic" aria-hidden="true">${ic}</span><b>${b}</b><small>${sm}</small></button>`;
   // 順序（2026-11-30 02:25 使用者：「上課、請假、看回放、補心得還是寫心得」）：上課＝上面的大按鈕；下面 請假 → 看回放 → 寫／補心得 → 分享
+  const sp = c.mustMe || inSprint();   // 沒參加衝刺班：只有「分享給朋友」
+  if (!sp) { if (!canShare(c)) return ''; return `<div class="c-acts one">${t('share', 'c-share', '📤', '分享給朋友', '傳 LINE 邀請朋友來上課')}</div>`; }
   if (lv) tiles.push(c.leaveOpen && !lv.byAdmin ? t('on', 'leave-off', '🙋', '已請假', '點一下取消') : t('on', '', '🙋', '已請假', lv.byAdmin ? '管理員登記' : '已經開課了', true));
   else if (c.leaveOpen !== undefined) tiles.push(c.leaveOpen ? t('lv', 'leave-on', '🙋', '我要請假', c.mustMe ? '開課前請假' : '不能來說一聲') : t('lv', '', '🙋', '請假', '已經開課了', true));
   tiles.push(c.replayGone ? t('rp', '', '▶️', '看回放', '已經下架了', true)
@@ -5704,19 +5728,22 @@ function courseShare(id){
   const c = (ACAD||[]).find(x=>x.id===id); if (!c) return;
   const { url, text } = courseShareText(c), line = 'https://line.me/R/share?text=' + encodeURIComponent(text);
   const bg = document.createElement('div'); bg.className = 'dialog-bg';
-  bg.innerHTML = `<div class="dialog sh-box" role="dialog" aria-modal="true" aria-label="分享給朋友"><p style="margin:0 0 6px"><b style="font-size:20px">📤 分享給朋友</b></p>
-    <div class="sh-msg">${esc(text)}</div>
-    <div style="display:grid;gap:10px">
-      <a class="btn btn-line" href="${esc(line)}" target="_blank" rel="noopener" data-r="line">${typeof LINE_IC==='string'?LINE_IC:''}用 LINE 傳給朋友</a>
-      <button class="btn btn-outline" data-r="copy">📋 複製邀請文字</button>
-      ${navigator.share ? '<button class="btn btn-ghost" data-r="more">📱 其他方式（簡訊、Messenger…）</button>' : ''}
-      <button class="btn btn-outline" data-r="">關閉</button></div>
-    <div class="sh-how"><div class="sh-st"><i>1</i>朋友點連結，看課程介紹</div><div class="sh-st"><i>2</i>用 LINE 註冊、報名（NT$${(S.guestFee||100).toLocaleString()}）</div>
-      <div class="sh-st"><i>3</i>確認付款後，就能上課</div><div class="sh-me">✨ 會自動寫上是<b>你</b>邀請的</div></div></div>`;
+  // 一個畫面看完（2026-11-30 10:25 使用者：「可以變成一個頁面就看完嗎？」）：課程縮成一張小卡、要傳的文字收起來（想看再按）、按鈕兩顆並排、三個步驟排一排
+  const fee = (S.guestFee||100).toLocaleString(), where = isOnsite(c) ? (c.mode==='hybrid' ? '📍 現場＋💻 線上' : '📍 現場') : '💻 線上 Zoom';
+  bg.innerHTML = `<div class="dialog sh-box" role="dialog" aria-modal="true" aria-label="分享給朋友">
+    <div class="sh-top"><b>📤 分享給朋友</b><button class="sh-x" data-r="" aria-label="關閉">✕</button></div>
+    <div class="sh-c"><div class="sh-ct">${esc(c.title)}</div>
+      <div class="sh-cm"><span>🗓 ${mdZh(c.date)} ${esc(c.time||'')}</span>${c.teacher?`<span>👩‍🏫 ${esc(c.teacher)}</span>`:''}<span>${where}</span></div>
+      <button class="sh-peek" data-r="peek" aria-expanded="false">👀 看要傳的文字</button><div class="sh-msg" hidden>${esc(text)}</div></div>
+    <a class="btn btn-line sh-line" href="${esc(line)}" target="_blank" rel="noopener" data-r="line">${typeof LINE_IC==='string'?LINE_IC:''}用 LINE 傳給朋友</a>
+    <div class="sh-two"><button class="btn btn-outline" data-r="copy">📋 複製文字</button>${navigator.share ? '<button class="btn btn-outline" data-r="more">📱 其他方式</button>' : ''}</div>
+    <div class="sh-how"><div class="sh-st"><i>1</i><span>點連結<br>看介紹</span></div><div class="sh-st"><i>2</i><span>LINE 註冊<br>報名 $${fee}</span></div><div class="sh-st"><i>3</i><span>付款確認<br>就能上課</span></div></div>
+    <div class="sh-me">✨ 朋友報名時，會自動寫上是<b>你</b>邀請的</div></div>`;
   bg.addEventListener('click', async e => {
     const b = e.target.closest('[data-r]');
     if (!b && e.target !== bg) return;
     const r = b ? b.dataset.r : '';
+    if (r === 'peek') { const m = $('.sh-msg', bg), open = m.hidden; m.hidden = !open; b.textContent = open ? '︿ 收起來' : '👀 看要傳的文字'; b.setAttribute('aria-expanded', String(open)); return; }
     if (r === 'copy') { try { await navigator.clipboard.writeText(text); toast('已複製，可以貼到 LINE 給朋友', 'ok'); } catch(_){ toast('這支手機不允許複製，請按「用 LINE 傳給朋友」', 'err'); return; } }
     if (r === 'more') { try { await navigator.share({ title: c.title, text, url }); } catch(_){ return; } }
     bg.remove();
