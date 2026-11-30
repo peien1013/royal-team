@@ -188,6 +188,76 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .hl-warn{font-size:13px;color:var(--muted);line-height:1.6;background:#F5F7F9;border-radius:12px;padding:10px 12px;margin-top:12px}
 .hp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hp-row .lbl{font-size:13px}.hp-it.off{opacity:.65}
 @media (prefers-reduced-motion:reduce){.hl-hero-ic,.hl-verdict{animation:none}}
+/* 🏛 會場租借（2026-11-30）：皇家金色；格子顏色＝可以借（綠）／有人借（灰）／固定不能借（斜線）／我借的（金） */
+.vn-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;color:#fff;text-align:center;
+  background:radial-gradient(120% 90% at 85% 0%,#F7D98B 0%,rgba(247,217,139,0) 55%),linear-gradient(150deg,#B8860B 0%,#7A4E12 100%);box-shadow:0 10px 26px rgba(122,78,18,.28)}
+.vn-hero h2{margin:4px 0 6px;font-size:26px;letter-spacing:-.02em}
+.vn-hero p{margin:0 0 14px;font-size:17px;line-height:1.6}.vn-hero p b{font-size:20px;font-variant-numeric:tabular-nums}
+.vn-hero-ic{font-size:46px;line-height:1}
+.vn-go{background:#fff;color:#7A4E12;border:0;font-weight:800;box-shadow:0 4px 14px rgba(60,35,0,.25)}
+.vn-hero-s{margin-top:10px;font-size:14px;opacity:.92}
+.vn-lock{display:inline-block;background:rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;font-weight:800}
+.vn-adm{margin-bottom:10px}
+.vn-h{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:17px;margin:10px 4px 8px}.vn-h small{color:var(--muted);font-weight:600}
+.vn-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.vn-bk{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border-left:6px solid #E0B85C}
+.vn-bk.approved{border-left-color:var(--ok)}.vn-bk.rejected{border-left-color:var(--bad)}.vn-bk.cancelled,.vn-bk.past{border-left-color:var(--gray);opacity:.8}
+.va-it .vn-bk{box-shadow:none;padding:6px 0 2px;border-left:0}
+.vn-bk-d{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBF3E2;border-radius:12px;padding:6px 0;line-height:1.2}
+.vn-bk-d b{font-size:26px;color:#7A4E12;font-variant-numeric:tabular-nums}.vn-bk-d small{font-size:12px;color:var(--muted);font-weight:700}
+.vn-bk-m{flex:1;min-width:0}
+.vn-bk-t{display:flex;align-items:center;justify-content:space-between;gap:8px}.vn-bk-t b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vn-st{flex:none;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.vn-st.pend{background:var(--pend-soft);color:var(--pend)}.vn-st.ok{background:var(--ok-soft);color:var(--ok)}.vn-st.bad{background:var(--bad-soft);color:var(--bad)}.vn-st.gray{background:var(--gray-soft);color:var(--muted)}
+.vn-bk-s{font-size:14px;color:var(--muted);margin-top:2px}
+.vn-bk-p{font-size:15px;font-weight:700;margin-top:4px;word-break:break-word}
+.vn-bk-e{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.6}
+.vn-bk-n{font-size:14px;color:var(--bad);margin-top:4px}
+.vn-paid{display:inline-block;margin-top:6px;font-size:14px;font-weight:800;color:var(--pend);background:var(--pend-soft);border-radius:10px;padding:3px 10px}.vn-paid.ok{color:var(--ok);background:var(--ok-soft)}
+.vn-cx{margin-top:8px;min-height:44px}
+.vn-old{margin:4px 0 12px}.vn-old summary{cursor:pointer;font-weight:800;color:var(--muted);padding:10px 4px;min-height:44px}
+.vn-info h3{margin:0 0 8px;font-size:17px}.vn-info h3+div+h3,.vn-chips+h3{margin-top:14px}
+.vn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vn-chips span{background:#FBF3E2;color:#6B4510;border-radius:10px;padding:5px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.vn-chips.no span{background:var(--gray-soft);color:var(--muted)}
+.vn-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vn-day{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:84px;border:2px solid var(--brand-line);background:#fff;border-radius:14px;padding:8px 4px;font:inherit;color:var(--text);
+  touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease,background-color 160ms ease}
+.vn-day small{font-size:13px;font-weight:700;color:var(--muted)}.vn-day b{font-size:22px;font-variant-numeric:tabular-nums}.vn-day em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok)}
+.vn-day.on{border-color:#B8860B;background:#FBF3E2;box-shadow:0 0 0 3px rgba(184,134,11,.18)}
+.vn-day:disabled{opacity:.45;background:var(--gray-soft)}.vn-day:disabled em{color:var(--muted)}
+.vn-day:not(:disabled):active,.vn-hr:not(:disabled):active,.vn-eq button:active{transform:scale(0.97)}
+.vn-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.vn-dh b{font-size:20px}.vn-dh .link-btn{display:inline;padding:6px 0}
+.vn-bar{display:flex;gap:2px;height:16px;border-radius:8px;overflow:hidden}
+.vn-bar i{flex:1;background:#7BD3A6}.vn-bar i.taken,.vn-bar i.past{background:#C9D1DA}.vn-bar i.mine{background:#E0B85C}
+.vn-bar i.block{background:repeating-linear-gradient(135deg,#C9D1DA 0 4px,#E6EAEF 4px 8px)}.vn-bar i.sel{background:#B8860B}
+.vn-bar-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:3px 2px 0;font-variant-numeric:tabular-nums}
+.vn-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);margin:8px 2px 0}
+.vn-leg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.vn-leg i{width:14px;height:10px;border-radius:3px;background:#7BD3A6}
+.vn-leg i.taken{background:#C9D1DA}.vn-leg i.block{background:repeating-linear-gradient(135deg,#C9D1DA 0 3px,#E6EAEF 3px 6px)}.vn-leg i.mine{background:#E0B85C}
+.vn-hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.vn-hr{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border:2px solid var(--brand-line);background:#fff;border-radius:12px;font:inherit;font-size:17px;font-weight:800;
+  color:var(--text);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease}
+.vn-hr small{font-size:12px;font-weight:700;color:var(--muted)}
+.vn-hr.on{border-color:#B8860B;background:#B8860B;color:#fff}.vn-hr.on small{color:rgba(255,255,255,.85)}
+.vn-hr:disabled{border-color:transparent;background:var(--gray-soft);color:#A7B1BC;font-weight:600}
+.vn-hr.block:disabled{background:repeating-linear-gradient(135deg,#EEF1F4 0 6px,#E3E7EC 6px 12px)}.vn-hr.mine:disabled{background:#FBF3E2;color:#B08A3E}
+.vn-eq{display:flex;flex-wrap:wrap;gap:8px}
+.vn-eq button{min-height:48px;border:2px solid var(--brand-line);background:#fff;border-radius:12px;padding:6px 12px;font:inherit;font-size:16px;font-weight:700;color:var(--text);
+  touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease}
+.vn-eq button.on{border-color:var(--ok);background:var(--ok-soft);color:#0F6A3C}
+.vn-sum{display:flex;flex-direction:column;gap:2px;background:#FBF3E2;border-radius:14px;padding:6px 14px}
+.vn-sum div{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed #EAD9B3}.vn-sum div:last-child{border-bottom:0}
+.vn-sum span{flex:none;width:3em;color:var(--muted);font-weight:700}.vn-sum b{flex:1;font-size:16px;word-break:break-word}
+.va-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.va-who b{font-size:18px}
+.va-pur{font-size:15px;line-height:1.6;margin:4px 0 8px;word-break:break-word}
+.va-note{margin-bottom:8px}
+.va-btns{gap:8px;flex-wrap:wrap}.va-btns .btn{flex:1}
+.va-rules .lbl{display:block;margin-top:10px}
+.va-brow{display:flex;align-items:center;gap:6px;margin-bottom:6px}.va-brow select{flex:1;min-width:0}.va-brow span{flex:none}
+.va-blk{background:var(--gray-soft);border-radius:14px;padding:8px 8px 2px;margin-bottom:8px}
+.va-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.va-g2 .hl-in em{min-width:1.2em}
+.va-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-size:18px;font-weight:800}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -2318,6 +2388,7 @@ const TXT = {
   'tile.catalog':    ['account', '圖示：目錄', '目錄'],
   'tile.manual':     ['account', '圖示：手冊', '手冊'],
   'tile.health':     ['account', '圖示：健康評量', '健康評量'],
+  'tile.venue':      ['account', '圖示：會場租借', '會場租借'],
   'tile.play':       ['account', '圖示：遊樂場', '遊樂場'],
   'tile.team':       ['account', '圖示：團隊', '團隊'],
   'tile.tickets':    ['account', '圖示：票券', '票券'],
@@ -2617,6 +2688,37 @@ function mockHonorBoard(){
 }
 /** 示範：有沒有參加衝刺班（名單是空的＝全部都算） */
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
+/** 🏛 會場租借的示範資料：別人借了兩段（一段已核准、一段等核准），我借了一段 */
+const VENUE_RANKS = ['TE','藍鑽','鑽石','綠寶','紅寶','青金','黃金','主任'];
+function mockVenue(){
+  if (MockDB.venue) return MockDB.venue;
+  const T = todayStr(), M = MockDB.members, me = S.session ? S.session.memberId : (M[0] && M[0].id);
+  const bk = (o) => ({ id: uid('V'), people: 0, equip: [], note: '', reviewNote: '', paid: false, createdAt: new Date().toISOString(), ...o });
+  MockDB.venue = {
+    cfg: { price: 500, minRank: '紅寶', open: [8, 23], block: [{ wd: 1, s: 17, e: 23 }, { wd: 2, s: 20, e: 22 }, { wd: 4, s: 20, e: 22 }, { wd: 6, s: 19, e: 22 }],
+      equip: ['冷氣（兩台）', '投影機', '麥克風（耳麥）', '麥克風（手拿）', '圓桌（10 張）', '鐵灰摺椅（50 張）', '長桌（4 張）'], days: 90 },
+    list: [
+      bk({ memberId: (M[3] || M[1]).id, date: addDays(T, 2), s: 10, e: 12, price: 1000, purpose: '產品分享會', people: 25, equip: ['投影機', '麥克風（手拿）'], status: 'approved' }),
+      bk({ memberId: (M[5] || M[2]).id, date: addDays(T, 4), s: 13, e: 16, price: 1500, purpose: '新人說明會', people: 15, equip: ['投影機', '圓桌（10 張）'], note: '會提早 30 分鐘到', status: 'pending' }),
+      bk({ memberId: me, date: addDays(T, 6), s: 9, e: 11, price: 1000, purpose: '團隊培訓', people: 12, equip: ['冷氣（兩台）', '長桌（4 張）'], status: 'approved', paid: true })]
+  };
+  return MockDB.venue;
+}
+function mockVenueCan(m){
+  if (!m) return false; if (S.role === 'admin' || m.title === 'ceo') return true;
+  const i = VENUE_RANKS.indexOf(m.rank || ''), min = VENUE_RANKS.indexOf(mockVenue().cfg.minRank);
+  return i >= 0 && i <= min;
+}
+function mockVenueView(b, withName){
+  const o = { id: b.id, date: b.date, s: b.s, e: b.e, status: b.status, price: b.price, purpose: b.purpose, people: b.people, equip: [...b.equip], note: b.note, reviewNote: b.reviewNote, paid: !!b.paid, createdAt: b.createdAt };
+  if (withName) { const m = MockDB.byId[b.memberId] || {}; Object.assign(o, { memberId: b.memberId, name: m.name || '', rank: m.rank || '', byAdmin: b.memberId === (S.session && S.session.memberId) && S.role === 'admin' }); }
+  return o;
+}
+function mockVenueAdmin(){
+  const V = mockVenue(), T = todayStr();
+  return { list: V.list.filter(b => b.date >= addDays(T, -60)).map(b => mockVenueView(b, true)).sort((a, b) => a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.s - b.s),
+    cfg: { ...V.cfg, on: MockDB.venueOn === 'Y' }, today: T, hourNow: new Date().getHours() };
+}
 /** ⚖️ 健康評量的示範資料：第一次打開時，幫「我」放兩個量過的朋友（王阿姨量了三次） */
 function mockHealth(myId){
   if (MockDB.health) return MockDB.health;
@@ -2750,7 +2852,7 @@ function mockClassSeed(c){
   ['蘇小姐（朋友）','訪客 Amy'].forEach((n,i)=>MockDB.classJoins.push({ id:'CJG'+c.id+i, courseId:c.id, memberId:'', name:n, zoomName:n, minutes:60+i, source:'zoom', at:c.date+' 21:30:00', status:'' }));
 }
 function mockMe(m){
-  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', voteOn: MockDB.voteOn==='Y', events: m.events || [],
+  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', venue: { on: MockDB.venueOn==='Y', can: mockVenueCan(m) }, voteOn: MockDB.voteOn==='Y', events: m.events || [],
     sameTw: MockDB.members.filter(x=>x.tw===m.tw && x.id!==m.id).map(x=>x.name) };
 }
 
@@ -3286,6 +3388,38 @@ const MockApi = {
     const H = mockHealth(this._me().id), k = H.pkgs.find(x => x.key === p.key); if (!k) throw new Error('NOT_FOUND');
     Object.assign(k, { name: String(p.name).trim(), items: String(p.items || ''), price: Math.round(+p.price), days: Math.round(+p.days), fromKg: +p.fromKg, note: String(p.note || ''), hidden: !!p.hidden });
     return { ok: true, pkgs: H.pkgs.map(x => ({ ...x })) }; },
+  // 🏛 會場租借（示範版；跟後端 99_Venue.gs 同一套規則）
+  async venueGet(){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
+    const V = mockVenue(), c = V.cfg, T = todayStr(), last = addDays(T, c.days);
+    return { cfg: { ...c, block: c.block.map(b => ({ ...b })), equip: [...c.equip], on: MockDB.venueOn === 'Y' }, can: mockVenueCan(me), isAdmin: S.role === 'admin', today: T, hourNow: new Date().getHours(),
+      busy: V.list.filter(b => (b.status === 'pending' || b.status === 'approved') && b.date >= T && b.date <= last).map(b => ({ date: b.date, s: b.s, e: b.e, mine: b.memberId === me.id, st: b.status })),
+      mine: V.list.filter(b => b.memberId === me.id && b.date >= addDays(T, -60)).map(b => mockVenueView(b)).sort((a, b) => a.date !== b.date ? (a.date < b.date ? 1 : -1) : b.s - a.s) }; },
+  async venueBook(p){ await this._wait(); const me = this._me(), V = mockVenue(), c = V.cfg, adm = S.role === 'admin', T = todayStr();
+    if (MockDB.venueOn !== 'Y' && !adm) throw new Error('FORBIDDEN'); if (!mockVenueCan(me)) throw new Error('VENUE_RANK');
+    const s = Math.round(+p.s), e = Math.round(+p.e), date = String(p.date || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < T || date > addDays(T, c.days) || (date === T && s <= new Date().getHours())) throw new Error('VENUE_DATE');
+    if (!(s >= c.open[0] && e <= c.open[1] && e > s)) throw new Error('BAD_REQUEST');
+    const purpose = String(p.purpose || '').trim().slice(0, 60); if (!purpose) throw new Error('BAD_REQUEST');
+    const wd = parseYmd(date).getDay(); if (c.block.some(b => b.wd === wd && s < b.e && b.s < e)) throw new Error('VENUE_BLOCKED');
+    if (V.list.some(b => (b.status === 'pending' || b.status === 'approved') && b.date === date && s < b.e && b.s < e)) throw new Error('VENUE_TAKEN');
+    const b = { id: uid('V'), memberId: me.id, date, s, e, price: adm ? 0 : (e - s) * c.price, purpose, people: Math.max(0, Math.min(500, Math.round(+p.people || 0))),
+      equip: (p.equip || []).filter((x, i, a) => c.equip.includes(x) && a.indexOf(x) === i), note: String(p.note || '').slice(0, 200), status: adm ? 'approved' : 'pending', reviewNote: '', paid: false, createdAt: new Date().toISOString() };
+    V.list.push(b); return { ok: true, booking: mockVenueView(b) }; },
+  async venueCancel(id){ await this._wait(); const me = this._me(), b = mockVenue().list.find(x => x.id === id), adm = S.role === 'admin';
+    if (!b) throw new Error('NOT_FOUND'); if (b.memberId !== me.id && !adm) throw new Error('FORBIDDEN');
+    if (b.status !== 'pending' && b.status !== 'approved') throw new Error('VENUE_DONE');
+    if (!adm && (b.date < todayStr() || (b.date === todayStr() && b.s <= new Date().getHours()))) throw new Error('VENUE_STARTED');
+    b.status = 'cancelled'; if (adm && b.memberId !== me.id) b.reviewNote = '管理員取消'; return { ok: true }; },
+  async adminVenueList(){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN'); return mockVenueAdmin(); },
+  async adminVenueReview(id, ok, note){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN');
+    const V = mockVenue(), b = V.list.find(x => x.id === id); if (!b) throw new Error('NOT_FOUND'); if (b.status !== 'pending') throw new Error('VENUE_DONE');
+    if (ok && V.list.some(x => x !== b && x.status === 'approved' && x.date === b.date && b.s < x.e && x.s < b.e)) throw new Error('VENUE_TAKEN');
+    b.status = ok ? 'approved' : 'rejected'; b.reviewNote = String(note || '').slice(0, 100); return mockVenueAdmin(); },
+  async adminVenuePaid(id, paid){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN');
+    const b = mockVenue().list.find(x => x.id === id); if (!b) throw new Error('NOT_FOUND'); b.paid = !!paid; return mockVenueAdmin(); },
+  async adminVenueConfig(p){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN'); const c = mockVenue().cfg;
+    if (!(+p.price >= 0) || !VENUE_RANKS.includes(p.minRank) || !(+p.days >= 1 && +p.days <= 366) || !(p.open[0] < p.open[1]) || p.block.some(b => !(b.s < b.e))) throw new Error('BAD_REQUEST');
+    Object.assign(c, { price: Math.round(+p.price), minRank: p.minRank, days: Math.round(+p.days), open: [...p.open], block: p.block.map(b => ({ ...b })), equip: p.equip.slice(0, 30) }); return mockVenueAdmin(); },
   // 🗳️ 投票（2026-11-29；跟後端 92_Vote.gs 同一套規則）
   _mv(){ return MockDB.vote || (MockDB.vote = { polls:[], ballots:[], seq:0 }); },
   _mvPub(p){ return { id:p.id, title:p.title, note:p.note, votesPer:p.votesPer, noOwn:p.noOwn, reveal:p.reveal, status:p.status, revealed:p.revealed,
@@ -3356,7 +3490,7 @@ const MockApi = {
   async adminVoteResults(id){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), bs = this._mvBallots(id), nm = Object.fromEntries(p.groups.map(g=>[g.id, g.name]));
     return { poll:{ ...this._mvPub(p), count:bs.length }, count:bs.length, results:this._mvTally(p, bs),
       voters: bs.slice().reverse().map(b=>({ id:b.id, name:b.name, at:b.at, myGroup: b.myGroup==='none' ? '沒有參賽' : (nm[b.myGroup]||''), picks:b.picks.map(g=>nm[g]||g) })) }; },
-  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], healthOn:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
+  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], healthOn:['Y','N'], venueOn:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
     if (!ok || !ok.includes(value)) throw new Error('BAD_REQUEST'); MockDB[key] = value; return { ok:true, key, value }; },
   async meTilesSet(order){ await this._wait(); const m = this._me(); m.tiles = order.slice(); return { ok:true, tiles:m.tiles }; },
   async walkSave(days){ await this._wait(); const W = MockDB.walk || (MockDB.walk = {}), id = this._me().id, mine = W[id] || (W[id] = {}), T = todayStr();   // 跟後端一樣的規則
@@ -3647,6 +3781,13 @@ const GasApi = {
   healthDelete(evalId){ return this.call('health.delete', {evalId}, {retry:0}); },
   adminHealthPkgs(){ return this.call('admin.health.pkgs', {}, {retry:1}); },
   adminHealthPkgSave(k){ return this.call('admin.health.pkgSave', k, {retry:0}); },
+  venueGet(){ return this.call('venue.get', {}, {retry:1}); },   // 🏛 會場租借（2026-11-30）
+  venueBook(b){ return this.call('venue.book', b, {retry:0}); },
+  venueCancel(bookingId){ return this.call('venue.cancel', {bookingId}, {retry:0}); },
+  adminVenueList(){ return this.call('admin.venue.list', {}, {retry:1}); },
+  adminVenueReview(bookingId, ok, note){ return this.call('admin.venue.review', {bookingId, ok, note}, {retry:0}); },
+  adminVenuePaid(bookingId, paid){ return this.call('admin.venue.paid', {bookingId, paid}, {retry:0}); },
+  adminVenueConfig(c){ return this.call('admin.venue.config', c, {retry:0}); },
   adminLinkMove(id, dir){ return this.call('admin.link.move', {id, dir}, {retry:0}); },
   adminDeleteMember(memberId, block){ return this.call('admin.member.delete', {memberId, block:!!block}, {retry:0}); },
   adminSecurity(){ return this.call('admin.security.get', {}, {retry:1}); },          // 安全・緊急關門（2026-11-25）
@@ -3766,7 +3907,7 @@ const twOk = tw => /^TW\d{5,9}$/.test(tw);
 function errText(e){
   const k = e && e.message;
   return ({ NETWORK:'網路不穩，沒有送出成功。內容已幫你保留，請再按一次。', TEXT_REQUIRED:'請先寫下今天做了什麼。', PHOTO_REQUIRED:'衝刺班打卡要附至少 1 張照片。', VIDEO_TYPE:'這個檔案不是影片，請從相簿選影片。', VIDEO_BIG:'影片太大了（超過 80 MB），請先在相簿剪短一點再選。', VIDEO_LONG:'影片超過 1 分鐘，請先在相簿剪短再選。', VIDEO_FAIL:'影片上傳失敗，請再試一次。', VIDEO_EXPIRED:'影片放太久沒傳完，請按 ✕ 拿掉，再選一次。', VIDEO_READ:'這支影片讀不出來，請換一支試試看。', NOT_JOINED:'你沒有參加這個衝刺班，這堂不用請假。', LEAVE_CLOSED:'已經開課了，不能自己請假；請直接跟管理員說。',
-    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
+    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', VENUE_RANK:'紅寶以上的夥伴才能借會場。', VENUE_DATE:'這個日期不能借了（已經過了，或太久以後），請換一天。', VENUE_BLOCKED:'這段時間會場固定不能借，請換一個時間。', VENUE_TAKEN:'這段時間剛剛被別人借走了，請換一個時間。', VENUE_TOO_MANY:'你已經有 10 筆還沒用的預約，先用完或取消一些再借。', VENUE_DONE:'這個預約已經處理過了，請重新整理。', VENUE_STARTED:'已經開始了，不能自己取消；請直接跟管理員說。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
     PHOTO_BIG:'照片太大了，請換一張。', TOO_MANY_PHOTOS:'每篇最多 3 張照片。', TEXT_TOO_LONG:'字數太多了，請精簡一點。',
     BUSY:'現在使用的人很多，請等幾秒再按一次。', TOO_MANY_POSTS:'今天已經發很多篇了，明天再分享吧。',
     LOGIN_REQUIRED:'請重新登入。', LOGIN_EXPIRED:'登入已過期，請重新登入。', NOT_APPROVED:'你的帳號還沒有通過審核或已停用，請洽管理員。',
@@ -4850,7 +4991,7 @@ function watchNavVisible(){
 
 function go(tab, opts={}){
   stopReadTracking(); if (WALK.on && opts.sub !== 'walk') walkStop(true); manClose();
-  { const m = $('#main'); if (m) { m.onclick = null; m.oninput = null; } }
+  { const m = $('#main'); if (m) { m.onclick = null; m.oninput = null; m.onchange = null; } }
   S.tab = tab; S.sub = opts.sub || null; S.navSeq = (S.navSeq || 0) + 1;
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
@@ -4880,6 +5021,9 @@ function go(tab, opts={}){
   if (S.sub==='healthEdit') return renderHealthEdit(main);
   if (S.sub==='healthView') return renderHealthView(main);
   if (S.sub==='healthPkgs') return renderHealthPkgs(main);
+  if (S.sub==='venue') return renderVenue(main);   // 🏛 會場租借（2026-11-30）
+  if (S.sub==='venueBook') return renderVenueBook(main);
+  if (S.sub==='venueAdmin') return renderVenueAdmin(main);
   if (S.sub==='catalog') return renderCatalog(main);
   if (S.sub==='rulesView') return renderRulesView(main);
   if (S.sub==='manual') return renderManual(main);
@@ -6974,7 +7118,7 @@ const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
-const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','health','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
+const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','health','venue','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
 /** 如新「新享購」APP（2026-11-25 08:53 使用者：「還要一個串到如新新享購 APP，傳到他自己的新享購」）
  *  打開手機裡的新享購 APP，每個人登入的就是自己的帳號。iPhone 到 App Store、安卓到 Google Play：有裝就按「打開」，沒裝就下載。 */
 const NUSHOP_URL = () => /Android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.nuskin.shoppingcart' : 'https://apps.apple.com/tw/app/id1448081635';
@@ -7699,6 +7843,7 @@ function appTilesHTML(){
     card:{ act:'member-card', ic:'🪪', t:'會員卡', c:'#E6ECF8' }, settings:{ act:'acct-settings', ic:'⚙️', t:'設定', c:'#EDF0F3' },
     catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile(),
     health: healthTile(),   // ⚖️ 健康評量（2026-11-30）
+    venue: venueTile(),   // 🏛 會場租借（2026-11-30）
     cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
   return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
 }
@@ -8075,6 +8220,259 @@ async function hpClick(e){
     toast(hide ? (it.classList.contains('off') ? '✅ 重新顯示了' : '✅ 藏起來了') : '✅ 存好了', 'ok'); renderHealthPkgs($('#main'));
   } catch(err){ b.disabled = false; toast(errText(err), 'err'); }
 }
+
+/* =====================================================================
+   🏛 皇家會場租借（2026-11-30 22:24 使用者：「我想要在請你做一個 皇家會場租借使用」）
+   ・每週固定不能借：一 17～23、二 20～22、四 20～22、六 19～22；其他都可以（後端 venueBlock，後台可以改）
+   ・誰可以借：「皇家高階夥伴　經理級以上」→ 22:43「紅寶」（紅寶＝經理級品牌大使）以上；管理員、皇家CEO 不看聘階
+   ・收費：22:43「都一樣 只是看一小時收500好了。兩小時1000」→ 整點、一小時 500（後台可以改）
+   ・要她核准（傳 LINE 給她）；借的方式：選幾點到幾點
+   ・設備：冷氣兩台、投影機、麥克風（耳麥、手拿）、10 張圓桌、50 張鐵灰摺椅、4 張長桌
+   開關 venueOn 關著＝只有管理員看得到（圖示右上角「未開放」）。
+   ===================================================================== */
+const VN = { data:null, admin:null, d:null, step:1, err:'' };
+const VN_STEPS = ['選日期', '選時間', '用途和設備', '確認送出'];
+const VN_ST = { pending:['等核准','pend'], approved:['已核准','ok'], rejected:['沒通過','bad'], cancelled:['已取消','gray'] };
+const vnMoney = n => 'NT$' + Math.round(n || 0).toLocaleString();
+const vnHH = h => String(h).padStart(2, '0') + ':00';
+const vnWd = ds => WD[parseYmd(ds).getDay()];
+const vnPast = (b, D) => b.date < D.today || (b.date === D.today && b.e <= D.hourNow);
+const vnLive = b => b.status === 'pending' || b.status === 'approved';
+/** 功能選單圖示：開關關著只有管理員看得到；開了之後只有能借的人（紅寶以上）看得到 */
+function venueTile(){
+  const v = (S.me && S.me.venue) || {}, admin = isAdminMe();
+  if (!admin && (!v.on || !v.can)) return null;
+  return { act:'venue-open', ic:'🏛', t:'會場租借', c:'#F6EBD9', off: !v.on };
+}
+/** 某一天每個小時的狀態：free 可以借／block 每週固定不能借／taken 有人借了／mine 我借的／past 時間過了 */
+function vnHours(D, ds){
+  const c = D.cfg, wd = parseYmd(ds).getDay(), out = [];
+  for (let h = c.open[0]; h < c.open[1]; h++) {
+    let st = 'free';
+    if (ds === D.today && h <= D.hourNow) st = 'past';
+    else if (c.block.some(b => b.wd === wd && h >= b.s && h < b.e)) st = 'block';
+    else { const b = D.busy.find(x => x.date === ds && h >= x.s && h < x.e); if (b) st = b.mine ? 'mine' : 'taken'; }
+    out.push({ h, st });
+  }
+  return out;
+}
+const vnBlockZh = c => c.block.slice().sort((a, b) => ((a.wd + 6) % 7) - ((b.wd + 6) % 7) || a.s - b.s).map(b => `星期${WD[b.wd]} ${vnHH(b.s)}～${vnHH(b.e)}`);
+function vnCard(b, D, admin){
+  const st = VN_ST[b.status] || ['', ''], live = vnLive(b) && !vnPast(b, D), hrs = b.e - b.s, d = parseYmd(b.date);
+  const pay = b.status === 'approved' && b.price > 0 ? (b.paid ? '<span class="vn-paid ok">✅ 已繳費</span>' : `<span class="vn-paid">請把 ${vnMoney(b.price)} 交給管理員</span>`) : '';
+  return `<div class="vn-bk ${esc(b.status)}${vnPast(b, D) ? ' past' : ''}">
+    <div class="vn-bk-d"><small>${d.getMonth() + 1} 月</small><b>${d.getDate()}</b><small>星期${vnWd(b.date)}</small></div>
+    <div class="vn-bk-m"><div class="vn-bk-t"><b>${vnHH(b.s)}～${vnHH(b.e)}</b><span class="vn-st ${st[1]}">${st[0]}</span></div>
+      <div class="vn-bk-s">${[`${hrs} 小時`, b.price ? vnMoney(b.price) : '不收費', b.people ? b.people + ' 人' : ''].filter(Boolean).map(t => `<span class="nw">${t}</span>`).join('・')}</div>
+      ${admin ? '' : `<div class="vn-bk-p">${esc(b.purpose)}</div>`}
+      ${b.equip.length ? `<div class="vn-bk-e">🧰 ${b.equip.map(x => `<span class="nw">${esc(x)}</span>`).join('、')}</div>` : ''}
+      ${b.status === 'rejected' && b.reviewNote ? `<div class="vn-bk-n">原因：${esc(b.reviewNote)}</div>` : ''}${pay}
+      ${live && !admin ? `<button class="btn btn-ghost btn-sm vn-cx" data-vn="cancel" data-id="${esc(b.id)}">取消這個預約</button>` : ''}</div></div>`;
+}
+
+async function renderVenue(main){
+  main.onclick = vnClick; main.oninput = null; main.onchange = null;
+  if (!VN.data) main.innerHTML = '<div class="skeleton" style="height:190px"></div><div class="skeleton" style="height:110px;margin-top:12px"></div>';
+  try { VN.data = await api.venueGet(); }
+  catch(err){ if (S.sub !== 'venue') return;
+    main.innerHTML = `<div class="card center"><div style="font-size:40px">🏛</div><div class="muted mt">${esc(errText(err))}</div><button class="btn btn-outline mt" data-vn="reload">再試一次</button></div>${PLAY_BACK('回到功能選單')}`; return; }
+  if (S.sub !== 'venue') return;
+  const D = VN.data, c = D.cfg;
+  const live = D.mine.filter(b => vnLive(b) && !vnPast(b, D)).sort((a, b) => a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.s - b.s);
+  const old = D.mine.filter(b => !live.includes(b));
+  main.innerHTML = `<section class="vn-hero"><div class="vn-hero-ic" aria-hidden="true">🏛</div><h2>皇家會場租借</h2>
+      <p><span class="nw">高雄皇家會場</span>・<span class="nw">一小時 <b>${vnMoney(c.price)}</b></span></p>
+      ${D.can ? '<button class="btn vn-go" data-vn="new">➕ 我要借會場</button>' : `<div class="vn-lock">${esc(c.minRank)}以上的夥伴才能借</div>`}
+      <div class="vn-hero-s">選好日期和時間，送出後等管理員核准</div></section>
+    ${!c.on && D.isAdmin ? '<div class="notice warn small">還沒開放：只有你看得到。到後台「🏛 會場租借」按「打開給夥伴用」。</div>' : ''}
+    ${D.isAdmin ? '<button class="btn btn-outline vn-adm" data-act="admin-venue">🗂 管理預約・改規則</button>' : ''}
+    <div class="vn-h">我的預約<small>${live.length} 筆</small></div>
+    <div class="vn-list">${live.length ? live.map(b => vnCard(b, D)).join('') : '<div class="card center muted" style="padding:20px">還沒有預約</div>'}</div>
+    ${old.length ? `<details class="vn-old"><summary>以前的預約（${old.length} 筆）</summary><div class="vn-list">${old.map(b => vnCard(b, D)).join('')}</div></details>` : ''}
+    <div class="card vn-info"><h3>🧰 可以用的設備</h3><div class="vn-chips">${c.equip.map(x => `<span>${esc(x)}</span>`).join('') || '<span>（還沒設定）</span>'}</div>
+      <h3>⛔ 每週固定不能借</h3><div class="vn-chips no">${vnBlockZh(c).map(t => `<span>${t}</span>`).join('') || '<span>沒有</span>'}</div>
+      <div class="muted small mt">${hlNw([`一天可以借 ${vnHH(c.open[0])}～${vnHH(c.open[1])}`, `最多預約 ${c.days} 天內`, '整點計算'])}</div></div>
+    ${PLAY_BACK('回到功能選單')}`;
+}
+
+function vnNew(){
+  VN.d = { date:'', s:null, e:null, purpose:'', people:'', equip:[], note:'' }; VN.step = 1; VN.err = '';
+  go('account', { sub:'venueBook' });
+}
+/** 這一天還能借幾個小時 */
+const vnFree = (D, ds) => vnHours(D, ds).filter(x => x.st === 'free').length;
+function vnDayBar(D, ds){
+  const H = vnHours(D, ds), c = D.cfg, d = VN.d;
+  return `<div class="vn-bar" aria-hidden="true">${H.map(x => `<i class="${x.st}${d && d.date === ds && d.s != null && x.h >= d.s && x.h < (d.e ?? d.s + 1) ? ' sel' : ''}"></i>`).join('')}</div>
+    <div class="vn-bar-l"><span>${vnHH(c.open[0])}</span><span>${vnHH(Math.round((c.open[0] + c.open[1]) / 2))}</span><span>${vnHH(c.open[1])}</span></div>`;
+}
+function renderVenueBook(main){
+  const D = VN.data, d = VN.d; if (!D || !d) return go('account', { sub:'venue' });
+  main.onclick = vnClick; main.oninput = vnInput; main.onchange = vnInput;
+  const st = VN.step, c = D.cfg;
+  const dots = VN_STEPS.map((t, i) => `<span class="${i + 1 < st ? 'done' : i + 1 === st ? 'on' : ''}"><i>${i + 1 < st ? '✓' : i + 1}</i>${t}</span>`).join('');
+  let body = '';
+  if (st === 1) {
+    const days = []; for (let i = 0; i < 14 && i <= c.days; i++) days.push(addDays(D.today, i));
+    const tag = ds => ds === D.today ? '今天' : ds === addDays(D.today, 1) ? '明天' : '星期' + vnWd(ds);
+    body = `<div class="hl-q">哪一天要借？</div>
+      <div class="vn-days">${days.map(ds => { const n = vnFree(D, ds), p = parseYmd(ds);
+        return `<button type="button" class="vn-day${d.date === ds ? ' on' : ''}" data-vn="day" data-d="${ds}" ${n ? '' : 'disabled'}><small>${tag(ds)}</small><b>${p.getMonth() + 1}/${p.getDate()}</b><em>${n ? `可借 ${n} 小時` : '不能借'}</em></button>`; }).join('')}</div>
+      <label class="hl-f mt"><span class="hl-fl">其他日期<small>兩週以後的，從這裡選</small></span><span class="hl-in"><input class="inp" id="vn-date" data-f="date" type="date" min="${D.today}" max="${addDays(D.today, c.days)}" value="${esc(d.date)}"></span></label>
+      ${d.date && !days.includes(d.date) ? `<div class="notice info small">已選：${mdZh(d.date)}・可借 ${vnFree(D, d.date)} 小時</div>` : ''}`;
+  } else if (st === 2) {
+    const H = vnHours(D, d.date), free = h => (H.find(x => x.h === h) || {}).st === 'free';
+    const ends = []; if (d.s != null) for (let h = d.s + 1; h <= c.open[1] && free(h - 1); h++) ends.push(h);
+    const hrs = d.s != null && d.e != null ? d.e - d.s : 0;
+    body = `<div class="vn-dh"><b>${mdZh(d.date)}</b><button type="button" class="link-btn" data-vn="prev">換一天</button></div>
+      ${vnDayBar(D, d.date)}
+      <div class="vn-leg"><span><i class="free"></i>可以借</span><span><i class="taken"></i>有人借了</span><span><i class="block"></i>固定不能借</span>${H.some(x => x.st === 'mine') ? '<span><i class="mine"></i>我借的</span>' : ''}</div>
+      <div class="hl-q">① 從幾點開始？</div>
+      <div class="vn-hrs">${H.map(x => `<button type="button" class="vn-hr ${x.st}${d.s === x.h ? ' on' : ''}" data-vn="s" data-h="${x.h}" ${x.st === 'free' ? '' : 'disabled'} aria-label="${vnHH(x.h)}${x.st === 'free' ? '' : '，不能選'}">${vnHH(x.h)}</button>`).join('')}</div>
+      ${d.s != null ? `<div class="hl-q">② 用到幾點？</div>
+      <div class="vn-hrs">${ends.map(h => `<button type="button" class="vn-hr free${d.e === h ? ' on' : ''}" data-vn="e" data-h="${h}">${vnHH(h)}<small>${h - d.s} 小時</small></button>`).join('')}</div>` : ''}
+      ${hrs ? `<div class="hl-total"><span>${vnHH(d.s)}～${vnHH(d.e)}・${hrs} 小時</span><b>${vnMoney(D.isAdmin ? 0 : hrs * c.price)}</b><small>${D.isAdmin ? '管理員自己借：直接核准、不收費' : `一小時 ${vnMoney(c.price)}`}</small></div>` : ''}`;
+  } else if (st === 3) {
+    body = `<label class="hl-f"><span class="hl-fl">用途</span><span class="hl-in"><input class="inp" id="vn-purpose" data-f="purpose" maxlength="60" autocomplete="off" value="${esc(d.purpose)}" placeholder="例如：小型分享會、產品說明會"></span></label>
+      <label class="hl-f"><span class="hl-fl">大約幾個人<em>可不填</em></span><span class="hl-in"><input class="inp" id="vn-people" data-f="people" type="text" inputmode="numeric" autocomplete="off" value="${esc(d.people)}"><em>人</em></span></label>
+      <div class="hl-q">要用哪些設備？<small class="muted">（可以選好幾個）</small></div>
+      <div class="vn-eq">${c.equip.map(x => `<button type="button" class="${d.equip.includes(x) ? 'on' : ''}" data-vn="eq" data-x="${esc(x)}" aria-pressed="${d.equip.includes(x)}">${d.equip.includes(x) ? '✅ ' : ''}${esc(x)}</button>`).join('')}</div>
+      <label class="hl-f mt"><span class="hl-fl">備註<em>可不填</em><small>例如：會提早 30 分鐘到</small></span><span class="hl-in"><input class="inp" id="vn-note" data-f="note" maxlength="200" autocomplete="off" value="${esc(d.note)}"></span></label>`;
+  } else {
+    const hrs = d.e - d.s;
+    body = `<div class="vn-sum"><div><span>日期</span><b>${mdZh(d.date)}</b></div><div><span>時間</span><b>${vnHH(d.s)}～${vnHH(d.e)}（${hrs} 小時）</b></div>
+        <div><span>用途</span><b>${esc(d.purpose)}${d.people ? `・${esc(d.people)} 人` : ''}</b></div><div><span>設備</span><b>${d.equip.length ? d.equip.map(esc).join('、') : '不用'}</b></div>
+        ${d.note ? `<div><span>備註</span><b>${esc(d.note)}</b></div>` : ''}</div>
+      <div class="hl-total"><span>${D.isAdmin ? '管理員自己借' : '費用'}</span><b>${vnMoney(D.isAdmin ? 0 : hrs * c.price)}</b><small>${D.isAdmin ? '直接核准、不收費' : '送出後等管理員核准，核准了再繳費'}</small></div>`;
+  }
+  main.innerHTML = `<div class="hl-steps">${dots}</div>
+    <div class="card hl-form vn-form"><div class="hl-st">第 ${st} 步／共 4 步</div><h3>${VN_STEPS[st - 1]}</h3>${body}
+      <div class="hl-err" id="vn-err" role="alert">${esc(VN.err || '')}</div></div>
+    <div class="hl-nav">${st > 1 ? '<button class="btn btn-outline" data-vn="prev">上一步</button>' : ''}
+      ${st < 4 ? '<button class="btn btn-primary" data-vn="next">下一步 ›</button>' : '<button class="btn btn-gold" data-vn="send">✅ 送出預約</button>'}</div>
+    <button class="btn btn-ghost mt" data-vn="cancel-new">取消，回到會場租借</button>`;
+}
+function vnInput(e){
+  const f = e.target.dataset && e.target.dataset.f; if (!f || !VN.d) return;
+  if (f === 'date') { const v = e.target.value; if (e.type === 'change' && v) { VN.d.date = v; VN.d.s = VN.d.e = null; VN.err = ''; renderVenueBook($('#main')); } return; }
+  VN.d[f] = e.target.value;
+  if (VN.err) { VN.err = ''; const x = $('#vn-err'); if (x) x.textContent = ''; }
+}
+function vnCheck(st){
+  const d = VN.d, D = VN.data;
+  if (st === 1) { if (!d.date) return '請選一天。'; if (!vnFree(D, d.date)) return '這一天都不能借了，請換一天。'; }
+  if (st === 2) { if (d.s == null) return '請選從幾點開始。'; if (d.e == null) return '請選用到幾點。'; }
+  if (st === 3) { if (!String(d.purpose).trim()) return '請寫用途（例如：小型分享會）。';
+    if (String(d.people).trim() && !(+d.people >= 1 && +d.people <= 500)) return '人數請填數字（1～500）。'; }
+  return '';
+}
+function vnErr(m){ VN.err = m; const x = $('#vn-err'); if (x) x.textContent = m; }
+async function vnClick(e){
+  const el = e.target.closest('[data-vn]'); if (!el) return;
+  const a = el.dataset.vn, d = VN.d;
+  if (a === 'reload') return renderVenue($('#main'));
+  if (a === 'new') return vnNew();
+  if (a === 'cancel-new') { VN.d = null; return go('account', { sub:'venue' }); }
+  if (a === 'cancel') {
+    const b = VN.data && VN.data.mine.find(x => x.id === el.dataset.id); if (!b) return;
+    if (!await confirmBox(`取消 ${mdZh(b.date)} ${vnHH(b.s)}～${vnHH(b.e)} 的預約？`, '取消預約', true)) return;
+    el.disabled = true;
+    try { await api.venueCancel(b.id); toast('已取消', 'ok'); renderVenue($('#main')); } catch(err){ el.disabled = false; toast(errText(err), 'err'); }
+    return;
+  }
+  if (!d) return;
+  if (a === 'day') { d.date = el.dataset.d; d.s = d.e = null; VN.err = ''; return renderVenueBook($('#main')); }
+  if (a === 's') { d.s = +el.dataset.h; d.e = d.s + 1; VN.err = ''; return renderVenueBook($('#main')); }   // 先幫她帶 1 小時
+  if (a === 'e') { d.e = +el.dataset.h; VN.err = ''; return renderVenueBook($('#main')); }
+  if (a === 'eq') { const x = el.dataset.x; d.equip = d.equip.includes(x) ? d.equip.filter(y => y !== x) : [...d.equip, x]; return renderVenueBook($('#main')); }
+  if (a === 'prev') { VN.step = Math.max(1, VN.step - 1); VN.err = ''; renderVenueBook($('#main')); return window.scrollTo(0, 0); }
+  if (a === 'next') { const m = vnCheck(VN.step); if (m) return vnErr(m); VN.step++; VN.err = ''; renderVenueBook($('#main')); return window.scrollTo(0, 0); }
+  if (a === 'send') {
+    el.disabled = true; el.textContent = '送出中…';
+    try {
+      const r = await api.venueBook({ date: d.date, s: d.s, e: d.e, purpose: String(d.purpose).trim(), people: String(d.people).trim() ? +d.people : 0, equip: d.equip, note: String(d.note).trim() });
+      VN.d = null; toast(r.booking.status === 'approved' ? '✅ 預約好了（管理員直接核准）' : '✅ 送出了，等管理員核准', 'ok');
+      go('account', { sub:'venue' });
+    } catch(err){
+      el.disabled = false; el.textContent = '✅ 送出預約';
+      const code = String(err && err.message || '');
+      if (code === 'VENUE_TAKEN' || code === 'VENUE_BLOCKED' || code === 'VENUE_DATE') {   // 時間被搶走了：重新拿最新的，回到選時間
+        try { VN.data = await api.venueGet(); } catch(_){}
+        VN.step = code === 'VENUE_DATE' ? 1 : 2; d.s = d.e = null; VN.err = errText(err); renderVenueBook($('#main')); window.scrollTo(0, 0);
+      } else vnErr(errText(err));
+    }
+  }
+}
+
+/* 後台：🏛 會場租借（核准、退回、記已收錢、取消、改規則） */
+async function renderVenueAdmin(main){
+  main.onclick = vaClick; main.oninput = null; main.onchange = null;
+  if (!VN.admin) main.innerHTML = '<div class="skeleton" style="height:220px"></div>';
+  try { VN.admin = await api.adminVenueList(); }
+  catch(err){ if (S.sub !== 'venueAdmin') return; main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>${PLAY_BACK('回到後台')}`; return; }
+  if (S.sub !== 'venueAdmin') return;
+  vaPaint(main);
+}
+function vaPaint(main){
+  const A = VN.admin, c = A.cfg, D = { today: A.today, hourNow: A.hourNow };
+  const pend = A.list.filter(b => b.status === 'pending' && !vnPast(b, D));
+  const up = A.list.filter(b => b.status === 'approved' && !vnPast(b, D));
+  const old = A.list.filter(b => !pend.includes(b) && !up.includes(b)).reverse();
+  const who = b => `<div class="va-who"><b>${esc(b.name || '（找不到人）')}</b>${b.rank ? `<span class="pill rank">${esc(b.rank)}</span>` : ''}${b.byAdmin ? '<span class="pill gray">管理員</span>' : ''}</div>`;
+  const pCard = b => `<div class="card va-it" data-id="${esc(b.id)}">${who(b)}${vnCard(b, D, true)}<div class="va-pur">用途：${esc(b.purpose)}${b.note ? `<br>備註：${esc(b.note)}` : ''}</div>
+      <input class="inp va-note" maxlength="100" placeholder="沒通過的原因（可不填，對方看得到）" aria-label="沒通過的原因">
+      <div class="row va-btns"><button class="btn btn-primary" data-va="ok">✅ 核准</button><button class="btn btn-ghost" data-va="no">沒通過</button></div></div>`;
+  const uCard = b => `<div class="card va-it" data-id="${esc(b.id)}">${who(b)}${vnCard(b, D, true)}<div class="va-pur">用途：${esc(b.purpose)}${b.note ? `<br>備註：${esc(b.note)}` : ''}</div>
+      <div class="row va-btns">${b.price > 0 ? `<button class="btn ${b.paid ? 'btn-outline' : 'btn-gold'} btn-sm" data-va="paid" data-p="${b.paid ? '0' : '1'}">${b.paid ? '✅ 已收錢（按這裡改回沒收）' : `💰 收到 ${vnMoney(b.price)} 了`}</button>` : ''}
+        <button class="btn btn-ghost btn-sm" data-va="cancel">取消這個預約</button></div></div>`;
+  const hrSel = (cls, v, from, to) => `<select class="inp ${cls}">${Array.from({ length: to - from + 1 }, (_, i) => from + i).map(h => `<option value="${h}"${h === v ? ' selected' : ''}>${vnHH(h)}</option>`).join('')}</select>`;
+  const wdSel = v => `<select class="inp va-bw">${[1, 2, 3, 4, 5, 6, 0].map(w => `<option value="${w}"${w === v ? ' selected' : ''}>星期${WD[w]}</option>`).join('')}</select>`;
+  const bRow = b => `<div class="va-blk"><div class="va-brow">${wdSel(b.wd)}<button type="button" class="va-x" data-va="bdel" aria-label="刪掉這一段">✕</button></div>
+    <div class="va-brow">${hrSel('va-bs', b.s, 0, 23)}<span>～</span>${hrSel('va-be', b.e, 1, 24)}</div></div>`;
+  main.innerHTML = `<div class="card"><h2 style="margin:0">🏛 會場租借</h2><div class="muted small">${c.on ? '<b>已開放</b>：' + esc(c.minRank) + '以上的夥伴看得到、可以借。' : '<b>還沒開放</b>：只有你看得到。'}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ${c.on ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="venue-toggle" data-on="${c.on ? '0' : '1'}">${c.on ? '先關起來' : '打開給夥伴用'}</button>
+        <button class="btn btn-outline btn-sm" data-act="venue-open">我自己要借（直接核准）</button></div></div>
+    <div class="vn-h">等你核准<small>${pend.length} 筆</small></div>
+    ${pend.length ? pend.map(pCard).join('') : '<div class="card center muted" style="padding:18px">沒有要核准的</div>'}
+    <div class="vn-h">接下來的預約<small>${up.length} 筆</small></div>
+    ${up.length ? up.map(uCard).join('') : '<div class="card center muted" style="padding:18px">還沒有</div>'}
+    ${old.length ? `<details class="vn-old"><summary>過去 60 天、沒通過、取消的（${old.length} 筆）</summary>${old.map(b => `<div class="card va-it">${who(b)}${vnCard(b, D, true)}</div>`).join('')}</details>` : ''}
+    <div class="card va-rules" id="va-rules"><h3>⚙️ 規則</h3>
+      <div class="va-g2"><label><span class="lbl">一小時多少錢</span><span class="hl-in"><input class="inp" id="va-price" inputmode="numeric" value="${c.price}"><em>元</em></span></label>
+        <label><span class="lbl">最多預約幾天內</span><span class="hl-in"><input class="inp" id="va-days" inputmode="numeric" value="${c.days}"><em>天</em></span></label></div>
+      <label><span class="lbl">誰可以借</span><select class="inp" id="va-rank">${RANKS.filter(r => r.img).map(r => `<option value="${r.k}"${r.k === c.minRank ? ' selected' : ''}>${r.k}以上（${r.full}）</option>`).join('')}</select></label>
+      <span class="lbl">一天可以借的時間</span><div class="va-brow">${hrSel('va-o0', c.open[0], 0, 23)}<span>～</span>${hrSel('va-o1', c.open[1], 1, 24)}</div>
+      <span class="lbl">每週固定不能借</span><div id="va-blocks">${c.block.map(bRow).join('')}</div>
+      <button type="button" class="btn btn-outline btn-sm" data-va="badd">＋ 加一段</button>
+      <label class="lbl mt" for="va-equip">可以用的設備（一行一個）</label><textarea class="inp" id="va-equip" rows="${Math.max(4, c.equip.length + 1)}">${esc(c.equip.join('\n'))}</textarea>
+      <button class="btn btn-primary mt" data-va="rules">存規則</button>
+      <div class="muted small mt">管理員、皇家CEO 不看聘階。夥伴的聘階是自己在徽章選的，所以每一筆都要你核准才算數。</div></div>
+    ${PLAY_BACK('回到後台')}`;
+  main._vaRow = bRow;
+}
+async function vaClick(e){
+  const el = e.target.closest('[data-va]'); if (!el) return;
+  const a = el.dataset.va, main = $('#main'), it = el.closest('.va-it'), id = it && it.dataset.id;
+  const b = id && VN.admin.list.find(x => x.id === id);
+  if (a === 'badd') { $('#va-blocks').insertAdjacentHTML('beforeend', main._vaRow({ wd: 0, s: 9, e: 12 })); return; }
+  if (a === 'bdel') { el.closest('.va-blk').remove(); return; }
+  const run = async (fn, okMsg) => { el.disabled = true; try { VN.admin = await fn(); toast(okMsg, 'ok'); vaPaint(main); } catch(err){ el.disabled = false; toast(errText(err), 'err'); } };
+  const when = b => `${b.name} ${mdZh(b.date)} ${vnHH(b.s)}～${vnHH(b.e)}`;
+  if (a === 'ok' && b) { if (!await confirmBox(`核准 ${when(b)}？`, '核准')) return; return run(() => api.adminVenueReview(b.id, true, ''), '✅ 核准了'); }
+  if (a === 'no' && b) { const note = it.querySelector('.va-note').value.trim();
+    if (!await confirmBox(`${when(b)} 不通過？${note ? '\n原因：' + note : ''}`, '不通過', true)) return; return run(() => api.adminVenueReview(b.id, false, note), '已退回'); }
+  if (a === 'paid' && b) return run(() => api.adminVenuePaid(b.id, el.dataset.p === '1'), el.dataset.p === '1' ? '✅ 記下已收錢' : '已改回沒收');
+  if (a === 'cancel' && b) { if (!await confirmBox(`取消 ${when(b)} 的預約？對方會看到「已取消」。`, '取消預約', true)) return;
+    el.disabled = true; try { await api.venueCancel(b.id); VN.admin = await api.adminVenueList(); toast('已取消', 'ok'); vaPaint(main); } catch(err){ el.disabled = false; toast(errText(err), 'err'); } return; }
+  if (a === 'rules') {
+    const v = s => $(s).value.trim(), block = [...main.querySelectorAll('#va-blocks .va-blk')].map(r => ({ wd: +r.querySelector('.va-bw').value, s: +r.querySelector('.va-bs').value, e: +r.querySelector('.va-be').value }));
+    if (block.some(x => x.e <= x.s)) return toast('「每週固定不能借」有一段結束時間早於開始時間，請再看一下', 'err');
+    const o = [+main.querySelector('.va-o0').value, +main.querySelector('.va-o1').value]; if (o[1] <= o[0]) return toast('一天可以借的時間：結束要晚於開始', 'err');
+    if (!/^\d+$/.test(v('#va-price')) || !/^\d+$/.test(v('#va-days'))) return toast('價格、天數請填數字', 'err');
+    return run(() => api.adminVenueConfig({ price: +v('#va-price'), minRank: v('#va-rank'), days: +v('#va-days'), open: o, block, equip: v('#va-equip').split('\n').map(x => x.trim()).filter(Boolean) }), '✅ 規則存好了');
+  }
+}
+
 
 /* ---------- 自己排圖示（2026-11-25 08:06 使用者：「讓使用者自己排列順序，像手機這樣可以自己排列和移動」）----------
    按住 0.5 秒（或按「↕ 排列圖示」）→ 圖示會抖動 → 拖到想放的位置；手不穩也可以「先點一個、再點要放的位置」。
@@ -9718,6 +10116,9 @@ async function renderAdmin(main){
     <div class="card"><h3>⚖️ 健康評量</h3><div class="muted small">夥伴幫朋友量完，APP 會推薦方案、算金額。<br>${S.me && S.me.healthOn ? '<b>已開放</b>：夥伴的功能選單有「健康評量」。' : '<b>還沒開放</b>：只有你看得到，先試用、改好價格再打開。'}</div>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-outline btn-sm" data-act="admin-health-pkgs">改方案和價格</button>
       <button class="btn ${S.me && S.me.healthOn ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="health-toggle" data-on="${S.me && S.me.healthOn ? '0' : '1'}">${S.me && S.me.healthOn ? '先關起來' : '打開給夥伴用'}</button></div></div>
+    <div class="card"><h3>🏛 會場租借</h3><div class="muted small">夥伴選日期、幾點到幾點，送出後等你核准（會傳 LINE 給你）。<br>${S.me && S.me.venue && S.me.venue.on ? '<b>已開放</b>：紅寶以上的夥伴看得到。' : '<b>還沒開放</b>：只有你看得到，先試用再打開。'}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" data-act="admin-venue">管理預約・改規則</button>
+      <button class="btn ${S.me && S.me.venue && S.me.venue.on ? 'btn-ghost' : 'btn-outline'} btn-sm" data-act="venue-toggle" data-on="${S.me && S.me.venue && S.me.venue.on ? '0' : '1'}">${S.me && S.me.venue && S.me.venue.on ? '先關起來' : '打開給夥伴用'}</button></div></div>
     <div class="card online-card" id="adm-online"><h3>🟢 正在線上</h3><div class="muted">讀取中…</div></div>
     ${actChips(ADM.acts, act, 'adm-act')}
     <div class="admin-grid mb">
@@ -10278,6 +10679,8 @@ document.addEventListener('click', async e=>{
       if (S.sub==='healthView') { go('account',{sub:'health'}); break; }   // ⚖️ 健康評量：報告 → 列表
       if (S.sub==='healthEdit') { if (HL.step > 1) { HL.step--; HL.err = ''; renderHealthEdit($('#main')); window.scrollTo(0,0); } else { HL.d = null; go('account',{sub:'health'}); } break; }
       if (S.sub==='healthPkgs') { go('account',{sub:'admin'}); break; }
+      if (S.sub==='venueBook') { if (VN.step > 1) { VN.step--; VN.err = ''; renderVenueBook($('#main')); window.scrollTo(0,0); } else { VN.d = null; go('account',{sub:'venue'}); } break; }   // 🏛 會場租借
+      if (S.sub==='venueAdmin') { go('account',{sub:'admin'}); break; }
       if (S.sub==='walkAdmin') { go('account',{sub:'walk'}); break; }
       if (S.sub==='manualView') { go('account',{sub:'manualCat'}); break; }   // 手冊：閱讀 → 這一類 → 手冊 → 功能選單
       if (S.sub==='rulesView' && S.rulesBack) { const b = S.rulesBack; S.rulesBack = null; go(b.tab, b.sub ? {sub:b.sub} : {}); break; }   // 活動辦法：回到打開它的地方（報名卡、功能選單）
@@ -10350,6 +10753,11 @@ document.addEventListener('click', async e=>{
       if (!await confirmBox(on ? '打開「健康評量」？所有夥伴的功能選單都會出現健康評量。' : '關掉「健康評量」？夥伴就看不到了（只有你看得到）。', on ? '打開' : '關掉')) break;
       try { await api.adminSettingSet('healthOn', on ? 'Y' : 'N'); if (S.me) S.me.healthOn = on; QuickCache.dropPrefix('home');
         toast(on ? '已打開，大家都看得到健康評量' : '已關掉', 'ok'); if (S.sub==='admin') renderAdmin($('#main')); else rerenderAcct(); }
+      catch(err){ toast(errText(err),'err'); } break; }
+    case 'venue-toggle': { const on = el.dataset.on==='1';   // 🏛 會場租借開放給夥伴
+      if (!await confirmBox(on ? '打開「會場租借」？紅寶以上的夥伴，功能選單會出現會場租借，可以送出預約。' : '關掉「會場租借」？夥伴就看不到了（只有你看得到）。', on ? '打開' : '關掉')) break;
+      try { await api.adminSettingSet('venueOn', on ? 'Y' : 'N'); if (S.me) S.me.venue = { ...(S.me.venue || {}), on }; QuickCache.dropPrefix('home');
+        toast(on ? '已打開，紅寶以上的夥伴看得到會場租借' : '已關掉', 'ok'); if (S.sub==='admin') renderAdmin($('#main')); else if (S.sub==='venueAdmin') renderVenueAdmin($('#main')); else rerenderAcct(); }
       catch(err){ toast(errText(err),'err'); } break; }
     case 'manual-toggle': { const on = el.dataset.on==='1';
       if (!await confirmBox(on ? '打開「手冊」？所有夥伴的桌面都會出現手冊圖示。' : '關掉「手冊」？夥伴就看不到了（跟高鐵沒開放時一樣，只有你看得到）。', on ? '打開' : '關掉')) break;
@@ -10581,6 +10989,8 @@ document.addEventListener('click', async e=>{
     case 'man-refresh': { const b = $('#man-cats'); if (b) b.innerHTML = '<div class="card center muted">重新整理中…</div>'; manLoad(isAdminMe()); break; }
     case 'play-open': go('account', {sub:'play'}); break;
     case 'health-open': HL.list = null; go('account', {sub:'health'}); break;   // ⚖️ 健康評量
+    case 'venue-open': go('account', {sub:'venue'}); break;   // 🏛 會場租借
+    case 'admin-venue': go('account', {sub:'venueAdmin'}); break;
     case 'admin-health-pkgs': go('account', {sub:'healthPkgs'}); break;
     case 'catalog-open': go('account', {sub:'catalog'}); break;
     case 'rules-open': if (rulesLink()) { S.rulesBack = { tab:S.tab, sub:S.sub }; go('account', {sub:'rulesView'}); } break;
