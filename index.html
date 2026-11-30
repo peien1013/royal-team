@@ -61,6 +61,11 @@ img{max-width:100%;display:block}
 .nt-item{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .nt-t{font-size:19px;font-weight:800;line-height:1.45}
 .nt-n{color:var(--muted);margin-top:4px;white-space:pre-line}
+.nt-item.nt-auto{border:0;background:linear-gradient(135deg,#EEF4FC,#F6F9FE);box-shadow:inset 0 0 0 1px #D6E4F5}.nt-item.nt-auto.event{background:linear-gradient(135deg,#FFF6E0,#FFFBF0);box-shadow:inset 0 0 0 1px #F2DFA8}
+.nt-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;font-weight:800;color:var(--brand-dark);margin-bottom:4px;word-break:keep-all}.nt-auto.event .nt-tag{color:#8A6100}
+.nt-tag small{font-size:12px;font-weight:600;color:var(--muted)}
+.ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
+.ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
   min-height:44px;padding:0 14px;font-size:16px}
 .demo-strip{background:#FFF6D9;color:#6B4E00;font-size:15px;padding:6px 16px;text-align:center;border-bottom:1px solid #F0DFA6}
@@ -2522,7 +2527,7 @@ const MockApi = {
       fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true };
     return { me:mockMe(me), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
-      links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop',   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
+      links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y',   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
       badges: Object.fromEntries(MockDB.members.map(m=>{ const r = S.role==='admin' || RANKS.some(x=>x.k===m.rank && (x.img||x.te)) ? (m.rank||'') : '';
         const e = (m.events||[]).filter(k=>evOf(k)); return [m.id, e.length ? { r, c:m.coe||0, e } : { r, c:m.coe||0 }]; }).filter(([,b])=>b.r||b.c||b.e)) }; },
   async applyUplines(){ await this._wait(); return MockDB.members.map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color })).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')); },
@@ -3051,7 +3056,7 @@ const MockApi = {
   async adminVoteResults(id){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), bs = this._mvBallots(id), nm = Object.fromEntries(p.groups.map(g=>[g.id, g.name]));
     return { poll:{ ...this._mvPub(p), count:bs.length }, count:bs.length, results:this._mvTally(p, bs),
       voters: bs.slice().reverse().map(b=>({ id:b.id, name:b.name, at:b.at, myGroup: b.myGroup==='none' ? '沒有參賽' : (nm[b.myGroup]||''), picks:b.picks.map(g=>nm[g]||g) })) }; },
-  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
+  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
     if (!ok || !ok.includes(value)) throw new Error('BAD_REQUEST'); MockDB[key] = value; return { ok:true, key, value }; },
   async meTilesSet(order){ await this._wait(); const m = this._me(); m.tiles = order.slice(); return { ok:true, tiles:m.tiles }; },
   async walkSave(days){ await this._wait(); const W = MockDB.walk || (MockDB.walk = {}), id = this._me().id, mine = W[id] || (W[id] = {}), T = todayStr();   // 跟後端一樣的規則
@@ -3080,11 +3085,16 @@ const MockApi = {
     if (/canva\.com\/design\/[^\/?#]+\/[^\/?#]+\/edit/i.test(u)) throw new Error('CANVA_EDIT_LINK');
     const kind = ['hsr','meal','notice','rules'].includes(p.kind) ? p.kind : 'travel';
     if (p.id) { const x = MockDB.links.find(y=>y.id===p.id); if (!x) throw new Error('NOT_FOUND');
-      if (x.kind!==kind) { MockDB.links.splice(MockDB.links.indexOf(x), 1); MockDB.links.push(x); } Object.assign(x, { kind, title:t, note:p.note||'', url:u }); return { ok:true, id:p.id }; }
-    const id = uid('L'); MockDB.links.push({ id, kind, title:t, note:p.note||'', url:u, hidden:false }); return { ok:true, id }; },
-  async adminLinkHide(id, hidden){ await this._wait(); const x = MockDB.links.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND'); x.hidden = hidden!==false; delete x.sched; delete x.until; delete x.manualHidden; return { ok:true, hidden:x.hidden }; },
-  async adminLinkMode(id, mode, until){ await this._wait(); const x = MockDB.links.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND');
-    delete x.sched; delete x.until; x.hidden = mode==='hidden';
+      if (x.kind!==kind) { MockDB.links.splice(MockDB.links.indexOf(x), 1); MockDB.links.push(x); } Object.assign(x, { kind, title:t, note:p.note||'', url:u });
+      if (kind==='notice' && typeof p.endAt==='string' && !x.sched && (!x.hidden || x.expired)) { delete x.endAt; delete x.expired; x.hidden = false; if (/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(p.endAt)) { x.endAt = p.endAt; x.expired = nowHmStr() >= x.endAt; x.hidden = x.expired; } }
+      return { ok:true, id:p.id }; }
+    const id = uid('L'), e = kind==='notice' && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(p.endAt||'') ? p.endAt : '';
+    MockDB.links.push({ id, kind, title:t, note:p.note||'', url:u, hidden: !!e && nowHmStr() >= e, ...(e ? { endAt:e, expired: nowHmStr() >= e } : {}) }); return { ok:true, id }; },
+  async adminLinkHide(id, hidden){ await this._wait(); const x = MockDB.links.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND'); x.hidden = hidden!==false; delete x.sched; delete x.until; delete x.manualHidden; delete x.endAt; delete x.expired; return { ok:true, hidden:x.hidden }; },
+  async adminLinkMode(id, mode, until, endAt){ await this._wait(); const x = MockDB.links.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND');
+    if (mode==='until' && !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(endAt||'')) throw new Error('BAD_REQUEST');
+    delete x.sched; delete x.until; delete x.endAt; delete x.expired; x.hidden = mode==='hidden';
+    if (mode==='until') { x.endAt = endAt; x.expired = nowHmStr() >= endAt; x.hidden = x.expired; }
     if (mode==='mon') { x.until = until || '19:00'; x.sched = 'mon@' + x.until; x.hidden = !(new Date().getDay()===1 && new Date().toTimeString().slice(0,5) < x.until); x.openNow = !x.hidden; }
     return { ok:true }; },
   async adminLinkMove(id, dir){ await this._wait(); const L = MockDB.links, x = L.find(y=>y.id===id); if (!x) throw new Error('NOT_FOUND');
@@ -3329,7 +3339,7 @@ const GasApi = {
   adminSettingSet(key, value){ return this.call('admin.setting.set', {key, value}, {retry:0}); },
   adminLinkSave(l){ return this.call('admin.link.save', l, {retry:0}); },
   adminLinkHide(id, hidden){ return this.call('admin.link.hide', {id, hidden}, {retry:0}); },
-  adminLinkMode(id, mode, until){ return this.call('admin.link.mode', {id, mode, until}, {retry:0}); },
+  adminLinkMode(id, mode, until, endAt){ return this.call('admin.link.mode', {id, mode, until, endAt}, {retry:0}); },
   adminLinkMove(id, dir){ return this.call('admin.link.move', {id, dir}, {retry:0}); },
   adminDeleteMember(memberId, block){ return this.call('admin.member.delete', {memberId, block:!!block}, {retry:0}); },
   adminSecurity(){ return this.call('admin.security.get', {}, {retry:1}); },          // 安全・緊急關門（2026-11-25）
@@ -4304,8 +4314,8 @@ async function homeRefresh(){
   await loadFeed(true);
   return false;
 }
-function applyHome(h){ S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop';
-  S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); setTopTitle(); }
+function applyHome(h){ S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
+  S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
 function setTopTitle(){
@@ -4317,14 +4327,75 @@ function setTopTitle(){
   const bar = t.closest('.topbar'); if (bar) bar.classList.toggle('event', live);
   sub.textContent = !hasAct ? '皇家團隊' : S.act.start > T ? '🏆 皇家團隊・即將開始' : S.act.end >= T ? '🏆 皇家團隊・進行中' : '皇家團隊';
   // 有公告：大字那一行變成跑馬燈，活動名稱移到上面小字（2026-11-25 08:13 使用者：「這裡變成我的通知跑馬燈」）
-  const ns = notices(), mq = $('#tb-marq');
+  const ns = marqueeItems(), mq = $('#tb-marq');
   if (mq) {
     mq.classList.toggle('hidden', !ns.length); t.classList.toggle('hidden', !!ns.length);
     if (ns.length) { sub.classList.remove('hidden'); sub.textContent = hasAct ? '🏆 ' + S.act.name : '🏆 皇家團隊'; drawMarquee(ns); }
   }
   requestAnimationFrame(fitTopTitle);
 }
-const notices = () => (S.links||[]).filter(l=>l.kind==='notice' && !l.hidden);
+const nowHmStr = () => { const d = new Date(); return todayStr() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+const endZh = v => v ? `${mdZh(v.slice(0,10))} ${v.slice(11,16)}` : '';
+/** 自己寫的公告；⏰ 設了「幾點收起來」的，時間過了就不播（開著 APP 也會自己收；2026-11-30 11:47 使用者：「時間過了就收起來」） */
+const notices = () => (S.links||[]).filter(l=>l.kind==='notice' && !l.hidden && !(l.endAt && nowHmStr() >= l.endAt));
+/** 跑馬燈要播的：自己寫的公告＋🔜 下一個課程・活動（自動） */
+const marqueeItems = () => notices().concat(nextNotices());
+
+/* 🔜 跑馬燈自動播「下一個課程或活動」（2026-11-30 11:47 使用者：「時間過了就收起來」「推播下一個課程或活動」）
+   用行事曆同一份資料（皇家學院的課、本月課表、衝刺班的重要日子、行事曆活動），前台每分鐘照現在時間算：
+   ・課：下課時間到了（沒寫下課時間＝開始後 2.5 小時）就換下一堂；上課中顯示「🔴 上課中」
+   ・活動：過了那一天就換下一個；好幾天的活動顯示「進行中」
+   ・自己寫的公告已經提到這堂課（課名或老師名字）就不重複播
+   ・衝刺班必到的課：不是自己的課就不播（試營運期間大家都播）；訪客、沒繳場地費的人不播
+   後台可以關（設定 marqueeNext＝N）。資料 15 分鐘跟後台重拿一次（都有暫存）。 */
+const NEXT = { at:0, data:null, busy:false, k:'' };
+async function nextLoad(force){
+  if (!S.session || S.guest || S.feeLocked || !S.marqueeNext || NEXT.busy) return;
+  if (!force && Date.now() - NEXT.at < (NEXT.data ? 900000 : 120000)) return;
+  NEXT.busy = true; NEXT.at = Date.now();
+  const live = CONFIG.MODE === 'live';
+  try {
+    if (live && !NEXT.data) { const c0 = QuickCache.get('courses'); if (c0) { NEXT.data = calBuild(c0, QuickCache.get('schedule'), QuickCache.get('calendar')); setTopTitle(); } }   // 先用手機裡記住的，馬上就有
+    const get = (k, fn) => (live ? (QuickCache.fresh(k, 600000) ? Promise.resolve(QuickCache.get(k)) : QuickCache.fetch(k, fn)) : fn()).catch(() => live ? QuickCache.get(k) : null);
+    const [cs, sc, cg] = await Promise.all([get('courses', () => api.getCourses()), get('schedule', () => api.getSchedule()), get('calendar', () => api.calendarGet())]);
+    if (cs || cg) NEXT.data = calBuild(cs, sc, cg);
+  } catch(_){} finally { NEXT.busy = false; }
+  NEXT.k = ''; setTopTitle();
+}
+function nextNotices(){
+  if (!S.marqueeNext || S.guest || S.feeLocked || !NEXT.data) return [];
+  const T = todayStr(), tom = addDays(T, 1), lim = addDays(T, 30), d = new Date(), now = d.getHours()*60 + d.getMinutes();
+  const man = notices().map(n => normTitle(n.title + ' ' + (n.note||'')));
+  const said = x => man.some(m => (normTitle(x.title).length >= 2 && m.includes(normTitle(x.title))) || String(x.who||'').split(/[、,，\/／\s]+/).some(w => normTitle(w).length >= 2 && m.includes(normTitle(w))));
+  const t0 = x => { const m = String(x.time||'').match(/\d{1,2}\s*[:：]\s*\d{2}/); return m ? m[0].replace(/\s/g,'').replace('：',':') : ''; };
+  const when = (ds, x) => { const d = ds===T ? '今天' : ds===tom ? '明天' : mdZh(ds), t = t0(x); return t ? d + (/）$/.test(d) ? '' : ' ') + t : d; };   // 今天 19:00／12/3（四）20:00
+  let course = null, event = null;
+  for (const ds of [...NEXT.data.items.keys()].filter(s => s >= T && s <= lim).sort()) {
+    const L = (NEXT.data.items.get(ds) || []).map(x => ({ x, ...classTimes({ time: x.time }) }))
+      .filter(o => !(ds === T && o.en != null && now >= o.en))   // 時間過了：收起來，換下一個
+      .sort((a,b) => (a.st ?? -1) - (b.st ?? -1));
+    for (const { x, st } of L) {
+      const isC = x.src==='course' || x.src==='sched';
+      if (isC ? course : event) continue;
+      if (x.src==='course' && x.must && !x.mustMe && !inSprint() && !isAdminMe()) continue;   // 衝刺班必到的課：不是自己的課就不播（管理員都看得到）
+      if (said(x)) { if (isC) course = 'said'; else event = 'said'; continue; }   // 自己寫的公告已經講了：不重複
+      if (isC) { const live = ds === T && st != null && now >= st, who = x.who && (x.title + x.who).length <= 26 ? '・' + x.who : '';
+        course = { id:'nx-course', kind:'notice', auto:'course', cid: x.src==='course' ? x.id : '', title: (live ? '🔴 上課中・' : '🔜 ' + when(ds, x) + ' ') + x.title + who,
+          note: [`🕖 ${mdZh(ds)}${x.time ? ' ' + x.time : ''}`, x.who && '👤 ' + x.who, x.place && '📍 ' + x.place].filter(Boolean).join('\n') }; }
+      else { const on = x.days > 1 && x.day > 1;
+        event = { id:'nx-event', kind:'notice', auto:'event', title: (on ? '📅 進行中・' : '📅 ' + when(ds, x) + ' ') + x.title,
+          note: [`🕖 ${mdZh(x.date || ds)}${x.end && x.date && x.end > x.date ? '～' + mdZh(x.end) : ''}${x.time ? ' ' + x.time : ''}`, x.place && '📍 ' + x.place, x.note && String(x.note).split('\n')[0].slice(0, 60)].filter(Boolean).join('\n') }; }
+    }
+    if (course && event) break;
+  }
+  return [course, event].filter(x => x && x !== 'said');
+}
+/* 開著 APP：每分鐘照現在時間再算一次（下課了換下一堂、⏰ 公告時間到收起來），有變才重畫跑馬燈 */
+setInterval(() => {
+  if (!S.session || document.hidden) return;
+  nextLoad();
+  const k = marqueeItems().map(n => n.title).join('|'); if (k !== NEXT.k) { NEXT.k = k; setTopTitle(); }
+}, 60000);
 /** 跑馬燈兩種跑法（後台選）：
  *  v 由下而上：一則一則換，每則停 2 秒；太長的停一下再往左滑出後半段（長輩讀得完）
  *  h 從右到左：所有公告接成一條一直跑（每秒約 45px）
@@ -4364,11 +4435,13 @@ function drawMarquee(ns){
   step();
 }
 function noticeSheet(){
-  const ns = notices(); if (!ns.length) return;
+  const ns = marqueeItems(); if (!ns.length) return;
   const bg = document.createElement('div'); bg.className='sheet-bg';
+  const autoBtn = n => n.auto==='course' && n.cid ? `<button class="btn btn-primary btn-sm mt" data-act="nx-course" data-id="${esc(n.cid)}">🎓 看這堂課 ›</button>`
+    : n.auto ? '<button class="btn btn-outline btn-sm mt" data-act="rc-open" data-from="">📅 看行事曆 ›</button>' : '';
   bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>📢 公告</h3><button data-x>關閉</button></div>
-    <div class="sheet-b"><div class="notice-list">${ns.map(n=>`<div class="nt-item"><div class="nt-t">${esc(n.title)}</div>${n.note?`<div class="nt-n">${esc(n.note)}</div>`:''}
-      ${n.url?`<a class="btn btn-primary btn-sm mt" href="${esc(n.url)}" target="_blank" rel="noopener">打開看看 ›</a>`:''}</div>`).join('')}</div>
+    <div class="sheet-b"><div class="notice-list">${ns.map(n=>`<div class="nt-item${n.auto?' nt-auto '+n.auto:''}">${n.auto?`<div class="nt-tag">${n.auto==='course'?'🔜 下一堂課':'📅 接下來的活動'}<small>時間過了自動換下一個</small></div>`:''}<div class="nt-t">${esc(n.title)}</div>${n.note?`<div class="nt-n">${esc(n.note)}</div>`:''}
+      ${n.url?`<a class="btn btn-primary btn-sm mt" href="${esc(n.url)}" target="_blank" rel="noopener">打開看看 ›</a>`:''}${autoBtn(n)}</div>`).join('')}</div>
     ${isAdminMe()?'<button class="btn btn-outline mt" data-act="admin-links">到後台改公告</button>':''}</div></div>`;
   bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]') || e.target.closest('a,[data-act]')) setTimeout(()=>bg.remove(), 0); });
   document.body.appendChild(bg);
@@ -6119,11 +6192,16 @@ function calInit(reset){
 async function calLoad(force){
   if (CAL.data && !force && Date.now() - CAL.at < 300000) return CAL.data;
   const [cs0, sc, cg0] = await Promise.all([api.getCourses().catch(()=>[]), api.getSchedule().catch(()=>null), api.calendarGet().catch(()=>null)]);
+  CAL.data = calBuild(cs0, sc, cg0); CAL.at = Date.now();
+  return CAL.data;
+}
+/** 課程、本月課表、活動、CalEvents → 「哪一天有什麼」（行事曆和跑馬燈「🔜 下一個課程・活動」共用） */
+function calBuild(cs0, sc, cg0){
   const cg = cg0 || { acts:[], events:[] }, items = new Map(), add = (d, x) => { if (!items.has(d)) items.set(d, []); items.get(d).push(x); };
   const cs = (Array.isArray(cs0) ? cs0 : (cs0 && cs0.courses) || []).filter(c => c && c.date && !c.hidden);
   (cg.acts||[]).forEach(a => [[a.regStart,'開放報名'],[a.regDeadline,'報名截止'],[a.start,'開始'],[a.end,'最後一天']]
     .forEach(([d,t]) => { if (d) add(d, { k:'royal', src:'act', id:a.id, title:`${a.name} ${t}`, mile:t }); }));
-  cs.forEach(c => add(c.date, { k:'royal', src:'course', id:c.id, title:c.title, time:c.time||'', who:c.teacher||'', poster:c.poster||'',
+  cs.forEach(c => add(c.date, { k:'royal', src:'course', id:c.id, title:c.title, time:c.time||'', who:c.teacher||'', poster:c.poster||'', must:!!c.must, mustMe:!!c.mustMe,
     place: c.mode==='onsite' ? (c.venue||'現場') : c.mode==='hybrid' ? `${c.venue||'現場'}＋線上 Zoom` : '線上 Zoom' }));
   if (sc && sc.available) (sc.sections||[]).forEach(s => (s.rows||[]).forEach(r => {
     const m = String(r.date||'').match(/^(\d{1,2})\/(\d{1,2})/); if (!m || !r.topic || !sc.year) return;
@@ -6136,8 +6214,7 @@ async function calLoad(force){
     for (let d = e.date, i = 1; d <= e.end && i <= 62; d = addDays(d,1), i++) add(d, { ...e, k:calKind(e.kind), src:'event', day:i, days:n }); });
   const rank = { act:0, event:1, course:2, sched:3 };
   items.forEach(L => L.sort((a,b) => (rank[a.src]-rank[b.src]) || String(a.time).localeCompare(String(b.time))));
-  CAL.data = { items, acts: cg.acts||[], evs: cg.events||[], cs }; CAL.at = Date.now();
-  return CAL.data;
+  return { items, acts: cg.acts||[], evs: cg.events||[], cs };
 }
 /** 這天要顯示的活動（照上面的分類篩選；年曆不算每週課表，不然每個星期一、二都會有圈） */
 function calShown(s, withSched){
@@ -8156,7 +8233,8 @@ async function renderAdminLinks(main){
   S.links = all.map(l=>({...l})); setTopTitle();   // 管理員的入口、跑馬燈跟著變（不用再重拿整個首頁）
   const row = (l, i, n) => `<div class="mrow cs-row${l.hidden?' is-hidden':''}">
       <div class="info"><b>${esc(l.title)}</b>${l.note?`<div class="muted small">${esc(l.note)}</div>`:''}
-        <div class="chips">${l.sched ? (l.openNow ? '<span class="pill ok">📅 今天星期一・開放中</span>' : '<span class="pill brand">📅 每週一自動打開</span>') : l.hidden?'<span class="pill gray">還沒開放・夥伴看不到</span>':'<span class="pill ok">'+(l.kind==='notice'?'跑馬燈播放中':'開放中')+'</span>'}${l.url?`<a class="pill brand" href="${esc(l.url)}" target="_blank" rel="noopener">打開看看 ›</a>`:''}</div>
+        <div class="chips">${l.sched ? (l.openNow ? '<span class="pill ok">📅 今天星期一・開放中</span>' : '<span class="pill brand">📅 每週一自動打開</span>') : l.expired ? '<span class="pill gray">⏰ 時間過了・已自動收起來</span>' : l.hidden?'<span class="pill gray">還沒開放・夥伴看不到</span>':'<span class="pill ok">'+(l.kind==='notice'?'跑馬燈播放中':'開放中')+'</span>'}${l.endAt && !l.expired ? `<span class="pill brand">⏰ ${endZh(l.endAt)} 自動收起來</span>` : ''}${l.url?`<a class="pill brand" href="${esc(l.url)}" target="_blank" rel="noopener">打開看看 ›</a>`:''}</div>
+        ${l.kind==='notice' && !l.sched && (!l.hidden || l.expired) ? `<div class="ln-sched ln-end"><span>⏰ 幾點收起來</span><input type="datetime-local" class="inp-mini" id="lne-${esc(l.id)}" aria-label="幾點自動收起來" value="${esc((l.endAt||'').replace(' ','T'))}"><button class="btn btn-outline btn-sm" data-act="ln-end" data-id="${esc(l.id)}">存</button>${l.endAt ? `<button class="btn btn-ghost btn-sm" data-act="ln-mode" data-id="${esc(l.id)}" data-m="open">${l.expired ? '再播（一直播）' : '不要自動收'}</button>` : ''}</div>` : ''}
         ${l.kind==='meal' ? (l.sched ? `<div class="ln-sched">每個星期一 00:00 打開，幾點關：<span class="seg-mini">${['12:00','15:00','17:00','18:00','19:00','21:00'].map(t=>`<button data-act="ln-mode" data-id="${l.id}" data-m="mon" data-u="${t}" class="${l.until===t?'on':''}">${t}</button>`).join('')}</span></div>`
           : `<div class="ln-sched"><button class="btn btn-ghost btn-sm" data-act="ln-mode" data-id="${l.id}" data-m="mon" data-u="19:00">📅 改成每週一自動打開</button></div>`) : ''}</div>
       <div class="cs-btns">${l.sched ? `<button class="btn btn-outline btn-sm" data-act="ln-mode" data-id="${l.id}" data-m="open">改成一直開放</button><button class="btn btn-outline btn-sm" data-act="ln-mode" data-id="${l.id}" data-m="hidden">隱藏</button>` : `<button class="btn ${l.hidden?'btn-primary':'btn-outline'} btn-sm" data-act="ln-hide" data-id="${l.id}" data-on="${l.hidden?'0':'1'}">${l.hidden?'開放':'隱藏'}</button>`}
@@ -8165,7 +8243,9 @@ async function renderAdminLinks(main){
   const sec = k => { const K = TRIP_KIND[k], L = all.filter(x=>x.kind===k);
     return `<div class="card"><h3>${K.icon} ${K.name}</h3><div class="muted small mb">${K.hint}</div>
       ${k==='notice' ? `<div class="lbl" style="margin-top:0">跑法</div><div class="mq-seg mb" id="mq-mode">${[['v','⬆️ 由下而上','一則一則換'],['h','⬅️ 從右到左','接成一條跑']].map(([m,t,d])=>`<button type="button" data-act="mq-mode" data-m="${m}" class="${S.marquee===m?'on':''}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
-        <div class="lbl" style="margin-top:0">跑幾次</div><div class="mq-seg mb" id="mq-times">${[['loop','🔁 一直跑','打開 APP 就一直跑'],['3','3️⃣ 跑三輪就停','停在第一則']].map(([m,t,d])=>`<button type="button" data-act="mq-times" data-m="${m}" class="${S.marqueeTimes===m?'on':''}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>` : ''}
+        <div class="lbl" style="margin-top:0">跑幾次</div><div class="mq-seg mb" id="mq-times">${[['loop','🔁 一直跑','打開 APP 就一直跑'],['3','3️⃣ 跑三輪就停','停在第一則']].map(([m,t,d])=>`<button type="button" data-act="mq-times" data-m="${m}" class="${S.marqueeTimes===m?'on':''}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+        <div class="lbl" style="margin-top:0">自動播下一個課程・活動</div><div class="mq-seg" id="mq-next">${[['Y','🔜 自動播','時間過了換下一個'],['N','🙈 不用','只播自己寫的']].map(([m,t,d])=>`<button type="button" data-act="mq-next" data-m="${m}" class="${(S.marqueeNext?'Y':'N')===m?'on':''}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+        <div class="hint mb">課表、行事曆有的課和活動，<br>跑馬燈會自動播「下一個」。<br>自己寫的公告可以設「幾點收起來」。</div>` : ''}
       ${L.length ? `<div class="mlist">${L.map((l,i)=>row(l,i,L.length)).join('')}</div>` : '<div class="muted">還沒有連結。</div>'}
       <button class="btn btn-outline btn-sm mt" data-act="ln-new" data-k="${k}">${K.add}</button></div>`; };
   main.innerHTML = `<div class="card"><h2 style="margin:0 0 4px">📢 公告・旅遊・高鐵・便當</h2>
@@ -8184,13 +8264,15 @@ function renderAdminLinkEdit(main){
     <div class="seg" id="ln-kind" style="grid-template-columns:repeat(2,1fr)">${LINK_ADMIN_ORDER.map(k=>`<button type="button" data-k="${k}" class="${l.kind===k?'on':''}">${TRIP_KIND[k].icon} ${TRIP_KIND[k].name.replace(/^我的|^週一|^跑馬燈/,'')}</button>`).join('')}</div>
     <label class="lbl" for="ln-title" id="ln-title-l">${l.kind==='notice'?'公告內容':'名稱'}<span class="req">必填</span></label><input class="inp" id="ln-title" maxlength="80" placeholder="${l.kind==='notice'?'例如：12/1（一）18:45 BOM 線上課':'例如：2027 上海創心之旅'}" value="${esc(l.title)}">
     <label class="lbl" for="ln-note">${l.kind==='notice'?'點開後看到的補充說明':'小字說明'}<span class="muted small" style="font-weight:400">（可不填）</span></label><input class="inp" id="ln-note" maxlength="200" placeholder="${LN_NOTE_EG[l.kind]}" value="${esc(l.note)}">
+    ${l.kind==='notice' ? `<label class="lbl" for="ln-end">幾點自動收起來<span class="muted small" style="font-weight:400">（可不填＝一直播）</span></label><input class="inp" type="datetime-local" id="ln-end" value="${esc((l.endAt||'').replace(' ','T'))}">
+    <div class="hint">時間過了，跑馬燈就自動收起來。<br>例如課程公告：選下課的時間。</div>` : ''}
     <label class="lbl" for="ln-url">網址${l.kind==='notice'?'<span class="muted small" style="font-weight:400">（可不填）</span>':'<span class="req">必填</span>'}</label><input class="inp" id="ln-url" inputmode="url" placeholder="https://…" value="${esc(l.url)}">
     <div class="hint">打開要連過去的網頁，<br>從網址列整個複製貼上。</div>
     <div id="ln-err" class="notice err hidden mt"></div>
     <button class="btn btn-primary mt" data-act="ln-save">${isNew ? '新增' : '儲存修改'}</button>
     <button class="btn btn-outline" data-act="back">取消</button></div>`;
   $('#ln-kind').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return;
-    l.title = $('#ln-title').value; l.note = $('#ln-note').value; l.url = $('#ln-url').value; l.kind = b.dataset.k; renderAdminLinkEdit(main); };
+    l.title = $('#ln-title').value; l.note = $('#ln-note').value; l.url = $('#ln-url').value; if ($('#ln-end')) l.endAt = $('#ln-end').value.replace('T',' '); l.kind = b.dataset.k; renderAdminLinkEdit(main); };
   if (isNew) setTimeout(()=>{ const f = $('#ln-title'); if (f) f.focus(); }, 50);
 }
 
@@ -9845,7 +9927,8 @@ document.addEventListener('click', async e=>{
       if (!l.title) { x.textContent = '請填名稱，例如：2027 上海創心之旅。'; x.classList.remove('hidden'); $('#ln-title').focus(); break; }
       if (!l.url && l.kind!=='notice') { x.textContent = '請貼上網址。'; x.classList.remove('hidden'); $('#ln-url').focus(); break; }
       el.disabled = true; el.textContent = '儲存中…';
-      try { await api.adminLinkSave({ id:l.id, kind:l.kind, title:l.title, note:l.note, url:l.url });
+      if (l.kind==='notice') l.endAt = v('ln-end').replace('T',' ');
+      try { await api.adminLinkSave({ id:l.id, kind:l.kind, title:l.title, note:l.note, url:l.url, endAt: l.kind==='notice' ? (l.endAt||'') : undefined });
         toast(l.id ? '已儲存' : l.kind==='notice' ? '✅ 已新增，最上面的跑馬燈就會跑' : `✅ 已新增，夥伴在「${TRIP_KIND[l.kind].name}」就看得到`, 'ok'); S.lnDraft = null; go('account', {sub:'adminLinks'}); }
       catch(err){ el.disabled = false; el.textContent = l.id ? '儲存修改' : '新增'; x.textContent = errText(err); x.classList.remove('hidden'); }
       break; }
@@ -9856,6 +9939,19 @@ document.addEventListener('click', async e=>{
       try { await api.adminLinkMode(el.dataset.id, m, el.dataset.u); QuickCache.clear();
         toast(m==='mon' ? `✅ 每個星期一 00:00 自動打開，${el.dataset.u} 自動關` : m==='open' ? '已改成一直開放' : '已隱藏，夥伴看不到了', 'ok'); renderAdminLinks($('#main')); }
       catch(err){ el.disabled = false; toast(errText(err),'err'); } break; }
+    case 'ln-end': {   // ⏰ 公告幾點自動收起來（2026-11-30 11:47）
+      const f = $('#lne-' + CSS.escape(el.dataset.id)), val = f ? f.value.replace('T',' ').slice(0,16) : '';
+      if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(val)) { toast('請先選日期和時間', 'err'); if (f) f.focus(); break; }
+      el.disabled = true;
+      try { await api.adminLinkMode(el.dataset.id, 'until', '', val); QuickCache.clear();
+        toast(val <= nowHmStr() ? '⏰ 時間已經過了，已經收起來' : `✅ ${endZh(val)} 自動收起來`, 'ok'); renderAdminLinks($('#main')); }
+      catch(err){ el.disabled = false; toast(errText(err),'err'); } break; }
+    case 'nx-course': ACAD_FOCUS = el.dataset.id; go('academy'); break;   // 🔜 跑馬燈「下一堂課」→ 直接打開那堂課
+    case 'mq-next': {   // 🔜 跑馬燈自動播下一個課程・活動（後台開關）
+      const on = el.dataset.m === 'Y'; if (on === S.marqueeNext) break; S.marqueeNext = on;
+      $$('#mq-next [data-m]').forEach(x=>x.classList.toggle('on', x.dataset.m===el.dataset.m)); NEXT.k = ''; setTopTitle(); if (on) nextLoad(true);
+      try { await api.adminSettingSet('marqueeNext', on ? 'Y' : 'N'); toast(on ? '✅ 跑馬燈會自動播下一個課程・活動' : '跑馬燈只播自己寫的公告', 'ok'); }
+      catch(err){ S.marqueeNext = !on; $$('#mq-next [data-m]').forEach(x=>x.classList.toggle('on', x.dataset.m===(on?'N':'Y'))); setTopTitle(); toast(errText(err),'err'); } break; }
     case 'ln-move': { el.disabled = true;
       try { await api.adminLinkMove(el.dataset.id, +el.dataset.dir); renderAdminLinks($('#main')); }
       catch(err){ el.disabled = false; toast(errText(err),'err'); } break; }
