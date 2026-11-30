@@ -104,6 +104,90 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 /* 手機預覽裡：左邊點到的那句黃框框起來 */
 .tx-hl{outline:3px solid #F5B301;outline-offset:2px;border-radius:6px;background-color:rgba(245,179,1,.28)!important;box-shadow:inset 0 0 0 2px #F5B301}
 .txp-demo{margin-bottom:6px}.txp-lbl{font-size:13px;font-weight:700;color:var(--pend);margin:0 4px 4px}
+/* ⚖️ 健康評量（2026-11-30）：活潑、好用；顏色＝評比（綠好、藍普通、橘注意、紅超標、紫偏瘦） */
+.hl-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;color:#fff;text-align:center;
+  background:radial-gradient(120% 90% at 85% 0%,#7FE0B0 0%,rgba(127,224,176,0) 55%),linear-gradient(150deg,#14A06A 0%,#0B7FA8 100%);box-shadow:0 10px 26px rgba(11,110,90,.25)}
+.hl-hero h2{margin:4px 0 6px;font-size:26px;letter-spacing:-.02em}
+.hl-hero p{margin:0 0 14px;font-size:16px;line-height:1.6;opacity:.95;text-wrap:balance}
+.hl-hero-ic{font-size:46px;line-height:1;animation:hlBob 2.6s ease-in-out infinite}
+@keyframes hlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hl-self{display:inline-block;margin-top:10px;background:none;border:0;color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;opacity:.95}
+.hl-seg{display:flex;gap:6px;background:#EEF3F8;border-radius:14px;padding:4px;margin-bottom:10px}
+.hl-seg button{flex:1;border:0;border-radius:11px;background:none;min-height:44px;font:inherit;font-weight:800;color:var(--muted)}
+.hl-seg button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px rgba(20,40,60,.12)}
+.hl-h{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:17px;margin:6px 4px 8px}.hl-h small{color:var(--muted);font-weight:600}
+.hl-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.hl-cl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font:inherit;color:var(--text);transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hl-cl:active,.hl-opt:active,.hl-pk:active,.hl-two button:active,.hl-hist button:active{transform:scale(0.97)}
+.hl-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:#E5739A}
+.hl-av.m{background:#3D8BD8}.hl-av.big{width:56px;height:56px;font-size:24px}
+.hl-cl-m{flex:1;min-width:0;display:flex;flex-direction:column}.hl-cl-m b{font-size:18px;word-break:keep-all}.hl-cl-m small{color:var(--muted);font-size:13px}
+.hl-cl-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}.hl-cl-r b{font-size:19px;font-variant-numeric:tabular-nums}.hl-cl-r b small{font-size:12px;color:var(--muted)}
+.hl-ch{font-size:13px;font-weight:800;border-radius:999px;padding:1px 8px}.hl-ch.down{background:#E3F6EC;color:#1E9E62}.hl-ch.up{background:#FDE7E7;color:#D64545}
+.hl-lv{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:middle}
+.hl-lv.good{background:#E3F6EC;color:#16834F}.hl-lv.ok{background:#E6F0FB;color:#2468B0}.hl-lv.warn{background:#FFF1DB;color:#B86E00}.hl-lv.bad{background:#FDE7E7;color:#C23B3B}.hl-lv.low{background:#EFEAFB;color:#6A4FC0}
+.hl-steps{display:flex;gap:4px;margin:2px 0 10px}
+.hl-steps span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted);text-align:center;word-break:keep-all}
+.hl-steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#E9EEF3;color:var(--muted)}
+.hl-steps .on{color:var(--brand-dark);font-weight:800}.hl-steps .on i{background:var(--brand);color:#fff}.hl-steps .done i{background:#1E9E62;color:#fff}
+.hl-form h3{margin:2px 0 10px;font-size:21px}.hl-st{font-size:13px;font-weight:700;color:var(--muted)}
+.hl-f{display:block;margin-bottom:12px}
+.hl-fl{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-weight:800;font-size:16px;margin-bottom:5px}
+.hl-fl em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);background:#EEF2F6;border-radius:6px;padding:1px 6px}.hl-fl small{font-weight:600;color:var(--muted);font-size:13px}
+.hl-in{display:flex;align-items:center;gap:8px}.hl-in .inp{flex:1;min-height:56px;font-size:20px;font-variant-numeric:tabular-nums}.hl-in em{font-style:normal;color:var(--muted);font-weight:700;white-space:nowrap;min-width:2.2em}
+.hl-live{display:block;min-height:22px;margin-top:5px;font-size:14px;font-weight:700}.hl-live small{color:var(--muted);font-weight:600}
+.hl-tip{background:#F1F8F4;border-radius:12px;padding:9px 12px;font-size:15px;margin-bottom:12px}
+.hl-two{display:flex;gap:8px}.hl-two button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--brand-line);background:#fff;font:inherit;font-size:17px;font-weight:800;color:var(--text);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease}
+.hl-two button.on{border-color:var(--brand);background:#EAF3FC;color:var(--brand-dark)}.hl-two button.on.f{border-color:#E5739A;background:#FDEEF3;color:#B23A64}.hl-two button.on.m{border-color:#3D8BD8;background:#E8F1FB;color:#1F5E9E}
+.hl-q{font-weight:800;font-size:17px;margin:14px 2px 8px}
+.hl-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hl-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--brand-line);background:#fff;border-radius:16px;padding:12px;font:inherit;color:var(--text);min-height:118px;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease,background-color 160ms ease}
+.hl-opt b{font-size:19px}.hl-opt small{font-size:12px;color:var(--muted);word-break:keep-all}
+.hl-opt-w{font-size:24px;font-weight:800;margin-top:auto;font-variant-numeric:tabular-nums}.hl-opt-w small{font-size:13px}
+.hl-opt-d{font-size:13px;font-weight:700;color:#B86E00}
+.hl-opt.on{border-color:#14A06A;background:#EAF8F0;box-shadow:0 0 0 3px rgba(20,160,106,.15)}
+.hl-goal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 8px;background:linear-gradient(135deg,#FFF7E6,#FFFDF5);border:1px solid #F2DFA8;border-radius:16px;padding:12px;margin-top:12px;text-align:center}
+.hl-g1{display:flex;flex-direction:column;align-items:center;line-height:1.25}.hl-g1 small{font-size:13px;color:var(--muted);font-weight:700}.hl-g1 b{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.hl-g1.to b{color:#0B7F5A}
+.hl-arrow{font-size:26px;color:#E08A00;font-weight:800}
+.hl-goal-d{grid-column:1/-1;font-size:15px;border-top:1px dashed #EBD59A;padding-top:8px}.hl-goal-d b{font-size:17px;color:#B86E00}.hl-goal-d small{display:block;color:var(--muted);font-size:13px}
+.nw{white-space:nowrap}
+.hl-pkgs{display:flex;flex-direction:column;gap:8px}
+.hl-pk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:2px solid var(--brand-line);background:#fff;border-radius:16px;padding:12px 14px;font:inherit;color:var(--text);transition:transform 160ms cubic-bezier(0.23,1,0.32,1),border-color 160ms ease}
+.hl-pk b{font-size:17px;padding-right:56px;word-break:keep-all}.hl-pk small{font-size:13px;color:var(--muted)}
+.hl-pk-p{font-size:20px;font-weight:800;color:#0B7F5A;font-variant-numeric:tabular-nums}.hl-pk-p small{font-size:13px}.hl-pk-n{font-size:13px;color:var(--brand-dark)}
+.hl-pk.on{border-color:#14A06A;background:#F1FBF5;box-shadow:0 0 0 3px rgba(20,160,106,.15)}
+.hl-rec{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#F5B301,#E08A00);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+.hl-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;background:#F1FBF5;border-radius:14px;padding:12px 14px;margin-top:10px}
+.hl-total b{font-size:26px;color:#0B7F5A;font-variant-numeric:tabular-nums}.hl-total small{flex-basis:100%;text-align:right;color:var(--muted);font-size:13px}
+.hl-err{color:var(--bad,#C23B3B);font-weight:700;min-height:1.2em;margin-top:6px}
+.hl-nav{display:flex;gap:8px;margin-top:10px}.hl-nav .btn{flex:1}
+.hl-rep-h{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}.hl-rep-h h2{margin:0;font-size:24px}
+.hl-verdict{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px 16px;margin-bottom:12px;animation:hlPop .45s cubic-bezier(0.23,1,0.32,1) both}
+.hl-verdict b{font-size:20px}.hl-verdict p{margin:3px 0 0;font-size:15px;line-height:1.6}.hl-v-ic{font-size:34px;line-height:1}
+.hl-verdict.good{background:#E3F6EC;color:#125F3B}.hl-verdict.ok{background:#E6F0FB;color:#1B4F86}.hl-verdict.warn{background:#FFF1DB;color:#7A4A00}.hl-verdict.bad{background:#FDE7E7;color:#8E2525}.hl-verdict.low{background:#EFEAFB;color:#4A3392}
+@keyframes hlPop{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:none}}
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.hl-m{background:#fff;border-radius:16px;padding:11px 12px;box-shadow:var(--shadow);border-top:5px solid #D6E4F5}
+.hl-m.good{border-top-color:#1E9E62}.hl-m.ok{border-top-color:#2F80D0}.hl-m.warn{border-top-color:#E08A00}.hl-m.bad{border-top-color:#D64545}.hl-m.low{border-top-color:#7B61C8}
+.hl-m-h{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:14px;font-weight:800;color:var(--muted)}
+.hl-m-v{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:2px 0;font-variant-numeric:tabular-nums}.hl-m-v small{font-size:13px;color:var(--muted);font-weight:700}
+.hl-m-t{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}
+.hl-bar{position:relative;display:flex;height:10px;border-radius:999px;overflow:visible;margin:6px 0 2px}
+.hl-bar i{display:block;height:100%}.hl-bar i:first-child{border-radius:999px 0 0 999px}.hl-bar i:last-of-type{border-radius:0 999px 999px 0}
+.hl-bar i.good{background:#7BD3A6}.hl-bar i.ok{background:#8DBBEA}.hl-bar i.warn{background:#F7C46C}.hl-bar i.bad{background:#F09A9A}.hl-bar i.low{background:#B9A8EA}
+.hl-bar b{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#17212B;box-shadow:0 0 0 2px #fff}
+.hl-goal-c h3,.hl-plan h3,.hl-adv h3{margin:0 0 6px}
+.hl-plan{background:linear-gradient(160deg,#F1FBF5,#fff 60%)}.hl-plan-n{font-size:19px;font-weight:800;word-break:keep-all}.hl-plan-n span{margin-left:8px;color:#0B7F5A;white-space:nowrap}
+.hl-sub{font-weight:800;margin:12px 0 4px}
+.hl-ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px}.hl-ul li{font-size:15px;line-height:1.6;text-wrap:pretty}.hl-ul li b{margin-right:6px}.hl-ul li small{color:var(--muted)}
+.hl-adv.diet{border-left:6px solid #F5B301}.hl-adv.move{border-left:6px solid #2F80D0}
+.hl-hist{display:flex;flex-direction:column;gap:6px}
+.hl-hist button{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--brand-line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;color:var(--text);font-variant-numeric:tabular-nums;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hl-hist button.on{border-color:#14A06A;background:#F1FBF5;font-weight:800}
+.hl-acts{display:flex;gap:8px;margin-top:10px}.hl-acts .btn{flex:1}
+.hl-warn{font-size:13px;color:var(--muted);line-height:1.6;background:#F5F7F9;border-radius:12px;padding:10px 12px;margin-top:12px}
+.hp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hp-row .lbl{font-size:13px}.hp-it.off{opacity:.65}
+@media (prefers-reduced-motion:reduce){.hl-hero-ic,.hl-verdict{animation:none}}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -2171,8 +2255,8 @@ const TXT = {
   'login.installT':  ['login', '第 1 步：標題', '先把 APP 放到手機桌面'],
   'login.installD':  ['login', '第 1 步：說明', '放好之後，從桌面的金色「皇家」圖示打開再登入'],
   'login.line':      ['login', '綠色按鈕', '用 LINE 登入'],
-  'login.guest':     ['login', '訪客按鈕', '👥 其他團隊（訪客）'],
-  'login.guestHint': ['login', '訪客按鈕下面的說明', '其他團隊的朋友：用 LINE 註冊，就能看大家的動態、報名課程'],
+  'login.guest':     ['login', '訪客按鈕', '👥 一般訪客'],
+  'login.guestHint': ['login', '訪客按鈕下面的說明', '還不是皇家夥伴的朋友：用 LINE 註冊，就能看大家的動態、報名課程'],
   'login.email':     ['login', 'Email 按鈕', '沒有 LINE？用 Email 登入'],
   'login.first':     ['login', '最下面的提醒', '第一次使用也是按這裡，登入後填資料申請加入。'],
   'home.feed':       ['home', '動態牆標題', '團隊動態'],
@@ -2233,6 +2317,7 @@ const TXT = {
   'tile.nushop':     ['account', '圖示：新享購', '新享購'],
   'tile.catalog':    ['account', '圖示：目錄', '目錄'],
   'tile.manual':     ['account', '圖示：手冊', '手冊'],
+  'tile.health':     ['account', '圖示：健康評量', '健康評量'],
   'tile.play':       ['account', '圖示：遊樂場', '遊樂場'],
   'tile.team':       ['account', '圖示：團隊', '團隊'],
   'tile.tickets':    ['account', '圖示：票券', '票券'],
@@ -2532,6 +2617,25 @@ function mockHonorBoard(){
 }
 /** 示範：有沒有參加衝刺班（名單是空的＝全部都算） */
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
+/** ⚖️ 健康評量的示範資料：第一次打開時，幫「我」放兩個量過的朋友（王阿姨量了三次） */
+function mockHealth(myId){
+  if (MockDB.health) return MockDB.health;
+  const T = todayStr(), e = (o) => ({ id: uid('H'), memberId: myId, phone: '', age: null, visceral: null, musclePct: null, bmr: null, bodyAge: null, note: '', targetBy: 'self', pkgQty: 0, createdAt: o.measuredOn + 'T12:00:00', updatedAt: '', ...o });
+  const A = { clientId: 'HC-demo-a', client: '王阿姨', gender: 'F', age: 52, height: 158, targetType: 'ideal', targetWeight: 49.9, pkgKey: 'k30', note: '膝蓋不好' };
+  MockDB.health = {
+    pkgs: [
+      { key: 'keep', name: '我的奶昔（維持用）', items: '我的奶昔×1（14 包）', price: 2330, days: 14, fromKg: -99, note: '已經達標：早餐用奶昔，補足蛋白質、維持體重', sort: 1, hidden: false },
+      { key: 'k14', name: 'ageLOC TRME 14 天套裝', items: '我的奶昔×1、纖燃膠囊×1', price: 4550, days: 14, fromKg: 0, note: '差一點點：先用 14 天建立好習慣', sort: 2, hidden: false },
+      { key: 'kso', name: 'ageLOC TRME 享 SO 套裝', items: '我的奶昔×1、先食茶×1、纖燃膠囊×1', price: 8150, days: 14, fromKg: 3, note: '差 3 公斤以上：多了餐前先食茶，比較不容易餓', sort: 3, hidden: false },
+      { key: 'k30', name: 'ageLOC TRME 30 天套裝', items: '我的奶昔×2、先食茶×1、纖燃膠囊×1、積本質膠囊×1、FUN 鬆飲×1', price: 15980, days: 30, fromKg: 6, note: '差 6 公斤以上：整套一起用，嘴饞也有 FUN 鬆飲', sort: 4, hidden: false }],
+    evals: [
+      e({ ...A, measuredOn: addDays(T, -28), weight: 68.4, fatPct: 34.2, visceral: 8, musclePct: 24.1, bmr: 1260, bodyAge: 58, pkgQty: 3 }),
+      e({ ...A, measuredOn: addDays(T, -14), weight: 66.9, fatPct: 33.1, visceral: 7.5, musclePct: 24.6, bmr: 1255, bodyAge: 57, pkgQty: 3 }),
+      e({ ...A, measuredOn: addDays(T, -1), weight: 65.2, fatPct: 31.8, visceral: 7, musclePct: 25.2, bmr: 1250, bodyAge: 55, pkgQty: 3 }),
+      e({ clientId: 'HC-demo-b', client: '李先生', gender: 'M', age: 45, height: 172, measuredOn: addDays(T, -3), weight: 82.5, fatPct: 27.4, visceral: 13, musclePct: 31.2, bmr: 1690, bodyAge: 51, targetType: 'who', targetWeight: 65.1, pkgKey: 'k30', pkgQty: 4, targetBy: 'partner' })]
+  };
+  return MockDB.health;
+}
 function mockMeetActs(m, d){ const a = MockDB.activity; return a && a.meetReq && m && mockJoined(m) && a.start <= d && d <= a.end ? [a] : []; }
 const mockNowHm = () => { const d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 function mockClassStart(c){ const m = String(c.time||'').match(/(\d{1,2})\s*[:：]\s*(\d{2})/); return c.date + ' ' + (m ? pad(+m[1]) + ':' + m[2] : '23:59'); }
@@ -2646,7 +2750,7 @@ function mockClassSeed(c){
   ['蘇小姐（朋友）','訪客 Amy'].forEach((n,i)=>MockDB.classJoins.push({ id:'CJG'+c.id+i, courseId:c.id, memberId:'', name:n, zoomName:n, minutes:60+i, source:'zoom', at:c.date+' 21:30:00', status:'' }));
 }
 function mockMe(m){
-  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', voteOn: MockDB.voteOn==='Y', events: m.events || [],
+  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', voteOn: MockDB.voteOn==='Y', events: m.events || [],
     sameTw: MockDB.members.filter(x=>x.tw===m.tw && x.id!==m.id).map(x=>x.name) };
 }
 
@@ -3152,9 +3256,36 @@ const MockApi = {
   async adminLinkAll(){ await this._wait(); return { links: MockDB.links.map(l=>({...l})) }; },
   async textsGet(){ await this._wait(); return { texts: { ...(MockDB.texts || {}) } }; },   // ✏️ 示範版：改字後台
   async adminTextSet(key, text){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN');
-    if (!/^[a-z][a-z0-9_.-]{0,59}$/.test(String(key||''))) throw new Error('BAD_REQUEST');
+    if (!/^[a-z][a-zA-Z0-9_.-]{0,59}$/.test(String(key||''))) throw new Error('BAD_REQUEST');
     text = String(text == null ? '' : text).replace(/\r/g, ''); if (text.length > 400) throw new Error('TEXT_TOO_LONG'); if (!text.trim()) text = '';
     MockDB.texts = MockDB.texts || {}; if (text) MockDB.texts[key] = text; else delete MockDB.texts[key]; return { ok:true, key, text }; },
+  // ⚖️ 健康評量（示範版；跟後端 98_Health.gs 同一套規則）
+  async healthList(all){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
+    const H = mockHealth(me.id), adm = S.role === 'admin', A = !!all && adm;
+    const ev = H.evals.filter(e => !e.deleted && (A || e.memberId === me.id)).map(e => ({ ...e, by: A ? ((MockDB.byId[e.memberId] || {}).name || '') : '' }))
+      .sort((a, b) => a.measuredOn !== b.measuredOn ? (a.measuredOn < b.measuredOn ? 1 : -1) : (a.createdAt < b.createdAt ? 1 : -1));
+    return { evals: ev, pkgs: H.pkgs.filter(k => !k.hidden).map(k => ({ ...k })), all: A, isAdmin: adm }; },
+  async healthSave(p){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
+    const H = mockHealth(me.id), lim = { age:[1,120], height:[100,230,1], weight:[20,300,1], fatPct:[1,75], visceral:[0.5,60], musclePct:[5,70], bmr:[400,5000], bodyAge:[5,110], targetWeight:[20,300] };
+    const client = String(p.client || '').trim().slice(0, 20); if (!client) throw new Error('BAD_REQUEST');
+    const row = { client, phone: String(p.phone || '').replace(/[^\d+\-() ]/g, '').slice(0, 20), gender: p.gender === 'M' ? 'M' : 'F', measuredOn: p.measuredOn || todayStr(),
+      targetType: p.targetType || '', targetBy: p.targetBy === 'partner' ? 'partner' : p.targetBy === 'self' ? 'self' : '', pkgKey: p.pkgKey || '', pkgQty: Math.max(0, Math.min(12, Math.round(+p.pkgQty || 0))),
+      note: String(p.note || '').slice(0, 300), updatedAt: new Date().toISOString() };
+    for (const k in lim) { const v = p[k]; if (v === '' || v == null) { if (lim[k][2]) throw new Error('BAD_REQUEST'); row[k] = null; continue; }
+      if (!isFinite(+v) || +v < lim[k][0] || +v > lim[k][1]) throw new Error('HEALTH_RANGE'); row[k] = Math.round(+v * 10) / 10; }
+    let e;
+    if (p.evalId) { e = H.evals.find(x => x.id === p.evalId && !x.deleted); if (!e) throw new Error('NOT_FOUND'); if (e.memberId !== me.id && S.role !== 'admin') throw new Error('FORBIDDEN'); Object.assign(e, row); }
+    else { const prev = p.clientId && H.evals.find(x => x.clientId === p.clientId && (x.memberId === me.id || S.role === 'admin'));
+      e = { ...row, id: uid('H'), clientId: prev ? prev.clientId : uid('HC'), memberId: me.id, createdAt: row.updatedAt }; H.evals.push(e); }
+    return { ok: true, eval: { ...e } }; },
+  async healthDelete(id){ await this._wait(); const me = this._me(), e = mockHealth(me.id).evals.find(x => x.id === id && !x.deleted);
+    if (!e) throw new Error('NOT_FOUND'); if (e.memberId !== me.id && S.role !== 'admin') throw new Error('FORBIDDEN'); e.deleted = true; return { ok: true }; },
+  async adminHealthPkgs(){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN'); return { pkgs: mockHealth(this._me().id).pkgs.map(k => ({ ...k })) }; },
+  async adminHealthPkgSave(p){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN');
+    if (!(+p.price >= 0) || !(+p.days >= 1) || !String(p.name || '').trim()) throw new Error('BAD_REQUEST');
+    const H = mockHealth(this._me().id), k = H.pkgs.find(x => x.key === p.key); if (!k) throw new Error('NOT_FOUND');
+    Object.assign(k, { name: String(p.name).trim(), items: String(p.items || ''), price: Math.round(+p.price), days: Math.round(+p.days), fromKg: +p.fromKg, note: String(p.note || ''), hidden: !!p.hidden });
+    return { ok: true, pkgs: H.pkgs.map(x => ({ ...x })) }; },
   // 🗳️ 投票（2026-11-29；跟後端 92_Vote.gs 同一套規則）
   _mv(){ return MockDB.vote || (MockDB.vote = { polls:[], ballots:[], seq:0 }); },
   _mvPub(p){ return { id:p.id, title:p.title, note:p.note, votesPer:p.votesPer, noOwn:p.noOwn, reveal:p.reveal, status:p.status, revealed:p.revealed,
@@ -3225,7 +3356,7 @@ const MockApi = {
   async adminVoteResults(id){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), bs = this._mvBallots(id), nm = Object.fromEntries(p.groups.map(g=>[g.id, g.name]));
     return { poll:{ ...this._mvPub(p), count:bs.length }, count:bs.length, results:this._mvTally(p, bs),
       voters: bs.slice().reverse().map(b=>({ id:b.id, name:b.name, at:b.at, myGroup: b.myGroup==='none' ? '沒有參賽' : (nm[b.myGroup]||''), picks:b.picks.map(g=>nm[g]||g) })) }; },
-  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
+  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], healthOn:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
     if (!ok || !ok.includes(value)) throw new Error('BAD_REQUEST'); MockDB[key] = value; return { ok:true, key, value }; },
   async meTilesSet(order){ await this._wait(); const m = this._me(); m.tiles = order.slice(); return { ok:true, tiles:m.tiles }; },
   async walkSave(days){ await this._wait(); const W = MockDB.walk || (MockDB.walk = {}), id = this._me().id, mine = W[id] || (W[id] = {}), T = todayStr();   // 跟後端一樣的規則
@@ -3511,6 +3642,11 @@ const GasApi = {
   adminLinkMode(id, mode, until, endAt){ return this.call('admin.link.mode', {id, mode, until, endAt}, {retry:0}); },
   textsGet(){ return this.call('texts.get', {}, {retry:1}); },   // ✏️ 改過的字（不用登入；2026-11-30）
   adminTextSet(key, text){ return this.call('admin.text.set', {key, text}, {retry:0}); },
+  healthList(all){ return this.call('health.list', all ? {all:true} : {}, {retry:1}); },   // ⚖️ 健康評量（2026-11-30）
+  healthSave(e){ return this.call('health.save', e, {retry:0}); },
+  healthDelete(evalId){ return this.call('health.delete', {evalId}, {retry:0}); },
+  adminHealthPkgs(){ return this.call('admin.health.pkgs', {}, {retry:1}); },
+  adminHealthPkgSave(k){ return this.call('admin.health.pkgSave', k, {retry:0}); },
   adminLinkMove(id, dir){ return this.call('admin.link.move', {id, dir}, {retry:0}); },
   adminDeleteMember(memberId, block){ return this.call('admin.member.delete', {memberId, block:!!block}, {retry:0}); },
   adminSecurity(){ return this.call('admin.security.get', {}, {retry:1}); },          // 安全・緊急關門（2026-11-25）
@@ -3630,7 +3766,7 @@ const twOk = tw => /^TW\d{5,9}$/.test(tw);
 function errText(e){
   const k = e && e.message;
   return ({ NETWORK:'網路不穩，沒有送出成功。內容已幫你保留，請再按一次。', TEXT_REQUIRED:'請先寫下今天做了什麼。', PHOTO_REQUIRED:'衝刺班打卡要附至少 1 張照片。', VIDEO_TYPE:'這個檔案不是影片，請從相簿選影片。', VIDEO_BIG:'影片太大了（超過 80 MB），請先在相簿剪短一點再選。', VIDEO_LONG:'影片超過 1 分鐘，請先在相簿剪短再選。', VIDEO_FAIL:'影片上傳失敗，請再試一次。', VIDEO_EXPIRED:'影片放太久沒傳完，請按 ✕ 拿掉，再選一次。', VIDEO_READ:'這支影片讀不出來，請換一支試試看。', NOT_JOINED:'你沒有參加這個衝刺班，這堂不用請假。', LEAVE_CLOSED:'已經開課了，不能自己請假；請直接跟管理員說。',
-    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
+    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
     PHOTO_BIG:'照片太大了，請換一張。', TOO_MANY_PHOTOS:'每篇最多 3 張照片。', TEXT_TOO_LONG:'字數太多了，請精簡一點。',
     BUSY:'現在使用的人很多，請等幾秒再按一次。', TOO_MANY_POSTS:'今天已經發很多篇了，明天再分享吧。',
     LOGIN_REQUIRED:'請重新登入。', LOGIN_EXPIRED:'登入已過期，請重新登入。', NOT_APPROVED:'你的帳號還沒有通過審核或已停用，請洽管理員。',
@@ -3746,7 +3882,7 @@ function renderLogin(step='start', extra={}){
     const dots = `<div class="ap-steps">${Array.from({length:total},(_,i)=>`<i class="${i<shown?'on':''}"></i>`).join('')}</div><div class="muted small center">第 ${shown} 步／共 ${total} 步</div>`;
     const av = avatarHTML({name:A.name||'？', avatarUrl:S.applyAvatar||A.picture||'', color:'#B9C6D3'},'xl');
     let body = '';
-    if (guest && A.step===1) body = `<div class="pill gray" style="margin-bottom:8px">👥 訪客（其他團隊）</div><h2 style="margin:0 0 4px">你的姓名和電話</h2>
+    if (guest && A.step===1) body = `<div class="pill gray" style="margin-bottom:8px">👥 一般訪客</div><h2 style="margin:0 0 4px">你的姓名和電話</h2>
       <div class="muted">管理員看得到是誰在看、報名課程時聯絡你。</div>
       <label class="lbl" for="ap-name">真實姓名<span class="req">必填</span></label><input class="inp" id="ap-name" autocomplete="name" placeholder="例如：陳小華" maxlength="30" value="${esc(A.name)}">
       <label class="lbl" for="ap-phone">手機號碼<span class="req">必填</span></label><input class="inp" id="ap-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例如：0912345678" maxlength="15" value="${esc(A.phone||'')}">
@@ -3755,7 +3891,7 @@ function renderLogin(step='start', extra={}){
       <button class="btn btn-outline mt" data-act="ap-kind" data-k="member">‹ 我是皇家夥伴，不是訪客</button>`;
     else if (guest && A.step===4) body = `<h2 style="margin:0 0 4px">確認資料</h2><div class="muted">送出後就可以看大家的動態、報名課程了 🎉</div>
       <div class="card center mt" style="box-shadow:none;border:2px solid var(--line)"><div style="display:flex;justify-content:center">${av}</div><div style="font-size:24px;font-weight:800;margin-top:8px">${esc(A.name)}</div>
-        <div class="muted">📞 ${esc(A.phone)}</div><div class="muted">邀請人：${A.uplineName||A.uplineText?esc(A.uplineName||A.uplineText):'（沒有填）'}</div><div class="pill gray mt">👥 訪客（其他團隊）</div></div>
+        <div class="muted">📞 ${esc(A.phone)}</div><div class="muted">邀請人：${A.uplineName||A.uplineText?esc(A.uplineName||A.uplineText):'（沒有填）'}</div><div class="pill gray mt">👥 一般訪客</div></div>
       <div class="notice info small mt privacy">🔒 <b>個人資料說明</b>：你填的姓名、電話和 LINE 登入，只用在皇家團隊的課程報名、繳費聯絡。夥伴只看得到你的姓名和大頭照；電話只有管理員看得到。資料存在管理員的 Google 帳號，不會提供給團隊以外的人。想刪除資料請洽管理員。</div>
       <div id="ap-err" class="notice err hidden"></div>
       <button class="btn btn-primary mt" data-act="apply-send" data-ticket="${esc(A.ticket)}">送出，開始使用</button>
@@ -3770,7 +3906,7 @@ function renderLogin(step='start', extra={}){
       <div id="ap-err" class="notice err hidden"></div>
       <button class="btn btn-primary mt" data-act="ap-next">下一步</button>
       <button class="btn btn-outline mt" data-act="login-back">回登入頁</button>
-      ${owner || !GUEST_ON ? '' : '<button class="link-btn mt" data-act="ap-kind" data-k="guest">👥 我是其他團隊的朋友（訪客）›</button>'}`;
+      ${owner || !GUEST_ON ? '' : '<button class="link-btn mt" data-act="ap-kind" data-k="guest">👥 我還不是皇家夥伴（一般訪客）›</button>'}`;
     else if (A.step===2) body = `<h2 style="margin:0 0 4px">如新 TW 帳號</h2>
       <label class="lbl" for="ap-tw">TW 帳號<span class="req">必填</span></label>
       <div class="tw-in"><span class="tw-pre" aria-hidden="true">TW</span><input class="inp" id="ap-tw" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="只要打數字，例如 1234567" maxlength="12" aria-label="TW 帳號的數字" value="${esc(twDigits(A.tw))}"></div>
@@ -4714,7 +4850,7 @@ function watchNavVisible(){
 
 function go(tab, opts={}){
   stopReadTracking(); if (WALK.on && opts.sub !== 'walk') walkStop(true); manClose();
-  { const m = $('#main'); if (m) m.onclick = null; }
+  { const m = $('#main'); if (m) { m.onclick = null; m.oninput = null; } }
   S.tab = tab; S.sub = opts.sub || null; S.navSeq = (S.navSeq || 0) + 1;
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
@@ -4740,6 +4876,10 @@ function go(tab, opts={}){
   if (S.sub==='walk') return renderWalk(main);
   if (S.sub==='walkAdmin') return renderWalkAdmin(main);
   if (S.sub==='play') return renderPlay(main);
+  if (S.sub==='health') return renderHealth(main);   // ⚖️ 健康評量（2026-11-30）
+  if (S.sub==='healthEdit') return renderHealthEdit(main);
+  if (S.sub==='healthView') return renderHealthView(main);
+  if (S.sub==='healthPkgs') return renderHealthPkgs(main);
   if (S.sub==='catalog') return renderCatalog(main);
   if (S.sub==='rulesView') return renderRulesView(main);
   if (S.sub==='manual') return renderManual(main);
@@ -5845,7 +5985,7 @@ async function renderGuestAcademy(main){
 }
 function renderGuestAccount(main){
   const me = S.me;
-  main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill gray">👥 訪客（其他團隊）</div>
+  main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill gray">👥 一般訪客</div>
       <div class="muted mt">可以看大家的動態、報名皇家學院的課程。</div>
       <button class="btn btn-primary mt" data-act="tab" data-tab="academy">📚 我報名的課程</button>
       <button class="btn btn-outline mt" data-act="logout">登出</button></div>`;
@@ -6834,7 +6974,7 @@ const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
-const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
+const TILE_DEFAULT = ['dreams','honors','cal','rules','vote','travel','hsr','meal','nushop','catalog','manual','health','play','team','tickets','card','settings'];   // rules：衝刺班活動辦法（2026-11-28）
 /** 如新「新享購」APP（2026-11-25 08:53 使用者：「還要一個串到如新新享購 APP，傳到他自己的新享購」）
  *  打開手機裡的新享購 APP，每個人登入的就是自己的帳號。iPhone 到 App Store、安卓到 Google Play：有裝就按「打開」，沒裝就下載。 */
 const NUSHOP_URL = () => /Android/i.test(navigator.userAgent) ? 'https://play.google.com/store/apps/details?id=com.nuskin.shoppingcart' : 'https://apps.apple.com/tw/app/id1448081635';
@@ -7558,6 +7698,7 @@ function appTilesHTML(){
     team:{ act:'team', ic:'👥', t:'團隊', c:'#E2F5EE' }, tickets:{ act:'my-tickets', ic:'🎫', t:'票券', c:'#FCE9F1' },
     card:{ act:'member-card', ic:'🪪', t:'會員卡', c:'#E6ECF8' }, settings:{ act:'acct-settings', ic:'⚙️', t:'設定', c:'#EDF0F3' },
     catalog: catalogTile(), manual: manualTile(), play: playTile(), rules: rulesTile(), vote: voteTile(),
+    health: healthTile(),   // ⚖️ 健康評量（2026-11-30）
     cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
   return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
 }
@@ -7577,6 +7718,364 @@ function renderPlay(main){
 }
 /** 遊樂場裡每一頁最下面都有大大的「返回」（2026-11-27 16:10 使用者：「所有點進去的地方都可以點返回回到 APP 上」；上面的「‹ 返回」也可以） */
 const PLAY_BACK = t => `<button class="btn btn-outline play-back" data-act="back">‹ ${t}</button>`;
+/* =====================================================================
+   ⚖️ 健康評量（ageLOC TRME 健康專用評量表做進 APP）
+   2026-11-30 19:5x 使用者：「設計得活潑、好用，程式直接計算！註解就是很胖需要吃產品減肥 XDDD」
+   21:40 使用者：①有付錢的會員才能用（每月 300＝開通所有功能；訪客、過期沒繳月費的人後端就擋）
+   ②量完存起來，頁面簡單、方便夥伴操作 ③目標體重讓對方自己選，或夥伴幫她點選 ④讚
+   ⑤幫她配套：配金額、什麼產品＋產品建議 ⑥飲食建議、運動建議。
+   標準照她的紙本評量表（女／男）；BMI 分級照國健署（18.5／24／27）。方案、價格在後端 HealthPkgs（後台可以改）。
+   用字避免「吃了就瘦」這種療效說法（食品廣告規定）：寫「體重管理方案」「搭配」。
+   ===================================================================== */
+const HL = { list:null, pkgs:[], all:false, isAdmin:false, d:null, step:1, viewId:'', err:'' };
+const HL_STD = {
+  F: { bmi:{ model:18, ideal:20, who:22 }, fat:[19,22,26,31], muscle:[23,27,31], bmrStd:23.6, fatGoal:22 },
+  M: { bmi:{ model:20, ideal:21, who:22 }, fat:[14,17,21,26], muscle:[30,34,38], bmrStd:24.0, fatGoal:17 }
+};
+const HL_TGT = { model:['名模', '最纖細'], ideal:['理想', '漂亮又健康'], who:['世衛', '健康標準'] };
+const HL_VERDICT = {
+  偏瘦:['🍚','體重偏輕','先把營養吃夠、練一點肌肉，不建議再減重。','low'],
+  窈窕:['🎉','太棒了！身材很標準','保持現在的好習慣，早餐用奶昔幫你維持。','good'],
+  正常:['👍','體重在正常範圍','再量體脂肪會看得更準；保持運動和均衡飲食。','good'],
+  一般:['💪','差一點點就窈窕','調整飲食加上動起來，很快就到。','ok'],
+  肥滿:['⚠️','脂肪偏多囉！','該開始體重管理了，建議搭配下面的方案，一起把脂肪降下來。','warn'],
+  超肥滿:['🚨','脂肪超標！','建議馬上開始體重管理：方案＋飲食＋運動一起來，越早開始越輕鬆。','bad']
+};
+const HL_USE = [['我的奶昔','早餐用 1 包，加 240 毫升低脂牛奶、無糖豆漿或冷開水搖勻，當一餐'],
+  ['先食茶','一天吃最多的那一餐前，1 包加 180～240 毫升冷水喝'],
+  ['纖燃膠囊','每天 6 顆，一次吃或早晚各 3 顆；一天不要超過 6 顆'],
+  ['積本質膠囊','每天 1 次、每次 2 顆；一天不要超過 2 顆'],
+  ['FUN 鬆飲','嘴饞想吃零食時，1 包加 240 毫升冷水或溫水；每天 1 包']];
+const HL_F = {   // 欄位：[名稱, 單位, 最小, 最大, 小提醒]
+  age:['年齡','歲',1,120,'實際年齡'], height:['身高','公分',100,230,''], weight:['體重','公斤',20,300,''],
+  fatPct:['體脂肪率','%',1,75,'體脂計上的「體脂肪」'], visceral:['內臟脂肪','級',0.5,60,'1＝10 平方公分'],
+  musclePct:['骨骼筋率','%',5,70,'瘦肉比例'], bmr:['基礎代謝','大卡',400,5000,''], bodyAge:['體年齡','歲',5,110,'器官年齡']
+};
+const hl1 = v => v == null || v === '' || !isFinite(v) ? '' : String(Math.round(v * 10) / 10);
+const hlMoney = n => 'NT$' + Math.round(n || 0).toLocaleString();
+const hlLvPill = lv => lv ? `<span class="hl-lv ${lv[1]}">${esc(lv[0])}</span>` : '';
+
+/** 量到的數字 → 每一項的評比、目標、整體評語（全部在手機上算） */
+function hlCalc(e){
+  const g = e.gender === 'M' ? 'M' : 'F', S0 = HL_STD[g], h = (e.height || 0) / 100, w = e.weight, r = { g, S0 };
+  if (h > 0 && w > 0) {
+    r.bmi = w / (h * h);
+    r.bmiLv = r.bmi < 18.5 ? ['過輕','low'] : r.bmi < 24 ? ['正常','good'] : r.bmi < 27 ? ['過重','warn'] : ['肥胖','bad'];
+    r.tw = { model: S0.bmi.model * h * h, ideal: S0.bmi.ideal * h * h, who: S0.bmi.who * h * h };
+  }
+  if (e.fatPct != null) { const f = S0.fat, x = e.fatPct;
+    r.fatLv = x < f[0] ? ['偏瘦','low'] : x < f[1] ? ['窈窕','good'] : x < f[2] ? ['一般','ok'] : x < f[3] ? ['肥滿','warn'] : ['超肥滿','bad'];
+    if (w) r.fatKg = w * x / 100; }
+  if (e.visceral != null) { const x = e.visceral; r.visLv = x < 5 ? ['標準','good'] : x < 10 ? ['過剩','warn'] : ['嚴重過剩','bad']; }
+  if (e.musclePct != null) { const m = S0.muscle, x = e.musclePct;
+    r.musLv = x >= m[2] ? ['易瘦體質','good'] : x >= m[1] ? ['一般','ok'] : x >= m[0] ? ['易胖體質','warn'] : ['超易胖體質','bad']; }
+  r.bmr = e.bmr || (w && e.height && e.age ? Math.round(10 * w + 6.25 * e.height - 5 * e.age + (g === 'M' ? 5 : -161)) : null);
+  r.bmrEst = !e.bmr && !!r.bmr;
+  if (e.bmr && w) { r.bmrKg = e.bmr / w; r.bmrLv = r.bmrKg >= S0.bmrStd ? ['代謝好','good'] : ['代謝偏慢','warn']; }
+  if (e.bodyAge != null && e.age) { r.ageDiff = e.bodyAge - e.age; r.ageLv = r.ageDiff <= 0 ? ['比實際年輕','good'] : r.ageDiff <= 3 ? ['差不多','ok'] : ['比實際老','warn']; }
+  r.under = !!((r.bmi && r.bmi < 18.5) || (r.fatLv && r.fatLv[1] === 'low'));
+  const tw = e.targetType === 'custom' ? e.targetWeight : (r.tw && r.tw[e.targetType]);
+  r.target = tw ? Math.round(tw * 10) / 10 : null;
+  if (r.target && w) { r.diff = Math.round((w - r.target) * 10) / 10; r.weeks = r.diff > 0 ? [Math.max(1, Math.ceil(r.diff / 1)), Math.max(1, Math.ceil(r.diff / 0.5))] : null; }
+  if (r.target && h) r.targetBmi = r.target / (h * h);
+  const lv = r.fatLv ? r.fatLv[0] : r.bmiLv ? ({ 過輕:'偏瘦', 正常:'正常', 過重:'肥滿', 肥胖:'超肥滿' })[r.bmiLv[0]] : '';
+  r.verdict = HL_VERDICT[lv] || null;
+  return r;
+}
+/** 推薦方案：離目標還差幾公斤 → 門檻（fromKg）最高、又沒超過的那個；體重偏輕＝維持用 */
+function hlPickPkg(r){
+  const ps = HL.pkgs.filter(k => !k.hidden); if (!ps.length) return null;
+  const d = r.under ? -99 : (r.diff == null ? 0 : r.diff);
+  let best = null; for (const k of ps) if (k.fromKg <= d && (!best || k.fromKg > best.fromKg)) best = k;
+  return best || ps[0];
+}
+/** 建議幾套：照每週減 0.75 公斤算要幾天，再除以一套用幾天（1～6 套） */
+const hlQty = (r, k) => (!k || !(r.diff > 0) || r.under) ? 1 : Math.max(1, Math.min(6, Math.ceil(Math.min(r.diff / 0.75 * 7, 90) / (k.days || 14))));   // 先抓最多 3 個月，量完再調整
+const hlUses = k => k ? HL_USE.filter(([n]) => String(k.items || '').replace(/\s/g, '').includes(n.replace(/\s/g, ''))) : [];
+
+function hlDiet(e, r){
+  const out = [], w = e.weight, tw = r.target && !r.under ? Math.min(r.target, w) : w;
+  if (r.bmr) { const tdee = r.bmr * 1.3, lose = r.diff > 0 && !r.under;
+    const lo = Math.ceil((lose ? Math.max(r.bmr, tdee - 500) : tdee - 100) / 50) * 50, hi = Math.max(lo + 50, Math.ceil((lose ? Math.max(r.bmr + 100, tdee - 300) : tdee + 100) / 50) * 50);   // 往上取整：不會低於基礎代謝
+    out.push(`🔥 每天大約吃 <b>${lo.toLocaleString()}～${hi.toLocaleString()} 大卡</b>${lose ? `，不要低於基礎代謝 ${r.bmr.toLocaleString()} 大卡（吃太少會掉肌肉、代謝變慢）` : ''}${r.bmrEst ? '<small>（基礎代謝是用身高、體重、年齡估的）</small>' : ''}`); }
+  out.push(`🥚 蛋白質每天 <b>${Math.round(tw * 1.0)}～${Math.round(tw * 1.2)} 克</b>：一個手掌大的魚、肉、豆腐大約 20 克`);
+  out.push(`💧 每天喝水 <b>${(Math.round(w * 30 / 100) * 100).toLocaleString()} 毫升</b>以上（白開水、無糖茶）`);
+  out.push('🍽️ 每一餐：一半蔬菜、四分之一蛋白質、四分之一全穀；吃的順序 菜 → 肉 → 飯');
+  out.push('🧋 手搖飲改無糖，少油炸、甜點，宵夜能不吃就不吃');
+  if (r.visLv && r.visLv[1] !== 'good') out.push('🍞 內臟脂肪偏高：白飯、麵包、甜食減半，少喝酒，晚餐 7 點前吃完');
+  if (r.musLv && /胖/.test(r.musLv[0])) out.push('💪 肌肉偏少：每一餐都要有蛋白質，不要只吃菜');
+  if (r.under) out.push('🍚 體重偏輕：三餐吃飽、吃夠蛋白質，不要節食');
+  out.push('😴 睡滿 7 小時，睡不夠會更想吃甜的');
+  return out;
+}
+function hlMove(e, r){
+  const out = [], knee = (r.bmi && r.bmi >= 27) || (e.age && e.age >= 60) || /膝|關節|腰/.test(e.note || '');
+  out.push('🚶 有氧每週 150 分鐘：例如每天快走 30 分鐘、一週 5 天（會喘但還能說話的速度）');
+  if ((r.visLv && r.visLv[1] === 'bad') || (r.fatLv && r.fatLv[1] === 'bad')) out.push('⏫ 習慣之後慢慢加到每週 200～300 分鐘，燃脂更有感');
+  out.push(r.musLv && /胖/.test(r.musLv[0]) ? '🏋️ 肌力訓練最重要：每週 3 次、每次 15～20 分鐘（扶椅子深蹲、靠牆伏地挺身、彈力帶）'
+    : '🏋️ 肌力訓練每週 2 次：扶椅子深蹲、靠牆伏地挺身、彈力帶');
+  if (knee) out.push('🦵 先選對膝蓋友善的：游泳、水中走路、騎腳踏車、快走；先不要跑步、跳繩');
+  out.push('👟 每天走 7,000～8,000 步：APP「遊樂場 → 一起走走」可以幫你算步數');
+  return out;
+}
+/** 彩色量尺：分段顏色＋一個指針（數字在哪一段一眼看出來） */
+function hlBar(val, cuts, cls, min, max){
+  const pos = v => Math.max(0, Math.min(100, (v - min) / (max - min) * 100));
+  let html = '', a = min;
+  [...cuts, max].forEach((c, i) => { html += `<i class="${cls[i]}" style="width:${pos(c) - pos(a)}%"></i>`; a = c; });
+  return `<div class="hl-bar" aria-hidden="true">${html}<b style="left:${pos(val)}%"></b></div>`;
+}
+/** 功能選單圖示：開關 healthOn 關著時只有管理員看得到（右上角「未開放」），跟手冊一樣 */
+function healthTile(){ const on = !!(S.me && S.me.healthOn); if (!on && !isAdminMe()) return null; return { act:'health-open', ic:'⚖️', t:'健康評量', c:'#E3F4EA', off: !on }; }
+/** 現在 → 目標（大字左右對照） */
+const hlGoalHTML = (w, label, r) => `<div class="hl-goal"><div class="hl-g1"><small>現在</small><b>${hl1(w)}</b><small>公斤</small></div><span class="hl-arrow" aria-hidden="true">→</span>
+  <div class="hl-g1 to"><small>${esc(label)}</small><b>${hl1(r.target)}</b><small>公斤</small></div>
+  <div class="hl-goal-d">${r.diff > 0 ? `還差 <b>${hl1(r.diff)} 公斤</b>・<span class="nw">大約 ${r.weeks[0]}～${r.weeks[1]} 週</span><small>每週減 0.5～1 公斤最健康</small>` : '已經達標，維持就好 🎉'}</div></div>`;
+const hlNw = parts => parts.filter(Boolean).map(t => `<span class="nw">${t}</span>`).join('・');
+const hlGroups = () => { const m = new Map(); for (const e of HL.list || []) { if (!m.has(e.clientId)) m.set(e.clientId, []); m.get(e.clientId).push(e); } return [...m.values()]; };
+
+async function renderHealth(main){
+  main.onclick = hlClick; main.oninput = null;
+  if (!HL.list) main.innerHTML = '<div class="skeleton" style="height:170px"></div><div class="skeleton" style="height:96px;margin-top:12px"></div>';
+  try { const r = await api.healthList(HL.all); HL.list = r.evals || []; HL.pkgs = r.pkgs || []; HL.isAdmin = !!r.isAdmin; }
+  catch(err){ if (S.sub !== 'health') return;
+    main.innerHTML = `<div class="card center"><div style="font-size:40px">⚖️</div><div class="muted mt">${esc(errText(err))}</div><button class="btn btn-outline mt" data-hl="reload">再試一次</button></div>${PLAY_BACK('回到功能選單')}`; return; }
+  if (S.sub !== 'health') return;
+  const gs = hlGroups();
+  const card = g => { const a = g[0], z = g[g.length - 1], r = hlCalc(a), ch = g.length > 1 && a.weight && z.weight ? Math.round((a.weight - z.weight) * 10) / 10 : null;
+    return `<button type="button" class="hl-cl" data-hl="view" data-id="${esc(a.id)}">
+      <span class="hl-av ${a.gender === 'M' ? 'm' : 'f'}" aria-hidden="true">${esc((a.client || '?').slice(0, 1))}</span>
+      <span class="hl-cl-m"><b>${esc(a.client)}</b><small>${mdZh(a.measuredOn)}・量了 ${g.length} 次${HL.all && a.by ? `・${esc(a.by)} 量的` : ''}</small></span>
+      <span class="hl-cl-r"><b>${hl1(a.weight)}<small> 公斤</small></b>${ch != null && ch !== 0 ? `<span class="hl-ch ${ch < 0 ? 'down' : 'up'}">${ch < 0 ? '▼' : '▲'} ${hl1(Math.abs(ch))}</span>` : hlLvPill(r.fatLv || r.bmiLv)}</span></button>`; };
+  main.innerHTML = `<section class="hl-hero"><div class="hl-hero-ic" aria-hidden="true">⚖️</div><h2>健康評量</h2>
+      <p>幫朋友量體脂，程式自動算出評比、<br>目標體重、建議方案和飲食運動建議。</p>
+      <button class="btn btn-gold" data-hl="new">➕ 幫朋友量一次</button>
+      <button class="hl-self" data-hl="new-self">量我自己 ›</button></section>
+    ${HL.isAdmin ? `<div class="hl-seg" role="tablist"><button role="tab" class="${HL.all ? '' : 'on'}" data-hl="scope" data-all="0">我量的</button><button role="tab" class="${HL.all ? 'on' : ''}" data-hl="scope" data-all="1">全部夥伴量的</button></div>` : ''}
+    <div class="hl-h">${HL.all ? '全部夥伴量過的人' : '我量過的人'}<small>${gs.length} 人</small></div>
+    <div class="hl-list">${gs.length ? gs.map(card).join('') : '<div class="card center muted" style="padding:22px">還沒有量過，按上面「幫朋友量一次」開始 😊</div>'}</div>
+    ${PLAY_BACK('回到功能選單')}`;
+}
+
+function hlNew(from, self){
+  const p = from || (self ? { client: (S.me && S.me.name) || '', gender: 'F' } : null);
+  HL.d = { client: p ? p.client : '', phone: p ? (p.phone || '') : '', gender: p ? p.gender : 'F', age: p ? p.age : null, height: p ? p.height : null,
+    measuredOn: todayStr(), weight: null, fatPct: null, visceral: null, musclePct: null, bmr: null, bodyAge: null,
+    targetType: p && p.targetType ? p.targetType : 'ideal', targetBy: p && p.targetBy ? p.targetBy : 'self', targetWeight: p ? p.targetWeight : null,
+    pkgKey: '', pkgQty: 0, note: p ? (p.note || '') : '', clientId: from ? from.clientId : '' };
+  HL.step = from ? 2 : 1; HL.err = ''; go('account', { sub: 'healthEdit' });
+}
+const hlFld = (f, req) => { const F = HL_F[f], v = HL.d[f];
+  return `<label class="hl-f"><span class="hl-fl">${F[0]}${req ? '' : '<em>可不填</em>'}${F[4] ? `<small>${F[4]}</small>` : ''}</span>
+    <span class="hl-in"><input class="inp" id="hl-${f}" data-f="${f}" type="text" inputmode="decimal" autocomplete="off" value="${esc(hl1(v))}" aria-label="${F[0]}（${F[1]}）"><em>${F[1]}</em></span>
+    <span class="hl-live" id="hl-lv-${f}"></span></label>`; };
+const HL_STEPS = ['她是誰', '體脂計上的數字', '選目標', '配方案'];
+
+function renderHealthEdit(main){
+  const d = HL.d; if (!d) return go('account', { sub: 'health' });
+  main.onclick = hlClick; main.oninput = hlInput;
+  const st = HL.step, r = hlCalc(d);
+  const dots = HL_STEPS.map((t, i) => `<span class="${i + 1 < st ? 'done' : i + 1 === st ? 'on' : ''}"><i>${i + 1 < st ? '✓' : i + 1}</i>${t}</span>`).join('');
+  let body = '';
+  if (st === 1) body = `<label class="hl-f"><span class="hl-fl">名字</span><span class="hl-in"><input class="inp" id="hl-client" data-f="client" maxlength="20" autocomplete="off" value="${esc(d.client || '')}" placeholder="例如：王阿姨"></span></label>
+      <div class="hl-f"><span class="hl-fl">性別</span><div class="hl-two"><button type="button" class="${d.gender === 'F' ? 'on f' : ''}" data-hl="g" data-g="F">👩 女生</button><button type="button" class="${d.gender === 'M' ? 'on m' : ''}" data-hl="g" data-g="M">👨 男生</button></div></div>
+      ${hlFld('height', true)}${hlFld('age')}
+      <label class="hl-f"><span class="hl-fl">電話<em>可不填</em></span><span class="hl-in"><input class="inp" id="hl-phone" data-f="phone" type="tel" maxlength="20" autocomplete="off" value="${esc(d.phone || '')}"></span></label>
+      <label class="hl-f"><span class="hl-fl">量的日期</span><span class="hl-in"><input class="inp" id="hl-measuredOn" data-f="measuredOn" type="date" max="${todayStr()}" value="${esc(d.measuredOn)}"></span></label>
+      <label class="hl-f"><span class="hl-fl">備註<em>可不填</em><small>例如：膝蓋不好、正在吃藥</small></span><span class="hl-in"><input class="inp" id="hl-note" data-f="note" maxlength="300" autocomplete="off" value="${esc(d.note || '')}"></span></label>`;
+  else if (st === 2) body = `<div class="hl-tip">照體脂計螢幕上的數字填，沒有的項目空著就好。</div>
+      ${hlFld('weight', true)}${hlFld('fatPct')}${hlFld('visceral')}${hlFld('musclePct')}${hlFld('bmr')}${hlFld('bodyAge')}`;
+  else if (st === 3) {
+    const opt = k => { const w = r.tw && r.tw[k], df = w ? Math.round((d.weight - w) * 10) / 10 : null, low = k === 'model' && r.S0.bmi.model < 18.5;
+      return `<button type="button" class="hl-opt${d.targetType === k ? ' on' : ''}" data-hl="tgt" data-k="${k}"><b>${HL_TGT[k][0]}</b><small>${HL_TGT[k][1]}・BMI ${r.S0.bmi[k]}${low ? '（偏低）' : ''}</small>
+        <span class="hl-opt-w">${hl1(w)}<small> 公斤</small></span><span class="hl-opt-d">${df == null ? '' : df > 0 ? `還差 ${hl1(df)} 公斤` : '已經達標 🎉'}</span></button>`; };
+    body = `${r.under ? '<div class="notice warn">體重偏輕：不建議減重，目標選「維持現在」就好。</div>' : ''}
+      <div class="hl-q">目標體重要選哪一個？</div>
+      <div class="hl-opts">${['model', 'ideal', 'who'].map(opt).join('')}
+        <button type="button" class="hl-opt${d.targetType === 'custom' ? ' on' : ''}" data-hl="tgt" data-k="custom"><b>自己填</b><small>想要的體重</small>
+          <span class="hl-opt-w">${d.targetType === 'custom' ? '' : '✏️'}</span></button></div>
+      ${d.targetType === 'custom' ? `<label class="hl-f"><span class="hl-fl">目標體重</span><span class="hl-in"><input class="inp" id="hl-targetWeight" data-f="targetWeight" type="text" inputmode="decimal" autocomplete="off" value="${esc(hl1(d.targetWeight))}"><em>公斤</em></span></label>` : ''}
+      ${r.targetBmi && r.targetBmi < 18.5 ? '<div class="notice warn small">這個目標低於健康範圍（BMI 18.5），建議選「理想」或「世衛」。</div>' : ''}
+      <div class="hl-q">誰選的？</div>
+      <div class="hl-two"><button type="button" class="${d.targetBy === 'self' ? 'on' : ''}" data-hl="by" data-by="self">🙋 她自己選</button><button type="button" class="${d.targetBy === 'partner' ? 'on' : ''}" data-hl="by" data-by="partner">🤝 我幫她選</button></div>
+      ${r.target ? hlGoalHTML(d.weight, d.targetType && HL_TGT[d.targetType] ? HL_TGT[d.targetType][0] : '目標', r) : ''}`;
+  } else {
+    const rec = hlPickPkg(r), cur = HL.pkgs.find(k => k.key === d.pkgKey && !k.hidden) || rec;
+    if (cur && d.pkgKey !== cur.key) { d.pkgKey = cur.key; d.pkgQty = hlQty(r, cur); }
+    if (cur && !d.pkgQty) d.pkgQty = hlQty(r, cur);
+    const q = d.pkgQty || 1;
+    body = `<div class="hl-q">${r.diff > 0 && !r.under ? `還差 ${hl1(r.diff)} 公斤，推薦這個 👇` : '已經達標：維持用 👇'}</div>
+      <div class="hl-pkgs">${HL.pkgs.filter(k => !k.hidden).sort((a, b) => (rec && b.key === rec.key) - (rec && a.key === rec.key)).map(k => `<button type="button" class="hl-pk${cur && k.key === cur.key ? ' on' : ''}" data-hl="pkg" data-k="${esc(k.key)}">
+        ${rec && k.key === rec.key ? '<span class="hl-rec">推薦</span>' : ''}<b>${esc(k.name)}</b><small>${esc(k.items)}</small>
+        <span class="hl-pk-p">${hlMoney(k.price)}<small>／${k.days} 天</small></span>${k.note ? `<span class="hl-pk-n">${esc(k.note)}</span>` : ''}</button>`).join('') || '<div class="muted">還沒有設定方案（請管理員到後台設定）</div>'}</div>
+      ${cur ? `<div class="hl-q">買幾套？</div><div class="stepper"><button type="button" data-hl="qty" data-n="-1" ${q <= 1 ? 'disabled' : ''} aria-label="少一套">－</button><b>${q}</b><button type="button" data-hl="qty" data-n="1" ${q >= 12 ? 'disabled' : ''} aria-label="多一套">＋</button></div>
+      <div class="hl-total"><span>共 ${q} 套・約 ${cur.days * q} 天</span><b>${hlMoney(cur.price * q)}</b><small>平均每天 ${hlMoney(cur.price / cur.days)}</small></div>
+      ${r.diff > 0 && !r.under && cur.days * q < r.diff / 0.75 * 7 ? '<div class="muted small mt">先用這幾套，用完再量一次，照新的數字調整。</div>' : ''}` : ''}`;
+  }
+  main.innerHTML = `<div class="hl-steps">${dots}</div>
+    <div class="card hl-form"><div class="hl-st">第 ${st} 步／共 4 步</div><h3>${HL_STEPS[st - 1]}</h3>${body}
+      <div class="hl-err" id="hl-err" role="alert">${esc(HL.err || '')}</div></div>
+    <div class="hl-nav">${st > 1 ? '<button class="btn btn-outline" data-hl="prev">上一步</button>' : ''}
+      ${st < 4 ? '<button class="btn btn-primary" data-hl="next">下一步 ›</button>' : `<button class="btn btn-gold" data-hl="save">${d.evalId ? '✅ 存好修改' : '✅ 存起來，看完整報告'}</button>`}</div>
+    <button class="btn btn-ghost mt" data-hl="cancel">取消，回到列表</button>`;
+  if (st <= 2) Object.keys(HL_F).forEach(hlLive);
+}
+/** 打字的時候：數字旁邊馬上出現評比 */
+function hlLive(f){
+  const el = $('#hl-lv-' + f); if (!el) return;
+  const d = HL.d, r = hlCalc(d), v = d[f];
+  let h = '';
+  if (v != null && v !== '') {
+    if (f === 'weight' && r.bmi) h = `BMI ${hl1(r.bmi)} ${hlLvPill(r.bmiLv)}`;
+    else if (f === 'height' && r.tw) h = `<small>理想體重 ${hl1(r.tw.ideal)} 公斤</small>`;
+    else if (f === 'fatPct') h = hlLvPill(r.fatLv) + (r.fatKg ? ` <small>脂肪 ${hl1(r.fatKg)} 公斤</small>` : '');
+    else if (f === 'visceral') h = hlLvPill(r.visLv);
+    else if (f === 'musclePct') h = hlLvPill(r.musLv);
+    else if (f === 'bmr' && r.bmrKg) h = `<small>每公斤 ${hl1(r.bmrKg)}</small> ${hlLvPill(r.bmrLv)}`;
+    else if (f === 'bodyAge' && r.ageDiff != null) h = hlLvPill([r.ageDiff === 0 ? '跟實際一樣' : (r.ageDiff < 0 ? '年輕 ' : '老 ') + Math.abs(r.ageDiff) + ' 歲', r.ageLv[1]]);
+  }
+  el.innerHTML = h;
+}
+function hlInput(e){
+  const f = e.target.dataset && e.target.dataset.f; if (!f || !HL.d) return;
+  const v = e.target.value;
+  HL.d[f] = HL_F[f] || f === 'targetWeight' ? (v.trim() === '' || !isFinite(+v) ? null : +v) : v;
+  if (HL_F[f]) hlLive(f);
+  if (f === 'height') hlLive('weight');
+  if (f === 'weight') { hlLive('fatPct'); hlLive('bmr'); }
+  if (f === 'age') hlLive('bodyAge');
+  if (HL.err) { HL.err = ''; const x = $('#hl-err'); if (x) x.textContent = ''; }
+}
+/** 這一步填好了嗎？（沒好回傳要顯示的字） */
+function hlCheck(st){
+  const d = HL.d, bad = f => { const F = HL_F[f], v = d[f]; return v != null && (v < F[2] || v > F[3]) ? `${F[0]}看起來不對（${F[2]}～${F[3]} ${F[1]}），請再檢查一次。` : ''; };
+  if (st === 1) { if (!String(d.client || '').trim()) return '請填名字。'; if (d.height == null) return '請填身高（公分）。'; return bad('height') || bad('age'); }
+  if (st === 2) { if (d.weight == null) return '請填體重（公斤）。'; for (const f of ['weight','fatPct','visceral','musclePct','bmr','bodyAge']) { const m = bad(f); if (m) return m; } return ''; }
+  if (st === 3) { if (d.targetType === 'custom' && !(d.targetWeight >= 20 && d.targetWeight <= 300)) return '請填目標體重（公斤）。'; return ''; }
+  return '';
+}
+async function hlClick(e){
+  const el = e.target.closest('[data-hl]'); if (!el) return;
+  const a = el.dataset.hl, d = HL.d;
+  if (a === 'reload') return renderHealth($('#main'));
+  if (a === 'scope') { HL.all = el.dataset.all === '1'; HL.list = null; return renderHealth($('#main')); }
+  if (a === 'new' || a === 'new-self') return hlNew(null, a === 'new-self');
+  if (a === 'view') { HL.viewId = el.dataset.id; return go('account', { sub: 'healthView' }); }
+  if (a === 'cancel') { HL.d = null; return go('account', { sub: 'health' }); }
+  if (!d && ['g','tgt','by','pkg','qty','prev','next','save'].includes(a)) return;
+  if (a === 'g') { d.gender = el.dataset.g; return renderHealthEdit($('#main')); }
+  if (a === 'tgt') { d.targetType = el.dataset.k; if (d.targetType === 'custom' && d.targetWeight == null) { const r = hlCalc({ ...d, targetType: 'ideal' }); d.targetWeight = r.target; } return renderHealthEdit($('#main')); }
+  if (a === 'by') { d.targetBy = el.dataset.by; return renderHealthEdit($('#main')); }
+  if (a === 'pkg') { d.pkgKey = el.dataset.k; d.pkgQty = 0; return renderHealthEdit($('#main')); }
+  if (a === 'qty') { d.pkgQty = Math.max(1, Math.min(12, (d.pkgQty || 1) + (+el.dataset.n))); return renderHealthEdit($('#main')); }
+  if (a === 'prev') { HL.step = Math.max(1, HL.step - 1); HL.err = ''; renderHealthEdit($('#main')); return window.scrollTo(0, 0); }
+  if (a === 'next') { const m = hlCheck(HL.step); if (m) { HL.err = m; const x = $('#hl-err'); if (x) x.textContent = m; return; }
+    if (HL.step === 2 && hlCalc(d).under) d.targetType = 'custom', d.targetWeight = d.weight;   // 體重偏輕：目標＝維持現在
+    HL.step++; HL.err = ''; renderHealthEdit($('#main')); return window.scrollTo(0, 0); }
+  if (a === 'save') {
+    el.disabled = true; el.textContent = '存檔中…';
+    const r = hlCalc(d);
+    try {
+      const res = await api.healthSave({ evalId: d.evalId || '', clientId: d.clientId || '', client: String(d.client).trim(), phone: d.phone || '', gender: d.gender,
+        age: d.age, height: d.height, measuredOn: d.measuredOn, weight: d.weight, fatPct: d.fatPct, visceral: d.visceral, musclePct: d.musclePct, bmr: d.bmr, bodyAge: d.bodyAge,
+        targetType: d.targetType, targetBy: d.targetBy, targetWeight: d.targetType === 'custom' ? d.targetWeight : r.target, pkgKey: d.pkgKey || '', pkgQty: d.pkgQty || 0, note: d.note || '' });
+      HL.list = null; HL.d = null; HL.viewId = res.eval.id;
+      try { const l = await api.healthList(HL.all); HL.list = l.evals || []; HL.pkgs = l.pkgs || HL.pkgs; } catch(_){ HL.list = [res.eval]; }
+      if (!HL.list.some(x => x.id === res.eval.id)) HL.list.unshift(res.eval);
+      toast('✅ 存好了', 'ok'); go('account', { sub: 'healthView' });
+    } catch(err){ el.disabled = false; el.textContent = '✅ 存起來，看完整報告'; HL.err = errText(err); const x = $('#hl-err'); if (x) x.textContent = HL.err; }
+    return;
+  }
+  const cur = (HL.list || []).find(x => x.id === HL.viewId);
+  if (a === 'again' && cur) return hlNew(cur);
+  if (a === 'edit' && cur) { HL.d = { ...cur, evalId: cur.id }; HL.step = 1; HL.err = ''; return go('account', { sub: 'healthEdit' }); }
+  if (a === 'hist') { HL.viewId = el.dataset.id; renderHealthView($('#main')); return window.scrollTo(0, 0); }
+  if (a === 'del' && cur) {
+    if (!await confirmBox(`刪掉 ${cur.client} ${mdZh(cur.measuredOn)} 這次的紀錄？`, '刪除', true)) return;
+    try { await api.healthDelete(cur.id); HL.list = HL.list.filter(x => x.id !== cur.id); toast('已刪除', 'ok'); go('account', { sub: 'health' }); } catch(err){ toast(errText(err), 'err'); }
+    return;
+  }
+}
+
+function renderHealthView(main){
+  main.onclick = hlClick; main.oninput = null;
+  const e = (HL.list || []).find(x => x.id === HL.viewId); if (!e) return go('account', { sub: 'health' });
+  const r = hlCalc(e), V = r.verdict, f = r.S0.fat, m = r.S0.muscle;
+  const pk = HL.pkgs.find(k => k.key === e.pkgKey) || hlPickPkg(r), q = e.pkgQty || hlQty(r, pk);
+  const hist = (HL.list || []).filter(x => x.clientId === e.clientId);
+  const tile = (name, val, unit, lv, bar, tip) => `<div class="hl-m ${lv ? lv[1] : ''}"><div class="hl-m-h"><span>${name}</span>${hlLvPill(lv)}</div>
+    <div class="hl-m-v">${val}<small>${unit}</small></div>${bar || ''}${tip ? `<div class="hl-m-t">${tip}</div>` : ''}</div>`;
+  const lvC = ['low','good','ok','warn','bad'];
+  const mets = [
+    tile('體重', hl1(e.weight), ' 公斤', r.bmiLv, r.bmi ? hlBar(r.bmi, [18.5, 24, 27], ['low','good','warn','bad'], 15, 35) : '', r.bmi ? hlNw([`BMI ${hl1(r.bmi)}`, '18.5～24 正常']) : ''),
+    e.fatPct != null ? tile('體脂肪率', hl1(e.fatPct), ' %', r.fatLv, hlBar(e.fatPct, f, lvC, f[0] - 6, f[3] + 8), hlNw([`脂肪 ${hl1(r.fatKg)} 公斤`, `窈窕 ${f[0]}～${f[1]}%`])) : '',
+    e.visceral != null ? tile('內臟脂肪', hl1(e.visceral), ' 級', r.visLv, hlBar(e.visceral, [5, 10], ['good','warn','bad'], 0, 15), hlNw(['1～4 標準', '太高和三高有關'])) : '',
+    e.musclePct != null ? tile('骨骼筋率', hl1(e.musclePct), ' %', r.musLv, hlBar(e.musclePct, m, ['bad','warn','ok','good'], m[0] - 5, m[2] + 6), hlNw(['肌肉越多越不容易胖', `易瘦 ${m[2]}% 以上`])) : '',
+    e.bmr != null ? tile('基礎代謝', Math.round(e.bmr).toLocaleString(), ' 大卡', r.bmrLv, '', r.bmrKg ? hlNw([`每公斤 ${hl1(r.bmrKg)}`, `標準 ${r.S0.bmrStd}`]) : '') : '',
+    e.bodyAge != null ? tile('體年齡', hl1(e.bodyAge), ' 歲', r.ageLv, '', r.ageDiff != null ? (r.ageDiff === 0 ? '跟實際年齡一樣' : `比實際${r.ageDiff < 0 ? '年輕' : '老'} ${Math.abs(r.ageDiff)} 歲`) : '') : ''
+  ].join('');
+  const uses = hlUses(pk);
+  main.innerHTML = `<section class="hl-rep-h"><span class="hl-av big ${e.gender === 'M' ? 'm' : 'f'}" aria-hidden="true">${esc((e.client || '?').slice(0, 1))}</span>
+      <div><h2>${esc(e.client)}</h2><div class="muted small">${mdZh(e.measuredOn)} 量・${e.gender === 'M' ? '男' : '女'}${e.age ? `・${e.age} 歲` : ''}・身高 ${hl1(e.height)} 公分${e.by ? `・${esc(e.by)} 量的` : ''}</div></div></section>
+    ${V ? `<div class="hl-verdict ${V[3]}"><span class="hl-v-ic" aria-hidden="true">${V[0]}</span><div><b>${V[1]}</b><p>${V[2]}${r.visLv && r.visLv[1] === 'bad' ? '<br>內臟脂肪太高，要特別注意。' : ''}</p></div></div>` : ''}
+    <div class="hl-grid">${mets}</div>
+    ${r.target ? `<div class="card hl-goal-c"><h3>🎯 目標</h3>${hlGoalHTML(e.weight, e.targetType && HL_TGT[e.targetType] ? HL_TGT[e.targetType][0] : '目標', r)}
+      <div class="muted small mt">${hlNw([e.targetBy === 'partner' ? '🤝 夥伴幫她選的目標' : '🙋 她自己選的目標', `目標體脂肪率 ${r.S0.fatGoal}% 以下${e.fatPct != null && e.fatPct > r.S0.fatGoal ? `（還差 ${hl1(e.fatPct - r.S0.fatGoal)}%）` : ''}`])}</div></div>` : ''}
+    ${pk ? `<div class="card hl-plan"><h3>💡 建議方案</h3><div class="hl-plan-n">${esc(pk.name)}<span>× ${q} 套</span></div><div class="muted small">${esc(pk.items)}</div>
+      <div class="hl-total"><span>約 ${pk.days * q} 天</span><b>${hlMoney(pk.price * q)}</b><small>平均每天 ${hlMoney(pk.price / pk.days)}</small></div>
+      ${uses.length ? `<div class="hl-sub">怎麼吃</div><ul class="hl-ul">${uses.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('')}</ul>` : ''}</div>` : ''}
+    <div class="card hl-adv diet"><h3>🥗 飲食建議</h3><ul class="hl-ul">${hlDiet(e, r).map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="card hl-adv move"><h3>🏃 運動建議</h3><ul class="hl-ul">${hlMove(e, r).map(t => `<li>${t}</li>`).join('')}</ul></div>
+    ${hist.length > 1 ? `<div class="card"><h3>📈 歷次紀錄</h3><div class="hl-hist">${hist.map(x => `<button type="button" class="${x.id === e.id ? 'on' : ''}" data-hl="hist" data-id="${esc(x.id)}">
+      <span>${mdZh(x.measuredOn)}</span><b>${hl1(x.weight)} 公斤</b><span>${x.fatPct != null ? hl1(x.fatPct) + '%' : ''}</span></button>`).join('')}</div></div>` : ''}
+    ${e.note ? `<div class="notice info small">📝 ${esc(e.note)}</div>` : ''}
+    <a class="btn btn-line" href="${esc('https://line.me/R/share?text=' + encodeURIComponent(hlShareText(e, r, pk, q)))}" target="_blank" rel="noopener">${typeof LINE_IC === 'string' ? LINE_IC : ''}傳結果給她</a>
+    <div class="hl-acts"><button class="btn btn-primary" data-hl="again">🔁 再量一次</button><button class="btn btn-outline" data-hl="edit">✏️ 修改</button></div>
+    <div class="hl-warn">這份評量是體重管理的參考，不是醫療診斷。有慢性病、懷孕、哺乳或正在吃藥，開始前先問醫師；保健食品不能取代正常飲食。</div>
+    <button class="btn btn-ghost mt" data-hl="del">🗑 刪除這次紀錄</button>
+    ${PLAY_BACK('回到評量列表')}`;
+}
+function hlShareText(e, r, pk, q){
+  return [`⚖️ 健康評量結果（${mdZh(e.measuredOn)}）`, `${e.client}，你好！`,
+    `體重 ${hl1(e.weight)} 公斤${r.bmi ? `・BMI ${hl1(r.bmi)}（${r.bmiLv[0]}）` : ''}`,
+    e.fatPct != null ? `體脂肪 ${hl1(e.fatPct)}%（${r.fatLv[0]}）` : null,
+    e.visceral != null ? `內臟脂肪 ${hl1(e.visceral)}（${r.visLv[0]}）` : null,
+    e.musclePct != null ? `骨骼筋率 ${hl1(e.musclePct)}%（${r.musLv[0]}）` : null,
+    r.target ? (r.diff > 0 ? `🎯 目標 ${hl1(r.target)} 公斤（還差 ${hl1(r.diff)} 公斤）` : `🎯 已經達標，維持就好`) : null,
+    pk ? `💡 建議：${pk.name} × ${q} 套` : null, '', `—— ${(S.me && S.me.name) || ''} 幫你量的，有問題隨時問我 😊`].filter(x => x !== null).join('\n');
+}
+
+/* 後台：⚖️ 健康評量的方案和價格（管理員改；夥伴配方案時馬上用新價格） */
+async function renderHealthPkgs(main){
+  main.onclick = hpClick; main.oninput = null;
+  main.innerHTML = '<div class="skeleton" style="height:200px"></div>';
+  let r; try { r = await api.adminHealthPkgs(); } catch(err){ main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>`; return; }
+  if (S.sub !== 'healthPkgs') return;
+  HL.pkgs = r.pkgs.filter(k => !k.hidden);
+  main.innerHTML = `<div class="card"><h3 style="margin-top:0">⚖️ 健康評量：方案和價格</h3><div class="muted small">夥伴幫朋友量完，APP 會照「離目標還差幾公斤」推薦方案。<br>價格改了，下一個量的人馬上用新價格。</div></div>
+    ${r.pkgs.map(k => `<div class="card hp-it${k.hidden ? ' off' : ''}" data-k="${esc(k.key)}">
+      <label class="lbl">名稱</label><input class="inp" data-p="name" maxlength="40" value="${esc(k.name)}">
+      <label class="lbl">內容</label><textarea class="inp" data-p="items" rows="2" maxlength="200">${esc(k.items)}</textarea>
+      <div class="hp-row"><label><span class="lbl">價格（元）</span><input class="inp" data-p="price" inputmode="numeric" value="${k.price}"></label>
+        <label><span class="lbl">可以用幾天</span><input class="inp" data-p="days" inputmode="numeric" value="${k.days}"></label>
+        <label><span class="lbl">差幾公斤以上推薦</span><input class="inp" data-p="fromKg" inputmode="decimal" value="${k.fromKg <= -99 ? '' : k.fromKg}" placeholder="已達標用"></label></div>
+      <label class="lbl">一句說明</label><input class="inp" data-p="note" maxlength="100" value="${esc(k.note)}">
+      <div class="row" style="gap:8px;margin-top:10px"><button class="btn btn-primary btn-sm" data-hp="save">存</button><button class="btn btn-ghost btn-sm" data-hp="hide">${k.hidden ? '👁 重新顯示' : '🙈 先藏起來'}</button>${k.hidden ? '<span class="pill gray">夥伴看不到</span>' : ''}</div></div>`).join('')}
+    <div class="notice info small">價格是 2023 年公開的建議售價，請改成現在的價格（會員價或建議售價都可以，夥伴看到的就是這裡的數字）。</div>
+    ${PLAY_BACK('回到後台')}`;
+}
+async function hpClick(e){
+  const b = e.target.closest('[data-hp]'); if (!b) return;
+  const it = b.closest('.hp-it'), v = p => it.querySelector(`[data-p="${p}"]`).value.trim(), hide = b.dataset.hp === 'hide';
+  const fk = v('fromKg');
+  b.disabled = true;
+  try {
+    await api.adminHealthPkgSave({ key: it.dataset.k, name: v('name'), items: v('items'), price: +v('price'), days: +v('days'), fromKg: fk === '' ? -99 : +fk, note: v('note'),
+      hidden: hide ? !it.classList.contains('off') : it.classList.contains('off') });
+    toast(hide ? (it.classList.contains('off') ? '✅ 重新顯示了' : '✅ 藏起來了') : '✅ 存好了', 'ok'); renderHealthPkgs($('#main'));
+  } catch(err){ b.disabled = false; toast(errText(err), 'err'); }
+}
+
 /* ---------- 自己排圖示（2026-11-25 08:06 使用者：「讓使用者自己排列順序，像手機這樣可以自己排列和移動」）----------
    按住 0.5 秒（或按「↕ 排列圖示」）→ 圖示會抖動 → 拖到想放的位置；手不穩也可以「先點一個、再點要放的位置」。
    放好就存到後端（Members.tiles），換手機、LINE 裡或桌面圖示打開都一樣。 */
@@ -9158,14 +9657,14 @@ let ADM = null;
 /** 後台：👥 訪客名單＋報名（電話、誰邀請的、哪堂課、收款）（2026-11-29） */
 async function drawAdminGuests(){
   const box = $('#adm-guest'); if (!box) return;
-  let r; try { r = await api.adminGuestList(); } catch(e) { box.innerHTML = '<h3>👥 訪客（其他團隊）</h3><div class="muted">暫時讀不到，等一下再試。</div>'; return; }
+  let r; try { r = await api.adminGuestList(); } catch(e) { box.innerHTML = '<h3>👥 一般訪客</h3><div class="muted">暫時讀不到，等一下再試。</div>'; return; }
   if (!$('#adm-guest')) return;
   const g = r.guests || [], T = todayStr();
   const tkRow = t => `<div class="g-tk${t.paid?' ok':''}"><div><b>${mdZh(t.date)} ${esc(t.title)}</b><div class="muted small">NT$${(t.fee||0).toLocaleString()}${t.paid?'・✓ 已收款':'・還沒收款'}${t.cancelReq?'・申請取消':''}</div></div>
       ${t.paid ? `<button class="btn btn-ghost btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="cash" data-undo="1">取消收款</button>`
         : `<div class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="transfer">已收款（轉帳）</button><button class="btn btn-outline btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="cash">現金</button></div>`}</div>`;
-  box.innerHTML = `<h3>👥 訪客（其他團隊）${r.unpaid ? ` <span class="pill pend">${r.unpaid} 筆等收款</span>` : ''}</h3>
-    <div class="muted mb">其他團隊用 LINE 登入就能進來，只能看動態、報名課程（每堂 NT$${(r.fee||100).toLocaleString()}）。<br>收到錢按「已收款」，對方就會出現進教室的按鈕。</div>
+  box.innerHTML = `<h3>👥 一般訪客${r.unpaid ? ` <span class="pill pend">${r.unpaid} 筆等收款</span>` : ''}</h3>
+    <div class="muted mb">一般訪客用 LINE 登入就能進來，只能看動態、報名課程（每堂 NT$${(r.fee||100).toLocaleString()}）。<br>收到錢按「已收款」，對方就會出現進教室的按鈕。</div>
     ${g.length ? g.map(x => `<div class="g-row"><div class="who">${avatarHTML(x)}<div><b>${esc(x.name)}</b><div class="muted small">📞 <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>・邀請人 ${esc(x.inviter||'（沒有填）')}</div></div></div>
       ${x.tickets.length ? x.tickets.map(tkRow).join('') : '<div class="muted small">還沒有報名課程</div>'}</div>`).join('') : '<div class="muted">還沒有訪客。</div>'}`;
 }
@@ -9216,6 +9715,9 @@ async function renderAdmin(main){
       <div class="notice info small mt">已讀人數：每 15 分鐘更新一次。<br>打卡天數：發文、修改、審核時馬上更新。</div></div>
     <div class="card txc-entry"><div class="txe-t">✏️ 改 APP 上的字</div><div class="muted small">標題、說明、按鈕上的字，自己改、馬上生效。<br>用電腦打開最好改：左邊改字，右邊看手機畫面。</div>
       <a class="btn btn-primary mt" href="${esc(location.pathname)}?texts=1" target="_blank" rel="noopener">✏️ 打開改字後台</a></div>
+    <div class="card"><h3>⚖️ 健康評量</h3><div class="muted small">夥伴幫朋友量完，APP 會推薦方案、算金額。<br>${S.me && S.me.healthOn ? '<b>已開放</b>：夥伴的功能選單有「健康評量」。' : '<b>還沒開放</b>：只有你看得到，先試用、改好價格再打開。'}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-outline btn-sm" data-act="admin-health-pkgs">改方案和價格</button>
+      <button class="btn ${S.me && S.me.healthOn ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="health-toggle" data-on="${S.me && S.me.healthOn ? '0' : '1'}">${S.me && S.me.healthOn ? '先關起來' : '打開給夥伴用'}</button></div></div>
     <div class="card online-card" id="adm-online"><h3>🟢 正在線上</h3><div class="muted">讀取中…</div></div>
     ${actChips(ADM.acts, act, 'adm-act')}
     <div class="admin-grid mb">
@@ -9249,7 +9751,7 @@ async function renderAdmin(main){
       <button class="btn btn-primary btn-sm" data-act="admin-travel">旅遊收件</button></div>
     <div class="card"><h3>🗳️ 投票 ${S.me && S.me.voteOn ? '<span class="pill ok">夥伴看得到</span>' : '<span class="pill gray">還沒開放</span>'}</h3><div class="muted mb">比賽、票選，臨時要投也可以。<br>建好組別、按開始，<br>大家在首頁就能投；<br>大螢幕一名一名揭曉。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-vote">投票管理</button></div>
-    ${GUEST_ON ? '<div class="card" id="adm-guest"><h3>👥 訪客（其他團隊）</h3><div class="muted">讀取中…</div></div>' : ''}
+    ${GUEST_ON ? '<div class="card" id="adm-guest"><h3>👥 一般訪客</h3><div class="muted">讀取中…</div></div>' : ''}
     <div class="card"><h3>🔔 LINE 通知</h3><div class="muted mb">有人申請加入、報名衝刺班、<br>回報繳月費，就傳 LINE 給你，<br>Email 也照寄。</div>
       <button class="btn btn-primary btn-sm" data-act="notify-test">傳一則測試到我的 LINE</button><div class="small mt" id="ntf-msg"></div></div>
     <div class="card"><h3>🎫 課程收費與入場</h3><div class="mlist">
@@ -9773,6 +10275,9 @@ document.addEventListener('click', async e=>{
         if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
         go(CAL.back==='academy' ? 'academy' : 'account'); break; }
       if (S.sub==='walk') { go('account',{sub:'play'}); break; }   // 走路 → 回遊樂場
+      if (S.sub==='healthView') { go('account',{sub:'health'}); break; }   // ⚖️ 健康評量：報告 → 列表
+      if (S.sub==='healthEdit') { if (HL.step > 1) { HL.step--; HL.err = ''; renderHealthEdit($('#main')); window.scrollTo(0,0); } else { HL.d = null; go('account',{sub:'health'}); } break; }
+      if (S.sub==='healthPkgs') { go('account',{sub:'admin'}); break; }
       if (S.sub==='walkAdmin') { go('account',{sub:'walk'}); break; }
       if (S.sub==='manualView') { go('account',{sub:'manualCat'}); break; }   // 手冊：閱讀 → 這一類 → 手冊 → 功能選單
       if (S.sub==='rulesView' && S.rulesBack) { const b = S.rulesBack; S.rulesBack = null; go(b.tab, b.sub ? {sub:b.sub} : {}); break; }   // 活動辦法：回到打開它的地方（報名卡、功能選單）
@@ -9840,6 +10345,11 @@ document.addEventListener('click', async e=>{
       catch(err){ toast(errText(err),'err'); } break; }
     case 'tw-first': { if (!await confirmBox(`把「${el.dataset.name}」改成同一個 TW 的第一位？皇家編號會跟著換：第一位用原本的 TW，其他人依序加 B、C。夥伴自己看到的 TW 不會變。`, '改成第一位')) break;
       try { await api.adminTwFirst(el.dataset.id); QuickCache.dropPrefix('adm:m:'); toast('已對調','ok'); renderAdminMember($('#main')); }
+      catch(err){ toast(errText(err),'err'); } break; }
+    case 'health-toggle': { const on = el.dataset.on==='1';   // ⚖️ 健康評量開放給夥伴
+      if (!await confirmBox(on ? '打開「健康評量」？所有夥伴的功能選單都會出現健康評量。' : '關掉「健康評量」？夥伴就看不到了（只有你看得到）。', on ? '打開' : '關掉')) break;
+      try { await api.adminSettingSet('healthOn', on ? 'Y' : 'N'); if (S.me) S.me.healthOn = on; QuickCache.dropPrefix('home');
+        toast(on ? '已打開，大家都看得到健康評量' : '已關掉', 'ok'); if (S.sub==='admin') renderAdmin($('#main')); else rerenderAcct(); }
       catch(err){ toast(errText(err),'err'); } break; }
     case 'manual-toggle': { const on = el.dataset.on==='1';
       if (!await confirmBox(on ? '打開「手冊」？所有夥伴的桌面都會出現手冊圖示。' : '關掉「手冊」？夥伴就看不到了（跟高鐵沒開放時一樣，只有你看得到）。', on ? '打開' : '關掉')) break;
@@ -10070,6 +10580,8 @@ document.addEventListener('click', async e=>{
     case 'man-retry': if (S.manDoc) renderManualView($('#main')); break;
     case 'man-refresh': { const b = $('#man-cats'); if (b) b.innerHTML = '<div class="card center muted">重新整理中…</div>'; manLoad(isAdminMe()); break; }
     case 'play-open': go('account', {sub:'play'}); break;
+    case 'health-open': HL.list = null; go('account', {sub:'health'}); break;   // ⚖️ 健康評量
+    case 'admin-health-pkgs': go('account', {sub:'healthPkgs'}); break;
     case 'catalog-open': go('account', {sub:'catalog'}); break;
     case 'rules-open': if (rulesLink()) { S.rulesBack = { tab:S.tab, sub:S.sub }; go('account', {sub:'rulesView'}); } break;
     case 'walk-open': go('account', {sub:'walk'}); break;
