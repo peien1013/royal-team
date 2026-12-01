@@ -2020,6 +2020,22 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 @media (max-width:480px){.sa-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tv-p.sa-due{background:#fff6dc;border-color:#e3b860}.tv-p.sa-due .t{color:#7a4d00;font-weight:700}
 .tv-p.sa-pick{background:#e4f3ff;border-color:#7db4e6}.tv-p.sa-pick .n,.tv-p.sa-pick .t{color:#174d80}
+.sim-due{margin:8px 0 2px;padding:8px 12px;border-radius:12px;background:#fff1d6;color:#7a4d00;font-size:16px;line-height:1.5}.sim-due.off{background:#eef0f3;color:var(--muted)}
+.sa-views{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.sa-views button{min-height:64px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;font-size:17px;font-weight:700;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.sa-views button small{font-size:13px;font-weight:500;color:var(--muted)}.sa-views button.on{border-color:var(--brand);background:var(--brand);color:#fff}.sa-views button.on small{color:rgba(255,255,255,.85)}
+.sa-bus{margin:0 0 12px;padding:12px;border-radius:16px;border:2px solid var(--bk-l);background:var(--bk-s)}
+.sa-bus.k1{--bk:#1f6fb5;--bk-l:#9cc7ef;--bk-s:#f1f7fd}.sa-bus.k2{--bk:#15803d;--bk-l:#9ad3ad;--bk-s:#f0faf3}.sa-bus.k3{--bk:#c2410c;--bk-l:#f2b48f;--bk-s:#fff6ef}.sa-bus.k0{--bk:#6b7280;--bk-l:#cbd0d8;--bk-s:#f5f6f8}
+.sa-bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 6px;border-bottom:3px solid var(--bk)}.sa-bh b{font-size:22px;color:var(--bk)}.sa-bh span{font-size:16px;font-weight:700;white-space:nowrap}
+.sa-bs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sa-bs span{padding:3px 10px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:#fff}
+.sa-bs .ok{color:#0f5234}.sa-bs .due{color:#7a4d00}.sa-bs .pk{color:#174d80}
+.sa-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px 10px;width:100%;min-height:54px;padding:8px 10px;margin-top:6px;border-radius:12px;border:1.5px solid #d6dde6;background:#fff;font:inherit;color:var(--text);text-align:left;font-variant-numeric:tabular-nums}
+.sa-row.just{outline:3px solid var(--bk);outline-offset:1px}
+.sa-row .nm{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sa-row .q{font-size:17px;font-weight:700;white-space:nowrap}
+.sa-row .pay,.sa-row .pk{padding:3px 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.sa-row .pay.ok{background:var(--ok-soft);color:#0f5234}.sa-row .pay.due{background:#fff1d6;color:#7a4d00}.sa-row .pk{background:#eef0f3;color:var(--muted)}.sa-row .pk.on{background:#e4f3ff;color:#174d80}
+@media (max-width:480px){.sa-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.sa-row .pay{justify-self:start}.sa-row .pk{justify-self:end}}
+.sa-bf{margin-top:8px;text-align:right}
 .sa-ed{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:8px}
 .sa-ln{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px}.sa-ln>b{font-size:16px;white-space:nowrap}
 .sa-warn{font-size:15px;font-weight:700;color:var(--bad)}
@@ -3563,7 +3579,7 @@ const MockApi = {
     MockDB.sims = MockDB.sims || {}; const T = todayStr(), seed = [[2,1,'cash'],[3,2,''],[4,1,'transfer',1],[6,1,''],[9,2,'cash'],[13,1,'']];
     seed.forEach(([i,q,w,pk])=>{ const n = names[i]; if (n) MockDB.sims[n] = { qty:q, from: i%2?'web':'app', regAt:T+' 14:4'+i%10, way:w, amount: w ? q*200 : 0, paidAt: w ? T+' 15:0'+i%10 : '', pickedAt: pk ? T+' 16:00' : '' }; });
     return MockDB.simRoster; },
-  _simInfo(){ return { trip:'TH26', name:'2026 泰精彩之旅', plan:'7 天・15G', price:200, max:5, depart:'2026-12-19', regUntil:'2026-12-18', payTo:'佩恩', pickup:'網卡在機場發', open: !Demo.simClosed, today: todayStr() }; },
+  _simInfo(){ return { trip:'TH26', name:'2026 泰精彩之旅', plan:'7 天・15G', price:200, max:5, depart:'2026-12-19', regUntil:'2026-12-09', regTime:'12:00', dueDate:'12/9（三）', dueText:'12/9（三）中午 12 點', payTo:'佩恩', pickup:'網卡在機場發', open: !Demo.simClosed, today: todayStr() }; },
   _simView(p){ const r = MockDB.sims[p.name], paid = !!(r && r.way); return { name:p.name, bus:p.bus, qty: r ? r.qty : 0, paid, way: paid ? r.way : '', amount: paid ? r.amount : 0, paidAt: paid ? r.paidAt : '', picked: !!(r && r.pickedAt), pickedAt: r && r.pickedAt || '', from: r ? r.from : '', regAt: r ? r.regAt : '' }; },
   _simGroup(name){ const R = this._simRoster(), me = R.find(p=>p.name===name); if (!me) return []; const g = [me];
     me.mates.forEach(m=>{ const x = R.find(p=>p.name===m); if (x && !g.includes(x)) g.push(x); }); R.forEach(p=>{ if (!g.includes(p) && p.mates.includes(name)) g.push(p); }); return g; },
@@ -7341,6 +7357,8 @@ const SIM_WEB = 'https://peien1013.github.io/thailand-2026/sim.html', SIM_SHOW_U
 const SIM_WAY = { cash:'付現', transfer:'轉帳' };
 const SIM = { m:null, pick:{}, busy:false };
 const simMoney = n => (+n || 0).toLocaleString('en-US');
+const simDue = I => I.dueDate || `${+I.regUntil.slice(5,7)}/${+I.regUntil.slice(8,10)}（${WD[parseYmd(I.regUntil.slice(0,10)).getDay()]}）`;   // 12/9（三）
+const simDueAt = I => I.dueText || simDue(I) + '晚上 12 點';   // 12/9（三）中午 12 點（15:51 使用者）
 async function drawTripSim(){
   const box = $('#trip-sim'); if (!box) return;
   if (todayStr() > SIM_SHOW_UNTIL) { box.innerHTML = ''; return; }
@@ -7359,7 +7377,8 @@ function simStatusText(p, I){
 function paintTripSim(){
   const box = $('#trip-sim'), d = SIM.m; if (!box || !d) return;
   if (d.off) { box.innerHTML = ''; return; }
-  const I = d.info, head = `<div class="sim-h"><b>📶 泰國網卡</b>${I.open ? `<span class="pill ok">登記到 ${+I.regUntil.slice(5,7)}/${+I.regUntil.slice(8)}</span>` : '<span class="pill gray">登記已截止</span>'}</div>
+  const I = d.info, head = `<div class="sim-h"><b>📶 泰國網卡</b>${I.open ? `<span class="pill ok">登記到 ${simDue(I)}</span>` : '<span class="pill gray">登記已截止</span>'}</div>
+    <div class="sim-due${I.open ? '' : ' off'}">${I.open ? `⏰ <b>${simDueAt(I)}截止</b>，時間到就關閉登記` : `登記已在 <b>${simDueAt(I)}</b>截止，要改請找${esc(I.payTo)}`}</div>
     <div class="sim-tags"><span>${esc(I.plan)}</span><span>一張 ${I.price} 元</span><span>${esc(I.pickup)}</span></div><div class="sim-pay">出發前付清：付現或轉帳給${esc(I.payTo)}</div>`;
   const acts = `<div class="sim-acts"><button class="btn btn-outline btn-sm" data-sim="share">📤 登記連結（傳給家人）</button>${d.admin ? '<button class="btn btn-primary btn-sm" data-act="admin-sim">📶 網卡名單（後台）</button>' : ''}</div>`;
   if (!d.people.length) {
@@ -7390,7 +7409,7 @@ async function simClick(e){
 }
 
 /* 後台：📶 泰國網卡名單（三車並排，跟旅遊收件同一個樣子） */
-const SA = { d:null, bus:1, f:'all', cur:'', busy:false };
+const SA = { d:null, bus:1, f:'all', cur:'', busy:false, view:'list' };   // view：list＝各車登記名單（收錢、機場發卡照這張）／board＝三車全部名字
 const SA_F = [['all','全部'],['reg','有登記'],['due','還沒付'],['paid','已付'],['pick','還沒拿']];
 function saMatch(p){ const f = SA.f; return f === 'all' || (f === 'reg' && p.qty > 0) || (f === 'due' && p.qty > 0 && !p.paid) || (f === 'paid' && p.paid) || (f === 'pick' && p.qty > 0 && !p.picked); }
 async function renderAdminSim(main){
@@ -7400,10 +7419,10 @@ async function renderAdminSim(main){
   try { SA.d = await api.adminSimList(); } catch(err){ if (S.sub !== 'adminSim') return; main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>${PLAY_BACK('回到後台')}`; return; }
   if (S.sub !== 'adminSim') return;
   const I = SA.d.info;
-  main.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h2 style="margin:0">📶 泰國網卡</h2>${I.open ? `<span class="pill ok">登記中・${+I.regUntil.slice(5,7)}/${+I.regUntil.slice(8)} 截止</span>` : '<span class="pill gray">登記已截止</span>'}</div>
+  main.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h2 style="margin:0">📶 泰國網卡</h2>${I.open ? `<span class="pill ok">登記中・${simDueAt(I)}截止</span>` : `<span class="pill gray">登記已截止（${simDueAt(I)}）</span>`}</div>
       <div class="muted small mt">${esc(I.name)}・${esc(I.plan)}・一張 ${I.price} 元<br>出發前付清（付現或轉帳）・${esc(I.pickup)}</div>
       <div class="sim-acts"><button class="btn btn-primary btn-sm" data-sa="link">📤 複製登記連結（傳 LINE）</button><button class="btn btn-outline btn-sm" data-sa="copy">📋 複製名單（訂卡用）</button></div></div>
-    <div id="sa-sum"></div><div class="tv-chips" role="group" aria-label="篩選" id="sa-f"></div>
+    <div id="sa-sum"></div><div class="sa-views" role="tablist" id="sa-v"></div><div class="tv-chips" role="group" aria-label="篩選" id="sa-f"></div>
     <section class="tv-status idle" id="sa-status" role="status" aria-live="polite"></section>
     <div id="sa-board"></div>${PLAY_BACK('回到後台')}`;
   drawSa();
@@ -7416,8 +7435,11 @@ function drawSa(){
     <div class="c3"><b>${simMoney(s.unpaidAmt)}</b><span>還沒收（元）</span><small>${s.unpaidN} 人</small></div>
     <div class="c4"><b>${s.toPick}</b><span>張還沒拿</span><small>機場已發 ${s.picked} 張</small></div></div>`;
   const cnt = { all: d.people.length, reg: s.regN, due: s.unpaidN, paid: s.paidN, pick: d.people.filter(p => p.qty > 0 && !p.picked).length };
+  $('#sa-v').innerHTML = `<button type="button" role="tab" data-sa="view" data-v="list" aria-selected="${SA.view === 'list'}" class="${SA.view === 'list' ? 'on' : ''}">📋 各車登記名單<small>收錢、機場發卡照這張</small></button>
+    <button type="button" role="tab" data-sa="view" data-v="board" aria-selected="${SA.view === 'board'}" class="${SA.view === 'board' ? 'on' : ''}">🚌 三車全部名字<small>幫沒登記的人登記</small></button>`;
   $('#sa-f').innerHTML = SA_F.map(([k, t]) => `<button type="button" data-sa="f" data-k="${k}" class="${SA.f === k ? 'on' : ''}"><b>${t}</b><small>${cnt[k]} 人</small></button>`).join('');
   const buses = [...new Set(d.people.map(p => p.bus))].sort((a, b) => (a || 99) - (b || 99));
+  if (SA.view === 'list') { $('#sa-board').innerHTML = saListHTML(buses); drawSaStatus(); return; }
   if (!buses.includes(SA.bus)) SA.bus = buses[0];
   const cell = p => { const cls = p.picked ? ' done sa-pick' : p.paid ? ' done' : p.qty > 0 ? ' sa-due' : '';
     const t = !p.qty && !p.paid ? '　' : p.picked ? `✈️ ${p.qty} 張已拿` : p.paid ? `${p.qty} 張・${SIM_WAY[p.way] || ''}` : `${p.qty} 張・未付`;
@@ -7444,6 +7466,44 @@ function drawSaStatus(){
       ${p.qty > 0 ? `<div class="sa-ln"><b>機場發卡</b><button type="button" class="tv-together" data-sa="${p.picked ? 'unpick' : 'pick'}" aria-pressed="${p.picked}" ${dis}>${p.picked ? `✈️ 已拿（${esc(p.pickedAt.slice(11,16))}）・按這裡取消` : '✈️ 拿到網卡了'}</button></div>` : ''}
       <button type="button" class="tv-done" data-sa="close">好了</button></div>`;
 }
+/* 📋 各車登記名單（15:49 使用者：「收錢還有幫我各車是誰登記，我要在機場給誰，也幫我分類」）：只列有登記的人，一車一個色塊 */
+const saReg = p => p.qty > 0 || p.paid;
+const saBusName = n => n ? `第${n}車` : '名單外（總表上沒有的名字）';
+function saBusSum(ps, I){
+  const cards = ps.reduce((t, p) => t + p.qty, 0), paid = ps.filter(p => p.paid), due = ps.filter(p => !p.paid && p.qty > 0);
+  return { n: ps.length, cards, paidN: paid.length, paidAmt: paid.reduce((t, p) => t + p.amount, 0), dueN: due.length, dueAmt: due.reduce((t, p) => t + p.qty * I.price, 0),
+    toPick: ps.filter(p => !p.picked).reduce((t, p) => t + p.qty, 0) }; }
+function saListHTML(buses){
+  const d = SA.d, I = d.info;
+  const blocks = buses.map(n => {
+    const all = d.people.filter(p => p.bus === n && saReg(p)); if (!all.length) return '';
+    const ps = all.filter(saMatch), b = saBusSum(all, I);
+    return `<section class="sa-bus k${n % 4}"><div class="sa-bh"><b>${esc(saBusName(n))}</b><span>${b.n} 人・${b.cards} 張</span></div>
+      <div class="sa-bs"><span class="ok">已收 ${b.paidN} 人・${simMoney(b.paidAmt)} 元</span><span class="due">還沒收 ${b.dueN} 人・${simMoney(b.dueAmt)} 元</span><span class="pk">還沒拿 ${b.toPick} 張</span></div>
+      ${ps.length ? ps.map(p => `<button type="button" class="sa-row${SA.cur === p.name ? ' just' : ''}" data-sa="p" data-n="${esc(p.name)}"><b class="nm">${esc(p.name)}</b><span class="q">${p.qty} 張</span>
+        <span class="pay ${p.paid ? 'ok' : 'due'}">${p.paid ? `${p.way === 'cash' ? '💵' : '🏦'} ${SIM_WAY[p.way]} ${simMoney(p.amount)}` : `⏳ 未付 ${simMoney(p.qty * I.price)}`}</span>
+        <span class="pk${p.picked ? ' on' : ''}">${p.picked ? '✈️ 已拿' : '☐ 還沒拿'}</span></button>`).join('') : '<div class="tv-empty">這一車沒有符合的人。</div>'}
+      <div class="sa-bf"><button type="button" class="btn btn-ghost btn-sm" data-sa="copybus" data-bus="${n}">📋 複製這一車（傳 LINE）</button></div></section>`; }).join('');
+  return `<div class="sim-acts" style="margin:0 0 10px"><button class="btn btn-outline btn-sm" data-sa="print">🖨 列印各車名單（機場用）</button></div>${blocks || '<div class="card center muted">還沒有人登記。</div>'}`;
+}
+function saBusText(n){
+  const d = SA.d, I = d.info, ps = d.people.filter(p => p.bus === n && saReg(p)), b = saBusSum(ps, I);
+  return [`📶 泰國網卡・${saBusName(n)}（${b.n} 人・${b.cards} 張）`].concat(ps.map(p => `${p.name} ${p.qty} 張　${p.paid ? '✅ 已付' : `⏳ 未付 ${p.qty * I.price} 元`}${p.picked ? '　✈️ 已拿' : ''}`)).join('\n');
+}
+function saPrint(){
+  const d = SA.d, I = d.info, buses = [...new Set(d.people.map(p => p.bus))].sort((a, b) => (a || 99) - (b || 99)), now = new Date();
+  const tables = buses.map(n => { const ps = d.people.filter(p => p.bus === n && saReg(p)); if (!ps.length) return ''; const b = saBusSum(ps, I);
+    return `<h2>${esc(saBusName(n))}<small>${b.n} 人・${b.cards} 張・還沒收 ${simMoney(b.dueAmt)} 元</small></h2><table><thead><tr><th>#</th><th>姓名</th><th>張數</th><th>付款</th><th>金額</th><th>機場拿了</th></tr></thead><tbody>
+      ${ps.map((p, i) => `<tr><td>${i + 1}</td><td class="nm">${esc(p.name)}</td><td>${p.qty}</td><td>${p.paid ? SIM_WAY[p.way] : '未付'}</td><td>${simMoney(p.paid ? p.amount : p.qty * I.price)}</td><td>${p.picked ? '✓' : '☐'}</td></tr>`).join('')}</tbody></table>`; }).join('');
+  const html = `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>泰國網卡 各車名單</title><style>
+    body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:16mm 12mm;color:#111}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 10px;color:#444}
+    h2{font-size:18px;margin:14px 0 6px;break-after:avoid}h2 small{font-size:13px;font-weight:400;color:#555;margin-left:10px}
+    table{width:100%;border-collapse:collapse;font-size:15px;break-inside:auto}th,td{border:1px solid #999;padding:5px 8px;text-align:center}td.nm{text-align:left;font-weight:700;font-size:16px}th{background:#eee}tr{break-inside:avoid}
+  </style></head><body><h1>📶 泰國網卡 各車名單</h1><p>${esc(I.name)}・${esc(I.plan)}・一張 ${I.price} 元・共 ${d.sum.cards} 張・列印 ${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</p>${tables || '<p>還沒有人登記。</p>'}</body></html>`;
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(_){ toast('這個瀏覽器不能列印，請用電腦打開', 'err'); } setTimeout(() => f.remove(), 60000); }, 300);
+}
 async function saSave(p){
   if (SA.busy) return; SA.busy = true; drawSaStatus();
   try { SA.d = await api.adminSimSave(p); } catch(err){ toast(errText(err), 'err'); }
@@ -7453,6 +7513,9 @@ async function saClick(e){
   const b = e.target.closest('[data-sa]'); if (!b || b.disabled) return;
   const a = b.dataset.sa;
   if (a === 'f') { SA.f = b.dataset.k; drawSa(); return; }
+  if (a === 'view') { SA.view = b.dataset.v; drawSa(); return; }
+  if (a === 'print') { saPrint(); return; }
+  if (a === 'copybus') { const t = saBusText(+b.dataset.bus); try { await navigator.clipboard.writeText(t); toast('已複製這一車的名單', 'ok'); } catch(_){ toast('這個瀏覽器不允許複製', 'err'); } return; }
   if (a === 'bus') { SA.bus = +b.dataset.bus; drawSa(); return; }
   if (a === 'p') { SA.cur = SA.cur === b.dataset.n ? '' : b.dataset.n; drawSa(); if (SA.cur) $('#sa-status').scrollIntoView({ block:'nearest', behavior:'smooth' }); return; }
   if (a === 'close') { SA.cur = ''; drawSa(); return; }
