@@ -2004,7 +2004,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .sim-pay{font-size:15px;color:var(--muted);margin-bottom:6px}
 .sim-row{padding:10px 0;border-top:1px solid #d9e7f4}
 .sim-nm{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.sim-nm b{font-size:19px;white-space:nowrap}.sim-nm small{color:var(--muted);font-size:14px;white-space:nowrap}
-.sim-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sim-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .sim-q button{min-height:52px;border-radius:12px;border:2px solid #b9d3ea;background:#fff;font:inherit;font-size:18px;font-weight:700;color:var(--text);white-space:nowrap;touch-action:manipulation;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 .sim-q button:active{transform:scale(.97)}
 .sim-q button[aria-pressed="true"]{background:#1f6fb5;border-color:#1f6fb5;color:#fff}
@@ -3563,14 +3563,14 @@ const MockApi = {
     MockDB.sims = MockDB.sims || {}; const T = todayStr(), seed = [[2,1,'cash'],[3,2,''],[4,1,'transfer',1],[6,1,''],[9,2,'cash'],[13,1,'']];
     seed.forEach(([i,q,w,pk])=>{ const n = names[i]; if (n) MockDB.sims[n] = { qty:q, from: i%2?'web':'app', regAt:T+' 14:4'+i%10, way:w, amount: w ? q*200 : 0, paidAt: w ? T+' 15:0'+i%10 : '', pickedAt: pk ? T+' 16:00' : '' }; });
     return MockDB.simRoster; },
-  _simInfo(){ return { trip:'TH26', name:'2026 泰精彩之旅', plan:'7 天・15G', price:200, max:3, depart:'2026-12-19', regUntil:'2026-12-18', payTo:'佩恩', pickup:'網卡在機場發', open: !Demo.simClosed, today: todayStr() }; },
+  _simInfo(){ return { trip:'TH26', name:'2026 泰精彩之旅', plan:'7 天・15G', price:200, max:5, depart:'2026-12-19', regUntil:'2026-12-18', payTo:'佩恩', pickup:'網卡在機場發', open: !Demo.simClosed, today: todayStr() }; },
   _simView(p){ const r = MockDB.sims[p.name], paid = !!(r && r.way); return { name:p.name, bus:p.bus, qty: r ? r.qty : 0, paid, way: paid ? r.way : '', amount: paid ? r.amount : 0, paidAt: paid ? r.paidAt : '', picked: !!(r && r.pickedAt), pickedAt: r && r.pickedAt || '', from: r ? r.from : '', regAt: r ? r.regAt : '' }; },
   _simGroup(name){ const R = this._simRoster(), me = R.find(p=>p.name===name); if (!me) return []; const g = [me];
     me.mates.forEach(m=>{ const x = R.find(p=>p.name===m); if (x && !g.includes(x)) g.push(x); }); R.forEach(p=>{ if (!g.includes(p) && p.mates.includes(name)) g.push(p); }); return g; },
   async simMine(){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY'); const g = this._simGroup(me.name);
     return { info: this._simInfo(), myName: me.name, admin: S.role === 'admin', people: g.map(p=>this._simView(p)) }; },
   async simMineSet(picks){ await this._wait(); const me = this._me(), g = this._simGroup(me.name); if (!g.length) throw new Error('SIM_NOT_FOUND'); if (!this._simInfo().open) throw new Error('SIM_CLOSED');
-    (picks||[]).forEach(x=>{ if (!g.some(p=>p.name===x.name)) throw new Error('FORBIDDEN'); if (!(x.qty>=0 && x.qty<=3 && Number.isInteger(x.qty))) throw new Error('BAD_QTY'); const r = MockDB.sims[x.name]; if (r && r.way && r.qty !== x.qty) throw new Error('SIM_PAID'); });
+    (picks||[]).forEach(x=>{ if (!g.some(p=>p.name===x.name)) throw new Error('FORBIDDEN'); if (!(x.qty>=0 && x.qty<=5 && Number.isInteger(x.qty))) throw new Error('BAD_QTY'); const r = MockDB.sims[x.name]; if (r && r.way && r.qty !== x.qty) throw new Error('SIM_PAID'); });
     (picks||[]).forEach(x=>{ const r = MockDB.sims[x.name]; if (!r && !x.qty) return; MockDB.sims[x.name] = { ...(r || { way:'', amount:0, paidAt:'', pickedAt:'' }), qty:x.qty, from:'app', regAt: todayStr()+' '+new Date().toTimeString().slice(0,5) }; });
     return this.simMine(); },
   async adminSimList(){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN'); const I = this._simInfo(), people = this._simRoster().map(p=>this._simView(p));
@@ -4155,7 +4155,7 @@ const twOk = tw => /^TW\d{5,9}$/.test(tw);
 function errText(e){
   const k = e && e.message;
   return ({ NETWORK:'網路不穩，沒有送出成功。內容已幫你保留，請再按一次。', TEXT_REQUIRED:'請先寫下今天做了什麼。', PHOTO_REQUIRED:'衝刺班打卡要附至少 1 張照片。', VIDEO_TYPE:'這個檔案不是影片，請從相簿選影片。', VIDEO_BIG:'影片太大了（超過 80 MB），請先在相簿剪短一點再選。', VIDEO_LONG:'影片超過 1 分鐘，請先在相簿剪短再選。', VIDEO_FAIL:'影片上傳失敗，請再試一次。', VIDEO_EXPIRED:'影片放太久沒傳完，請按 ✕ 拿掉，再選一次。', VIDEO_READ:'這支影片讀不出來，請換一支試試看。', NOT_JOINED:'你沒有參加這個衝刺班，這堂不用請假。', LEAVE_CLOSED:'已經開課了，不能自己請假；請直接跟管理員說。',
-    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', VENUE_RANK:'紅寶以上的夥伴才能借會場。', NEWS_DATE:'如新活動要選日期。', SIM_NOT_FOUND:'泰國團名單上找不到這個名字，請跟佩恩說。', SIM_PAID:'已經付款了，要改張數請找佩恩。', SIM_CLOSED:'網卡登記已經截止了，要改請找佩恩。', BAD_QTY:'張數不對，請重新選。', SIM_UNAVAILABLE:'泰國團名單暫時讀不到，等一下再試。', SIM_NO_QTY:'這個人還沒登記網卡，先選張數。', TOO_MANY:'按太多次了，請等 10 分鐘再試。', VENUE_DATE:'這個日期不能借了（已經過了，或太久以後），請換一天。', VENUE_BLOCKED:'這段時間會場固定不能借，請換一個時間。', VENUE_TAKEN:'這段時間剛剛被別人借走了，請換一個時間。', VENUE_TOO_MANY:'你已經有 10 筆還沒用的預約，先用完或取消一些再借。', VENUE_DONE:'這個預約已經處理過了，請重新整理。', VENUE_STARTED:'已經開始了，不能自己取消；請直接跟管理員說。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
+    FUTURE_DATE:'不能選還沒到的日期。', FORBIDDEN:'你沒有權限做這件事。', HEALTH_RANGE:'數字看起來不對，請再檢查一次（身高填公分、體重填公斤）。', VENUE_RANK:'紅寶以上的夥伴才能借會場。', NEWS_DATE:'如新活動要選日期。', SIM_NOT_FOUND:'泰國團名單上找不到這個名字，請跟佩恩說。', SIM_PAID:'已經付款了，要改張數請找佩恩。', SIM_CLOSED:'網卡登記已經截止了，要改請找佩恩。', BAD_QTY:'張數不對，請重新選。', SIM_UNAVAILABLE:'泰國團名單暫時讀不到，等一下再試。', SIM_NO_QTY:'這個人還沒登記網卡，先選張數。', TOO_MANY:'按太多次了，請等 10 分鐘再試。', BAD_NAME:'名字看起來不對，請再檢查一次。', VENUE_DATE:'這個日期不能借了（已經過了，或太久以後），請換一天。', VENUE_BLOCKED:'這段時間會場固定不能借，請換一個時間。', VENUE_TAKEN:'這段時間剛剛被別人借走了，請換一個時間。', VENUE_TOO_MANY:'你已經有 10 筆還沒用的預約，先用完或取消一些再借。', VENUE_DONE:'這個預約已經處理過了，請重新整理。', VENUE_STARTED:'已經開始了，不能自己取消；請直接跟管理員說。', MEAL_UNAVAILABLE:'便當系統暫時讀不到，等一下再試。', MANUAL_UNAVAILABLE:'手冊暫時讀不到，等一下再試。', PDFJS:'閱讀工具沒有載入成功，請檢查網路再試一次。', PDF_BAD:'這本手冊打不開，請跟管理員說。', PHOTO_READ:'這張照片讀不出來，請換一張，或改用「拍照」。',
     PHOTO_BIG:'照片太大了，請換一張。', TOO_MANY_PHOTOS:'每篇最多 3 張照片。', TEXT_TOO_LONG:'字數太多了，請精簡一點。',
     BUSY:'現在使用的人很多，請等幾秒再按一次。', TOO_MANY_POSTS:'今天已經發很多篇了，明天再分享吧。',
     LOGIN_REQUIRED:'請重新登入。', LOGIN_EXPIRED:'登入已過期，請重新登入。', NOT_APPROVED:'你的帳號還沒有通過審核或已停用，請洽管理員。',
@@ -7367,7 +7367,7 @@ function paintTripSim(){
   const val = p => SIM.pick[p.name] !== undefined ? SIM.pick[p.name] : p.qty;
   const rows = d.people.map((p, i) => { const lock = p.paid || !I.open, v = val(p);
     return `<div class="sim-row"><div class="sim-nm"><b>${esc(p.name)}</b><small>第${p.bus}車${i === 0 ? '・我' : '・同房'}</small></div>
-      <div class="sim-q" role="group" aria-label="${esc(p.name)}要幾張">${[0,1,2,3].slice(0, I.max + 1).map(q => `<button type="button" data-sim="q" data-n="${esc(p.name)}" data-q="${q}" aria-pressed="${v === q}" ${lock ? 'disabled' : ''}>${q ? q + ' 張' : '不用'}</button>`).join('')}</div>
+      <div class="sim-q" role="group" aria-label="${esc(p.name)}要幾張">${Array.from({ length: I.max + 1 }, (_, q) => q).map(q => `<button type="button" data-sim="q" data-n="${esc(p.name)}" data-q="${q}" aria-pressed="${v === q}" ${lock ? 'disabled' : ''}>${q ? q + ' 張' : '不用'}</button>`).join('')}</div>
       ${simStatusText(p, I)}</div>`; }).join('');
   const changed = Object.keys(SIM.pick).some(n => { const p = d.people.find(x => x.name === n); return p && p.qty !== SIM.pick[n]; });
   const cards = d.people.reduce((t, p) => t + val(p), 0), unpaid = d.people.filter(p => !p.paid).reduce((t, p) => t + val(p) * I.price, 0);
@@ -7432,11 +7432,11 @@ function drawSaStatus(){
   const p = SA.d.people.find(x => x.name === SA.cur), I = SA.d.info;
   if (!p) { box.className = 'tv-status idle'; box.innerHTML = '<div class="s-title">點名字：改張數、收錢、發卡</div><div class="s-sub">時間會自動記下來</div>'; return; }
   box.className = 'tv-status ' + (p.paid ? 'ok' : p.qty > 0 ? 'dup' : 'idle');
-  const from = { web:'自己用連結登記', app:'在 APP 登記', admin:'你幫他登記' }[p.from] || '';
+  const from = { web:'自己用連結登記', typed:'自己打名字登記', app:'在 APP 登記', admin:'你幫他登記' }[p.from] || '';
   const need = p.qty * I.price, diff = p.paid ? need - p.amount : 0, dis = SA.busy ? 'disabled' : '';
-  box.innerHTML = `<div class="s-name">${esc(p.name)}</div><div class="s-sub">${p.bus ? `第${p.bus}車` : '總表上已經沒有這個人'}${p.regAt ? `・${mdZh(p.regAt.slice(0,10))} ${p.regAt.slice(11,16)} ${from}` : ''}</div>
+  box.innerHTML = `<div class="s-name">${esc(p.name)}</div><div class="s-sub">${p.bus ? `第${p.bus}車` : '名單外（總表上沒有這個名字，請確認）'}${p.regAt ? `・${mdZh(p.regAt.slice(0,10))} ${p.regAt.slice(11,16)} ${from}` : ''}</div>
     <div class="sa-ed">
-      <div class="sa-ln"><b>張數</b><div class="tv-pay" role="group" aria-label="張數">${[0,1,2,3].map(q => `<button type="button" data-sa="q" data-q="${q}" aria-pressed="${p.qty === q}" ${dis}>${q ? q + ' 張' : '不用'}</button>`).join('')}</div></div>
+      <div class="sa-ln"><b>張數</b><div class="tv-pay" role="group" aria-label="張數">${Array.from({ length: (I.max || 5) + 1 }, (_, q) => q).map(q => `<button type="button" data-sa="q" data-q="${q}" aria-pressed="${p.qty === q}" ${dis}>${q ? q + ' 張' : '不用'}</button>`).join('')}</div></div>
       ${p.paid ? `<div class="sa-ln"><b>✅ 已收 ${simMoney(p.amount)} 元（${SIM_WAY[p.way]}）</b><span class="muted">${esc(mdZh(p.paidAt.slice(0,10)))} ${esc(p.paidAt.slice(11,16))}</span></div>
           ${diff ? `<div class="sa-warn">張數改過了：應收 ${simMoney(need)} 元，${diff > 0 ? `還差 ${simMoney(diff)} 元` : `要退 ${simMoney(-diff)} 元`}</div>` : ''}
           <div class="sa-ln"><button type="button" class="tv-together" data-sa="pay" data-w="${p.way === 'cash' ? 'transfer' : 'cash'}" ${dis}>改成${p.way === 'cash' ? '轉帳' : '付現'}${diff ? `（${simMoney(need)} 元）` : ''}</button><button type="button" class="tv-undo" data-sa="unpay" ${dis}>復原（取消收錢）</button></div>`
