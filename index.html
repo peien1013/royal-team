@@ -250,6 +250,79 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .vn-sum div{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed #EAD9B3}.vn-sum div:last-child{border-bottom:0}
 .vn-sum span{flex:none;width:3em;color:var(--muted);font-weight:700}.vn-sum b{flex:1;font-size:16px;word-break:break-word}
 .va-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.va-who b{font-size:18px}
+/* 💰 收帳・保證金（2026-12-01） */
+.py-head h2{margin:0 0 2px}
+.py-net{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0B2C55,#0B72C4);color:#fff}
+.py-net span{font-weight:700;font-size:15px;opacity:.9}.py-net b{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#FFE08A}
+.py-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.py-box{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid transparent;border-radius:16px;padding:12px 14px;text-align:left;font:inherit;color:var(--text);
+  box-shadow:var(--shadow);transition:transform 160ms cubic-bezier(.23,1,.32,1),border-color 160ms ease;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.py-box:active{transform:scale(.97)}
+.py-box .k{font-size:15px;font-weight:800}.py-box .n{font-size:28px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.py-box .n small{font-size:14px;font-weight:700}
+.py-box .a{font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.py-box.ok{background:var(--ok-soft)}.py-box.ok .n{color:var(--ok)}.py-box.pend{background:var(--pend-soft)}.py-box.pend .n{color:var(--pend)}
+.py-box.bad{background:var(--bad-soft)}.py-box.bad .n{color:var(--bad)}.py-box.late{background:var(--late-soft)}.py-box.late .n{color:var(--late)}.py-box.gray{background:var(--gray-soft)}
+.py-box.on{border-color:currentColor}.py-box.ok.on{border-color:var(--ok)}.py-box.pend.on{border-color:var(--pend)}.py-box.bad.on{border-color:var(--bad)}.py-box.late.on{border-color:var(--late)}
+.py-btns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin-top:10px}.py-btns .btn{min-height:52px;font-size:16px;white-space:normal;padding:0 8px;line-height:1.25}
+.py-row{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:0;border-left:6px solid var(--gray);border-radius:14px;padding:12px;margin:0 0 8px;text-align:left;font:inherit;color:var(--text);
+  box-shadow:var(--shadow);transition:transform 160ms cubic-bezier(.23,1,.32,1);touch-action:manipulation}
+.py-row:active{transform:scale(.98)}
+.py-row.st-paid{border-left-color:var(--ok)}.py-row.st-pending{border-left-color:var(--pend)}.py-row.st-unpaid,.py-row.st-part{border-left-color:var(--bad)}.py-row.st-refunded{border-left-color:var(--late)}
+.py-row .avatar{width:44px;height:44px;flex:0 0 44px}
+.py-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.py-name{font-size:18px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.py-name .pill{font-size:13px;padding:1px 8px}
+.py-sub{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.py-amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto;text-align:right}
+.py-amt b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}.py-amt small{display:block;font-size:12px;color:var(--bad);font-weight:700}
+.py-amt .pill{font-size:13px;padding:1px 10px}
+.py-who{display:flex;align-items:center;gap:10px}.py-who .py-wi{flex:1;min-width:0}.py-who .avatar{width:52px;height:52px;flex:0 0 52px}.py-who .pill{flex:0 0 auto}
+.py-sheet .sheet-b{overflow-x:hidden}
+.py-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.py-kv>div{background:var(--gray-soft);border-radius:12px;padding:8px 10px}.py-kv small{display:block;color:var(--muted);font-size:13px;font-weight:700}.py-kv b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.py-h{font-weight:800;font-size:17px;margin:18px 0 8px}
+.py-pay{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ok-soft);margin-bottom:6px}
+.py-ic{font-size:22px}.py-pm{flex:1;min-width:0;font-size:16px}.py-pm b{font-variant-numeric:tabular-nums}.py-pm small{display:block;color:var(--muted);font-size:13px}
+.py-pay .btn{flex:0 0 auto;width:auto;min-height:40px}
+.py-seg button,.seg.pm3 button{font-size:16px;padding:0 2px;white-space:nowrap;letter-spacing:-.01em}
+.py-amt-in{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+#adm-pay-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;align-content:flex-start;min-height:64px}   /* 先留好高度：數字載入後下面的卡片不會被往下推 */.py-mini-net{width:100%;font-size:15px;color:var(--muted)}.py-mini-net b{color:var(--text);font-size:18px;font-variant-numeric:tabular-nums}
+.notice.pend{background:var(--pend-soft);color:#6E4800}
+/* 我的成長：③ 清單式（2026-12-01 使用者選的） */
+/* 1～3 版共用：報名卡深藍＋金色、成長數字四種顏色 */
+.gl-c .reg-card{background:linear-gradient(140deg,#0B2C55 0%,#0B4F92 60%,#0B72C4 100%);color:#fff;border:0;box-shadow:0 10px 28px rgba(11,44,85,.28)}
+.gl-c .reg-card h3{color:#FFE08A}.gl-c .reg-card .muted,.gl-c .reg-card .hint{color:rgba(255,255,255,.85)}
+.gl-c .reg-card .btn-primary{background:linear-gradient(180deg,#F7D774,#D4A62A);color:#2B1D00;box-shadow:0 6px 16px rgba(212,166,42,.35)}
+.gl-c .reg-card .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.gl-c .gstats .stat:nth-child(1){--tone:#E8590C}.gl-c .gstats .stat:nth-child(2){--tone:#2F6FD0}.gl-c .gstats .stat:nth-child(3){--tone:#17894F}.gl-c .gstats .stat:nth-child(4){--tone:#7A4FC4}
+.gl-c .dr-empty{background:linear-gradient(160deg,#F6F0FF,#FFF1F7);border-top:0}
+.gl-c .dr-empty h3{color:#5A2FA0}
+.gl-c .dr-empty .btn-primary{background:linear-gradient(180deg,#9A6BE0,#7A4FC4);box-shadow:0 6px 16px rgba(122,79,196,.3)}
+/* 1：發布日誌＝綠色一條 */
+.gl-post{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:14px 16px;border:2px solid #BFE6CF;border-radius:22px;background:var(--ok-soft);color:#0E5E36;font:inherit;text-align:left;
+  box-shadow:var(--shadow);touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.gl-post:active,.gl-tile:active,.gl-row:active{transform:scale(.97)}
+.gl-ic{flex:0 0 auto;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:#fff}
+.gl-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gl-tx b{font-size:19px}.gl-tx small{font-size:14px;opacity:.8}
+.gl-go{font-size:28px;font-weight:300;opacity:.6}
+/* 2：左右兩格 */
+.gl-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.gl-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;padding:16px 14px;border-radius:24px;border:0;font:inherit;text-align:left;box-shadow:var(--shadow);touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.gl-tile .gl-ic{margin-bottom:6px}.gl-tile b{font-size:18px;line-height:1.3}.gl-tile small{font-size:14px;opacity:.8;line-height:1.35}
+.gl-tile.g-post{background:linear-gradient(160deg,#E3F4EA,#C9EBD8);color:#0E5E36}.gl-tile.g-dream{background:linear-gradient(160deg,#F3ECFF,#E5D6FF);color:#4A2390}
+.gl-tile.done,.gl-row.done{opacity:.75}
+/* 3：清單式 */
+.gl-list{padding:8px 8px 6px}.gl-lh{font-weight:800;font-size:15px;color:var(--muted);padding:8px 10px 4px}
+.gl-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border:0;border-radius:16px;background:transparent;font:inherit;color:var(--text);text-align:left;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.gl-row+.gl-row{border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+.gl-row.g-post .gl-ic{background:var(--ok-soft)}.gl-row.g-dream .gl-ic{background:#F3ECFF}
+.gl-row.g-post b{color:#0E5E36}.gl-row.g-dream b{color:#4A2390}
+/* 本月課表：網頁版（她做的 royal-schedule）／簡易版 */
+.sched-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--gray-soft);border-radius:14px;padding:4px;margin:0 0 10px}
+.sched-mode button{min-height:44px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:16px;font-weight:800;color:var(--muted);white-space:nowrap;touch-action:manipulation;transition:background-color 160ms ease,color 160ms ease}
+.sched-mode button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px rgba(20,40,60,.12)}
+.sched-web{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#FFF8E7}
+.sched-web iframe{display:block;width:100%;height:1500px;border:0}.sched-web iframe.fit{overflow:hidden}
+.sched-web-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sched-web-foot .btn{width:auto}
 .va-pur{font-size:15px;line-height:1.6;margin:4px 0 8px;word-break:break-word}
 .va-note{margin-bottom:8px}
 .va-btns{gap:8px;flex-wrap:wrap}.va-btns .btn{flex:1}
@@ -1576,7 +1649,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .dr-item .ck{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #B9A3E0;display:grid;place-items:center;font-weight:900;color:#fff}
 .dr-item.done .ck{background:var(--ok);border-color:var(--ok)}
 .dr-item.done span:last-child{color:var(--muted);text-decoration:line-through}
-.dr-empty{text-align:center;padding:8px 0}
+.dr-empty{text-align:center;padding:18px 18px 20px}
 .dr-empty .big-e{font-size:44px}
 .de-img{width:100%;aspect-ratio:4/3;border-radius:14px;border:2px dashed #C9A7F5;background:#FAF7FF;display:grid;place-items:center;color:#7A5BB5;font-weight:700;overflow:hidden}
 .de-img img{width:100%;height:100%;object-fit:cover}
@@ -3005,7 +3078,7 @@ const MockApi = {
   async regApply(p={}){ await this._wait(); const me = this._me(), st = mockRegStatus(me), fee = MockDB.activity.fee||0;
     if (st.status==='joined' || st.status==='pending') return st; if (!st.canApply) throw new Error('REG_CLOSED');
     if (p.agree!==true) throw new Error('AGREE_REQUIRED');
-    if (fee && !['transfer','cash'].includes(p.payMethod)) throw new Error('PAY_REQUIRED');
+    if (fee && !['transfer','cash','linepay'].includes(p.payMethod)) throw new Error('PAY_REQUIRED');
     if (fee && p.payMethod==='transfer' && !/^\d{5}$/.test(p.last5||'')) throw new Error('BAD_LAST5');
     MockDB.reg.pending.set(me.id, { id:uid('G'), at:Date.now(), fee, payMethod: fee ? p.payMethod : '', last5: p.payMethod==='transfer' ? p.last5 : '' }); return mockRegStatus(me); },
   async adminRename(memberId, name){ await this._wait(); const m = MockDB.byId[memberId]; if (!m) throw new Error('NOT_FOUND'); if (!validName(name)) throw new Error('BAD_NAME'); m.name = name; return { ok:true, name }; },
@@ -3620,6 +3693,36 @@ const MockApi = {
       return { id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color, tw:m.tw||'', role:m.role||'member', status:m.status||'approved', joined:todayStr(),
         upId: up?up.id:'', upName: up?up.name:'', upText:'', headId: x.d?x.h.id:'', headName: x.d?x.h.name:'', depth:x.d, downs: MockDB.members.filter(k=>k.uplineId===m.id).length,
         fee: st[i%5], feeLast5:'', acts: mockJoined(m) ? [MockDB.activity.name] : [] }; }) }; },
+  // 💰 收帳表（示範版：一開始幾個人已經收了，現金、轉帳、LINE Pay 各有；一位先付一半）
+  _payInit(){ if (MockDB.pays) return; const act = MockDB.activity, T = todayStr(), M = ['cash','transfer','linepay']; MockDB.pays = []; MockDB.refunds = MockDB.refunds || new Map();
+    MockDB.members.filter(m=>MockDB.reg.ids.has(m.id) && m.paid).forEach((m,i)=>{ const meth = M[i%3];
+      MockDB.pays.push({ id:uid('Y'), key:'m:'+m.id, amount: i===2 ? Math.round(act.fee/2) : act.fee, method:meth, last5: meth==='transfer' ? String(10000+i*7919).slice(-5) : '', note: i===2 ? '先付一半' : '', date:addDays(T,-(i%9)), byName:'呂佩恩', status:'paid' }); }); },
+  async adminPayList(){ await this._wait(); this._payInit(); const act = MockDB.activity, fee = act.fee||0, r = MockDB.reg, T = todayStr(), rows = new Map();
+    const row = (key, m, tw) => rows.get(key) || (rows.set(key, { key, memberId:m?m.id:'', tw:m?(m.tw||''):tw, name:m?m.name:'', inApp:!!m, avatarUrl:m?(m.avatarUrl||''):'', color:m?m.color:'',
+      reg:'', regId:'', apply:null, pays:[], paid:0, due:fee, refund:0, refundDate:'', refundHow:'', refundBy:'', reached:false, state:'' }), rows.get(key));
+    MockDB.members.forEach(m=>{ if (r.ids.has(m.id)) row('m:'+m.id, m).reg = 'active'; else if (r.pending.has(m.id)) { const v = r.pending.get(m.id), x = row('m:'+m.id, m); x.reg = 'pending'; x.regId = v.id; x.apply = { method:v.payMethod, last5:v.last5||'', fee:v.fee||fee }; } });
+    r.tws.forEach(tw=>{ const m = MockDB.members.find(x=>x.tw===tw); if (m && rows.has('m:'+m.id)) return; const x = m ? row('m:'+m.id, m) : row('t:'+tw, null, tw); if (!x.reg) x.reg = 'active'; });
+    MockDB.pays.filter(p=>p.status==='paid').forEach(p=>{ const m = p.key.startsWith('m:') ? MockDB.byId[p.key.slice(2)] : null; if (p.key.startsWith('m:') && !m) return;
+      const x = m ? row(p.key, m) : row(p.key, null, p.key.slice(2)); x.pays.push({ id:p.id, amount:p.amount, method:p.method, last5:p.last5, note:p.note, date:p.date, byName:p.byName }); x.paid += p.amount; });
+    const out = [...rows.values()].filter(x=>x.reg || x.paid>0);
+    out.forEach(x=>{ const f = x.memberId && MockDB.refunds.get(x.memberId); if (f) { x.refund = f.amount; x.refundDate = f.date; x.refundHow = f.how; x.refundBy = '呂佩恩'; }
+      x.reached = !!(x.memberId && act.feeMode==='deposit' && x.reg==='active' && computeDays(x.memberId, act).reached);
+      x.state = x.refund>0 ? 'refunded' : x.reg==='pending' && !x.paid ? 'pending' : !x.reg && x.paid>0 ? 'out' : fee && x.paid>=fee ? 'paid' : x.paid>0 ? 'part' : 'unpaid'; });
+    const sum = { people:0, paidN:0, paidAmt:0, pendN:0, pendAmt:0, unpaidN:0, unpaidAmt:0, refundN:0, refundAmt:0, net:0, toRefundN:0, toRefundAmt:0 };
+    out.forEach(x=>{ if (x.reg) sum.people++; sum.paidAmt += x.paid; if (x.state==='paid') sum.paidN++; if (x.state==='pending'){ sum.pendN++; sum.pendAmt += fee; }
+      if (x.state==='unpaid'||x.state==='part'){ sum.unpaidN++; sum.unpaidAmt += Math.max(0, fee-x.paid); } if (x.refund){ sum.refundN++; sum.refundAmt += x.refund; } if (x.reached && x.state==='paid'){ sum.toRefundN++; sum.toRefundAmt += fee; } });
+    sum.net = sum.paidAmt - sum.refundAmt;
+    return { act:{ id:act.id, name:act.name, fee, feeMode:act.feeMode, start:act.start, end:act.end }, rows:out, sum, today:T }; },
+  async adminPayAdd(p){ await this._wait(); this._payInit(); const amt = Math.round(+p.amount);
+    if (!(amt>=1)) throw new Error('BAD_AMOUNT'); if (!PAY_NAME[p.method]) throw new Error('PAY_REQUIRED');
+    if (p.method==='transfer' && p.last5 && !/^\d{5}$/.test(p.last5)) throw new Error('BAD_LAST5'); if (!p.date || p.date > todayStr()) throw new Error('BAD_PAY_DATE');
+    const r = MockDB.reg; let approved = false, added = false, key;
+    if (p.memberId) { const m = MockDB.byId[p.memberId]; if (!m) throw new Error('NOT_FOUND'); key = 'm:'+m.id;
+      if (!r.ids.has(m.id) && !r.tws.has(m.tw)) { if (r.pending.has(m.id)) { r.pending.delete(m.id); approved = true; if (m.id===MockDB.ME.id) Demo.notJoined = false; } else added = true; r.ids.add(m.id); } }
+    else { const tw = String(p.tw||'').toUpperCase(); if (!/^[A-Z0-9-]{4,20}$/.test(tw)) throw new Error('BAD_TW'); key = 't:'+tw; if (!r.tws.has(tw)) { r.tws.add(tw); added = true; } }
+    const id = uid('Y'); MockDB.pays.push({ id, key, amount:amt, method:p.method, last5:p.method==='transfer' ? (p.last5||'') : '', note:String(p.note||'').slice(0,60), date:p.date, byName:MockDB.ME.name, status:'paid' });
+    return { ok:true, paymentId:id, approved, added }; },
+  async adminPayCancel(id){ await this._wait(); const x = (MockDB.pays||[]).find(p=>p.id===id); if (!x) throw new Error('NOT_FOUND'); const ok = x.status==='paid'; x.status = 'cancelled'; return { ok:true, cancelled:ok }; },
   async adminSecurity(){ await this._wait(); return { autoApprove: MockDB.autoApprove || 'Y', logoutAllAt: MockDB.logoutAllAt || '', blocked: (MockDB.blocked||[]).slice(), alertEmail: true, notifyTo: '有' }; },
   async adminUnblock(key){ await this._wait(); MockDB.blocked = (MockDB.blocked||[]).filter(b=>b.key!==key); return { ok:true }; },
   async adminLogoutEveryone(){ await this._wait(); MockDB.logoutAllAt = new Date().toLocaleString('sv-SE').slice(0,19); return { ok:true, at:MockDB.logoutAllAt }; },
@@ -3627,7 +3730,7 @@ const MockApi = {
     if (block) (MockDB.blocked = MockDB.blocked || []).push({ key:'blocked:LINE:'+id, name:m.name, provider:'LINE', loginName:m.name });
     kids.forEach(k=>{ k.uplineId = m.uplineId||''; }); MockDB.members = MockDB.members.filter(k=>k.id!==id); return { ok:true, moved:kids.length, movedTo:(MockDB.byId[m.uplineId]||{}).name||'' }; },
   async adminTree(){ await this._wait(); return { members: MockDB.members.filter(m=>m.status!=='pending').map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color, up:m.uplineId||'', role:m.role||'member', joined:'', upText:m.uplineText||'' })) }; },
-  async adminDepositRefund(a, id, on){ await this._wait(); return { ok:true, refunded:on }; },
+  async adminDepositRefund(a, id, on, how){ await this._wait(); MockDB.refunds = MockDB.refunds || new Map(); if (on) MockDB.refunds.set(id, { amount:MockDB.activity.fee, date:todayStr(), how:PAY_NAME[how]||'' }); else MockDB.refunds.delete(id); return { ok:true, refunded:on }; },
   async adminDashboard(){
     await this._wait();
     const act = MockDB.activity, T = todayStr();
@@ -3789,6 +3892,9 @@ const GasApi = {
   adminRegReview(registrationId, ok){ return this.call('admin.reg.review', {registrationId, ok:!!ok}, {retry:0}); },
   adminRegSet(memberId, on, activityId){ return this.call('admin.reg.set', {memberId, on:!!on, activityId}, {retry:0}); },
   adminRegImport(tws, activityId){ return this.call('admin.reg.import', {tws, activityId}, {retry:0}); },
+  adminPayList(activityId){ return this.call('admin.pay.list', activityId ? {activityId} : {}); },   // 💰 收帳表
+  adminPayAdd(p){ return this.call('admin.pay.add', p, {retry:0}); },
+  adminPayCancel(paymentId){ return this.call('admin.pay.cancel', {paymentId}, {retry:0}); },
   honorQuote(quote, memberId){ return this.call('honor.quote', {quote, memberId}, {retry:0}); },
   adminHonorAdd(memberId, title){ return this.call('admin.honor.add', {memberId, title}, {retry:0}); },
   adminHonorRemove(honorId){ return this.call('admin.honor.remove', {honorId}, {retry:0}); },
@@ -3879,7 +3985,7 @@ const GasApi = {
   feeApply(p){ return this.call('fee.apply', p, {retry:0}); },
   adminFeeList(month){ return this.call('admin.fee.list', month ? {month} : {}); },
   adminFeeSet(memberId, month, to, method){ return this.call('admin.fee.set', Array.isArray(month) ? {memberId, months:month, to, method} : {memberId, month, to, method}, {retry:0}); },
-  adminDepositRefund(activityId, memberId, on){ return this.call('admin.deposit.refund', {activityId, memberId, on}, {retry:0}); },
+  adminDepositRefund(activityId, memberId, on, method){ return this.call('admin.deposit.refund', {activityId, memberId, on, method}, {retry:0}); },
   adminMember(id){ return this.call('admin.member', {memberId:id}); },
   adminReview(postId, decision){ return this.call('admin.review', {postId, decision}); },
   adminApprove(memberId, ok){ return this.call('admin.approve', {memberId, ok}); }
@@ -3897,7 +4003,7 @@ const QC_DROP = {
   'admin.course.save':['courses','admcourses'], 'admin.course.hide':['courses','admcourses'],
   'admin.link.save':['admlinks'], 'admin.link.hide':['admlinks'], 'admin.link.move':['admlinks']
 };
-const QC_ADMIN_READS = ['admin.guest.list','admin.walk.probe','admin.manual.fastPut','admin.manual.fastDone','admin.walk.list','admin.security.get','admin.dashboard','admin.member','admin.course.tickets','admin.reg.list','admin.roster','admin.tree','admin.fee.list','admin.course.all','admin.link.all'];   // 只是「看」：不要清掉暫存（2026-11-24 使用者：後台會 LAG）
+const QC_ADMIN_READS = ['admin.pay.list','admin.guest.list','admin.walk.probe','admin.manual.fastPut','admin.manual.fastDone','admin.walk.list','admin.security.get','admin.dashboard','admin.member','admin.course.tickets','admin.reg.list','admin.roster','admin.tree','admin.fee.list','admin.course.all','admin.link.all'];   // 只是「看」：不要清掉暫存（2026-11-24 使用者：後台會 LAG）
 const QuickCache = {
   mem: {}, busy: {}, at: {},
   key(k){ return 'qc:' + ((S.me && S.me.id) || '_') + ':' + k; },
@@ -4000,7 +4106,7 @@ function errText(e){
     CODE_WRONG:'驗證碼不對，請再輸入一次。', CODE_EXPIRED:'驗證碼過期了，請重新寄一次。', CODE_LOCKED:'錯太多次了，請重新寄驗證碼。',
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
-    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', DUP:'這位夥伴已經對到名單上的另一個人了。',
+    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', DUP:'這位夥伴已經對到名單上的另一個人了。',
     VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看動態、報名課程喔。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
@@ -5109,6 +5215,7 @@ function go(tab, opts={}){
   if (S.sub==='venue') return renderVenue(main);   // 🏛 會場租借（2026-11-30）
   if (S.sub==='venueBook') return renderVenueBook(main);
   if (S.sub==='venueAdmin') return renderVenueAdmin(main);
+  if (S.sub==='adminPay') return renderAdminPay(main);   // 💰 收帳・保證金（2026-12-01）
   if (S.sub==='catalog') return renderCatalog(main);
   if (S.sub==='rulesView') return renderRulesView(main);
   if (S.sub==='manual') return renderManual(main);
@@ -6566,9 +6673,27 @@ function teacherPhoto(t){
   const n = String(t||'').split(/[、,，\s]+/).find(x => TEACHER_IMG[x]);
   return n ? `<img class="c-teacher" src="${TEACHER_IMG[n]}" alt="${esc(n)}" width="168" height="240" loading="lazy" decoding="async">` : '';
 }
-/* 本月課表：讀「RoyalTeam 行事曆」的資料（課表照舊在行事曆試算表編輯） */
+/* 本月課表：讀「RoyalTeam 行事曆」的資料（課表照舊在行事曆試算表編輯）
+   2026-12-01 08:24 使用者：「把我設計的課表網頁套進來 APP 裡面…網頁版的我做得很好，我想要看到那個網頁版的」
+   → 預設「🎨 網頁版」：在 APP 裡直接放她的網頁（peien1013.github.io/royal-schedule，跟 APP 同一個網域，高度自動跟著內容）；
+     上面切換「📋 簡易版」＝原本 APP 自己排的課表。選哪個記在這支手機。 */
+const SCHED_WEB = 'https://peien1013.github.io/royal-schedule/';
 async function renderSchedule(box){
-  return quickRender(box, 'schedule', () => api.getSchedule(), d => drawSchedule(box, d));
+  const mode = store('royal_sched_mode') === 'app' ? 'app' : 'web';
+  box.innerHTML = `<div class="sched-mode" role="group" aria-label="課表樣式"><button class="${mode==='web'?'on':''}" data-act="sched-mode" data-m="web" aria-pressed="${mode==='web'}">🎨 網頁版</button><button class="${mode==='app'?'on':''}" data-act="sched-mode" data-m="app" aria-pressed="${mode==='app'}">📋 簡易版</button></div><div class="sched-body"></div>`;
+  const body = $('.sched-body', box);
+  if (mode === 'web') return drawSchedWeb(body);
+  return quickRender(body, 'schedule', () => api.getSchedule(), d => drawSchedule(body, d));
+}
+function drawSchedWeb(body){
+  body.innerHTML = `<div class="sched-web"><iframe id="sched-if" src="${SCHED_WEB}" title="皇家行事曆・本月課表（網頁版）"></iframe></div>
+    <div class="sched-web-foot"><button class="btn btn-outline btn-sm rc-link" data-act="rc-open" data-from="academy">📅 全年行事曆（放假・活動）</button>
+      <a class="btn btn-ghost btn-sm" href="${SCHED_WEB}" target="_blank" rel="noopener">↗ 用瀏覽器開</a></div>`;
+  const f = $('#sched-if', body);
+  const fit = () => { try { const d = f.contentDocument; if (!d || !d.body) return; const h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    if (h > 300) { f.style.height = h + 'px'; f.classList.add('fit'); } } catch(_){} };   // 同一個網域才量得到；量不到（示範版）就照固定高度、裡面自己捲
+  f.addEventListener('load', () => { fit(); try { const d = f.contentDocument; if (window.ResizeObserver && d && d.body) new ResizeObserver(fit).observe(d.body); } catch(_){}
+    let n = 0; const t = setInterval(() => { fit(); if (++n > 24 || !f.isConnected) clearInterval(t); }, 500); });
 }
 async function drawSchedule(box, d){
   if (!d || !d.available){ box.innerHTML = '<div class="card center"><div style="font-size:40px">📅</div><div class="muted">本月課表暫時讀不到，請稍後再看。</div></div>'; return; }
@@ -7220,7 +7345,8 @@ function tripTile(kind){
 /** 圖示圖片（2026-11-25 09:12 使用者請 GPT 做的一整套：藍底金線；新享購用它自己的 APP 圖示；09:35 會員卡＝金色皇冠卡）。 */
 const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:'tiles/travel.jpg', hsr:'tiles/hsr.jpg', meal:'tiles/meal.jpg',
   team:'tiles/team.jpg', tickets:'tiles/tickets.jpg', card:'tiles/card.jpg', settings:'tiles/settings.jpg', nushop:'tiles/nushop.jpg', manual:'tiles/manual.jpg', play:'tiles/play.jpg', walk:'tiles/walk.jpg', catalog:'tiles/catalog.jpg',
-  rules:'tiles/rules.webp', vote:'tiles/vote.webp', cal:'tiles/cal.webp' };   // cal：行事曆（立式桌曆＋紅圈＋小皇冠；2026-11-29 20:58 使用者請 GPT 做的）   // rules：活動辦法（卷軸＋終點旗＋碼錶）、vote：投票（投票箱＋打勾選票）（2026-11-29 11:16 使用者請 GPT 做的，同一套藍底金線；webp 檔案小一半）   // catalog：目錄（2026-11-28 00:35 使用者請 GPT 做的：產品型錄＋金色放大鏡書籤）   // walk：一起走走（2026-11-27 16:10 使用者請 GPT 做的鞋子＋地圖）   // manual：手冊（2026-11-26 12:51 使用者請 GPT 做的）
+  rules:'tiles/rules.webp', vote:'tiles/vote.webp', cal:'tiles/cal.webp',
+  news:'tiles/news.webp', health:'tiles/health.webp', venue:'tiles/venue.webp' };   // 2026-12-01 08:16 使用者請 GPT 做的：公司專區（如新標誌＋金色擴音喇叭）、健康評量（體脂計＋金色軟尺＋綠葉）、會場租借（白色會場＋金色鑰匙）   // cal：行事曆（立式桌曆＋紅圈＋小皇冠；2026-11-29 20:58 使用者請 GPT 做的）   // rules：活動辦法（卷軸＋終點旗＋碼錶）、vote：投票（投票箱＋打勾選票）（2026-11-29 11:16 使用者請 GPT 做的，同一套藍底金線；webp 檔案小一半）   // catalog：目錄（2026-11-28 00:35 使用者請 GPT 做的：產品型錄＋金色放大鏡書籤）   // walk：一起走走（2026-11-27 16:10 使用者請 GPT 做的鞋子＋地圖）   // manual：手冊（2026-11-26 12:51 使用者請 GPT 做的）
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
 const MEMBER_TITLES = { company:'公司專員', ceo:'皇家CEO' };
 const FEE_NOW_ZH = { paid:'這個月月費已繳', pending:'這個月月費等確認', none:'這個月月費未繳', exempt:'不用繳月費', trial:'試用期（不用繳）' };
@@ -9162,7 +9288,7 @@ function regCardHTML(){
   const when = `<div class="muted small"><span class="nw">${mdZh(a.start)} ～ ${mdZh(a.end)}</span>${r.deadline?`<wbr><span class="nw">・報名截止 ${mdZh(r.deadline)}</span>`:''}</div>`;
   if (r.status==='pending') return `<div class="card reg-card"><h3>🏁 ${esc(a.name)}</h3>${when}
     <div class="notice ok mt">✅ 已送出報名，等管理員審核。<br>通過後，底部按鈕會變成「我的進度」。</div>
-    ${r.mine&&r.mine.fee?`<div class="hint">${fw} NT$${r.mine.fee.toLocaleString()}・${r.mine.payMethod==='cash'?'現金（請交給管理員）':'轉帳・後五碼 '+esc(r.mine.last5)}</div>`:''}</div>`;
+    ${r.mine&&r.mine.fee?`<div class="hint">${fw} NT$${r.mine.fee.toLocaleString()}・${r.mine.payMethod==='cash'?'現金（請交給管理員）':esc(payText(r.mine.payMethod, r.mine.last5))}</div>`:''}</div>`;
   const rulesBtn = rulesLink() ? '<button class="btn btn-ghost mt" data-act="rules-open">📜 看活動辦法</button>' : '';   // 2026-11-28：活動辦法＝使用者的 Canva
   if (r.opensOn) return `<div class="card reg-card"><h3>🏁 ${esc(a.name)}</h3>${when}<div class="notice info mt">📅 <b>${mdZh(r.opensOn)} 開放報名</b>，到時候這裡會出現「我要報名參加」。</div>${rulesBtn}</div>`;
   if (!r.canApply) return r.status==='rejected' ? `<div class="card reg-card"><h3>🏁 ${esc(a.name)}</h3>${when}<div class="notice err mt">這次的報名沒有通過，有問題請洽管理員。</div></div>` : '';
@@ -9206,11 +9332,12 @@ function renderRegApply(main){
       ${nav(fee?'next':'confirm','下一步')}</div>`;
   else if (R.step===2 && fee) body = `<div class="card"><h2 class="act-name">${fw} NT$${fee.toLocaleString()}</h2>
       <label class="lbl">怎麼付？</label>
-      <div class="seg" style="grid-template-columns:1fr 1fr"><button data-pm="transfer" class="${R.payMethod==='transfer'?'on':''}">🏦 轉帳</button><button data-pm="cash" class="${R.payMethod==='cash'?'on':''}">💵 現金</button></div>
+      <div class="seg pm3"><button data-pm="transfer" class="${R.payMethod==='transfer'?'on':''}">🏦 轉帳</button><button data-pm="cash" class="${R.payMethod==='cash'?'on':''}">💵 現金</button><button data-pm="linepay" class="${R.payMethod==='linepay'?'on':''}">💚 LINE Pay</button></div>
       ${R.payMethod==='transfer'?`<div class="notice info mt uc">${esc(r.payInfo||'')}</div>
         <label class="lbl" for="rg-last5">你的匯款帳號後五碼<span class="req">必填</span></label>
         <input class="inp" id="rg-last5" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="例如：12345" value="${esc(R.last5)}">
         <div class="hint">轉帳後填上，管理員對帳用。</div>`
+      : R.payMethod==='linepay' ? '<div class="notice info mt">請用 LINE Pay 付給管理員，管理員收到後就會核准你的報名。</div>'
       : '<div class="notice info mt">請把現金交給管理員，管理員收到後就會核准你的報名。</div>'}
       ${nav('confirm','下一步')}</div>`;
   else body = `<div class="card"><h2 class="act-name">確認報名</h2>
@@ -9218,7 +9345,7 @@ function renderRegApply(main){
       <div class="kv"><span class="k">TW 帳號</span><span class="v">${S.me.tw?esc(S.me.tw):'（沒有填）'}</span></div>
       <div class="kv"><span class="k">活動</span><span class="v">${esc(a.name)}</span></div>
       ${fee?`<div class="kv"><span class="k">${fw}</span><span class="v">NT$${fee.toLocaleString()}</span></div>
-      <div class="kv"><span class="k">繳費方式</span><span class="v">${R.payMethod==='cash'?'現金':'轉帳・後五碼 '+esc(R.last5)}</span></div>`:''}
+      <div class="kv"><span class="k">繳費方式</span><span class="v">${esc(payText(R.payMethod, R.last5))}</span></div>`:''}
       <div class="hint">送出後，管理員${fee?'確認收到'+fw+'':'確認'}就會核准；核准後底部按鈕會變成「我的進度」。</div>
       <div id="rg-err" class="notice err hidden mt"></div>
       <button class="btn btn-primary mt" data-rg="send">送出報名</button><button class="btn btn-outline mt" data-rg="prev">上一步</button></div>`;
@@ -9250,6 +9377,26 @@ function renderGrowth(main, memberId){
   const mine = !memberId || (S.me && memberId === S.me.id);
   return quickRender(main, 'growth:' + (mine ? 'me' : memberId), () => api.getGrowth(mine ? undefined : memberId), g => drawGrowth(main, g));
 }
+/* 我的成長：最上面幾塊的版面（2026-12-01 08:46 使用者截圖：「這裡的顏色有點疊在一起？可以分不一樣的色塊？還是左一右一？還是怎麼排版比較好看，你重新設計」）
+   0＝原本；1＝色塊分區（報名卡深藍金、日誌綠色、夢想紫色）；2＝左右兩格（日誌、夢想並排）；3＝清單式（一張卡兩行）。
+   08:57 使用者選「3」→ 大家都用 ③ 清單式（報名卡深藍金、下面一張白卡「今天可以做的事」兩行、成長數字四種顏色）。試看鈕拿掉了；其他版的程式留著，之後想換只要改 GROW_LOOK。 */
+const GROW_LOOK = '3';
+const growLook = () => GROW_LOOK;
+function growTopHTML(L, st, g){
+  const reg = `<div id="reg-card">${regCardHTML()}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>`;
+  const dreamCard = `<div id="my-dream">${dreamCardHTML(g.dream, true)}</div>`, empty = dreamEmpty(g.dream);
+  if (L === '0') return reg + (st.todayDone ? '' : '<button class="btn btn-primary mb" data-act="compose-today">＋ 發布今天的行動日誌</button>') + dreamCard;
+  if (L === '1') return reg + (st.todayDone ? '' : `<button class="gl-post" data-act="compose-today"><span class="gl-ic" aria-hidden="true">✏️</span><span class="gl-tx"><b>發布今天的行動日誌</b><small>今天還沒打卡，寫一篇就算</small></span><span class="gl-go" aria-hidden="true">›</span></button>`) + dreamCard;
+  const P = st.todayDone ? { ic:'✅', t:'今天已經打卡', s:'明天再來寫一篇', act:'' } : { ic:'✏️', t:'發布今天的日誌', s:'今天還沒打卡', act:'compose-today' };
+  const D = empty ? { ic:'✨', t:'寫下我的夢想', s:'夢想版每天提醒自己', act:'dream-edit' } : { ic:'✨', t:'我的夢想', s:'看我的夢想版', act:'gl-dream' };
+  const attr = x => x.act ? ` data-act="${x.act}"` : ' disabled';
+  if (L === '2') return reg + `<div class="gl-two">
+      <button class="gl-tile g-post${st.todayDone ? ' done' : ''}"${attr(P)}><span class="gl-ic" aria-hidden="true">${P.ic}</span><b>${P.t}</b><small>${P.s}</small></button>
+      <button class="gl-tile g-dream"${attr(D)}><span class="gl-ic" aria-hidden="true">${D.ic}</span><b>${D.t}</b><small>${D.s}</small></button></div>` + (empty ? '' : dreamCard);
+  return reg + `<div class="card gl-list"><div class="gl-lh">今天可以做的事</div>
+      <button class="gl-row g-post${st.todayDone ? ' done' : ''}"${attr(P)}><span class="gl-ic" aria-hidden="true">${P.ic}</span><span class="gl-tx"><b>${P.t}</b><small>${P.s}</small></span>${P.act ? '<span class="gl-go" aria-hidden="true">›</span>' : ''}</button>
+      <button class="gl-row g-dream"${attr(D)}><span class="gl-ic" aria-hidden="true">${D.ic}</span><span class="gl-tx"><b>${D.t}</b><small>${D.s}</small></span><span class="gl-go" aria-hidden="true">›</span></button></div>` + (empty ? '' : dreamCard);
+}
 async function drawGrowth(main, g){
   const honorsHTML = items => items.length ? `<div class="card"><h3>🏆 ${g.mine?'我的榮譽':'榮譽'}</h3><div class="hp-items" style="margin-top:0">${items.map(it=>`<div class="hp-item"><span>${it.kind==='reach'?'🎯':'🏅'} ${esc(it.title)}</span><span class="muted">${mdZh(it.date)}</span></div>`).join('')}</div>
     <button class="link-btn mt" data-act="honors">看榮譽名人榜 ›</button></div>` : '';
@@ -9262,13 +9409,11 @@ async function drawGrowth(main, g){
   GROW = g;
   const st = g.stats, T = todayStr(), actNow = S.act && S.act.end >= T && S.act.start <= T;
   if (!S.gMonth) S.gMonth = T.slice(0,7);
-  main.innerHTML = `
-    <div id="reg-card">${regCardHTML()}</div>
-    <div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>
-    ${st.todayDone?'':'<button class="btn btn-primary mb" data-act="compose-today">＋ 發布今天的行動日誌</button>'}
-    <div id="my-dream">${dreamCardHTML(g.dream, true)}</div>
+  const GL = growLook();
+  main.innerHTML = `<div class="gl gl-${GL}${GL!=='0'?' gl-c':''}">
+    ${growTopHTML(GL, st, g)}
     <div class="card"><h2 class="act-name">🌱 我的成長</h2>
-      <div class="stat-grid mt">
+      <div class="stat-grid gstats mt">
         <div class="stat ok"><div class="v">${st.streak}<small>天</small></div><div class="k">🔥 連續打卡</div></div>
         <div class="stat"><div class="v">${st.monthDays}<small>天</small></div><div class="k">📅 這個月打卡</div></div>
         <div class="stat"><div class="v">${st.totalDays}<small>天</small></div><div class="k">📝 累計打卡</div></div>
@@ -9279,7 +9424,7 @@ async function drawGrowth(main, g){
     ${g.courses.length?`<div class="card"><h3>🎓 上過的現場課</h3>${g.courses.map(c=>`<div class="past-row"><b>${esc(c.title)}</b><span class="muted nw">${mdZh(c.date)}</span></div>`).join('')}</div>`:''}
     ${g.pastActs.length?`<div class="card"><h3>🏁 參加過的衝刺班</h3>${g.pastActs.map(a=>`<div class="past-row"><div><b>${esc(a.name)}</b><div class="muted small"><span class="nw">有效打卡 ${a.valid} / ${a.threshold} 天</span></div></div>
       ${a.reached?'<span class="pill ok">✓ 達標</span>':'<span class="pill gray">未達標</span>'}</div>`).join('')}</div>`:''}
-    <div class="card"><h3>我的歷史日誌</h3><div id="my-posts"><div class="skeleton"></div></div></div>`;
+    <div class="card"><h3>我的歷史日誌</h3><div id="my-posts"><div class="skeleton"></div></div></div></div>`;
   drawGrowthCal(); fillSprint3();
   await loadMyPosts();
 }
@@ -9527,6 +9672,211 @@ function regImport(){
     catch(err){ toast(errText(err),'err'); b.disabled = false; b.textContent = '加入名單'; }
   });
   document.body.appendChild(bg); setTimeout(()=>{ const x=$('#rg-in'); if (x) x.focus(); }, 50);
+}
+
+/* ---------- 💰 收帳・保證金（2026-12-01 08:16 使用者：「我現在需要做衝刺班的收帳紀錄，有人要開始繳錢了」
+   08:21「我自己看到和確認就可以了，做在後台我用點的；付現、轉帳、LINE Pay 都可以，因為這個錢達標還要退」）
+   後台 → 💰 收帳・保證金 → 收帳表：最上面四格（已收齊／等確認／還沒收／要退・已退），點格子只看那一種；
+   每人一列，點名字：登記收款（可以分好幾筆）、刪掉記錯的那筆、達標退保證金、退回報名。
+   後端 admin.pay.list／add／cancel（91_SprintPay.gs）、admin.deposit.refund（74_Fees.gs）。 */
+const PY = { d:null, f:'all', q:'' };
+const PAY_NAME = { cash:'現金', transfer:'轉帳', linepay:'LINE Pay' };
+const PAY_IC = { cash:'💵', transfer:'🏦', linepay:'💚' };
+const payText = (m, l5) => (PAY_NAME[m] || '—') + (m === 'transfer' && l5 ? '・後五碼 ' + l5 : '');
+const PY_ST = { pending:['等確認','pend'], unpaid:['還沒收','bad'], part:['收一部分','bad'], paid:['已收齊','ok'], refunded:['已退','late'], out:['已移出','gray'] };
+const pyMoney = n => 'NT$' + (+n || 0).toLocaleString();
+const pyMd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? mdZh(s) : '';
+const pyAid = () => S.admin.actId || (ADM && ADM.act && ADM.act.id) || undefined;
+async function renderAdminPay(main){
+  main.onclick = pyClick; main.oninput = pyInput; main.onchange = null;
+  if (!PY.d) main.innerHTML = '<div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
+  try { PY.d = await api.adminPayList(pyAid()); }
+  catch(err){ if (S.sub !== 'adminPay') return; main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>${PLAY_BACK('回到後台')}`; return; }
+  if (S.sub !== 'adminPay') return;
+  pyPaint(main);
+}
+function pyList(all){
+  const q = all ? '' : PY.q.trim().toUpperCase(), rank = { pending:0, unpaid:1, part:1, paid:2, out:3, refunded:4 }, f = all ? 'all' : PY.f;
+  return PY.d.rows.filter(r => {
+    if (f === 'pending' && r.state !== 'pending') return false;
+    if (f === 'todo' && r.state !== 'unpaid' && r.state !== 'part') return false;
+    if (f === 'paid' && r.state !== 'paid') return false;
+    if (f === 'refund' && r.state !== 'refunded' && !(r.reached && r.state === 'paid')) return false;
+    if (f === 'out' && r.state !== 'out') return false;
+    if (q && !String(r.name || '').toUpperCase().includes(q) && !String(r.tw || '').toUpperCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => (rank[a.state] - rank[b.state]) || (b.reached ? 1 : 0) - (a.reached ? 1 : 0) || String(a.name || a.tw).localeCompare(String(b.name || b.tw), 'zh-Hant'));
+}
+function pyRowHTML(r){
+  const st = PY_ST[r.state] || ['', 'gray'], fee = PY.d.act.fee;
+  const sub = r.state === 'pending' && r.apply ? '報名時選：' + payText(r.apply.method, r.apply.last5)
+    : r.state === 'refunded' ? `已退 ${pyMoney(r.refund)}・${pyMd(r.refundDate)}${r.refundHow ? '・' + r.refundHow : ''}`
+    : r.pays.length ? r.pays.map(x => `${pyMd(x.date)} ${PAY_NAME[x.method] || ''}${x.last5 ? ' ' + x.last5 : ''}`).join('、')
+    : r.inApp ? (r.tw ? r.tw : '') : r.tw + '・還沒加入 APP';
+  const amt = r.state === 'pending' ? pyMoney((r.apply && r.apply.fee) || fee)
+    : r.state === 'part' ? `${pyMoney(r.paid)}<small>還差 ${pyMoney(Math.max(0, fee - r.paid))}</small>`
+    : r.state === 'unpaid' ? pyMoney(fee) : pyMoney(r.paid);
+  return `<button class="py-row st-${r.state}" data-py="open" data-k="${esc(r.key)}">${avatarHTML(r.memberId ? r : { name:'T', color:'#8A97A5' })}
+    <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name || r.tw)}</span>${r.reached && r.state === 'paid' ? '<span class="pill late">🎉 達標・要退</span>' : ''}</span><span class="py-sub">${esc(sub)}</span></span>
+    <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>`;
+}
+function pyListHTML(){
+  const list = pyList();
+  return list.length ? list.map(pyRowHTML).join('') : `<div class="card center muted" style="padding:18px">${PY.d.rows.length ? '沒有符合的人' : '還沒有人報名。<br>夥伴在 APP 報名、或你按上面「＋ 名單外的人來繳錢」，就會出現在這裡。'}</div>`;
+}
+function pyPaint(main){
+  const d = PY.d, a = d.act, s = d.sum;
+  if (!a) { main.innerHTML = `<div class="card center muted">目前沒有活動。</div>${PLAY_BACK('回到後台')}`; return; }
+  const dep = a.feeMode === 'deposit', fw = dep ? '保證金' : '報名費', out = d.rows.filter(r => r.state === 'out').length;
+  const box = (f, cls, k, n, amt) => `<button class="py-box ${cls}${PY.f === f ? ' on' : ''}" data-py="f" data-f="${f}" aria-pressed="${PY.f === f}"><span class="k">${k}</span><span class="n">${n}<small> 人</small></span><span class="a">${amt}</span></button>`;
+  main.innerHTML = `<div class="card py-head"><h2>💰 收帳・${fw}</h2>
+      <div class="muted small">${esc(a.name)}<br><span class="nw">${fw} ${pyMoney(a.fee)}／人</span>${dep ? '<span class="nw">，達標全額退</span>' : ''}</div>
+      <div class="py-net"><span>手上的${fw}</span><b>${pyMoney(s.net)}</b></div>
+      ${s.refundAmt ? `<div class="muted small">已收 ${pyMoney(s.paidAmt)} − 已退 ${pyMoney(s.refundAmt)}</div>` : ''}</div>
+    <div class="py-sum">
+      ${box('paid', 'ok', '✅ 已收齊', s.paidN, pyMoney(s.paidAmt))}
+      ${box('pending', 'pend', '⏳ 等確認', s.pendN, s.pendN ? '報名了、等你收錢' : '沒有')}
+      ${box('todo', 'bad', '🔴 還沒收', s.unpaidN, s.unpaidN ? '還差 ' + pyMoney(s.unpaidAmt) : '都收了')}
+      ${dep ? box('refund', 'late', '↩️ 要退・已退', s.toRefundN + s.refundN, `要退 ${s.toRefundN}・已退 ${s.refundN}`) : box('all', 'gray', '👥 全部', d.rows.length, '')}
+    </div>
+    <div class="card py-tools">
+      <div class="chipbar"><button class="${PY.f === 'all' ? 'on' : ''}" data-py="f" data-f="all">全部 ${d.rows.length} 人</button>${out ? `<button class="${PY.f === 'out' ? 'on' : ''}" data-py="f" data-f="out">已移出・收過錢 ${out}</button>` : ''}</div>
+      <input class="inp mt" id="py-q" placeholder="🔍 找名字或 TW" value="${esc(PY.q)}" inputmode="search" autocomplete="off">
+      <div class="py-btns"><button class="btn btn-primary" data-py="add">＋ 名單外的人來繳錢</button><button class="btn btn-ghost" data-py="copy">📋 複製到 Excel</button></div></div>
+    <div id="py-list">${pyListHTML()}</div>
+    ${PLAY_BACK('回到後台')}`;
+}
+function pyInput(e){
+  if (e.target.id !== 'py-q') return;
+  PY.q = e.target.value; const l = $('#py-list'); if (l) l.innerHTML = pyListHTML();
+}
+async function pyReload(msg){
+  if (msg) toast(msg, 'ok');
+  QuickCache.dropPrefix('adm');
+  try { PY.d = await api.adminPayList(pyAid()); } catch(err){ return toast(errText(err), 'err'); }
+  if (S.sub === 'adminPay') pyPaint($('#main'));
+}
+async function pyClick(e){
+  const el = e.target.closest('[data-py]'); if (!el) return;
+  const k = el.dataset.py, main = $('#main');
+  if (k === 'f') { PY.f = PY.f === el.dataset.f && el.dataset.f !== 'all' ? 'all' : el.dataset.f; pyPaint(main); return; }
+  if (k === 'open') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pySheet(r); return; }
+  if (k === 'add') return pyAdd();
+  if (k === 'copy') {
+    const H = ['姓名','TW','狀態','應收','已收','還差','收款明細','達標','已退','退款日','退款方式'], fee = PY.d.act.fee;
+    const rows = pyList(true).map(r => [r.name || '（還沒加入 APP）', r.tw || '', (PY_ST[r.state] || [''])[0], fee, r.paid, Math.max(0, fee - r.paid),
+      r.pays.map(x => `${x.date} ${PAY_NAME[x.method] || ''} ${x.amount}${x.last5 ? ' 後五碼' + x.last5 : ''}${x.note ? ' ' + x.note : ''}`).join('；'),
+      r.reached ? '達標' : '', r.refund || '', r.refundDate || '', r.refundHow || '']);
+    const tsv = [H].concat(rows).map(r => r.map(v => String(v).replace(/[\t\n]/g, ' ').replace(/^([=+\-@])/, "'$1")).join('\t')).join('\n');
+    try { await navigator.clipboard.writeText(tsv); toast(`已複製 ${rows.length} 人，可以直接貼到 Excel 或 Google 試算表`, 'ok'); }
+    catch(_){ toast('這個瀏覽器不允許複製，請用電腦版再試一次', 'err'); }
+  }
+}
+/** 一個人的收帳：收款紀錄、登記收款、退保證金 */
+function pySheet(r){
+  const a = PY.d.act, dep = a.feeMode === 'deposit', fw = dep ? '保證金' : '報名費';
+  const F = { amount: String(Math.max(0, a.fee - r.paid) || a.fee), method: (r.apply && r.apply.method) || 'cash', last5: (r.apply && r.apply.last5) || '', date: PY.d.today, note: '', rm: 'cash' };
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  const read = () => { const v = id => { const x = $('#' + id, bg); return x ? x.value : null; };
+    if (v('py-amt') != null) F.amount = v('py-amt').replace(/[^\d]/g, ''); if (v('py-l5') != null) F.last5 = v('py-l5').replace(/\D/g, '');
+    if (v('py-date') != null) F.date = v('py-date'); if (v('py-note') != null) F.note = v('py-note'); };
+  const seg = (dy, cur) => `<div class="seg py-seg">${['cash','transfer','linepay'].map(m => `<button type="button" data-y="${dy}" data-m="${m}" class="${cur === m ? 'on' : ''}" aria-pressed="${cur === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>`;
+  const body = () => {
+    const left = Math.max(0, a.fee - r.paid), st = PY_ST[r.state] || ['', 'gray'];
+    const refundBox = !dep || !r.memberId ? '' : r.state === 'refunded'
+      ? `<div class="py-h">↩️ 退${fw}</div><div class="notice ok">已退 <b>${pyMoney(r.refund)}</b>・${pyMd(r.refundDate)}${r.refundHow ? '・' + esc(r.refundHow) : ''}${r.refundBy ? '・' + esc(r.refundBy) + ' 經手' : ''}</div>
+         <button class="btn btn-ghost btn-sm mt" data-y="unrefund">按錯了，改回還沒退</button>`
+      : r.state !== 'paid' ? ''
+      : r.reached ? `<div class="py-h">🎉 達標了，要退${fw}</div><label class="lbl">怎麼退給他？</label>${seg('rm', F.rm)}
+         <button class="btn btn-gold mt" data-y="refund">↩️ 已經退 ${pyMoney(a.fee)} 給他了</button>`
+      : `<div class="hint mt">↩️ 達標才退${fw}，現在還沒達標。</div>`;
+    const form = r.state === 'refunded' ? '' : `<div class="py-h">${r.pays.length ? '➕ 再記一筆' : '💰 登記收款'}</div>
+      <label class="lbl" for="py-amt">收到多少</label><input class="inp py-amt-in" id="py-amt" inputmode="numeric" value="${esc(F.amount)}">
+      <label class="lbl">怎麼付的？</label>${seg('m', F.method)}
+      ${F.method === 'transfer' ? `<label class="lbl" for="py-l5">匯款帳號後五碼<span class="muted small">（可以不填）</span></label><input class="inp" id="py-l5" inputmode="numeric" maxlength="5" placeholder="例如：12345" value="${esc(F.last5)}">` : ''}
+      <label class="lbl" for="py-date">哪一天收到的</label><input class="inp" type="date" id="py-date" max="${PY.d.today}" value="${esc(F.date)}">
+      <label class="lbl" for="py-note">備註<span class="muted small">（可以不填）</span></label><input class="inp" id="py-note" maxlength="60" placeholder="例如：先付一半" value="${esc(F.note)}">
+      <div id="py-err" class="notice err hidden mt"></div>
+      <button class="btn btn-primary mt" data-y="save">✅ 收到了，${r.state === 'pending' ? '核准報名' : '記下來'}</button>`;
+    return `<div class="py-who">${avatarHTML(r.memberId ? r : { name:'T', color:'#8A97A5' })}<div class="py-wi"><div class="py-name">${esc(r.name || r.tw)}</div>
+        <div class="muted small">${r.tw ? esc(r.tw) : ''}${r.inApp ? '' : '・還沒加入 APP'}</div></div><span class="pill ${st[1]}">${st[0]}</span></div>
+      <div class="py-kv"><div><small>應收</small><b>${pyMoney(a.fee)}</b></div><div><small>已收</small><b>${pyMoney(r.paid)}</b></div>
+        <div><small>${r.refund ? '已退' : '還差'}</small><b>${pyMoney(r.refund || (r.state === 'pending' ? a.fee : left))}</b></div></div>
+      ${r.state === 'pending' && r.apply ? `<div class="notice pend mt">他報名時選 <b>${esc(payText(r.apply.method, r.apply.last5))}</b>。<br>收到錢，按最下面「收到了」，<br>就會一起核准報名。</div>` : ''}
+      ${r.state === 'out' ? `<div class="notice err mt">他已經不在名單上，<br>但收過 ${pyMoney(r.paid)}。<br>要退錢的話，退完把那筆「刪掉」。</div>` : ''}
+      <div class="py-h">🧾 收款紀錄</div>
+      ${r.pays.length ? r.pays.map(x => `<div class="py-pay"><span class="py-ic" aria-hidden="true">${PAY_IC[x.method] || '💰'}</span><span class="py-pm"><b>${pyMoney(x.amount)}</b> ${esc(payText(x.method, x.last5))}
+          <small>${pyMd(x.date)}${x.byName ? '・' + esc(x.byName) + ' 收' : ''}${x.note ? '・' + esc(x.note) : ''}</small></span>
+          <button class="btn btn-ghost btn-sm" data-y="del" data-id="${esc(x.id)}">刪掉</button></div>`).join('') : '<div class="muted">還沒有收款紀錄</div>'}
+      ${refundBox}${form}
+      ${r.state === 'pending' ? '<button class="btn btn-ghost mt" data-y="reject">沒收到錢，退回報名</button>' : ''}`;
+  };
+  const paint = () => { const b = $('.sheet-b', bg), y = b ? b.scrollTop : 0; $('.sheet-b', bg).innerHTML = body(); $('.sheet-b', bg).scrollTop = y; };
+  bg.innerHTML = `<div class="sheet py-sheet" role="dialog" aria-modal="true" aria-label="收帳"><div class="sheet-h"><h3>💰 收帳</h3><button data-x>關閉</button></div><div class="sheet-b"></div></div>`;
+  const close = () => bg.remove();
+  bg.addEventListener('click', async e => {
+    if (e.target === bg || e.target.closest('[data-x]')) return close();
+    const b = e.target.closest('[data-y]'); if (!b || b.disabled) return;
+    const y = b.dataset.y, err = m => { const x = $('#py-err', bg); if (x) { x.textContent = m; x.classList.remove('hidden'); } else toast(m, 'err'); };
+    if (y === 'm') { read(); F.method = b.dataset.m; return paint(); }
+    if (y === 'rm') { F.rm = b.dataset.m; return paint(); }
+    if (y === 'save') {
+      read();
+      const amt = +F.amount;
+      if (!(amt >= 1)) return err(errText(new Error('BAD_AMOUNT')));
+      if (F.method === 'transfer' && F.last5 && !/^\d{5}$/.test(F.last5)) return err(errText(new Error('BAD_LAST5')));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(F.date) || F.date > PY.d.today) return err(errText(new Error('BAD_PAY_DATE')));
+      b.disabled = true; b.innerHTML = '<span class="spinner"></span> 記錄中…';
+      try { const res = await api.adminPayAdd({ activityId: a.id, memberId: r.memberId || undefined, tw: r.memberId ? undefined : r.tw, amount: amt, method: F.method,
+          last5: F.method === 'transfer' ? F.last5 : '', date: F.date, note: F.note });
+        close(); pyReload(`已記下 ${r.name || r.tw} ${pyMoney(amt)}（${PAY_NAME[F.method]}）${res.approved ? '，報名已核准' : res.added ? '，已加進名單' : ''}`); }
+      catch(e2){ b.disabled = false; b.textContent = '✅ 收到了，記下來'; err(errText(e2)); }
+      return;
+    }
+    if (y === 'del') { const x = r.pays.find(p => p.id === b.dataset.id); if (!x) return;
+      if (!await confirmBox(`刪掉這筆 ${pyMoney(x.amount)}（${pyMd(x.date)} ${PAY_NAME[x.method] || ''}）？\n記錯了才刪，刪了就不算這筆錢。`, '刪掉', true)) return;
+      b.disabled = true; try { await api.adminPayCancel(x.id); close(); pyReload('已刪掉那一筆'); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
+    if (y === 'reject') { if (!await confirmBox(`退回「${r.name}」的報名？\n他會看到沒通過，之後還可以再報名。`, '退回', true)) return;
+      b.disabled = true; try { await api.adminRegReview(r.regId, false); close(); pyReload('已退回報名'); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
+    if (y === 'refund') { if (!await confirmBox(`確定已經把${fw} ${pyMoney(a.fee)} 用「${PAY_NAME[F.rm]}」退給「${r.name}」了嗎？\n退了之後他還是在班上，照常打卡。`, '已經退了')) return;
+      b.disabled = true; try { await api.adminDepositRefund(a.id, r.memberId, true, F.rm); close(); pyReload('已記下退' + fw); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
+    if (y === 'unrefund') { if (!await confirmBox(`改回「還沒退」？`, '改回')) return;
+      b.disabled = true; try { await api.adminDepositRefund(a.id, r.memberId, false); close(); pyReload('已改回還沒退'); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
+  });
+  document.body.appendChild(bg); paint();
+}
+/** 名單外的人來繳錢：選夥伴（或打 TW 帳號），再登記收款 */
+async function pyAdd(){
+  let ms; try { ms = (await api.adminRegList(pyAid())).members; } catch(err){ return toast(errText(err), 'err'); }
+  const have = new Set(PY.d.rows.map(r => r.key)), fee = PY.d.act.fee;
+  const cand = ms.filter(m => !have.has('m:' + m.id)).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  const listHTML = q => { q = q.trim().toUpperCase(); const hit = cand.filter(m => !q || m.name.toUpperCase().includes(q) || String(m.tw || '').toUpperCase().includes(q)).slice(0, 60);
+    const tw = /^(TW)?\d{5,9}$/.test(q) ? (q.startsWith('TW') ? q : 'TW' + q) : '';
+    return (hit.length ? `<div class="pick-grid">${hit.map(m => `<button data-id="${m.id}">${avatarHTML(m)}<span>${esc(m.name)}</span>${m.pending ? '<small class="pill pend">申請中</small>' : ''}</button>`).join('')}</div>` : '<div class="muted mt">找不到這位夥伴</div>')
+      + (tw && !hit.length ? `<button class="btn btn-outline mt" data-tw="${esc(tw)}">用 TW 帳號 ${esc(tw)} 登記（還沒加入 APP 的人）</button>` : '')
+      + '<div class="hint mt">還沒加入 APP 的人：在上面打他的 TW 帳號。</div>'; };
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>誰來繳錢？</h3><button data-x>關閉</button></div>
+    <div class="sheet-b"><input class="inp" id="pya-q" placeholder="🔍 打名字或 TW 帳號" inputmode="search" autocomplete="off"><div id="pya-l" class="mt">${listHTML('')}</div></div></div>`;
+  bg.addEventListener('input', e => { if (e.target.id === 'pya-q') $('#pya-l', bg).innerHTML = listHTML(e.target.value); });
+  bg.addEventListener('click', e => {
+    if (e.target === bg || e.target.closest('[data-x]')) return bg.remove();
+    const b = e.target.closest('[data-id],[data-tw]'); if (!b) return;
+    const m = b.dataset.id ? ms.find(x => x.id === b.dataset.id) : null, tw = b.dataset.tw || '';
+    bg.remove();
+    pySheet(m ? { key:'m:' + m.id, memberId:m.id, tw:m.tw || '', name:m.name, avatarUrl:m.avatarUrl || '', color:m.color, inApp:true, reg:'', pays:[], paid:0, due:fee, refund:0, state:'unpaid' }
+      : { key:'t:' + tw, memberId:'', tw, name:'', inApp:false, reg:'', pays:[], paid:0, due:fee, refund:0, state:'unpaid' });
+  });
+  document.body.appendChild(bg); setTimeout(() => { const x = $('#pya-q', bg); if (x) x.focus(); }, 50);
+}
+/** 後台首頁那張卡片：幾個人收了、等確認、還沒收 */
+async function drawPaySum(){
+  const box = $('#adm-pay-sum'); if (!box) return;
+  let d; try { d = await api.adminPayList(pyAid()); } catch(_){ box.innerHTML = ''; return; }
+  const b = $('#adm-pay-sum'); if (!b || !d.sum) return; const s = d.sum;
+  PY.d = d;
+  b.innerHTML = `<span class="pill ok">已收齊 ${s.paidN}</span><span class="pill pend">等確認 ${s.pendN}</span><span class="pill bad">還沒收 ${s.unpaidN}</span>${d.act && d.act.feeMode === 'deposit' && (s.toRefundN || s.refundN) ? `<span class="pill late">要退 ${s.toRefundN}・已退 ${s.refundN}</span>` : ''}
+    <div class="py-mini-net">手上 <b>${pyMoney(s.net)}</b></div>`;
 }
 
 /* ---------- 加到手機主畫面 ---------- */
@@ -10395,17 +10745,13 @@ async function renderAdmin(main){
       <button class="stat pend" data-act="stat-list" data-k="pending"><div class="v">${s.pending}</div><div class="k">待審核</div></button>
     </div>
     <div class="adm-body"><div class="adm-side">
+    ${act&&act.fee>0 ? `<div class="card" id="adm-pay"><h3>💰 收帳・${act.feeMode==='deposit'?'保證金':'報名費'}</h3><div class="muted small">${act.feeMode==='deposit'?`保證金 NT$${act.fee.toLocaleString()}，達標全額退。`:`報名費 NT$${act.fee.toLocaleString()}。`}<br>現金、轉帳、LINE Pay 都可以記，<br>只有你看得到。</div>
+      <div id="adm-pay-sum"><span class="muted small">讀取中…</span></div><button class="btn btn-primary btn-sm mt" data-act="admin-pay">打開收帳表</button></div>` : ''}
     <div class="card"><h3>📋 夥伴總表</h3><div class="muted mb">每個人是誰、誰的下線、哪一條線，<br>這個月月費、參加了哪些班，<br>一張表看完。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-roster">看夥伴總表</button></div>
     <div class="card" id="adm-sec"><h3>🚨 安全・緊急關門</h3><div class="muted">讀取中…</div></div>
     <div class="card"><h3>💳 皇家主任月費</h3><div class="muted mb">${s.feeEnforce?'每人每月 NT$300，每月 5 號前繳；<br>過期沒繳的人進不了 APP。':'記錄每個人每月的繳費。<br>年繳、季繳可以一次勾好。<br>目前只記錄，不會擋人。'}</div>
       <button class="btn btn-primary btn-sm" data-act="admin-fee">月費名單・更新繳費</button></div>
-    ${act&&act.feeMode==='deposit'&&act.fee>0 ? (()=>{ const ok = ADM.rows.filter(r=>r.pr.reached && r.m.paid), todo = ok.filter(r=>!r.m.refunded);
-      return `<div class="card"><h3>💰 保證金退還</h3><div class="muted mb">保證金 NT$${act.fee.toLocaleString()}，達標就全額退還，<br>退了還在班上；沒達標不退。${todo.length?`<br>還要退 <b>${todo.length}</b> 人。`:''}</div>
-        ${ok.length ? `<div class="mlist">${ok.map(r=>`<div class="mrow"><div class="who">${avatarHTML(r.m)}<b>${esc(r.m.name)}</b></div>
-          ${r.m.refunded ? `<button class="btn btn-ghost btn-sm" data-act="dep-refund" data-aid="${act.id}" data-id="${r.m.id}" data-on="0" data-fee="${act.fee}" data-name="${esc(r.m.name)}">✓ 已退（按錯可取消）</button>`
-            : `<button class="btn btn-primary btn-sm" data-act="dep-refund" data-aid="${act.id}" data-id="${r.m.id}" data-on="1" data-fee="${act.fee}" data-name="${esc(r.m.name)}">標記已退</button>`}</div>`).join('')}</div>`
-          : '<div class="muted">還沒有人達標。</div>'}</div>`; })() : ''}
     <div class="card"><h3>📚 課程管理</h3><div class="muted mb">星期一 BOM、線上課、現場課，<br>都在這裡新增、修改。<br>夥伴在皇家學院看到的，<br>就是這裡的課。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-courses">課程管理・新增課程</button></div>
     <div class="card"><h3>📢 跑馬燈公告・旅遊・高鐵・便當</h3><div class="muted mb">最上面一直跑的公告，<br>和「功能選單」裡的<br>旅遊、高鐵、便當圖示，<br>都在這裡設定。</div>
@@ -10443,7 +10789,7 @@ async function renderAdmin(main){
         <div class="row mt" style="flex-wrap:wrap">${window.self!==window.top?'':'<button class="btn btn-ghost btn-sm" data-act="export-csv">下載 CSV</button>'}<button class="btn btn-ghost btn-sm" data-act="copy-list">複製名單</button><span class="muted small" id="fcount"></span></div>
         <div class="mlist mt" id="mlist"></div></div>
     </div></div>`;
-  drawReview(); drawMemberList(); drawOnline(); drawSecurity(); drawAdminGuests();
+  drawReview(); drawMemberList(); drawOnline(); drawSecurity(); drawAdminGuests(); drawPaySum();
   ['fq','fteam','ftoday','freach','fpay','fup'].forEach(id=> $('#'+id) && $('#'+id).addEventListener(id==='fq'?'input':'change', e=>{
     const key = {fq:'q',fteam:'team',ftoday:'today',freach:'reach',fpay:'pay',fup:'up'}[id]; S.admin[key]=e.target.value; drawMemberList(); }));
 }
@@ -10508,7 +10854,7 @@ function drawReview(){
     <div class="muted small"><span class="nw">行動日 ${mdZh(p.actionDate)}</span><wbr><span class="nw">・實際發布 ${timeAgo(p.postedAt)}</span><wbr><span class="nw">（晚 ${p.lateDays} 天）</span></div>
     <div class="small mt uc">${esc(p.text.slice(0,80))}</div>
     <div class="row mt"><button class="btn btn-primary btn-sm" data-act="rev-ok" data-id="${p.id}">計入打卡</button><button class="btn btn-outline btn-sm" data-act="rev-no" data-id="${p.id}">不計入</button></div></div>`; }).join('');
-  const regs = (ADM.pendingRegs||[]).map(r=>`<div class="review-item"><div class="row">${avatarHTML(r)}<b>衝刺班報名：${esc(r.name)}</b></div><div class="muted small">TW：${esc(r.tw||'（未填）')}・${timeAgo(r.at)}</div>${r.fee?`<div class="small mt"><b>報名費 NT$${r.fee.toLocaleString()}</b>・${r.payMethod==='cash'?'現金':`轉帳・後五碼 <b>${esc(r.last5)}</b>`}<span class="muted">（確認收到再核准）</span></div>`:''}
+  const regs = (ADM.pendingRegs||[]).map(r=>`<div class="review-item"><div class="row">${avatarHTML(r)}<b>衝刺班報名：${esc(r.name)}</b></div><div class="muted small">TW：${esc(r.tw||'（未填）')}・${timeAgo(r.at)}</div>${r.fee?`<div class="small mt"><b>報名費 NT$${r.fee.toLocaleString()}</b>・${r.payMethod==='transfer'?`轉帳・後五碼 <b>${esc(r.last5)}</b>`:esc(PAY_NAME[r.payMethod]||'')}<span class="muted">（確認收到再核准）</span></div>`:''}
     <div class="row mt"><button class="btn btn-primary btn-sm" data-act="reg-ok" data-id="${r.id}">核准</button><button class="btn btn-outline btn-sm" data-act="reg-no" data-id="${r.id}">退回</button></div></div>`).join('');
   box.innerHTML = (regs+apps+posts) || '<div class="muted">目前沒有待審核的項目 🎉</div>';
 }
@@ -10943,6 +11289,7 @@ document.addEventListener('click', async e=>{
       if (S.sub==='healthPkgs') { go('account',{sub:'admin'}); break; }
       if (S.sub==='venueBook') { if (VN.step > 1) { VN.step--; VN.err = ''; renderVenueBook($('#main')); window.scrollTo(0,0); } else { VN.d = null; go('account',{sub:'venue'}); } break; }   // 🏛 會場租借
       if (S.sub==='venueAdmin') { go('account',{sub:'admin'}); break; }
+      if (S.sub==='adminPay') { go('account',{sub:'admin'}); break; }   // 💰 收帳表 → 後台
       if (S.sub==='newsEdit') { NW.form = null; go('account',{sub:'news'}); break; }   // 🏢 公司專區
       if (S.sub==='walkAdmin') { go('account',{sub:'walk'}); break; }
       if (S.sub==='manualView') { go('account',{sub:'manualCat'}); break; }   // 手冊：閱讀 → 這一類 → 手冊 → 功能選單
@@ -11256,6 +11603,9 @@ document.addEventListener('click', async e=>{
     case 'news-open': go('account', {sub:'news'}); break;   // 🏢 公司專區
     case 'drive-view': e.preventDefault(); driveView(el.dataset.u, el.getAttribute('href'), el.dataset.t || (el.closest('.rc-it') && (el.closest('.rc-it').querySelector('.rc-it-t') || {}).textContent) || ''); break;   // 雲端硬碟檔案在 APP 裡打開
     case 'admin-venue': go('account', {sub:'venueAdmin'}); break;
+    case 'admin-pay': go('account', {sub:'adminPay'}); break;   // 💰 收帳・保證金
+    case 'gl-dream': { const d = $('#my-dream'); if (d) d.scrollIntoView({ behavior:'smooth', block:'start' }); break; }
+    case 'sched-mode': { store('royal_sched_mode', el.dataset.m === 'app' ? 'app' : null); const bx = $('#sched'); if (bx) renderSchedule(bx); break; }   // 本月課表：網頁版／簡易版
     case 'admin-health-pkgs': go('account', {sub:'healthPkgs'}); break;
     case 'catalog-open': go('account', {sub:'catalog'}); break;
     case 'rules-open': if (rulesLink()) { S.rulesBack = { tab:S.tab, sub:S.sub }; go('account', {sub:'rulesView'}); } break;
