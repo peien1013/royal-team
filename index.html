@@ -8737,25 +8737,36 @@ function nwCard(x, admin){
   return `<article class="nw-card msg${x.pin ? ' pin' : ''}${x.hidden ? ' hid' : ''}"><div class="nw-top">${x.pin ? '<span class="nw-pin">📌 置頂</span>' : ''}${hid}<span class="nw-date">${mdZh(x.date)}</span></div>
     <h3>${esc(x.title)}</h3>${x.body ? `<div class="nw-body">${calLinkify(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</article>`;
 }
+/* 公司專區（2026-12-01 09:26 使用者：「這裡再切換的時候超卡」→ 原本每切一次分頁都重新跟後台拿一次資料（要等 1～3 秒）。
+   改成：切分頁＝馬上用手上的資料重畫下面那一塊（標題那塊不動）；進來時有舊資料就先畫，再到後台拿新的，有變才重畫。 */
 async function renderNews(main){
   main.onclick = nwClick; main.oninput = null; main.onchange = null;
-  if (!NW.data) main.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
-  try { NW.data = await api.newsList(); }
-  catch(err){ if (S.sub !== 'news') return;
+  if (NW.data) drawNews(main);
+  else main.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
+  let d;
+  try { d = await api.newsList(); }
+  catch(err){ if (S.sub !== 'news' || NW.data) return;
     main.innerHTML = `<div class="card center"><div style="font-size:40px">🏢</div><div class="muted mt">${esc(errText(err))}</div><button class="btn btn-outline mt" data-nw="reload">再試一次</button></div>${PLAY_BACK('回到功能選單')}`; return; }
   if (S.sub !== 'news') return;
+  const same = NW.data && JSON.stringify(NW.data) === JSON.stringify(d);
+  NW.data = d;
+  if (!same) drawNews(main);
+}
+function drawNews(main){
   const D = NW.data, G = nwSort(D.items, D.today), admin = D.isAdmin;
   const latest = D.items.filter(x => !x.hidden).reduce((m, x) => x.updatedAt > m ? x.updatedAt : m, '');
   if (latest) { store('royal_news_seen', latest > (S.me && S.me.newsAt || '') ? latest : S.me.newsAt); }   // 看過了：圖示的「新」拿掉
   const tab = NW.tab === 'course' ? 'course' : 'msg', cur = G[tab], old = G[tab + 'Old'];
-  main.innerHTML = `<section class="nw-hero"><div class="nw-hero-ic" aria-hidden="true">🏢</div><h2>公司專區</h2><p>如新公司的訊息和課程，都在這裡</p></section>
-    <div class="nw-seg" role="tablist"><button role="tab" class="${tab === 'msg' ? 'on' : ''}" data-nw="tab" data-t="msg">📣 公司訊息<small>${G.msg.length}</small></button>
-      <button role="tab" class="${tab === 'course' ? 'on' : ''}" data-nw="tab" data-t="course">🎓 公司課程<small>${G.course.length}</small></button></div>
+  const page = `<div class="nw-seg" role="tablist"><button role="tab" aria-selected="${tab === 'msg'}" class="${tab === 'msg' ? 'on' : ''}" data-nw="tab" data-t="msg">📣 公司訊息<small>${G.msg.length}</small></button>
+      <button role="tab" aria-selected="${tab === 'course'}" class="${tab === 'course' ? 'on' : ''}" data-nw="tab" data-t="course">🎓 公司課程<small>${G.course.length}</small></button></div>
     ${admin ? `<button class="btn btn-gold nw-add" data-nw="new">➕ 新增${tab === 'course' ? '公司課程' : '公司訊息'}</button>` : ''}
     <div class="nw-list">${cur.length ? cur.map(x => nwCard(x, admin)).join('') : `<div class="card center muted" style="padding:22px">${tab === 'course' ? '目前沒有公司課程' : '目前沒有公司訊息'}</div>`}</div>
     ${old.length ? `<details class="vn-old"><summary>${tab === 'course' ? '上過的課' : '以前的訊息'}（${old.length}）</summary><div class="nw-list">${old.map(x => nwCard(x, admin)).join('')}</div></details>` : ''}
-    ${tab === 'course' && cur.length ? '<div class="muted small center mt">公司課程也會出現在「📅 行事曆」</div>' : ''}
-    ${PLAY_BACK('回到功能選單')}`;
+    ${tab === 'course' && cur.length ? '<div class="muted small center mt">公司課程也會出現在「📅 行事曆」</div>' : ''}`;
+  const box = $('#nw-page', main);
+  if (box) { box.innerHTML = page; return; }   // 標題那塊已經在了：只換下面
+  main.innerHTML = `<section class="nw-hero"><div class="nw-hero-ic" aria-hidden="true">🏢</div><h2>公司專區</h2><p>如新公司的訊息和課程，都在這裡</p></section>
+    <div id="nw-page">${page}</div>${PLAY_BACK('回到功能選單')}`;
 }
 
 /** 把公司傳來的訊息整段貼上：網址整理成連結按鈕（網址上面那一行當按鈕名稱），也順便抓日期、時間 */
@@ -8824,7 +8835,7 @@ async function nwClick(e){
   const el = e.target.closest('[data-nw]'); if (!el) return;
   const a = el.dataset.nw;
   if (a === 'reload') return renderNews($('#main'));
-  if (a === 'tab') { NW.tab = el.dataset.t; renderNews($('#main')); return; }
+  if (a === 'tab') { if (NW.tab === el.dataset.t) return; NW.tab = el.dataset.t; if (NW.data) drawNews($('#main')); else renderNews($('#main')); return; }   // 切分頁：馬上換，不等後台
   if (a === 'new') return nwOpenEdit('', NW.tab);
   if (a === 'edit') return nwOpenEdit(el.dataset.id);
   if (a === 'cancel') { NW.form = null; return go('account', { sub:'news' }); }
