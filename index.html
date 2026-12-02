@@ -342,6 +342,40 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .nw-seg button small{font-size:13px;font-weight:800;background:rgba(0,0,0,.07);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .nw-seg button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px rgba(20,40,60,.14)}.nw-seg button:active{transform:scale(0.97)}
 .nw-add{margin-bottom:10px}
+/* 🏠 首頁三格：🏢 如新活動／👑 皇家活動／📝 打卡動態（2026-12-01 23:28 使用者選 A）。三種顏色分清楚，字不換行 */
+.hm-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.hm-seg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:70px;padding:6px 2px;border:0;border-radius:16px;font:inherit;cursor:pointer;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 180ms ease,color 180ms ease,box-shadow 180ms ease}
+.hm-seg button:active{transform:scale(0.97)}
+.hm-seg .hs-ic{font-size:25px;line-height:1}
+.hm-seg b{font-size:17px;font-weight:800;white-space:nowrap;letter-spacing:.02em}
+.hm-seg .hs-nu{background:#E7F1FB;color:#0A5A9E}.hm-seg .hs-ro{background:#FFF3D1;color:#7E5A05}.hm-seg .hs-feed{background:#E4F5EC;color:#11643A}
+.hm-seg .hs-nu.on{background:#0B72C4;color:#fff;box-shadow:0 6px 16px rgba(11,114,196,.3)}
+.hm-seg .hs-ro.on{background:#B8860B;color:#fff;box-shadow:0 6px 16px rgba(184,134,11,.3)}
+.hm-seg .hs-feed.on{background:#17894F;color:#fff;box-shadow:0 6px 16px rgba(23,137,79,.3)}
+.hm-seg .hs-lock{position:absolute;top:5px;right:7px;font-style:normal;font-size:13px;line-height:1}
+.hm-sec{border-radius:20px;padding:12px 12px 14px;margin-bottom:14px}
+.hm-sec.hs-nu{background:#EEF5FC}.hm-sec.hs-ro{background:#FFF8E6}
+.hm-sh{display:flex;align-items:center;gap:8px;margin:2px 4px 10px}
+.hm-sh b{font-size:19px;white-space:nowrap;letter-spacing:-.01em}
+.hm-n{font-size:13px;font-weight:800;background:rgba(0,0,0,.07);border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.hm-more{margin-left:auto;flex:none;min-height:40px;border:0;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;font-weight:800;color:var(--brand-dark);white-space:nowrap;
+  touch-action:manipulation;box-shadow:0 1px 3px rgba(20,40,60,.12);transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hm-more:active{transform:scale(0.97)}
+.hm-empty{background:#fff;border-radius:14px;padding:18px 12px;text-align:center;color:var(--muted);font-size:16px}
+.hm-all{width:100%;margin-top:6px}
+.hm-rows{background:#fff;border-radius:16px;padding:4px 12px}
+.hm-rows .rc-row{min-height:58px}
+.hm-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.hm-btns .btn{white-space:nowrap;background:#fff}
+.hm-reg{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px;border:2px solid #E8C55A;background:#FFF8E1;font:inherit;text-align:left;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hm-reg:active{transform:scale(0.98)}
+.hm-reg .hr-ic{font-size:28px;line-height:1}.hm-reg .hr-t{flex:1;min-width:0}.hm-reg .hr-t b{display:block;font-size:17px}.hm-reg .hr-t small{display:block;font-size:14px;color:#7E5A05}
+.hm-lock{text-align:center;padding:18px 16px;margin-bottom:12px;background:#F2FAF5;border:2px dashed #9CCFB3}
+.hm-lock .hl-ic{font-size:38px;line-height:1.1}
+.hm-lock .hl-t{display:block;font-size:20px;margin:6px 0 6px;color:#11643A}
+.hm-lock p{margin:4px 0;font-size:16px;line-height:1.65;color:#41524A}
+.hm-lock .hl-st{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#FFF3D1;color:#7E5A05;font-weight:700}
 .nw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .nw-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);border-top:5px solid #6FA8E0}
 .nw-card.pin{border-top-color:#E0A21B;background:linear-gradient(180deg,#FFFBEF,#fff 120px)}
@@ -931,7 +965,8 @@ body.play-on .bubbles{display:none}
 @keyframes upd-in{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
 @media (prefers-reduced-motion: reduce){.upd-bar{animation:upd-fade .2s ease backwards}@keyframes upd-fade{from{opacity:0}}}
 /* 👥 訪客（2026-11-29） */
-.guest-on .nav [data-tab="progress"],.guest-on .nav .post-btn,.guest-on .post [data-act="like"]{display:none!important}
+.guest-on .nav [data-tab="progress"],.guest-on .nav .post-btn,.guest-on .post [data-act="like"],.basic-on .nav [data-tab="progress"],.basic-on .nav .post-btn,.basic-on .post [data-act="like"]{display:none!important}
+.app-tile.lk .ai{filter:grayscale(.55);opacity:.7}
 .guest-on .nav-in{grid-template-columns:repeat(3,1fr)}
 /* 課程卡下面的一排按鈕：分享給朋友、我要請假、寫心得（2026-11-30 01:07 使用者：「直接在課卡提供進入 Zoom、分享給朋友、我要請假、我要寫心得」） */
 .c-acts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:10px}
@@ -2493,7 +2528,7 @@ const TXT = {
   'login.installD':  ['login', '第 1 步：說明', '放好之後，從桌面的金色「皇家」圖示打開再登入'],
   'login.line':      ['login', '綠色按鈕', '用 LINE 登入'],
   'login.guest':     ['login', '訪客按鈕', '👥 一般訪客'],
-  'login.guestHint': ['login', '訪客按鈕下面的說明', '還不是皇家夥伴的朋友：用 LINE 註冊，就能看大家的動態、報名課程'],
+  'login.guestHint': ['login', '訪客按鈕下面的說明', '還不是皇家夥伴的朋友：用 LINE 註冊，就能看活動訊息、報名課程'],
   'login.email':     ['login', 'Email 按鈕', '沒有 LINE？用 Email 登入'],
   'login.first':     ['login', '最下面的提醒', '第一次使用也是按這裡，登入後填資料申請加入。'],
   'home.feed':       ['home', '動態牆標題', '團隊動態'],
@@ -2541,7 +2576,7 @@ const TXT = {
   'inv.line':        ['invite', '綠色按鈕', '用 LINE 註冊、報名'],
   'inv.member':      ['invite', '白色按鈕', '我已經是皇家夥伴，直接登入'],
   'guest.title':     ['guest', '首頁歡迎卡：標題', '👋 歡迎！你是「訪客」'],
-  'guest.desc':      ['guest', '首頁歡迎卡：說明', '可以看皇家夥伴每天的動態，\n也可以報名皇家學院的課程（每堂 {費用}）。', '{費用} 會自動換成金額'],
+  'guest.desc':      ['guest', '首頁歡迎卡：說明', '可以看如新、皇家的活動訊息，\n也可以報名皇家學院的課程\n（每堂 {費用}）。', '{費用} 會自動換成金額'],
   'guest.btn':       ['guest', '首頁歡迎卡：按鈕', '📚 看課程・我要報名'],
   'tile.dreams':     ['account', '圖示：夢想', '夢想'],
   'tile.honors':     ['account', '圖示：榮譽', '榮譽'],
@@ -2958,6 +2993,13 @@ function mockJoined(m){
   if (MockDB.activity.joinMode==='all') return true;
   const r = MockDB.reg; return r.ids.has(m.id) || (m.tw && r.tws.has(m.tw));
 }
+/** 🔒 示範版：看不看得到大家的打卡動態（跟後端 canSeeFeed_ 一樣：管理員、公司專員・皇家CEO、衝刺班的人；MockDB.feedLock＝false 全部打開） */
+function mockFeedOpen(m){
+  if (MockDB.feedLock === false) return true;
+  if (!m || m.status === 'guest') return false;
+  return S.role === 'admin' || m.role === 'admin' || !!m.title || mockJoined(m);
+}
+function mockFeedGuard(p, me){ if (p && p.authorId !== me.id && !mockFeedOpen(me)) throw new Error('FEED_LOCKED'); }
 function mockRegStatus(m){
   const a = MockDB.activity, T = todayStr(), soon = !!a.regStart && T < a.regStart, open = a.joinMode!=='all' && !soon && T<=a.end && (!a.regDeadline || T<=a.regDeadline);   // regStart：幾號才開放報名（2026-11-28）
   if (mockJoined(m)) return { status:'joined', canApply:false, deadline:a.regDeadline||'' };
@@ -3073,11 +3115,11 @@ const MockApi = {
   _me(){ return MockDB.byId[S.session.memberId]; },
   async login(method){ await sleep(600); return { token:uid('SESSION'), memberId:MockDB.loginAs || MockDB.ME.id, method, expiresAt: Date.now()+30*86400e3 }; },   // loginAs：示範版用訪客登入
   async getHome(){ await this._wait(); const me=this._me(), joined = mockJoined(me), T = todayStr();
-    if (me.status==='guest') return { me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
+    if (me.status==='guest') return { feedOpen:false, me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null, texts: { ...(MockDB.texts || {}) } };
     if (Demo.feeBlocked) return { me:mockMe(me), activity:null, joined:false, reg:null, todayDone:false, progress:null, honors:[], dreams:[], teamCount:0, links:[], badges:{},   // 示範版：沒繳月費（測試用）
-      fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true };
-    return { me:mockMe(me), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
+      fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true, feedOpen: mockFeedOpen(me) };
+    return { me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
       links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y', texts: { ...(MockDB.texts || {}) },   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
       badges: Object.fromEntries(MockDB.members.map(m=>{ const r = S.role==='admin' || RANKS.some(x=>x.k===m.rank && (x.img||x.te)) ? (m.rank||'') : '';
@@ -3106,6 +3148,7 @@ const MockApi = {
     seen.add(me.id); walk(me.id, 1); return { heads: out, mine: mockDownline(me.id).length }; },
   async adminTeamPicker(memberId, on){ await this._wait(); const m = MockDB.byId[memberId]; if (!m) throw new Error('NOT_FOUND'); m.teamPick = !!on; return { ok:true, on:!!on }; },
   async getTeamFeed({cursor=0, limit=CONFIG.PAGE_SIZE, rootId=''}={}){ await this._wait(); const me = this._me();
+    if (!mockFeedOpen(me)) return { items:[], nextCursor:null, locked:true };   // 🔒
     if (rootId && rootId !== me.id && !(S.role==='admin' || (me.teamPick && mockDownline(me.id).some(d=>d.id===rootId)))) throw new Error('FORBIDDEN');
     const set = new Set(rootId && rootId !== me.id ? [rootId, ...mockDownline(rootId).map(d=>d.id)] : mockDownline(me.id).map(d=>d.id));
     const all = MockDB.posts.filter(p=>p.status==='active' && set.has(p.authorId)).sort((a,b)=>b.postedAt-a.postedAt);
@@ -3163,7 +3206,9 @@ const MockApi = {
   async logoutAll(){ await sleep(200); return {ok:true}; },
   async getFeed({cursor=0, limit=CONFIG.PAGE_SIZE, authorId=null}={}){
     await this._wait();
-    const me = this._me();
+    const me = this._me(), open = mockFeedOpen(me);
+    if (!open && authorId && authorId !== me.id) return { items:[], nextCursor:null, locked:true };   // 🔒 沒參加衝刺班：只看得到自己寫的
+    if (!open) authorId = me.id;
     const all = MockDB.posts.filter(p=>p.status==='active' && (!authorId || p.authorId===authorId)).sort((a,b)=>b.postedAt-a.postedAt);
     const items = all.slice(cursor, cursor+limit).map(p=>publicPost(p, me.id));
     return { items, nextCursor: cursor+limit < all.length ? cursor+limit : null };
@@ -3228,20 +3273,20 @@ const MockApi = {
   },
   async react(id, type){
     await this._wait();
-    const p = MockDB.posts.find(x=>x.id===id), me=this._me();
+    const p = MockDB.posts.find(x=>x.id===id), me=this._me(); mockFeedGuard(p, me);
     if (p.likes.get(me.id) === type) p.likes.delete(me.id); else p.likes.set(me.id, type);
     if (p.authorId!==me.id) p.reads.add(me.id);
     return { liked:p.likes.has(me.id), myReaction:p.likes.get(me.id)||'', likeCount:p.likes.size, reactionCounts:mockCounts(p.likes), reactors:mockReactors(p.likes), readCount:p.reads.size };
   },
   async getComments(id){
     await this._wait();
-    const p = MockDB.posts.find(x=>x.id===id);
+    const p = MockDB.posts.find(x=>x.id===id); mockFeedGuard(p, this._me());
     return p.comments.map(c=>({ ...c, author:MockDB.byId[c.authorId] }));
   },
   async addComment(id, text, clientRequestId){
     if (MockDB.requests.has(clientRequestId)) return MockDB.requests.get(clientRequestId);
     await this._wait();
-    const p = MockDB.posts.find(x=>x.id===id), me=this._me();
+    const p = MockDB.posts.find(x=>x.id===id), me=this._me(); mockFeedGuard(p, me);
     const c = {id:uid('CM'), authorId:me.id, text:text.trim(), at:Date.now()};
     p.comments.push(c); if (p.authorId!==me.id) p.reads.add(me.id);
     const res = { comment:{...c, author:me}, commentCount:p.comments.length, readCount:p.reads.size };
@@ -3600,7 +3645,7 @@ const MockApi = {
     else if (p.op === 'unpay') { r.way = ''; r.amount = 0; r.paidAt = ''; } else if (p.op === 'pick') r.pickedAt = r.pickedAt || T; else if (p.op === 'unpick') r.pickedAt = '';
     return this.adminSimList(); },
   // 🏢 公司專區（示範版；跟後端 96_News.gs 同一套規則）
-  async newsList(){ await this._wait(); const me = this._me(); if (me.status === 'guest') throw new Error('GUEST_ONLY');
+  async newsList(){ await this._wait();   // 👥 訪客也看得到（首頁第一格；2026-12-01）
     return { items: mockNews().filter(x => !x.deleted && (S.role === 'admin' || !x.hidden)).map(x => ({ ...x, links: x.links.map(l => ({ ...l })) })), today: todayStr(), isAdmin: S.role === 'admin' }; },
   async adminNewsSave(p){ await this._wait(); if (S.role !== 'admin') throw new Error('FORBIDDEN');
     const title = String(p.title || '').trim(); if (!title) throw new Error('BAD_REQUEST'); if (p.kind === 'course' && !p.date) throw new Error('NEWS_DATE');
@@ -4182,7 +4227,7 @@ function errText(e){
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
     COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', DUP:'這位夥伴已經對到名單上的另一個人了。',
-    VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看動態、報名課程喔。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
+    VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
 /* =====================================================================
@@ -4294,7 +4339,7 @@ function renderLogin(step='start', extra={}){
       <div id="ap-err" class="notice err hidden"></div>
       <button class="btn btn-primary mt" data-act="ap-next">下一步</button>
       <button class="btn btn-outline mt" data-act="ap-kind" data-k="member">‹ 我是皇家夥伴，不是訪客</button>`;
-    else if (guest && A.step===4) body = `<h2 style="margin:0 0 4px">確認資料</h2><div class="muted">送出後就可以看大家的動態、報名課程了 🎉</div>
+    else if (guest && A.step===4) body = `<h2 style="margin:0 0 4px">確認資料</h2><div class="muted">送出後就可以看活動訊息、報名課程了 🎉</div>
       <div class="card center mt" style="box-shadow:none;border:2px solid var(--line)"><div style="display:flex;justify-content:center">${av}</div><div style="font-size:24px;font-weight:800;margin-top:8px">${esc(A.name)}</div>
         <div class="muted">📞 ${esc(A.phone)}</div><div class="muted">邀請人：${A.uplineName||A.uplineText?esc(A.uplineName||A.uplineText):'（沒有填）'}</div><div class="pill gray mt">👥 一般訪客</div></div>
       <div class="notice info small mt privacy">🔒 <b>個人資料說明</b>：你填的姓名、電話和 LINE 登入，只用在皇家團隊的課程報名、繳費聯絡。夥伴只看得到你的姓名和大頭照；電話只有管理員看得到。資料存在管理員的 Google 帳號，不會提供給團隊以外的人。想刪除資料請洽管理員。</div>
@@ -4596,7 +4641,7 @@ const FEE_WHAT = '<div class="fee-what"><div>✅ 使用皇家 APP（打卡、動
 /* 👥 訪客模式（其他團隊）（2026-11-29 22:42 使用者：「他們只能看到大家的動態，其他一律無法使用；課程可以報名，一樣繳錢再讓他可以進去上課」）
    能按的：看動態（照片、影片、留言、誰按心情）、更新、皇家學院報名／取消、看入場 QR、海報、公告、登出。後端也只開放這些（95_Guest.gs）。 */
 let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去吧」→ 打開。   // 入口開關：使用者看過畫面、說可以才打開（登入頁按鈕、申請時切換、後台卡片）。後端第 53 版以後才有訪客功能
-const GUEST_OK = new Set(['ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
+const GUEST_OK = new Set(['hseg','hm-news','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
   'poster-open','g-reg','g-cancel','my-ticket','acad-fold']);
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
 function feeLockBannerHTML(){
@@ -5028,10 +5073,11 @@ async function homeRefresh(){
   FRESH.at = Date.now();
   if (await freshVersion()) return true;
   try { await loadHome(); setNav(); } catch(_){ api._prefetch = null; }
-  await loadFeed(true);
+  if (!S.feeLocked && $('#hm-body') && homeSeg() !== 'feed') { const bar = $('.hm-seg'); if (bar) bar.outerHTML = hsegHTML(); await homeSegRefresh(); }   // 🏠 首頁三格：看哪一格就更新哪一格
+  else await loadFeed(true);
   return false;
 }
-function applyHome(h){ S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
+function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
   S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); if (h.texts) setTexts(h.texts); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
@@ -5449,23 +5495,124 @@ async function drawTeamPick(){
   const sel = $('#tp-sel'); if (sel) sel.addEventListener('change', e=>{ S.teamRoot = e.target.value; S.feed = { items:[], cursor:0, done:false, loading:false }; renderHome($('#main')); });
 }
 function renderHome(main){
-  if (S.feeLocked || S.guest) {   // 沒繳月費（場地費）：只看得到全部動態（2026-11-28 18:41 使用者）；👥 訪客也是（2026-11-29）
-    main.innerHTML = `${S.guest ? guestBannerHTML() : feeLockBannerHTML()}<div class="feed-head" style="margin-top:4px"><h2 data-tx="home.feedAll">${txh('home.feedAll')}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
+  if (S.feeLocked) {   // 沒繳月費（場地費）：只看得到動態（2026-11-28 18:41 使用者）；🔒 2026-12-01 起動態只給衝刺班看
+    main.innerHTML = `${feeLockBannerHTML()}${S.feedOpen ? '' : hmLockHTML()}<div class="feed-head" style="margin-top:4px"><h2 data-tx="home.feedAll">${S.feedOpen ? txh('home.feedAll') : '我寫的動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
       <div id="feed"></div><div id="feed-foot"></div>`;
     S.scope = 'all';
     if (!S.feed.items.length || S.feed.scope !== 'all') loadFeed(true); else drawFeed();
     return;
   }
-  const canTeam = S.teamCount > 0 || teamPickOn(), team = canTeam && S.scope==='team';
-  main.innerHTML = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
+  const top = S.guest ? guestBannerHTML()
+    : `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
+  main.innerHTML = `${top}${hsegHTML()}<div id="hm-body" class="hm-body"></div>`;
+  if (!S.guest) { fillClassBanner(); fillVoteBanner(); }
+  drawHomeSeg();
+}
+
+/* =====================================================================
+   🏠 首頁分三格（2026-12-01 23:23 使用者：「第一個是 公司活動訊息、皇家活動訊息、打卡動態」→ 23:28 選 A）
+   ・🏢 如新活動：如新專區的訊息和活動（同一份資料）
+   ・👑 皇家活動：接下來 60 天的皇家課程、活動、衝刺班重要日子（行事曆同一份資料）
+   ・📝 打卡動態：原本的動態牆。🔒 只有衝刺班的人（和管理員、公司專員、皇家CEO）看得到大家的；
+     其他人只看得到自己寫的（23:20「裡面會寫到 CASE 的細節」；後端 50_Posts.gs canSeeFeed_ 把關）
+   ・一打開 APP 先看如新；這次打開 APP 期間記得上次看哪一格（重新整理也記得，關掉 APP 再開就回到如新）
+   ===================================================================== */
+const HSEG = [ { k:'nu', ic:'🏢', t:'如新活動' }, { k:'ro', ic:'👑', t:'皇家活動' }, { k:'feed', ic:'📝', t:'打卡動態' } ];
+function homeSeg(){
+  if (!S.hseg) { let v = ''; try { v = sessionStorage.getItem('royal_hseg') || ''; } catch(_){} S.hseg = HSEG.some(x => x.k === v) ? v : 'nu'; }
+  return S.hseg;
+}
+function hsegHTML(){
+  const cur = homeSeg();
+  return `<div class="hm-seg" role="tablist" aria-label="首頁要看什麼">${HSEG.map(x => `<button role="tab" aria-selected="${cur===x.k}" class="hs-${x.k}${cur===x.k?' on':''}" data-act="hseg" data-k="${x.k}">
+    <span class="hs-ic" aria-hidden="true">${x.ic}</span><b>${x.t}</b>${x.k==='feed' && !S.feedOpen ? '<i class="hs-lock" aria-label="衝刺班專屬">🔒</i>' : ''}</button>`).join('')}</div>`;
+}
+function setHomeSeg(k){
+  if (!HSEG.some(x => x.k === k) || k === homeSeg()) return;
+  S.hseg = k; try { sessionStorage.setItem('royal_hseg', k); } catch(_){}
+  const bar = $('.hm-seg'); if (bar) bar.outerHTML = hsegHTML();
+  stopReadTracking(); drawHomeSeg();
+  const b = $('.hm-seg'); if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block:'start' });
+}
+function drawHomeSeg(){
+  const body = $('#hm-body'); if (!body) return;
+  const k = homeSeg();
+  body.className = 'hm-body hb-' + k;
+  if (k === 'nu') return drawHomeNews(body);
+  if (k === 'ro') return drawHomeRoyal(body);
+  drawHomeFeed(body);
+}
+/** 📝 打卡動態（原本的首頁動態牆） */
+function drawHomeFeed(body){
+  if (S.guest) {   // 👥 訪客：不能發動態，所以只有說明
+    body.innerHTML = hmLockHTML();
+    return;
+  }
+  const open = S.feedOpen, canTeam = open && (S.teamCount > 0 || teamPickOn()), team = canTeam && S.scope==='team';
+  if (!canTeam) S.scope = 'all';
+  body.innerHTML = `${open ? '' : hmLockHTML()}${canTeam?`<div class="seg scope-seg"><button class="${team?'':'on'}" data-act="scope" data-s="all">全部動態</button><button class="${team?'on':''}" data-act="scope" data-s="team">👥 ${S.teamCount>0?'我的團隊 '+S.teamCount:'各團隊'}</button></div>`:''}
     ${team && teamPickOn() ? '<div id="team-pick" class="team-pick"><div class="skeleton" style="height:58px"></div></div>' : ''}
     ${team && !teamRootOther() ? '<div id="team-sum"><div class="skeleton" style="height:110px"></div></div>' : ''}
-    <div class="feed-head" style="margin-top:4px"><h2 data-tx="${team?'home.feedTeam':'home.feed'}">${txh(team?'home.feedTeam':'home.feed')}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
+    <div class="feed-head" style="margin-top:4px"><h2 data-tx="${open ? (team?'home.feedTeam':'home.feed') : ''}">${open ? txh(team?'home.feedTeam':'home.feed') : '我寫的動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
     <div id="feed"></div><div id="feed-foot"></div>`;
-  fillClassBanner(); fillVoteBanner();
   if (team && teamPickOn()) { drawTeamPick(); if (isAdminMe() && !S.teamCount && !S.teamRoot) return; }   // 管理員自己沒有線：等選單拿到第一個團隊再載動態
   if (team && !teamRootOther()) drawTeamSummary();
   if (!S.feed.items.length || S.feed.scope !== feedScopeKey()) loadFeed(true); else { drawFeed(); }
+}
+/** 🔒 沒參加衝刺班：打卡動態上面的說明卡 */
+function hmLockHTML(){
+  const r = S.reg, btn = S.guest ? '' : r && r.canApply ? '<button class="btn btn-gold mt" data-act="reg-apply">🏁 我要報名衝刺班 ›</button>'
+    : r && r.status === 'pending' ? '<div class="hl-st">⏳ 你的衝刺班報名審核中，核准後就看得到</div>' : '';
+  return `<div class="card hm-lock"><div class="hl-ic" aria-hidden="true">🔒</div><b class="hl-t">打卡動態是衝刺班專屬</b>
+    <p>動態裡有大家的 CASE 細節，<span class="nw">參加衝刺班的夥伴</span>才看得到。</p>
+    ${S.guest ? '<p>可以看「🏢 如新活動」「👑 皇家活動」，<span class="nw">也可以報名皇家學院的課程</span>。</p>' : '<p>你自己寫的動態，<span class="nw">下面照樣看得到</span>。</p>'}${btn}</div>`;
+}
+/** 🏢 如新活動：如新專區的訊息＋活動（看全部 → 如新專區） */
+function drawHomeNews(body){
+  const paint = () => {
+    if (!body.isConnected || homeSeg() !== 'nu') return;
+    const D = NW.data;
+    if (!D) { body.innerHTML = '<div class="skeleton" style="height:140px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>'; return; }
+    const G = nwSort(D.items, D.today), latest = D.items.filter(x => !x.hidden).reduce((m, x) => x.updatedAt > m ? x.updatedAt : m, '');
+    if (latest && S.me) store('royal_news_seen', latest > (S.me.newsAt || '') ? latest : S.me.newsAt);   // 看過了：功能選單圖示的「新」拿掉
+    const msg = G.msg.filter(x => !x.hidden), course = G.course.filter(x => !x.hidden);
+    const sec = (ic, t, list, tab, empty) => `<section class="hm-sec hs-nu"><div class="hm-sh"><b>${ic} ${t}</b>${list.length ? `<span class="hm-n">${list.length}</span>` : ''}<button class="hm-more" data-act="hm-news" data-t="${tab}">看全部 ›</button></div>
+      ${list.length ? `<div class="nw-list">${list.slice(0, 5).map(x => nwCard(x, false)).join('')}</div>${list.length > 5 ? `<button class="btn btn-ghost hm-all" data-act="hm-news" data-t="${tab}">還有 ${list.length - 5} 則，到如新專區看 ›</button>` : ''}`
+        : `<div class="hm-empty">${empty}</div>`}</section>`;
+    body.innerHTML = sec('📣', '如新訊息', msg, 'msg', '目前沒有如新訊息') + sec('📅', '如新活動', course, 'course', '目前沒有如新活動')
+      + (D.isAdmin ? '<button class="btn btn-outline hm-all" data-act="hm-news" data-t="msg">✏️ 新增、修改：到如新專區 ›</button>' : '');
+  };
+  paint();
+  if (NW.data && Date.now() - (NW.at || 0) < 60000) return;
+  api.newsList().then(d => { const same = NW.data && JSON.stringify(NW.data) === JSON.stringify(d); NW.data = d; NW.at = Date.now(); if (!same) paint(); })
+    .catch(err => { if (!NW.data && body.isConnected && homeSeg() === 'nu') body.innerHTML = `<div class="card center"><div class="muted">${esc(errText(err))}</div><button class="btn btn-outline mt" data-act="hm-reload">再試一次</button></div>`; });
+}
+/** 👑 皇家活動：接下來 60 天的皇家課程、活動（行事曆同一份資料；點一下打開那一天） */
+const HM_RO_DAYS = 60, HM_RO_MAX = 8;
+function drawHomeRoyal(body){
+  const paint = () => {
+    if (!body.isConnected || homeSeg() !== 'ro') return;
+    if (!CAL.data) { body.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:90px;margin-top:12px"></div>'; return; }
+    const T = todayStr(), to = addDays(T, HM_RO_DAYS), f = CAL.f; CAL.f = 'all';
+    const noCal = S.guest || S.basic;   // 👥 訪客、🔒 只繳場地費：沒有行事曆，點了到皇家學院
+    const rows = calEvRows(T, to, 'royal', T).map(h => h.replace(/data-act="rc-day"/g, noCal ? 'data-act="tab" data-tab="academy"' : 'data-act="hm-cal"'));
+    CAL.f = f;
+    const reg = (CAL.data.acts || []).filter(a => a.regStart && a.regDeadline && a.regStart <= T && T <= a.regDeadline);
+    body.innerHTML = `${reg.map(a => `<button class="card hm-reg" data-act="hm-cal" data-d="${T}"><span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} 報名中</b><small>報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(T, a.regDeadline)} 天</small></span><span aria-hidden="true">›</span></button>`).join('')}
+      <section class="hm-sec hs-ro"><div class="hm-sh"><b>👑 接下來的皇家課程・活動</b>${rows.length ? `<span class="hm-n">${rows.length}</span>` : ''}</div>
+      ${rows.length ? `<div class="hm-rows">${rows.slice(0, HM_RO_MAX).join('')}</div>${rows.length > HM_RO_MAX ? `<button class="btn btn-ghost hm-all" data-act="rc-open" data-from="home">還有 ${rows.length - HM_RO_MAX} 件，到行事曆看 ›</button>` : ''}`
+        : `<div class="hm-empty">接下來 ${HM_RO_DAYS} 天還沒有排皇家課程或活動</div>`}
+      <div class="hm-btns"><button class="btn btn-outline" data-act="tab" data-tab="academy">📚 皇家學院</button>${noCal ? '' : '<button class="btn btn-outline" data-act="rc-open" data-from="home">📅 行事曆</button>'}</div></section>`;
+  };
+  paint();
+  calLoad().then(paint).catch(() => { if (!CAL.data && body.isConnected && homeSeg() === 'ro') body.innerHTML = '<div class="card center"><div class="muted">讀取失敗，請檢查網路。</div><button class="btn btn-outline mt" data-act="hm-reload">再試一次</button></div>'; });
+}
+/** 往下拉更新、↻：看的是如新、皇家那一格 → 那一格重新拿 */
+async function homeSegRefresh(){
+  const k = homeSeg();
+  if (k === 'nu') { NW.at = 0; const body = $('#hm-body'); if (body) drawHomeNews(body); return; }
+  if (k === 'ro') { try { await calLoad(true); } catch(_){} const body = $('#hm-body'); if (body) drawHomeRoyal(body); return; }
+  await loadFeed(true);
 }
 /* 往下拉更新（2026-11-27 12:01 使用者：「除了按更新可以更新之外，讓使用者可以往下拉來進行更新，就像蘋果手機…」）
    首頁動態牆在最上面時，手指往下拉 → 出現「往下拉更新」→ 拉夠了變「放開就更新」→ 放開就跟按「↻ 更新」一樣。 */
@@ -6081,6 +6228,7 @@ async function submitPost(){
       toast(wasLate ? `補打卡完成！（${mdZh(p.actionDate)}）` : '發布成功！今天已打卡 ✓', 'ok');
     }
     S.draft = null; S.editing = null; store('royal_draft', null);
+    S.hseg = 'feed'; try { sessionStorage.setItem('royal_hseg', 'feed'); } catch(_){}   // 🏠 首頁三格：發完文直接看「打卡動態」那一格
     go('home');   // 新的一篇已經放進動態牆，不用等；打卡狀態背景更新
     S.homeDirty = loadHome().finally(() => { S.homeDirty = null; });   // 打卡天數等在背景更新；「我的進度」會等它，不顯示舊數字
     S.homeDirty.then(() => { setNav(); if (S.tab==='home' && !S.sub) { const y = window.scrollY; renderHome($('#main')); window.scrollTo(0, y); } }).catch(()=>{});
@@ -6402,7 +6550,7 @@ async function renderGuestAcademy(main){
 function renderGuestAccount(main){
   const me = S.me;
   main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill gray">👥 一般訪客</div>
-      <div class="muted mt">可以看大家的動態、報名皇家學院的課程。</div>
+      <div class="muted mt">可以看如新、皇家的活動訊息，報名皇家學院的課程。</div>
       <button class="btn btn-primary mt" data-act="tab" data-tab="academy">📚 我報名的課程</button>
       <button class="btn btn-outline mt" data-act="logout">登出</button></div>`;
 }
@@ -6933,7 +7081,7 @@ const calGov = s => s in TW_HOL || (r => !!(r && r.days >= 3))(calRun(s));
 function calInit(reset){
   if (CAL.y && !reset) return;
   const t = todayStr(), y = +t.slice(0,4), m = +t.slice(5,7);
-  Object.assign(CAL, { view:'year', y: m >= 11 ? y + 1 : y, m, d:t, f:'all', anim:'' });   // 11、12 月打開：直接看明年
+  Object.assign(CAL, { view:'year', y: m >= 11 ? y + 1 : y, m, d:t, f:'all', anim:'', direct:false });   // 11、12 月打開：直接看明年
 }
 async function calLoad(force){
   if (CAL.data && !force && Date.now() - CAL.at < 300000) return CAL.data;
@@ -7036,7 +7184,7 @@ function calYearHTML(){
     months += `<button class="rc-mm" data-act="rc-month" data-m="${m}" aria-label="${y} 年 ${m} 月${names.length?'，'+names.join('、'):''}"><b class="${names.length?'':'plain'}"><em>${m}月</em><small>${esc(names.join('・'))}</small></b><span class="rc-mg">${g}</span></button>`;
   }
   const minY = 2026, maxY = calMaxYear();
-  return `${calBar(CAL.back==='academy' ? '皇家學院' : '功能選單')}
+  return `${calBar(CAL.back==='academy' ? '皇家學院' : CAL.back==='home' ? '首頁' : '功能選單')}
     <div class="card rc-card${calYFold()?' folded':''}"><div class="rc-nav"><button data-act="rc-year" data-n="-1" ${y<=minY?'disabled':''} aria-label="前一年">‹</button>
       <h2>${y} 年</h2><button data-act="rc-year" data-n="1" ${y>=maxY?'disabled':''} aria-label="下一年">›</button></div>
       <div class="rc-yfold">${calChips()}<div class="rc-yr">${months}</div>${calLegend()}
@@ -7116,7 +7264,7 @@ function calDayHTML(){
   });
   ((D && D.items.get(s)) || []).forEach(x => out.push(calItemHTML(x)));
   const y = +s.slice(0,4), m = +s.slice(5,7);
-  return `${calBar(`${m} 月月曆`)}
+  return `${calBar(CAL.direct ? '首頁' : `${m} 月月曆`)}
     <div class="card rc-day"><div class="rc-dhead"><div class="rc-dbig${calGov(s)?' h':''}"><b>${+s.slice(8,10)}</b></div>
       <div class="rc-dtx"><b>${y} 年 ${m} 月 ${+s.slice(8,10)} 日</b><span>星期${WD[w]}${s===T?'<em>今天</em>':''}</span></div></div>
       <div class="rc-dnav"><button class="btn btn-outline btn-sm" data-act="rc-dnav" data-n="-1">‹ 前一天</button><button class="btn btn-outline btn-sm" data-act="rc-dnav" data-n="1">後一天 ›</button></div></div>
@@ -7590,7 +7738,7 @@ const TRIP_TILE = { travel:{ ic:'✈️', t:'旅遊', c:'#E4F0FB' }, hsr:{ ic:'�
 function appTile(x){
   const inner = `${x.img ? `<span class="ai img" aria-hidden="true"><img src="${x.img}" alt="" draggable="false"></span>` : `<span class="ai" style="background:${x.c}" aria-hidden="true">${x.ic}</span>`}<span class="al"${x.key?` data-tx="tile.${x.key}"`:''}>${x.key && TXT['tile.'+x.key] ? txh('tile.'+x.key, null, x.t) : x.t}</span>${x.off?'<span class="ao">未開放</span>':x.tag?`<span class="ao tag">${x.tag}</span>`:''}`;
   return x.href ? `<a class="app-tile" href="${esc(x.href)}" target="_blank" rel="noopener" draggable="false" data-act="trip-link" data-key="${x.key}">${inner}</a>`
-    : `<button class="app-tile${x.off?' off':''}" data-act="${x.act}"${x.k?` data-k="${x.k}"`:''} data-key="${x.key}">${inner}</button>`;
+    : `<button class="app-tile${x.off?' off':''}${x.lk?' lk':''}" data-act="${x.act}"${x.k?` data-k="${x.k}"`:''} data-key="${x.key}">${inner}</button>`;
 }
 function tripTile(kind){
   const T = TRIP_TILE[kind], { open, all } = tripLinks(kind), admin = isAdminMe();
@@ -7685,7 +7833,7 @@ function renderCatalog(main){
 const VOTE = { cur:null, draft:{}, edit:null, list:null, open:'', scr:null, preview:'', back:'', home:false, timer:0, phIdx:-1, busy:false };   // home：從功能選單的圖示進投票管理（返回回到功能選單）
 const voteRules = p => [`每人 ${p.votesPer} 票`, '每組最多 1 票', p.noOwn ? '不能投自己的組' : '', p.reveal==='live' ? '票數即時公開' : '結束後揭曉結果'].filter(Boolean).join('・');
 const voteNeed = (p, my) => Math.max(0, Math.min(p.votesPer, p.groups.length - (p.noOwn && my && my!=='none' ? 1 : 0)));
-const voteVisible = () => !!(S.me && (S.me.voteOn || isAdminMe()));
+const voteVisible = () => !!(S.me && !S.basic && (S.me.voteOn || isAdminMe()));   // 🔒 只繳場地費：投票鎖起來（2026-12-02）
 const voteGName = (p, id) => id==='none' ? '沒有參賽' : ((p.groups.find(g=>g.id===id) || {}).name || '');
 const MEDAL = r => r===1 ? '🥇' : r===2 ? '🥈' : r===3 ? '🥉' : '';
 const voteBadge = n => (String(n).match(/\d+/) || [String(n).replace(/\s/g, '').slice(0, 2)])[0];   // 沒有照片：「第 3 組」顯示 3
@@ -8340,7 +8488,21 @@ function appTilesHTML(){
     venue: venueTile(),   // 🏛 會場租借（2026-11-30）
     news: newsTile(),   // 🏢 公司專區（2026-12-01）
     cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
-  return tileOrder().filter(k=>T[k]).map(k=>appTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })).join('');
+  return tileOrder().filter(k=>T[k]).map(k=>appTile(basicTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img }))).join('');
+}
+/* 🔒 只繳 300 場地費（沒參加衝刺班）：試營運結束後只剩課程（2026-12-02 01:00 使用者：「只能看到課程、進課程連結，其他一律鎖起來」）
+   功能選單：如新專區、票券、會員卡、設定、活動辦法、新享購照常；其他圖示加 🔒，點了說明「衝刺班專屬」＋報名衝刺班。後端 98_Basic.gs 也擋。 */
+const BASIC_TILES = ['news', 'tickets', 'card', 'settings', 'rules', 'nushop'];
+const BASIC_NO = new Set(['compose-today', 'share-course', 'rc-open', 'scope', 'vote-open', 'vote-tile', 'team', 'honors', 'dreams', 'walk-open', 'play-open',
+  'health-open', 'venue-open', 'manual-open', 'catalog-open', 'trip-open', 'hsr-open', 'my-rank']);
+function basicTile(x){ return S.basic && !BASIC_TILES.includes(x.key) ? { ...x, act:'basic-lock', href:'', k:'', tag:'🔒', off:false, lk:true } : x; }
+async function basicLocked(){
+  const r = S.reg;
+  if (r && r.canApply) {
+    if (await confirmBox('🔒 這是衝刺班專屬的功能。\n\n參加衝刺班，就可以用 APP 全部的功能：打卡、動態、旅遊、便當、會場租借…', '🏁 我要報名衝刺班')) { S.rg = { step:1, agree:false, payMethod:'transfer', last5:'' }; go(S.tab, {sub:'regApply'}); }
+    return;
+  }
+  toast(r && r.status === 'pending' ? '🔒 衝刺班專屬：你的報名審核中，核准後就可以用' : '🔒 這是衝刺班專屬的功能', 'err');
 }
 /** 💪 健康遊樂場（2026-11-27 14:53 使用者：「這是遊樂區還是休閒區？幫我想個名稱，我不只這個遊戲而已」→ 選「健康遊樂場」；15:04 給了 GPT 做的摩天輪圖示）
  *  功能選單裡一個「遊樂場」圖示（摩天輪），點進去是遊戲清單（走路，以後的小遊戲）。以後新增遊戲：PLAY_DEFAULT 加一個 key、playTiles() 加一行。
@@ -10947,7 +11109,7 @@ async function drawAdminGuests(){
       ${t.paid ? `<button class="btn btn-ghost btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="cash" data-undo="1">取消收款</button>`
         : `<div class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="transfer">已收款（轉帳）</button><button class="btn btn-outline btn-sm" data-act="gst-pay" data-tid="${esc(t.ticketId)}" data-m="cash">現金</button></div>`}</div>`;
   box.innerHTML = `<h3>👥 一般訪客${r.unpaid ? ` <span class="pill pend">${r.unpaid} 筆等收款</span>` : ''}</h3>
-    <div class="muted mb">一般訪客用 LINE 登入就能進來，只能看動態、報名課程（每堂 NT$${(r.fee||100).toLocaleString()}）。<br>收到錢按「已收款」，對方就會出現進教室的按鈕。</div>
+    <div class="muted mb">一般訪客用 LINE 登入就能進來，只能看活動訊息、報名課程（每堂 NT$${(r.fee||100).toLocaleString()}）。<br>收到錢按「已收款」，對方就會出現進教室的按鈕。</div>
     ${g.length ? g.map(x => `<div class="g-row"><div class="who">${avatarHTML(x)}<div><b>${esc(x.name)}</b><div class="muted small">📞 <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>・邀請人 ${esc(x.inviter||'（沒有填）')}</div></div></div>
       ${x.tickets.length ? x.tickets.map(tkRow).join('') : '<div class="muted small">還沒有報名課程</div>'}</div>`).join('') : '<div class="muted">還沒有訪客。</div>'}`;
 }
@@ -11480,7 +11642,8 @@ document.addEventListener('click', async e=>{
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, postEl = el.closest('.post'), pid = postEl && postEl.dataset.id;
   if (S.feeLocked && S.session && !FEE_LOCK_OK.has(act) && !(act==='tab' && el.dataset.tab==='home')) { e.preventDefault(); feeLockedNotice(); return; }   // 沒繳月費：只能看全部動態
-  if (S.guest && S.session && !GUEST_OK.has(act) && !(act==='tab' && ['home','academy','account'].includes(el.dataset.tab))) { e.preventDefault(); toast('訪客只能看動態、報名課程喔', 'err'); return; }   // 👥 訪客（2026-11-29）
+  if (S.guest && S.session && !GUEST_OK.has(act) && !(act==='tab' && ['home','academy','account'].includes(el.dataset.tab))) { e.preventDefault(); toast('訪客只能看活動訊息、報名課程喔', 'err'); return; }   // 👥 訪客（2026-11-29）
+  if (S.basic && S.session && (act==='basic-lock' || BASIC_NO.has(act) || (act==='tab' && ['progress','compose'].includes(el.dataset.tab)))) { e.preventDefault(); basicLocked(); return; }   // 🔒 只繳場地費（2026-12-02）
   switch(act){
     /* 登入 */
     case 'login-line': store('royal_guest_intent', null); if (S.ap) { S.ap.kind = undefined; S.ap.step = 1; } if (CONFIG.MODE==='live') lineLinkTapped(e); else renderLogin('who',{method:'LINE'}); break;
@@ -11554,9 +11717,10 @@ document.addEventListener('click', async e=>{
     /* 導覽 */
     case 'tab': if (el.dataset.tab==='compose' && !S.draft){ S.draft=newDraft(); const dr=store('royal_draft'); if(dr&&dr.text) S.draft.text=dr.text; } go(el.dataset.tab); break;
     case 'back': { if (S.sub==='tmember' && S.tmBack==='team'){ go(S.tab,{sub:'team'}); break; }
-      if (S.sub==='cal') { if (CAL.view==='day') { CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }   // 📅 日曆 → 月曆 → 年曆 → 來的地方
+      if (S.sub==='cal') { if (CAL.view==='day' && CAL.direct) { go(CAL.back==='home' ? 'home' : 'account'); break; }   // 從首頁「👑 皇家活動」直接點進那一天：返回就回首頁
+        if (CAL.view==='day') { CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }   // 📅 日曆 → 月曆 → 年曆 → 來的地方
         if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
-        go(CAL.back==='academy' ? 'academy' : 'account'); break; }
+        go(CAL.back==='academy' ? 'academy' : CAL.back==='home' ? 'home' : 'account'); break; }
       if (S.sub==='walk') { go('account',{sub:'play'}); break; }   // 走路 → 回遊樂場
       if (S.sub==='healthView') { go('account',{sub:'health'}); break; }   // ⚖️ 健康評量：報告 → 列表
       if (S.sub==='healthEdit') { if (HL.step > 1) { HL.step--; HL.err = ''; renderHealthEdit($('#main')); window.scrollTo(0,0); } else { HL.d = null; go('account',{sub:'health'}); } break; }
@@ -11779,7 +11943,7 @@ document.addEventListener('click', async e=>{
     case 'replay-open': openReplay(ACAD.find(x=>x.id===el.dataset.id)); break;
     case 'poster-open': openPosters(el.dataset.ids); break;   // 🖼 課程海報（2026-11-29）
     /* 📅 行事曆（2026-11-29）：年曆 → 月曆 → 日曆 */
-    case 'rc-open': calInit(true); CAL.back = el.dataset.from || ''; CAL.anim = 'zoom'; go(CAL.back==='academy' ? 'academy' : 'account', {sub:'cal'}); break;
+    case 'rc-open': calInit(true); CAL.back = el.dataset.from || ''; CAL.anim = 'zoom'; go(CAL.back==='academy' ? 'academy' : 'account', {sub:'cal'}); break;   // data-from：academy／home（首頁「👑 皇家活動」）／空白＝功能選單
     case 'rc-year': CAL.y += +el.dataset.n; CAL.anim = +el.dataset.n > 0 ? 'in-r' : 'in-l'; renderCal($('#main')); break;
     case 'rc-month': CAL.m = +el.dataset.m; CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break;
     case 'rc-mnav': calShiftMonth(+el.dataset.n); break;
@@ -11793,6 +11957,10 @@ document.addEventListener('click', async e=>{
       if (box) { box.classList.toggle('open', on); el.setAttribute('aria-expanded', String(on)); } break; }
     case 'rc-today': { const t = todayStr(); CAL.y = +t.slice(0,4); CAL.m = +t.slice(5,7); CAL.d = t; CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
     case 'rc-academy': go('academy'); break;
+    case 'hseg': setHomeSeg(el.dataset.k); break;   // 🏠 首頁三格（2026-12-01）
+    case 'hm-news': NW.tab = el.dataset.t === 'course' ? 'course' : 'msg'; go('account', { sub:'news' }); break;
+    case 'hm-cal': { const d = el.dataset.d; calInit(true); CAL.back = 'home'; CAL.direct = true; CAL.d = d; CAL.y = +d.slice(0,4); CAL.m = +d.slice(5,7); CAL.view = 'day'; CAL.anim = 'zoom'; go('account', { sub:'cal' }); break; }
+    case 'hm-reload': { NW.at = 0; drawHomeSeg(); break; }
     case 'rc-news': NW.tab = 'course'; go('account', {sub:'news'}); break;   // 🏢 行事曆的如新活動 → 如新專區「📅 如新活動」那一頁（2026-12-01）
     case 'leave-on': await leaveAsk(el.dataset.id); break;
     case 'c-share': courseShare(el.dataset.id); break;   // 📤 分享給朋友（2026-11-30）
