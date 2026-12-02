@@ -10773,7 +10773,7 @@ async function renderAdminCourses(main){
   const T0 = todayStr(), all = ADMCS.courses || [];
   const up = all.filter(c=>c.date>=T0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0), past = all.filter(c=>c.date<T0);
   const row = c => `<div class="mrow cs-row${c.hidden?' is-hidden':''}">
-      <div class="info"><b>${esc(c.title)}</b>${c.hidden?' <span class="pill gray">已隱藏</span>':''}
+      <div class="info"><b>${esc(c.title)}</b>${c.hidden?' <span class="pill gray">已隱藏</span>':''}${c.auto?' <span class="pill ok" title="課表「高雄」那一欄自動建的；主題、講師跟著課表">📅 跟課表</span>':''}
         <div class="muted small"><span class="nw">${mdZh(c.date)}</span> <span class="nw">${esc(c.time||'')}</span>${c.teacher?`・${esc(c.teacher)}`:''}</div>
         <div class="chips"><span class="pill ${c.mode==='online'?'brand':'ok'}">${MODE_ZH[c.mode]||'線上 Zoom'}</span>${c.mode!=='onsite'?(c.zoomUrl?'<span class="pill ok">有 Zoom 連結</span>':'<span class="pill bad">還沒放 Zoom 連結</span>'):''}${c.mode!=='online'?`<span class="pill gray">${c.fee?'NT$'+c.fee.toLocaleString():'免費'}・${c.taken} 人報名</span>`:''}</div></div>
       <div class="cs-btns">${c.mode!=='onsite' && c.date===T0 && c.zoomUrl ? (c.openAt ? `<button class="btn btn-ghost btn-sm" data-act="cs-open" data-id="${c.id}" data-undo="1">🔒 關回去<small>（${esc(String(c.openAt).slice(11,16))} 打開的）</small></button>` : `<button class="btn btn-gold btn-sm" data-act="cs-open" data-id="${c.id}">🔓 現在打開教室</button>`) : ''}<button class="btn btn-outline btn-sm" data-act="cs-edit" data-id="${c.id}">修改</button>${c.mode!=='onsite'?`<button class="btn btn-ghost btn-sm" data-act="cs-attend" data-id="${c.id}">📋 點名單</button>`:''}
