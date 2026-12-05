@@ -285,6 +285,18 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .py-pay .btn{flex:0 0 auto;width:auto;min-height:40px}
 .py-seg button,.seg.pm3 button{font-size:16px;padding:0 2px;white-space:nowrap;letter-spacing:-.01em}
 .py-amt-in{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+/* 收帳表一鍵收款（2026-12-05：核准不再自動記收款，收到錢在這裡按一下） */
+.py-wrap{margin:0 0 10px}.py-wrap>.py-row{margin:0}.py-wrap.has-q>.py-row{border-radius:14px 14px 0 0;box-shadow:none}
+.py-quick{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;border:0;border-left:6px solid var(--bad);border-radius:0 0 14px 14px;
+  background:var(--ok);color:#fff;font:inherit;font-size:20px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;box-shadow:var(--shadow);
+  touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1),filter 160ms}
+.py-wrap.st-pending .py-quick{border-left-color:var(--pend)}
+.py-quick:active{transform:scale(.97);filter:brightness(.92)}
+.pyq-amt{text-align:center;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.pyq-seg{display:grid;gap:10px;margin-top:8px}.pyq-seg button{min-height:60px;font-size:20px;font-weight:800;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--text);font-family:inherit}
+.pyq-seg button.on{border-color:var(--ok);background:var(--ok-soft)}
+.pyq-ok{min-height:62px;font-size:20px}
+.reg-paytip{margin-top:6px;font-size:15px;font-weight:700;color:#6E4800}
 #adm-pay-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;align-content:flex-start;min-height:64px}   /* 先留好高度：數字載入後下面的卡片不會被往下推 */.py-mini-net{width:100%;font-size:15px;color:var(--muted)}.py-mini-net b{color:var(--text);font-size:18px;font-variant-numeric:tabular-nums}
 .notice.pend{background:var(--pend-soft);color:#6E4800}
 /* 我的成長：③ 清單式（2026-12-01 使用者選的） */
@@ -4226,7 +4238,7 @@ function errText(e){
     CODE_WRONG:'驗證碼不對，請再輸入一次。', CODE_EXPIRED:'驗證碼過期了，請重新寄一次。', CODE_LOCKED:'錯太多次了，請重新寄驗證碼。',
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
-    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', DUP:'這位夥伴已經對到名單上的另一個人了。',
+    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', DUP:'這位夥伴已經對到名單上的另一個人了。',
     VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
@@ -10151,9 +10163,49 @@ function pyRowHTML(r){
   const amt = r.state === 'pending' ? pyMoney((r.apply && r.apply.fee) || fee)
     : r.state === 'part' ? `${pyMoney(r.paid)}<small>還差 ${pyMoney(Math.max(0, fee - r.paid))}</small>`
     : r.state === 'unpaid' ? pyMoney(fee) : pyMoney(r.paid);
-  return `<button class="py-row st-${r.state}" data-py="open" data-k="${esc(r.key)}">${avatarHTML(r.memberId ? r : { name:'T', color:'#8A97A5' })}
+  const left = pyLeft(r);
+  return `<div class="py-wrap st-${r.state}${left ? ' has-q' : ''}"><button class="py-row st-${r.state}" data-py="open" data-k="${esc(r.key)}">${avatarHTML(r.memberId ? r : { name:'T', color:'#8A97A5' })}
     <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name || r.tw)}</span>${r.reached && r.state === 'paid' ? '<span class="pill late">🎉 達標・要退</span>' : ''}</span><span class="py-sub">${esc(sub)}</span></span>
-    <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>`;
+    <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>${left ? `<button class="py-quick" data-py="quick" data-k="${esc(r.key)}">✅ 收到 ${left.toLocaleString()}</button>` : ''}</div>`;
+}
+/** 一鍵收款的金額＝還差多少（還沒收、收一部分、報名等確認的人；用活動設定的金額） */
+function pyLeft(r){
+  const fee = PY.d.act.fee || 0;
+  if (r.state === 'pending') return (r.apply && r.apply.fee) || fee;
+  if (r.state === 'unpaid' || r.state === 'part') return Math.max(0, fee - r.paid);
+  return 0;
+}
+/** 收帳表一鍵收款：選現金／轉帳／LINE Pay（轉帳後五碼可不填）→ 確認 → 記一筆（admin.pay.add，30 秒內按兩下只算一次） */
+function pyQuick(r){
+  const a = PY.d.act, amt = pyLeft(r); if (!amt) return;
+  const F = { method: (r.apply && r.apply.method) || 'cash', last5: (r.apply && r.apply.last5) || '' };
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  const body = () => `<div class="py-who">${avatarHTML(r.memberId ? r : { name:'T', color:'#8A97A5' })}<div class="py-wi"><div class="py-name">${esc(r.name || r.tw)}</div>
+      <div class="muted small">${r.tw ? esc(r.tw) : ''}${r.inApp ? '' : '・還沒加入 APP'}</div></div></div>
+    <div class="pyq-amt">${pyMoney(amt)}</div>
+    <label class="lbl">怎麼付的？</label>
+    <div class="pyq-seg">${['cash','transfer','linepay'].map(m => `<button type="button" data-q="m" data-m="${m}" class="${F.method === m ? 'on' : ''}" aria-pressed="${F.method === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>
+    ${F.method === 'transfer' ? `<label class="lbl" for="pyq-l5">匯款帳號後五碼<span class="muted small">（可以不填）</span></label><input class="inp" id="pyq-l5" inputmode="numeric" maxlength="5" placeholder="例如：12345" value="${esc(F.last5)}">` : ''}
+    ${r.state === 'pending' ? '<div class="notice pend mt">他還在等確認，記下收款會一起核准報名。</div>' : ''}
+    <div id="pyq-err" class="notice err hidden mt"></div>
+    <button class="btn btn-primary mt pyq-ok" data-q="ok">✅ 確認收到 ${pyMoney(amt)}</button>`;
+  bg.innerHTML = `<div class="sheet py-sheet" role="dialog" aria-modal="true" aria-label="收到錢"><div class="sheet-h"><h3>💰 收到錢</h3><button data-x>關閉</button></div><div class="sheet-b"></div></div>`;
+  const paint = () => { $('.sheet-b', bg).innerHTML = body(); };
+  const close = () => bg.remove();
+  bg.addEventListener('click', async e => {
+    if (e.target === bg || e.target.closest('[data-x]')) return close();
+    const b = e.target.closest('[data-q]'); if (!b || b.disabled) return;
+    const l5 = $('#pyq-l5', bg); if (l5) F.last5 = l5.value.replace(/\D/g, '');
+    if (b.dataset.q === 'm') { F.method = b.dataset.m; return paint(); }
+    const err = m => { const x = $('#pyq-err', bg); x.textContent = m; x.classList.remove('hidden'); };
+    if (F.method === 'transfer' && F.last5 && !/^\d{5}$/.test(F.last5)) return err(errText(new Error('BAD_LAST5')));
+    b.disabled = true; b.innerHTML = '<span class="spinner"></span> 記錄中…';
+    try { const res = await api.adminPayAdd({ activityId: a.id, memberId: r.memberId || undefined, tw: r.memberId ? undefined : r.tw, amount: amt, method: F.method,
+        last5: F.method === 'transfer' ? F.last5 : '', date: PY.d.today, note: '' });
+      close(); pyReload(`已記下 ${r.name || r.tw} ${pyMoney(amt)}（${PAY_NAME[F.method]}）${res.approved ? '，報名已核准' : res.added ? '，已加進名單' : ''}`); }
+    catch(e2){ b.disabled = false; b.textContent = `✅ 確認收到 ${pyMoney(amt)}`; err(errText(e2)); }
+  });
+  document.body.appendChild(bg); paint();
 }
 function pyListHTML(){
   const list = pyList();
@@ -10196,6 +10248,7 @@ async function pyClick(e){
   const k = el.dataset.py, main = $('#main');
   if (k === 'f') { PY.f = PY.f === el.dataset.f && el.dataset.f !== 'all' ? 'all' : el.dataset.f; pyPaint(main); return; }
   if (k === 'open') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pySheet(r); return; }
+  if (k === 'quick') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pyQuick(r); return; }
   if (k === 'add') return pyAdd();
   if (k === 'copy') {
     const H = ['姓名','TW','狀態','應收','已收','還差','收款明細','達標','已退','退款日','退款方式'], fee = PY.d.act.fee;
@@ -11290,8 +11343,8 @@ function drawReview(){
     <div class="muted small"><span class="nw">行動日 ${mdZh(p.actionDate)}</span><wbr><span class="nw">・實際發布 ${timeAgo(p.postedAt)}</span><wbr><span class="nw">（晚 ${p.lateDays} 天）</span></div>
     <div class="small mt uc">${esc(p.text.slice(0,80))}</div>
     <div class="row mt"><button class="btn btn-primary btn-sm" data-act="rev-ok" data-id="${p.id}">計入打卡</button><button class="btn btn-outline btn-sm" data-act="rev-no" data-id="${p.id}">不計入</button></div></div>`; }).join('');
-  const regs = (ADM.pendingRegs||[]).map(r=>`<div class="review-item"><div class="row">${avatarHTML(r)}<b>衝刺班報名：${esc(r.name)}</b></div><div class="muted small">TW：${esc(r.tw||'（未填）')}・${timeAgo(r.at)}</div>${r.fee?`<div class="small mt"><b>報名費 NT$${r.fee.toLocaleString()}</b>・${r.payMethod==='transfer'?`轉帳・後五碼 <b>${esc(r.last5)}</b>`:esc(PAY_NAME[r.payMethod]||'')}<span class="muted">（確認收到再核准）</span></div>`:''}
-    <div class="row mt"><button class="btn btn-primary btn-sm" data-act="reg-ok" data-id="${r.id}">核准</button><button class="btn btn-outline btn-sm" data-act="reg-no" data-id="${r.id}">退回</button></div></div>`).join('');
+  const regs = (ADM.pendingRegs||[]).map(r=>`<div class="review-item"><div class="row">${avatarHTML(r)}<b>衝刺班報名：${esc(r.name)}</b></div><div class="muted small">TW：${esc(r.tw||'（未填）')}・${timeAgo(r.at)}</div>${r.fee?`<div class="small mt"><b>報名費 NT$${r.fee.toLocaleString()}</b>・${r.payMethod==='transfer'?`轉帳・後五碼 <b>${esc(r.last5)}</b>`:esc(PAY_NAME[r.payMethod]||'')}</div>`:''}
+    <div class="row mt"><button class="btn btn-primary btn-sm" data-act="reg-ok" data-id="${r.id}">核准（錢之後再收）</button><button class="btn btn-outline btn-sm" data-act="reg-no" data-id="${r.id}">退回</button></div><div class="reg-paytip">💰 收到錢請到收帳表點</div></div>`).join('');
   box.innerHTML = (regs+apps+posts) || '<div class="muted">目前沒有待審核的項目 🎉</div>';
 }
 async function renderAdminMember(main){
@@ -11861,7 +11914,7 @@ document.addEventListener('click', async e=>{
     case 'rename': { const v = await promptBox('改成真實姓名', el.dataset.name, '儲存'); if (v === null || v === el.dataset.name) break;
       if (!validName(v)) { toast(errText(new Error('BAD_NAME')),'err'); break; }
       try { await api.adminRename(el.dataset.id, v); toast('姓名已更新','ok'); renderAdminMember($('#main')); } catch(err){ toast(errText(err),'err'); } break; }
-    case 'reg-ok': case 'reg-no': el.disabled=true; try { await api.adminRegReview(el.dataset.id, act==='reg-ok'); toast(act==='reg-ok'?'已核准，對方加入衝刺班':'已退回','ok'); } catch(err){ toast(errText(err),'err'); } renderAdmin($('#main')); break;
+    case 'reg-ok': case 'reg-no': el.disabled=true; try { await api.adminRegReview(el.dataset.id, act==='reg-ok'); toast(act==='reg-ok'?'已核准，對方加入衝刺班。收到錢請到收帳表點':'已退回','ok'); } catch(err){ toast(errText(err),'err'); } renderAdmin($('#main')); break;
     case 'reg-import': regImport(); break;
     case 'hon-add': honorAdd(el.dataset.id||''); break;
     case 'hon-quote': honorEditQuote(el.dataset.id); break;
