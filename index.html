@@ -1902,6 +1902,29 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .must3-i.on .ck i{background:#17894A;border-color:#17894A}.must3-i.on .ck i:after{opacity:1;transform:none}
 .must3-i.on .ck{color:#17894A}
 .big-check.off{opacity:.5}
+/* 2026-12-07 衝刺班規則頁：重點分塊（有效 CASE、達標 A/B、打卡、保證金） */
+.must3{padding:12px 14px 12px}
+.must3-i{display:block;padding:14px 0 6px}
+.must3-i .row{display:flex;gap:10px;align-items:flex-start}
+.must3-i .tx b{font-size:18px;margin-bottom:2px}
+.must3-i .tx .key{display:inline-block;background:#fff;border:2px solid #E0A23B;border-radius:10px;padding:2px 8px;margin:4px 0;font-weight:800;color:#8A5200}
+.must3-i .tx .warn{display:block;margin-top:6px;background:#FDECEC;color:#B42318;border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px}
+.must3-i .ck{width:auto;flex-direction:row;justify-content:center;gap:8px;margin:10px 0 4px 38px;padding:8px 12px;border:2px solid #E0A23B;border-radius:14px;background:#fff;font-size:16px}
+.must3-i .ck i{width:26px;height:26px;border-radius:8px}
+.must3-i .ck i:after{font-size:17px}
+.must3-i.on .ck{border-color:#17894A;background:#E7F6EC}
+.rg-rules.rg-secs{padding-left:0;line-height:inherit;margin-top:4px}
+.rg-sec{border-radius:18px;background:#F5F9FD;border:1px solid #DCE8F4;padding:12px 14px;margin:12px 0}
+.rg-sec h4{margin:0 0 8px;font-size:18px;font-weight:900;color:#0B4F8A;display:flex;align-items:center;gap:6px}
+.rg-sec p{margin:4px 0;font-size:16px;line-height:1.6}
+.rg-opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #BFD7EE;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.55}
+.rg-opt .tag{flex:none;width:30px;height:30px;border-radius:50%;background:#0B72C4;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+.rg-or{text-align:center;color:#6B7F94;font-weight:800;margin:6px 0;font-size:14px}
+.rg-res{margin-top:10px;background:#E7F6EC;color:#11663A;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px}
+.rg-yn{display:flex;flex-direction:column;gap:6px}
+.rg-yn div{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.55;background:#fff;border-radius:12px;padding:8px 10px}
+.rg-yn .y b{color:#11663A}.rg-yn .n b{color:#B42318}
+.rg-yn small{display:block;color:#5B6B7C;font-size:14px}
 @media (prefers-reduced-motion:reduce){.s3-c,.must3-i{transition:none}.must3-i .ck i:after{transition:opacity 160ms ease;transform:none}}
 @keyframes rt-fall{to{transform:translateY(115vh) rotate(420deg)}}
 /* 榮譽名人榜 */
@@ -5933,8 +5956,8 @@ function renderCompose(main){
       <button data-act="date-mode" data-m="other" class="${d.dateMode==='other'?'on':''}">其他日期</button>
     </div>
     <input class="inp mt ${d.dateMode==='other'?'':'hidden'}" type="date" id="c-date" max="${T}" value="${d.actionDate}" aria-label="選擇行動日期">
-    ${!isNote ? `<label class="lbl lbl-row" for="c-cases"><span>💼 這天談了幾個 CASE</span><span class="lbl-side">沒有就選 0</span></label>
-      <select class="inp case-sel" id="c-cases">${Array.from({length:11},(_,i)=>`<option value="${i}"${(+d.cases||0)===i?' selected':''}>${i===0?'0 個（今天沒有）':i+' 個'}</option>`).join('')}</select>` : ''}
+    ${!isNote ? `<label class="lbl lbl-row" for="c-cases"><span>💼 這天談了幾個有效 CASE</span><span class="lbl-side">沒有就選 0</span></label>
+      <select class="inp case-sel" id="c-cases">${Array.from({length:11},(_,i)=>`<option value="${i}"${(+d.cases||0)===i?' selected':''}>${i===0?'0 個（今天沒有）':i+' 個'}</option>`).join('')}</select><div class="hint">有成交、有業績的才算有效 CASE</div>` : ''}
     </div>
     ${late>0&&!isNote?`<div class="notice late">這是<b>補打卡</b>：行動日期是 ${mdZh(d.actionDate)}，發布時間會記錄為現在。是否計入有效打卡，依活動規則決定。</div>`:''}
 
@@ -6394,7 +6417,7 @@ function casesHTML(c, admin){
   return `<div class="notes-box mt case-box"><div class="notes-head"><b>💼 CASE 累計</b><span class="nw"><b class="big">${c.total}</b> / ${c.goal} 個</span></div>
     <div class="bar light"><i style="width:${pct}%"></i></div>
     <div class="case-sum"><span class="pill gray">今天 ${c.today}</span><span class="pill gray">這週 ${c.week}</span><span class="pill gray">這個月 ${c.month}</span>${c.reached?'<span class="pill ok">🎉 已達標</span>':`<span class="pill pend">還差 ${c.left} 個</span>`}</div>
-    ${admin ? '' : '<div class="hint">發日誌時選「這天談了幾個 CASE」，會自動加進來。</div>'}</div>`;
+    ${admin ? '' : '<div class="hint">發日誌時選「這天談了幾個有效 CASE」（有成交、有業績的才算），會自動加進來。</div>'}</div>`;
 }
 /** 衝刺班週一會議紀錄（我的進度、後台夥伴頁共用；2026-11-28） */
 const MEET_ST = { attend:['✓ 出席','ok'], leave:['🙋 已請假','pend'], upcoming:['還沒上','gray'], makeup:['✓ 請假已補心得','ok'],
@@ -9744,6 +9767,35 @@ function regCardHTML(){
     <button class="btn btn-primary mt" data-act="reg-apply">${r.status==='rejected'?'重新報名':'我要報名參加'}</button>${rulesBtn}
     <div class="hint">${a.start > T ? `按下報名後，管理員確認${a.fee?'收到'+fw:''}就會加入；<br>加入後可以先暖身，${mdZh(a.start)} 起正式計算。` : '按下報名後，管理員確認就會加入；加入後會開始計算打卡天數和達標。'}</div></div>`;
 }
+/** 衝刺班規則頁的分塊（2026-12-07 使用者：重點框起來、不要一坨字）。
+ *  活動設定的達標方式（refundRule）寫成「標題：A｜…；B｜…。結果」會拆成 A、B 兩格＋綠底結果，其他行照舊一行一段。 */
+function rgSecs(a, fee, has){
+  const sec = (h, body) => `<div class="rg-sec"><h4>${h}</h4>${body}</div>`;
+  const goal = [], other = [];
+  String(a.note||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x => {
+    const m = x.match(/^(.*?)[：:]\s*([A-Z][｜|].+)$/);
+    if (!m) { other.push(`<p>${esc(x)}</p>`); return; }
+    let res = '';
+    const opts = m[2].split(/[；;]\s*(?=[A-Z][｜|])/).map(o => o.trim());
+    const last = opts[opts.length-1], k = last.indexOf('。');
+    if (k >= 0) { res = last.slice(k+1).trim(); opts[opts.length-1] = last.slice(0, k); }
+    const title = /達標/.test(m[1]) ? '🎯 怎樣算達標？（做到一個就好）' : '🎯 ' + esc(m[1]);
+    goal.push(sec(title, opts.map(o => { const t = o.match(/^([A-Z])[｜|]\s*(.*)$/); return `<div class="rg-opt"><span class="tag">${t[1]}</span><span>${esc(t[2].replace(/[。；;]+$/,''))}</span></div>`; }).join('<div class="rg-or">── 或 ──</div>')
+      + (res ? `<div class="rg-res">🎉 ${esc(res.replace(/。$/,''))}</div>` : '')));
+  });
+  const out = [];
+  if (a.threshold > 0) out.push(sec('🎯 怎樣算達標？', `<p>活動期間，有效打卡滿 <b>${a.threshold} 天</b>就達標</p>`));
+  out.push(...goal);
+  out.push(sec('📸 每天打卡', `<p>每天發一篇行動日誌，就算打卡。</p>${a.photoReq ? '<p><b>一定要附照片</b>，沒照片不算。</p>' : ''}<p>忘了發？<b>${a.lateDays} 天內</b>補發還算數。</p>`
+    + (a.caseGoal>0 && !has('case') ? `<p>發文時選「這天談了幾個有效 CASE」（有成交、有業績的才算），活動期間累計 <b>${a.caseGoal} 個</b></p>` : '')));
+  if (a.meetReq && !has('leave')) out.push(sec('🙋 週一會議', `<p>每週一的衝刺班會議一定要參加；不能來，請在<b>開課前請假</b>，請假的人 <b>${a.noteDays} 天內</b>看回放、寫心得補課</p><p>沒請假又缺席、或請假沒補心得，累計 <b>${a.strikeMax} 次</b>就失去資格</p>`));
+  if (a.courseNotes && !has('note')) out.push(sec('📚 課後心得', `<p>活動期間每一堂<b>線上課</b>，上完 <b>${a.noteDays} 天內</b>要交課後心得</p>`));
+  if (other.length) out.push(sec('📌 其他', other.join('')));
+  if (fee) out.push(a.feeMode==='deposit'
+    ? sec(`💰 保證金 NT$${fee.toLocaleString()}`, `<div class="rg-yn"><div class="y">✅<span><b>達標：全額退還</b><small>退了還是在班上，可以繼續激勵夥伴</small></span></div><div class="n">✖️<span><b>沒達標：不退</b></span></div></div>`)
+    : sec(`💰 報名費 NT$${fee.toLocaleString()}`, ''));
+  return out.join('');
+}
 /** 衝刺班報名頁：一次一步（看規則、勾同意 → 繳費方式 → 確認送出） */
 function renderRegApply(main){
   const a = S.act, r = S.reg, R = S.rg || (S.rg = { step:1, agree:false, payMethod:'transfer', last5:'' }), fw = a && a.feeMode==='deposit' ? '保證金' : '報名費';
@@ -9754,25 +9806,17 @@ function renderRegApply(main){
     <button class="btn btn-primary mt" data-rg="${next}" ${R.step===1&&!R.agree?'disabled':''}>${label}</button>
     ${R.step>1?'<button class="btn btn-outline mt" data-rg="prev">上一步</button>':''}`;
   // 這三件事要特別強調（2026-11-29 14:12 使用者選方案三）：每一項都按「我知道了」，才能勾「同意」
-  const MUST = [a.caseGoal > 0 && ['case', '💼', `CASE 累計 ${a.caseGoal} 個`, '每天發日誌時，選「這天談了幾個 CASE」'],
+  const MUST = [a.caseGoal > 0 && ['case', '💼', `有效 CASE 累計 ${a.caseGoal} 個`, '<span class="key">有成交、有業績的才算</span><br>每天發日誌時，選「這天談了幾個有效 CASE」'],
     a.courseNotes && ['note', '📚', `課後心得 ${a.noteDays} 天內交`, `每堂線上課上完 ${a.noteDays} 天內交，才算達標`],
-    a.meetReq && ['leave', '🙋', '週一會議不能來，先請假', `開課前在 APP 請假，${a.noteDays} 天內看回放、寫心得補課；沒請假缺席或沒補，滿 ${a.strikeMax} 次失去資格`]].filter(Boolean);
+    a.meetReq && ['leave', '🙋', '週一會議不能來，要先請假', `開課前在 APP 請假，<br>${a.noteDays} 天內看回放、寫心得補課<span class="warn">❗ 沒請假就缺席、或請假沒補，<br>累計 ${a.strikeMax} 次就失去資格</span>`]].filter(Boolean);
   const must = R.must || (R.must = {}), has = k => MUST.some(x=>x[0]===k), mustOk = MUST.every(x=>must[x[0]]);
   if (!mustOk) R.agree = false;
   const mustBox = MUST.length ? `<div class="must3"><div class="must3-h">⚠️ ${MUST.length===1 ? '這件事' : `這${['', '', '兩', '三'][MUST.length]}件事`}一定要做到</div>
-      ${MUST.map(([k, ic, t, d]) => `<button type="button" class="must3-i${must[k]?' on':''}" data-must="${k}" aria-pressed="${!!must[k]}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${t}</b>${d}</span><span class="ck"><i></i>${must[k]?'知道了':'我知道了'}</span></button>`).join('')}</div>` : '';
+      ${MUST.map(([k, ic, t, d]) => `<button type="button" class="must3-i${must[k]?' on':''}" data-must="${k}" aria-pressed="${!!must[k]}"><span class="row"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${t}</b>${d}</span></span><span class="ck"><i></i>${must[k]?'知道了':'我知道了'}</span></button>`).join('')}</div>` : '';
   let body = '';
   if (R.step===1) body = `<div class="card"><h2 class="act-name">🏁 ${esc(a.name)}</h2>
       <div class="muted small"><span class="nw">${mdZh(a.start)} ～ ${mdZh(a.end)}</span>${r.deadline?`<wbr><span class="nw">・報名截止 ${mdZh(r.deadline)}</span>`:''}</div>
-      ${mustBox}<h3 class="mt">${MUST.length ? '其他規則' : '活動規則'}</h3><ol class="rg-rules">
-        ${a.threshold>0?`<li>活動期間，有效打卡滿 <b>${a.threshold} 天</b>就達標</li>`:''}
-        ${String(a.note||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}
-        <li>每天發行動日誌就算打卡${a.photoReq?'（<b>要附照片</b>）':''}；忘了發，<b>${a.lateDays} 天內</b>補發還算數</li>
-        ${a.caseGoal>0 && !has('case')?`<li>發文時選「這天談了幾個 CASE」，活動期間累計 <b>${a.caseGoal} 個</b></li>`:''}
-        ${a.meetReq && !has('leave')?`<li>每週一的衝刺班會議一定要參加；不能來，請在<b>開課前請假</b>，請假的人 <b>${a.noteDays} 天內</b>看回放、寫心得補課</li>
-          <li>沒請假又缺席、或請假沒補心得，累計 <b>${a.strikeMax} 次</b>就失去資格</li>`:''}
-        ${a.courseNotes && !has('note')?`<li>活動期間每一堂<b>線上課</b>，上完 <b>${a.noteDays} 天內</b>要交課後心得</li>`:''}
-        ${fee?(a.feeMode==='deposit'?`<li>保證金 <b>NT$${fee.toLocaleString()}</b>：<b>達標就全額退還</b>（退了還是在班上，可以繼續激勵夥伴）；沒達標不退</li>`:`<li>報名費 <b>NT$${fee.toLocaleString()}</b></li>`):''}</ol>
+      ${mustBox}<div class="rg-rules rg-secs">${rgSecs(a, fee, has)}</div>
       ${rulesLink()?'<button class="btn btn-ghost" data-act="rules-open">📜 看完整活動辦法</button>':''}
       <label class="big-check ${R.agree?'on':''}${mustOk?'':' off'}"><input type="checkbox" id="rg-agree" ${R.agree?'checked':''} ${mustOk?'':'disabled'}><span>我已看完，同意以上活動規則</span></label>
       ${mustOk ? '' : `<div class="hint center" id="rg-must-hint">先把上面${MUST.length===1?'這件事':'每一件事'}都按「我知道了」，才能勾同意</div>`}
