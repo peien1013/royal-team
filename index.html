@@ -1336,6 +1336,96 @@ h1,h2,h3,p,.hint,.muted,.small,.notice,.announce,.toast,.dialog p,.sheet-b,.mt,.
   .mtable .who{display:flex;align-items:center;gap:10px}
   .mtable .cell-bar{min-width:110px}.mtable .cell-bar .bar{margin-top:4px;height:6px}
 }
+
+/* 🖥 後台電腦版 B「一格一功能」（2026-12-07 使用者：「像行事曆那樣，一個版面看全部、都可以設定」「簡潔一點」）
+   只在寬 1024 以上、管理員在後台頁（body.adm-desk）；手機完全不變 */
+@media (min-width:1024px){
+  body.adm-desk{padding-left:0}
+  body.adm-desk .nav{display:none!important}
+  body.adm-desk .shell.wide{max-width:none;margin:0 14px}
+  body.adm-desk #ptr{display:none}
+  body.adm-desk .play-back{display:none}
+  body.adm-fit{overflow:hidden}
+  body.adm-fit .shell.wide{height:100vh;display:flex;flex-direction:column;min-height:0}
+  body.adm-fit #main{flex:1;min-height:0;padding:10px 0 14px!important;overflow:hidden}
+  .ad-grid{display:grid;gap:10px;height:100%}
+  .ad-grid>*{margin:0!important;min-width:0}
+  .ad-back{display:none}
+  /* 首頁：滿版格子，一格一個功能 */
+  .ad-grid[data-show="home"]{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);grid-auto-flow:row dense}
+  .ad-grid[data-show="home"]>:not(.ad-head):not(.ad-tile):not(.ad-stats),.ad-grid[data-show="home"]>[data-sec="list"]{display:none!important}
+  .ad-grid[data-show="home"]>.ad-tile .row .btn{flex:0 0 auto}
+  .ad-grid[data-show="home"]>[data-sec="pay"]>.muted{display:none}
+  .ad-grid[data-show="home"]>[data-sec="pay"],.ad-grid[data-show="home"]>[data-sec="tk"],.ad-grid[data-show="home"]>[data-sec="sec"]{grid-column:span 2}
+  .ad-grid[data-show="home"]>.ad-tile:not([data-sec="pay"]):not([data-sec="guest"])>.muted{display:none}
+  .ad-grid[data-show="home"]>.ad-tile>h3{font-size:16.5px;margin-bottom:8px}
+  .ad-grid[data-show="home"]>.ad-head{grid-column:1/-1;display:flex!important;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 16px;background:#fff;box-shadow:none;border:1px solid var(--line)}
+  .ad-grid[data-show="home"]>.ad-head h2{font-size:19px;display:inline;margin-right:8px!important}
+  .ad-grid[data-show="home"]>.ad-head>.row>div>.muted{display:inline}
+  .ad-grid[data-show="home"]>.ad-head .hint,.ad-grid[data-show="home"]>.ad-head .notice{display:none}
+  .ad-grid[data-show="home"]>.ad-head .act-chips,.ad-grid[data-show="home"]>.ad-head .chips{margin:0}
+  .ad-grid[data-show="home"]>.ad-tile{display:flex!important;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:none;border:1px solid var(--line)}
+  .ad-grid[data-show="home"]>.ad-tile>h3{flex:none;margin:0 0 4px;font-size:16px;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ad-grid[data-show="home"]>.ad-tile>h3 .pill{font-size:11px;padding:1px 6px}
+  .ad-grid[data-show="home"]>.ad-tile>.muted,.ad-grid[data-show="home"]>.ad-tile>.muted.mb{font-size:13px;line-height:1.45;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ad-grid[data-show="home"]>.ad-tile>.muted br{display:none}
+  .ad-grid[data-show="home"]>.ad-tile .btn{width:auto;min-height:34px;padding:0 10px;font-size:14px;margin-top:0}
+  .ad-grid[data-show="home"]>.ad-tile>.btn,.ad-grid[data-show="home"]>.ad-tile>.row,.ad-grid[data-show="home"]>.ad-tile>a.btn{margin-top:auto!important;align-self:flex-start}
+  .ad-grid[data-show="home"]>.ad-tile>.row{display:flex;gap:6px;flex-wrap:wrap}
+  .ad-grid[data-show="home"]>.ad-tile .mlist,.ad-grid[data-show="home"]>.ad-tile .adm-scroll{flex:1;min-height:0;max-height:none;overflow:auto}
+  .ad-grid[data-show="home"]>.ad-tile .mrow{padding:6px 0}
+  .ad-grid[data-show="home"]>.ad-tile .mrow .days{font-size:15px}
+  .ad-grid[data-show="home"]>.ad-tile .avatar{width:30px;height:30px;font-size:13px}
+  .ad-grid[data-show="home"]>.ad-tile #ntf-msg:empty{display:none}
+  /* 待審核：左上大格（兩列高） */
+  .ad-grid[data-show="home"]>[data-sec="rev"]{grid-column:1/span 2;grid-row:2/span 2;border-color:#f0b37e;background:#fffaf4}
+  .ad-grid[data-show="home"] .review-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:6px 8px;font-size:14px}
+  .ad-grid[data-show="home"] .review-item>*{grid-column:1}
+  .ad-grid[data-show="home"] .review-item>.row.mt{grid-column:2;grid-row:1/span 4;margin:0;flex-direction:column;gap:4px}
+  .ad-grid[data-show="home"] .review-item>.row.mt .btn{min-width:64px;min-height:30px}
+  .ad-grid[data-show="home"] .review-item .uc,.ad-grid[data-show="home"] .review-item .avatar{display:none}
+  .ad-grid[data-show="home"] .ad-more{flex:none;margin-top:6px!important}
+  /* 衝刺班數字：一格放兩欄寬，數字排一起 */
+  .ad-grid[data-show="home"]>.ad-stats{grid-column:3/span 2;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line);min-height:0;overflow:hidden}
+  .ad-grid[data-show="home"]>.ad-stats .stat{padding:2px 8px;min-height:0;border-width:0 0 0 4px;border-radius:8px;box-shadow:none;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+  .ad-grid[data-show="home"]>.ad-stats .stat .v{font-size:20px;line-height:1.1;order:2;margin:0;flex:none}
+  .ad-grid[data-show="home"]>.ad-stats .stat .k{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:1;flex:1 1 auto;min-width:0;letter-spacing:0}
+  .ad-grid[data-show="home"]>.ad-stats .stat .k small{display:none}
+  .ad-grid[data-show="home"]>.ad-stats button.stat::after{display:none}
+  /* 其他頁：只放那一張，上面有「回後台總覽」 */
+  .ad-grid:not([data-show="home"]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .ad-grid:not([data-show="home"])>*{display:none!important}
+  .ad-grid:not([data-show="home"])>.ad-back{display:flex!important;align-items:center;gap:12px}
+  .ad-grid:not([data-show="home"])>.ad-back .btn{width:auto}
+  .ad-grid:not([data-show="home"])>.ad-on{display:block!important;overflow:auto;min-height:0}
+  .ad-grid:not([data-show="home"])>.ad-on .adm-scroll{max-height:none}
+  .ad-grid[data-show="rev"] #rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+  .ad-grid[data-show="rev"] #rev .review-item{margin:0}
+  .ad-grid[data-show="rev"] .ad-more{display:none}
+  .ad-grid[data-show="list"]>.ad-on{display:flex!important;flex-direction:column}
+  .ad-grid[data-show="list"] #mlist{flex:1;min-height:0;overflow:auto}
+  .ad-grid[data-show="list"] .filters{grid-template-columns:2fr repeat(4,1fr)}
+  /* 💰 收帳表：一頁看完（上面總數一排、工具一排，下面名單兩欄，在自己那一格裡捲） */
+  body.adm-desk[data-asub="adminPay"]{overflow:hidden}
+  body.adm-desk[data-asub="adminPay"] .shell.wide{height:100vh;display:flex;flex-direction:column}
+  body.adm-desk[data-asub="adminPay"] #main{flex:1;min-height:0;overflow:hidden;padding:10px 0 14px!important;display:grid;grid-template-columns:minmax(300px,1fr) 2.4fr;grid-template-rows:auto auto minmax(0,1fr);gap:12px;align-content:start}
+  body.adm-desk[data-asub="adminPay"] #main>*{margin:0!important;min-width:0}
+  body.adm-desk[data-asub="adminPay"] .py-head{padding:12px 16px}
+  body.adm-desk[data-asub="adminPay"] .py-head .py-net{margin-top:6px;padding:8px 14px}
+  body.adm-desk[data-asub="adminPay"] .py-sum{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.adm-desk[data-asub="adminPay"] .py-tools{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+  body.adm-desk[data-asub="adminPay"] .py-tools .inp{margin:0;flex:1 1 260px;max-width:420px}
+  body.adm-desk[data-asub="adminPay"] .py-btns{margin:0 0 0 auto;display:flex;gap:8px}
+  body.adm-desk[data-asub="adminPay"] .py-btns .btn{min-height:44px;width:auto;padding:0 16px}
+  body.adm-desk[data-asub="adminPay"] #py-list{grid-column:1/-1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));column-gap:12px;align-content:start;padding-right:4px}
+  /* 後台的其他頁（課程管理、投票…）：放寬，清單改多欄 */
+  body.adm-desk .shell.wide #main{padding-top:12px}
+  body.adm-desk .shell.wide #main>.mlist,body.adm-desk .shell.wide #main>.card>.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:18px}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .ad-grid[data-show="home"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ad-grid[data-show="home"]>.ad-tile>.muted{-webkit-line-clamp:2}
+}
 @media (min-width:1024px) and (max-width:1399px){ .adm-body{grid-template-columns:1fr} .adm-side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start} .adm-side .card{margin:0} .adm-scroll{max-height:420px} }
 .stepper{display:flex;align-items:center;justify-content:center;gap:24px;margin:6px 0}
 .stepper button{width:60px;height:60px;border-radius:50%;border:2px solid var(--brand-line);background:#fff;font-size:28px;font-weight:800;color:var(--brand-dark)}
@@ -4893,7 +4983,8 @@ function setNav(){
   { const ab = $('#tb-admin'); if (ab) ab.classList.toggle('hidden', !!S.sub || !isAdminMe()); }   // 管理員：每一頁右上角都有「後台」，一按就到
   { const n = $('#tb-admin-n'); if (n) { n.textContent = S.newApplicants > 99 ? '99+' : String(S.newApplicants||0); n.classList.toggle('hidden', !S.newApplicants); } }   // 紅點：幾位新夥伴等審核
   requestAnimationFrame(fitTopTitle);
-  $('#shell').classList.toggle('wide', S.sub==='admin' || S.sub==='adminMember' || S.sub==='adminCourse' || S.sub==='adminRoster' || S.sub==='adminTravel' || S.sub==='adminClass');
+  $('#shell').classList.toggle('wide', S.sub==='admin' || S.sub==='adminMember' || S.sub==='adminCourse' || S.sub==='adminRoster' || S.sub==='adminTravel' || S.sub==='adminClass' || admDeskOn());
+  admDeskBody();
 }
 /* ---------- 名字後面的徽章：聘階＋創業名人（2026-11-24 使用者給圖）
    20:27 使用者改：夥伴自己選（各選一個最高的），名字後面大家都看得到、會閃閃發亮；管理員也能改。
@@ -11323,9 +11414,65 @@ async function renderAdmin(main){
         <div class="mlist mt" id="mlist"></div></div>
     </div></div>`;
   drawReview(); drawMemberList(); drawOnline(); drawSecurity(); drawAdminGuests(); drawPaySum();
+  admDeskLayout(main);   // 🖥 電腦版：排成一格一功能
   ['fq','fteam','ftoday','freach','fpay','fup'].forEach(id=> $('#'+id) && $('#'+id).addEventListener(id==='fq'?'input':'change', e=>{
     const key = {fq:'q',fteam:'team',ftoday:'today',freach:'reach',fpay:'pay',fup:'up'}[id]; S.admin[key]=e.target.value; drawMemberList(); }));
 }
+
+/* ---------- 🖥 後台電腦版 B「一格一功能」（2026-12-07）：只在電腦寬螢幕、管理員、後台頁 ---------- */
+const admDeskOn = () => !!(S.sub && /^admin/.test(S.sub) && isDesk() && isAdminMe());
+function admDeskBody(){
+  const on = admDeskOn();
+  document.body.classList.toggle('adm-desk', on);
+  document.body.classList.toggle('adm-fit', on && S.sub === 'admin');
+  if (on) document.body.dataset.asub = S.sub; else delete document.body.dataset.asub;
+}
+/** 後台首頁（電腦版）：原本一長串的卡片，每張變成一格，排滿一個畫面 */
+function admDeskLayout(main){
+  if (!admDeskOn() || S.sub !== 'admin') return;
+  const g = document.createElement('div'); g.className = 'ad-grid';
+  const cards = [...main.children].flatMap(el => el.classList.contains('adm-body') ? [...el.querySelectorAll(':scope > div > .card')] : [el]);
+  const KEYS = [['⚖️','health'],['🏛','venue'],['🟢','online'],['💰','pay'],['📶','sim'],['📋 夥伴總表','roster'],['🚨','sec'],['💳','fee'],['📚','courses'],['📢','links'],['🧳','travel'],['🗳','vote'],['👥','guest'],['🔔','notify'],['🎫','tk'],['🌳','tree'],['🏆','honor'],['待審核','rev'],['夥伴打卡一覽','list']];
+  const ORDER = ['rev','stats','pay','fee','online','courses','tk','links','roster','reg','tree','honor','list','sim','travel','vote','guest','health','venue','notify','sec','text'];
+  let head = null; const bySec = {};
+  cards.forEach((el, i) => {
+    const h = el.querySelector(':scope > h3'), t = h ? h.textContent.trim() : '';
+    let k = '';
+    if (i === 0 && el.querySelector('h2')) { head = el; el.classList.add('ad-head'); return; }
+    if (el.classList.contains('txc-entry')) { k = 'text'; const t2 = el.querySelector('.txe-t'); if (t2) t2.outerHTML = '<h3>' + t2.innerHTML + '</h3>'; }
+    else if (el.classList.contains('admin-grid')) { el.classList.add('ad-stats'); bySec.stats = el; return; }
+    else if (/參加名單/.test(t)) k = 'reg';
+    else { const m = KEYS.find(([p]) => t.startsWith(p)); k = m ? m[1] : ''; }
+    if (k && h && /還沒開放/.test(el.textContent) && !h.querySelector('.pill')) h.insertAdjacentHTML('beforeend', ' <span class="pill gray">還沒開放</span>');
+    if (k) { el.dataset.sec = k; if (k !== 'list') el.classList.add('ad-tile'); bySec[k] = el; }
+    else if (head && !el.classList.contains('card')) head.appendChild(el);   // 活動切換：放到標題那一排
+    else bySec['x' + i] = el;
+  });
+  const list = bySec.list;
+  if (list) {   // 打卡一覽太大，首頁放一格入口，按了才攤開
+    const s = (typeof ADM !== 'undefined' && ADM && ADM.stats) || {};
+    const lt = document.createElement('div'); lt.className = 'card ad-tile'; lt.dataset.sec = 'listtile';
+    lt.innerHTML = `<h3>✅ 夥伴打卡一覽</h3><div class="muted">今天已打卡 ${s.todayDone ?? '-'}／${s.registered ?? '-'} 人，可以篩選、下載 CSV。</div><button class="btn btn-primary btn-sm" data-act="adm-sec" data-sec="list">打開名單</button>`;
+    bySec.listtile = lt;
+  }
+  const rev = bySec.rev; if (rev && !rev.querySelector('.ad-more')) rev.insertAdjacentHTML('beforeend', '<button class="btn btn-ghost btn-sm ad-more" data-act="adm-sec" data-sec="rev">全部攤開來看 ›</button>');
+  g.insertAdjacentHTML('beforeend', '<div class="ad-back"><button class="btn btn-outline btn-sm" data-act="adm-sec" data-sec="home">‹ 回後台總覽</button></div>');
+  if (head) g.appendChild(head);
+  ORDER.map(k => k === 'list' ? bySec.listtile : bySec[k]).filter(Boolean).forEach(el => g.appendChild(el));
+  Object.keys(bySec).filter(k => !ORDER.includes(k) && k !== 'listtile').forEach(k => g.appendChild(bySec[k]));
+  if (list) g.appendChild(list);
+  main.innerHTML = ''; main.appendChild(g);
+  admDeskShow();
+}
+function admDeskShow(){
+  const g = $('#main .ad-grid'); if (!g) return;
+  let sec = S.admSec || 'home';
+  if (sec !== 'home' && !g.querySelector(`:scope > [data-sec="${sec}"]`)) sec = S.admSec = 'home';
+  g.dataset.show = sec;
+  [...g.children].forEach(el => el.classList.toggle('ad-on', sec !== 'home' && el.dataset.sec === sec));
+  $('#main').scrollTop = 0; window.scrollTo(0, 0);
+}
+if (window.matchMedia) matchMedia('(min-width:1024px)').addEventListener('change', () => { if (S.sub === 'admin') go(S.tab, { sub: 'admin' }); else if (S.sub && /^admin/.test(S.sub)) setNav(); });   // 跨過 1024：只有後台總覽重排，其他頁（例如旅遊收件看板）只換寬窄、不重畫
 function filteredRows(){
   const f = S.admin;
   return ADM.rows.filter(({m,pr})=>{
@@ -12144,7 +12291,8 @@ document.addEventListener('click', async e=>{
     case 'news-open': go('account', {sub:'news'}); break;   // 🏢 公司專區
     case 'drive-view': e.preventDefault(); driveView(el.dataset.u, el.getAttribute('href'), el.dataset.t || (el.closest('.rc-it') && (el.closest('.rc-it').querySelector('.rc-it-t') || {}).textContent) || ''); break;   // 雲端硬碟檔案在 APP 裡打開
     case 'admin-venue': go('account', {sub:'venueAdmin'}); break;
-    case 'admin-pay': go('account', {sub:'adminPay'}); break;   // 💰 收帳・保證金
+    case 'admin-pay': go('account', {sub:'adminPay'}); break;
+    case 'adm-sec': S.admSec = el.dataset.sec || 'home'; if (S.sub === 'admin') admDeskShow(); else go('account', {sub:'admin'}); break;   // 🖥 電腦版：格子攤開／回總覽   // 💰 收帳・保證金
     case 'admin-sim': go('account', {sub:'adminSim'}); break;   // 📶 泰國網卡
     case 'gl-dream': { const d = $('#my-dream'); if (d) d.scrollIntoView({ behavior:'smooth', block:'start' }); break; }
     case 'sched-mode': { store('royal_sched_mode', el.dataset.m === 'app' ? 'app' : null); const bx = $('#sched'); if (bx) renderSchedule(bx); break; }   // 本月課表：網頁版／簡易版
