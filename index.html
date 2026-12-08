@@ -2063,6 +2063,17 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
   -webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55) 55%,rgba(0,0,0,.22));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55) 55%,rgba(0,0,0,.22))}
 #fg-bg.fg-flat canvas,#fg-bg.fg-flat .fg-edge{display:none}
 body.fg-on .bubbles{display:none}
+/* 🌌 開場畫面：已登入的人打開 APP 時，流體玻璃閃一下（約 1.5 秒）就淡出；點一下馬上跳過 */
+#fg-splash{position:fixed;inset:0;z-index:9999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .45s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fg-splash canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fg-splash .fg-edge{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.16) 1px 2px,transparent 2px);background-size:calc(100% / 12) 100%}
+#fg-splash img{position:relative;width:132px;height:132px;border-radius:50%;background:#fff;padding:6px;object-fit:contain;
+  box-shadow:0 0 0 6px rgba(255,255,255,.35),0 18px 40px rgba(0,0,0,.45);animation:fgPop .5s cubic-bezier(.23,1,.32,1) both}
+#fg-splash b{position:relative;color:#fff;font-size:24px;letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.5);animation:fgPop .5s .08s cubic-bezier(.23,1,.32,1) both}
+#fg-splash.out{opacity:0;pointer-events:none}
+@keyframes fgPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#fg-splash img,#fg-splash b{animation:none}}
 body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.55)}
 .ig-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ig-step:last-of-type{border-bottom:0}
@@ -4639,6 +4650,31 @@ function fgSetTheme(v) {
   if (v === String(store('royal_login_theme') || 'auto')) return;
   store('royal_login_theme', v === 'auto' ? null : v);
   if (FG) fgShow();
+}
+
+/** 🌌 開場畫面（2026-12-08 使用者）：已登入的人打開 APP，當週配色的流體玻璃閃一下，首頁畫好就淡出（0.7～1.5 秒）再 destroy()。
+ *  APP 在底下照常載入，不會變慢；點一下馬上跳過；WebGL 不能用的舊手機直接跳過（不顯示）。一次打開只出現一次。 */
+let FG_SPLASHED = false;
+function fgSplash() {
+  if (FG_SPLASHED || TXPREV) return; FG_SPLASHED = true;
+  const key = fgTheme(), pal = FG_PALETTES[key];
+  const el = document.createElement('div'); el.id = 'fg-splash'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundColor = pal.fallback;
+  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><img src="' + LOGO + '" alt=""><b>皇家團隊</b>';
+  document.body.appendChild(el);
+  let api = null, done = false, t1 = 0;
+  const end = () => {   // 淡出 → 停掉動畫、拿掉
+    if (done) return; done = true; clearTimeout(t1);
+    el.classList.add('out');
+    setTimeout(() => { try { if (api) api.destroy(); } catch (e) {} el.remove(); }, 480);
+  };
+  const skip = () => { done = true; clearTimeout(t1); try { if (api) api.destroy(); } catch (e) {} el.remove(); };   // 跑不動：直接不要開場
+  try { api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: skip }); } catch (e) { skip(); }
+  if (done) return;
+  el.addEventListener('click', end);
+  // 蓋在原本的讀取時間上（20:34 使用者：「本來就會讀取一下下」）：至少 0.7 秒（閃一下），首頁畫好就淡出；最多 1.5 秒，不讓人多等
+  const t0 = Date.now(), ready = () => { const m = document.querySelector('#shell #main'); return !!(m && m.children.length); };
+  const tick = () => { if (done) return; const dt = Date.now() - t0; if ((dt >= 700 && ready()) || dt >= 1500) end(); else t1 = setTimeout(tick, 100); };
+  t1 = setTimeout(tick, 100);
 }
 
 /* =====================================================================
@@ -12935,6 +12971,7 @@ async function txPrevMark(k){
   }
   if (sess && sess.expiresAt > Date.now()) {
     S.session = sess;
+    fgSplash();   // 🌌 開場畫面（APP 在底下照常載入）
     const last = CONFIG.MODE==='live' ? store('royal_home_last') : null;
     if (last && last.me) {   // 秒開：先用上一次的首頁，背景再更新
       applyHome(last); api._prefetch = { at:Date.now(), feed:last.feed };
