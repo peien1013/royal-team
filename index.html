@@ -1689,6 +1689,15 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rc-it{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);border-left:6px solid var(--k)}
 .rc-it-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .rc-tag{font-size:13px;font-weight:900;color:#fff;border-radius:999px;padding:3px 10px}
+/* 🎨 誰辦的小標籤、性質小標（2026-12-08） */
+.rc-og{display:inline-block;font-size:12.5px;font-weight:900;line-height:20px;border:1.5px solid;border-radius:999px;padding:0 8px;white-space:nowrap}
+.rc-og.og-company{color:#0B5A9B;border-color:#7FB1DD;background:#EEF5FC}.rc-og.og-royal{color:#7A5600;border-color:#D9B65A;background:#FFF7E0}.rc-og.og-temple{color:#5B3A9A;border-color:#B9A2E3;background:#F4EFFC}
+.rc-og.md{font-size:13px;line-height:22px}
+.rc-og.sm{font-size:9.5px;line-height:13px;padding:0 3px;border-width:1.2px;border-radius:4px;margin-top:1px;max-width:100%;overflow:hidden}
+.rc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:2px}
+.rc-nt{font-size:12.5px;font-weight:900;line-height:20px;border:1.5px solid var(--n);color:var(--n);border-radius:999px;padding:0 8px;background:#fff;white-space:nowrap}
+.rc-legend2{font-size:13px;font-weight:800;color:var(--ok);margin:6px 2px 0}
+.rcd:has(.rc-og.sm){height:78px}
 .rc-src{font-size:13px;color:var(--muted);font-weight:700}
 .rc-it-t{display:block;font-size:19px;line-height:1.35;letter-spacing:-.01em}
 .rc-ln{font-size:15.5px;color:#334;margin-top:3px}
@@ -7197,6 +7206,25 @@ const CAL_K = { gov:{ t:'政府放假', ic:'🏛️', c:'var(--cal-gov)' }, fest
 const CAL_CAT = { gov:{ t:'國定假日・農曆節慶', s:'節慶', ic:'🏛️', c:'var(--cal-gov)' }, company:{ t:'如新活動', s:'如新', ic:'🏢', c:'var(--cal-co)' },
   royal:{ t:'皇家活動', s:'皇家', ic:'👑', c:'var(--cal-ro)' }, temple:{ t:'道場活動', s:'道場', ic:'🙏', c:'var(--cal-te)' }, other:{ t:'其他活動', s:'其他', ic:'📌', c:'var(--cal-ot)' } };
 const CAL_F = ['all','gov','company','royal','temple','other'];
+/* 🎨 照「做什麼」分顏色（2026-12-08）：顏色＝性質，小標籤＝誰辦的 */
+const CAL_N = { course:{ t:'上課・培訓', ic:'📚', c:'#0B72C4' }, meet:{ t:'會議', ic:'🤝', c:'#17894F' }, trip:{ t:'旅遊・營隊', ic:'✈️', c:'#D9480F' },
+  event:{ t:'活動・慶祝', ic:'🏆', c:'#B8860B' }, temple:{ t:'道場', ic:'🙏', c:'#7A4FC4' }, other:{ t:'其他', ic:'📌', c:'#5F6B7A' } };
+const CAL_ORG = { company:'🏢 如新', royal:'👑 皇家', temple:'🙏 道場' };
+/** 猜性質：皇家學院的課＝上課；衝刺班的日子＝活動；其他看標題 */
+function calNature(x){
+  if (x.src === 'course' || x.news) return 'course';
+  if (x.src === 'act') return 'event';
+  if (x.k === 'temple') return 'temple';
+  const t = String(x.title || '');
+  if (/暫停|停課|取消|休息一次/.test(t)) return 'other';
+  if (/旅遊|之旅|出團|成長營|營隊|海外|旅行|遊學/.test(t)) return 'trip';
+  if (/會議|月會|週會|早會|幹部會/.test(t)) return 'meet';
+  if (/衝刺班|尾牙|表揚|年會|頒獎|慶祝|慶生|派對|聚餐|餐會|週年|晚會|春酒|園遊|感恩/.test(t)) return 'event';
+  if (/課|培訓|講座|研習|訓練|學院|直播|LIVE|TALK|分享會|說明會|教室/i.test(t) || x.src === 'sched') return 'course';
+  return x.k === 'company' ? 'course' : 'other';
+}
+const calNC = x => (CAL_N[x.n] || CAL_N.other).c;
+const calOrgTag = (x, cls) => CAL_ORG[x.k] && x.n !== 'temple' ? `<span class="rc-og og-${x.k}${cls ? ' ' + cls : ''}">${CAL_ORG[x.k]}</span>` : '';
 const calKind = k => CAL_CAT[k] && k !== 'gov' ? k : 'other';   // 活動只會是如新／皇家／道場／其他
 const CAL = { view:'year', y:0, m:0, d:'', f:'all', back:'', data:null, at:0, runs:new Map(), anim:'', open:new Set() };
 const calYmd = (y, m, d) => `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
@@ -7250,6 +7278,7 @@ function calBuild(cs0, sc, cg0){
   }));
   (cg.events||[]).forEach(e => { const n = calDiff(e.date, e.end) + 1;
     for (let d = e.date, i = 1; d <= e.end && i <= 62; d = addDays(d,1), i++) add(d, { ...e, k:calKind(e.kind), src:'event', day:i, days:n }); });
+  items.forEach(L => L.forEach(x => { x.n = calNature(x); }));
   const rank = { act:0, event:1, course:2, sched:3 };
   items.forEach(L => L.sort((a,b) => (rank[a.src]-rank[b.src]) || String(a.time).localeCompare(String(b.time))));
   return { items, acts: cg.acts||[], evs: cg.events||[], cs };
@@ -7268,7 +7297,7 @@ function calChips(){
   return `<div class="rc-f" role="group" aria-label="只看哪一種">${CAL_F.map(k=>`<button data-act="rc-f" data-k="${k}" class="${CAL.f===k?'on':''}" aria-pressed="${CAL.f===k}">${k==='all'?'全部':CAL_CAT[k].ic+' '+CAL_CAT[k].s}</button>`).join('')}</div>`;
 }
 function calLegend(){
-  return `<div class="rc-legend"><span><i style="background:var(--cal-gov)"></i>國定假日・補假</span><span><i class="fe"></i>農曆節慶</span>${['company','royal','temple','other'].map(k=>`<span><i style="background:${CAL_CAT[k].c}"></i>${CAL_CAT[k].s}</span>`).join('')}<span><i class="td"></i>今天</span>${CAL.data && CAL.data.acts.length && (CAL.f==='all' || CAL.f==='royal') ? '<span><i class="sp"></i>衝刺班等活動期間</span>' : ''}</div>`;
+  return `<div class="rc-legend"><span><i style="background:var(--cal-gov)"></i>國定假日・補假</span><span><i class="fe"></i>農曆節慶</span>${Object.values(CAL_N).map(N=>`<span><i style="background:${N.c}"></i>${N.t}</span>`).join('')}<span><i class="td"></i>今天</span>${CAL.data && CAL.data.acts.length && (CAL.f==='all' || CAL.f==='royal') ? '<span><i class="sp"></i>衝刺班等活動期間</span>' : ''}</div><div class="rc-legend2">顏色＝做什麼；小標籤＝誰辦的（如新／皇家／道場）</div>`;
 }
 /** 國定假日（每段連假一列）＋農曆節慶：from～to 之間 */
 function calGovRows(from, to, T){
@@ -7286,7 +7315,7 @@ function calGovRows(from, to, T){
 function calEvRows(from, to, k, T){
   const rows = [], D = CAL.data; if (!D) return rows;
   [...D.items.keys()].filter(d => d >= from && d <= to).sort().forEach(d => (D.items.get(d) || []).filter(x => x.k === k && x.src !== 'sched' && (x.src !== 'event' || x.day === 1 || d === from)).forEach(x =>
-    rows.push(calRowHTML(d, x.k, x.title, [x.days>1?`${calMD(x.date)}～${calMD(x.end)}・${x.days} 天`:'', x.time, x.place].filter(Boolean).join('・'), (x.end || d) < T))));
+    rows.push(calRowHTML(d, x.k, x.title, [x.days>1?`${calMD(x.date)}～${calMD(x.end)}・${x.days} 天`:'', x.time, x.place].filter(Boolean).join('・'), (x.end || d) < T, x))));
   return rows;
 }
 /** 四種分類，點開才看到（2026-11-29 22:41 使用者：「點開才看到各自活動」） */
@@ -7296,16 +7325,17 @@ function calCatsHTML(from, to, label){
     const C = CAL_CAT[k], rows = k === 'gov' ? calGovRows(from, to, T) : calEvRows(from, to, k, T), open = CAL.open.has(k);
     const note = k === 'gov' ? `<div class="rc-note">${est ? '這一年的國定假日是預估的：政府還沒公布，先照放假規則推算，正式公布後會更新。' : '政府機關的放假日；'}皇家不一定跟著放，以公告為準。粉紅色的是農曆節慶（不放假）。</div>` : '';
     const empty = k === 'gov' ? '這段時間沒有國定假日或節慶' : !CAL.data ? '讀取中…' : `${label}還沒有排${C.t}`;
-    return `<div class="rc-cat${open ? ' open' : ''}" data-k="${k}" style="--k:${C.c}"><button class="rc-cat-h" data-act="rc-cat" data-k="${k}" aria-expanded="${open}">
+    return `<div class="rc-cat${open ? ' open' : ''}" data-k="${k}" style="--k:${k === 'gov' ? C.c : '#5A6878'}"><button class="rc-cat-h" data-act="rc-cat" data-k="${k}" aria-expanded="${open}">
       <span class="rc-cat-ic">${C.ic}</span><b>${C.t}</b><span class="rc-cat-n">${rows.length ? rows.length + ' 件' : '沒有'}</span><span class="rc-cat-ar" aria-hidden="true">›</span></button>
       <div class="rc-cat-b"><div>${note}${rows.length ? rows.join('') : `<div class="muted center" style="padding:12px">${empty}</div>`}</div></div></div>`;
   };
   return `<div class="card rc-cats"><h3 class="rc-h3">📋 ${label}有什麼</h3><div class="rc-note">點一下分類，就看得到那一類的活動。</div>${Object.keys(CAL_CAT).map(sec).join('')}</div>`;
 }
 /** 一列：日期方塊＋分類＋標題 */
-function calRowHTML(d, k, title, sub, past){
-  return `<button class="rc-row${past?' past':''}" data-act="rc-day" data-d="${d}"><span class="rc-db" style="background:${(CAL_K[k] || CAL_K.other).c}"><b>${calMD(d)}</b><small>星期${WD[calDow(d)]}</small></span>
-    <span class="rc-rt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;
+function calRowHTML(d, k, title, sub, past, x){
+  const N = x && (CAL_N[x.n] || CAL_N.other);
+  return `<button class="rc-row${past?' past':''}" data-act="rc-day" data-d="${d}"><span class="rc-db" style="background:${N ? N.c : (CAL_K[k] || CAL_K.other).c}"><b>${calMD(d)}</b><small>星期${WD[calDow(d)]}</small></span>
+    <span class="rc-rt">${N ? `<span class="rc-tags"><span class="rc-nt" style="--n:${N.c}">${N.ic} ${N.t}</span>${calOrgTag(x)}</span>` : ''}<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;
 }
 /** 年曆可以收起來（2026-11-30 01:53 使用者：「點開行事曆看到年曆 ok，但是也可以收起來、縮起來」）：預設打開，這支手機記得上次收起來沒有 */
 const calYFold = () => CAL.yFold ?? (CAL.yFold = !!store('royal_cal_fold'));
@@ -7322,7 +7352,7 @@ function calYearHTML(){
       if (it.length) c.push('ev');
       if (calInAct(s)) c.push('sp');
       if (s === T) c.push('td'); else if (s < T) c.push('past');
-      g += `<span class="${c.join(' ')}"${it.length ? ` style="--ev:${CAL_K[it[0].k].c}"` : ''}>${d}</span>`;
+      g += `<span class="${c.join(' ')}"${it.length ? ` style="--ev:${calNC(it[0])}"` : ''}>${d}</span>`;
     }
     g += '<span aria-hidden="true"></span>'.repeat(42 - first - last);   // 一律排滿 6 週：每個月一樣大（2026-11-29 22:28 使用者：「可以每個月都等比例大小嗎」）
     months += `<button class="rc-mm" data-act="rc-month" data-m="${m}" aria-label="${y} 年 ${m} 月${names.length?'，'+names.join('、'):''}"><b class="${names.length?'':'plain'}"><em>${m}月</em><small>${esc(names.join('・'))}</small></b><span class="rc-mg">${g}</span></button>`;
@@ -7341,9 +7371,9 @@ function calMonthHTML(){
   const y = CAL.y, m = CAL.m, T = todayStr(), first = new Date(y, m-1, 1).getDay(), last = new Date(y, m, 0).getDate();
   let g = [...WD].map(x => `<i>${x}</i>`).join('') + '<span class="rcd out"></span>'.repeat(first);
   for (let d = 1; d <= last; d++) {
-    const s = calYmd(y, m, d), it = calShown(s, true), hn = TW_HOL[s] || '', fn = TW_FEST[s] || '', ks = [...new Set(it.map(x => x.k))], chip = it.find(x => x.src !== 'sched');
+    const s = calYmd(y, m, d), it = calShown(s, true), hn = TW_HOL[s] || '', fn = TW_FEST[s] || '', ks = [...new Set(it.map(calNC))], chip = it.find(x => x.src !== 'sched');
     g += `<button class="rcd${calGov(s)?' h':''}${fn?' fe':''}${calDow(s)%6===0?' we':''}${s===T?' td':''}${s<T?' past':''}${calInAct(s)?' sp':''}" data-act="rc-day" data-d="${s}" aria-label="${m}月${d}日${hn?'，'+hn:''}${fn?'，'+fn:''}${it.length?`，${it.length} 件事`:''}">
-      <b>${d}</b>${hn?`<small class="hn">${esc(hn)}</small>`:fn?`<small class="hn fn">${esc(fn)}</small>`:''}${chip?`<small class="ch" style="background:${CAL_K[chip.k].c}">${esc(chip.mile||chip.title)}</small>`:''}${ks.length?`<span class="dots">${ks.map(k=>`<i style="background:${CAL_K[k].c}"></i>`).join('')}</span>`:''}</button>`;
+      <b>${d}</b>${hn?`<small class="hn">${esc(hn)}</small>`:fn?`<small class="hn fn">${esc(fn)}</small>`:''}${chip?`<small class="ch" style="background:${calNC(chip)}">${esc(chip.mile||chip.title)}</small>${calOrgTag(chip, 'sm')}`:''}${ks.length?`<span class="dots">${ks.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}</button>`;
   }
   const nWeekly = [...Array(last)].reduce((n, _, i) => n + calShown(calYmd(y, m, i+1), true).filter(x => x.src==='sched').length, 0);
   return `${calBar('年曆')}
@@ -7376,13 +7406,13 @@ function driveView(pv, orig, title){
 }
 function driveClose(){ const d = document.getElementById('dv'); if (d) d.remove(); document.body.classList.remove('dv-on'); }
 function calItemHTML(x){
-  const K = CAL_K[x.k], lines = [];
+  const K = CAL_N[x.n] || CAL_N.other, lines = [];
   if (x.days > 1) lines.push(`🗓️ 第 ${x.day} 天，共 ${x.days} 天（${calMDW(x.date)}～${calMDW(x.end)}）`);
   if (x.time) lines.push(`🕖 ${esc(x.time)}`);
   if (x.place) lines.push(`📍 ${esc(x.place)}`);
   if (x.who) lines.push(`🎤 ${esc(x.who)}`);
   const pid = x.poster ? (x.src==='course' ? x.id : x.src==='event' ? x.id : '') : '';
-  return `<div class="rc-it" style="--k:${K.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${K.c}">${K.ic} ${K.t}</span>${x.src==='course'?'<span class="rc-src">皇家學院</span>':x.src==='sched'?'<span class="rc-src">本月課表</span>':''}</div>
+  return `<div class="rc-it" style="--k:${K.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${K.c}">${K.ic} ${K.t}</span>${calOrgTag(x, 'md')}${x.src==='course'?'<span class="rc-src">皇家學院</span>':x.src==='sched'?'<span class="rc-src">本月課表</span>':''}</div>
     <b class="rc-it-t">${esc(x.title)}</b>${lines.map(l => `<div class="rc-ln">${l}</div>`).join('')}
     ${x.note ? `<div class="rc-it-note">${calLinkify(x.note)}</div>` : ''}
     ${pid ? `<button class="rc-poster" data-act="poster-open" data-ids="${esc(pid)}" aria-label="看海報：${esc(x.title)}"><img src="${esc(posterSrc(x.poster, 600))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>🔍 看海報</span></button>` : ''}
@@ -7402,9 +7432,9 @@ function calDayHTML(){
       <b class="rc-it-t">${esc(TW_FEST_FULL[TW_FEST[s]] || TW_FEST[s])}</b><div class="rc-ln">不放假，只是標出來提醒</div></div>`);
   if (D) D.acts.forEach(a => {
     if (a.regStart && a.regDeadline && a.regStart <= s && s <= a.regDeadline && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
-      out.push(`<div class="rc-it" style="--k:var(--cal-ro)"><div class="rc-it-top"><span class="rc-tag" style="background:var(--cal-ro)">👑 皇家</span></div><b class="rc-it-t">📝 ${esc(a.name)} 報名中</b><div class="rc-ln">報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(s, a.regDeadline)} 天</div></div>`);
+      out.push(`<div class="rc-it" style="--k:${CAL_N.event.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_N.event.c}">${CAL_N.event.ic} ${CAL_N.event.t}</span><span class="rc-og og-royal md">👑 皇家</span></div><b class="rc-it-t">📝 ${esc(a.name)} 報名中</b><div class="rc-ln">報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(s, a.regDeadline)} 天</div></div>`);
     if (a.start <= s && s <= a.end && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
-      out.push(`<div class="rc-it" style="--k:var(--cal-ro)"><div class="rc-it-top"><span class="rc-tag" style="background:var(--cal-ro)">👑 皇家</span></div><b class="rc-it-t">🔥 ${esc(a.name)} 第 ${calDiff(a.start, s) + 1} 天</b><div class="rc-ln">活動 ${calMDW(a.start)}～${calMDW(a.end)}</div></div>`);
+      out.push(`<div class="rc-it" style="--k:${CAL_N.event.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_N.event.c}">${CAL_N.event.ic} ${CAL_N.event.t}</span><span class="rc-og og-royal md">👑 皇家</span></div><b class="rc-it-t">🔥 ${esc(a.name)} 第 ${calDiff(a.start, s) + 1} 天</b><div class="rc-ln">活動 ${calMDW(a.start)}～${calMDW(a.end)}</div></div>`);
   });
   ((D && D.items.get(s)) || []).forEach(x => out.push(calItemHTML(x)));
   const y = +s.slice(0,4), m = +s.slice(5,7);
