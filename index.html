@@ -2072,16 +2072,16 @@ body.fg-on .bubbles{display:none}
 @keyframes fgHint{0%,100%{opacity:.55;transform:none}50%{opacity:1;transform:translateX(-10px)}}
 #fg-splash canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg-splash .fg-edge{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.16) 1px 2px,transparent 2px);background-size:calc(100% / 12) 100%}
-/* 21:04 使用者「LOGO 只剩金色、白底不要」「LOGO 跟著一起飄」：去背的金色 LOGO＋皇家團隊，整組慢慢飄 */
-#fg-splash .fg-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;animation:fgFloat 7s 1s ease-in-out infinite;will-change:transform}
+/* 21:04 使用者「LOGO 只剩金色、白底不要」「LOGO 跟著一起飄」→ 21:15「順著後面的水流」「字不用動」：只有金色 LOGO 順著背景水流漂，「皇家團隊」不動 */
+#fg-splash .fg-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+#fg-splash .fg-mark{display:block;will-change:transform}
 #fg-splash img{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));opacity:0}
 #fg-splash img.on{opacity:1;animation:fgPop .6s cubic-bezier(.23,1,.32,1) both}
 #fg-splash img.fb{width:132px;height:132px;border-radius:50%;background:#fff;padding:6px}
 #fg-splash b{color:#fff;font-size:24px;letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.5);animation:fgPop .6s .1s cubic-bezier(.23,1,.32,1) both}
-@keyframes fgFloat{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(7px,-9px) rotate(1.5deg)}50%{transform:translate(0,-14px) rotate(0)}75%{transform:translate(-7px,-7px) rotate(-1.5deg)}}
 #fg-splash.out{opacity:0;pointer-events:none}
 @keyframes fgPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#fg-splash img,#fg-splash b,#fg-splash i,#fg-splash .fg-logo{animation:none}}
+@media (prefers-reduced-motion:reduce){#fg-splash img,#fg-splash b,#fg-splash i{animation:none}}
 body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.55)}
 .ig-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ig-step:last-of-type{border-bottom:0}
@@ -4602,6 +4602,7 @@ function createFluidGlass(canvas, opts) {
   resize(); draw(); start();
   return {
     setPalette(p) { palette = p; applyPalette(); draw(); },
+    time() { return simTime; },   // 🌊 開場 LOGO 順著水流用
     destroy() {
       stop(); if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
       if (mq) (mq.removeEventListener ? mq.removeEventListener('change', onMotion) : mq.removeListener(onMotion));
@@ -4663,6 +4664,30 @@ function fgSetTheme(v) {
 /** 🌌 開場畫面（2026-12-08 使用者）：已登入的人打開 APP，當週配色的流體玻璃閃一下，不會自己消失，往左滑開才進首頁（滑走就 destroy()）。
  *  APP 在底下照常載入，不會變慢；點一下會往左晃一下提示；WebGL 不能用的舊手機直接跳過（不顯示）。一次打開只出現一次。 */
 let FG_SPLASHED = false;
+/** 🌊 背景水流在畫面中間的「推移量」：照著 FG_FRAG 的 hash／noise／fbm 和 q、r 兩層扭曲算一模一樣的式子（用 32 位元小數模擬顯示卡） */
+const fgF = Math.fround, fgFr = x => { x = fgF(x); return fgF(x - Math.floor(x)); };
+function fgHash(x, y) {
+  let a = fgFr(x * 0.1031), b = fgFr(y * 0.1031), c = fgFr(x * 0.1031);
+  const d = fgF(fgF(a * fgF(b + 33.33)) + fgF(b * fgF(c + 33.33)) + fgF(c * fgF(a + 33.33)));
+  a = fgF(a + d); b = fgF(b + d); c = fgF(c + d);
+  return fgFr(fgF(a + b) * c);
+}
+function fgNoise(x, y) {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  const ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10), uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
+  const a = fgHash(ix, iy), b = fgHash(ix + 1, iy), c = fgHash(ix, iy + 1), d = fgHash(ix + 1, iy + 1);
+  const m1 = a + (b - a) * ux, m2 = c + (d - c) * ux; return m1 + (m2 - m1) * uy;
+}
+function fgFbm(x, y) {
+  let v = 0, a = 0.5;
+  for (let i = 0; i < 5; i++) { v += a * fgNoise(x, y); const nx = 0.8 * x - 0.6 * y, ny = 0.6 * x + 0.8 * y; x = nx * 2.03 + 1.7; y = ny * 2.03 + 9.2; a *= 0.5; }
+  return v;
+}
+function fgFlow(ux, uy, t, aspect) {   // 回傳 r（第二層扭曲），水紋就是被它推著走
+  const px = ux * aspect * 0.95, py = uy * 0.95;
+  const qx = fgFbm(px + t * 0.031, py + t * 0.017), qy = fgFbm(px + 5.2 - t * 0.019, py + 1.3 + t * 0.027);
+  return [fgFbm(px + 2.4 * qx + 1.7 - t * 0.023, py + 2.4 * qy + 9.2 + t * 0.0131), fgFbm(px + 2.4 * qx + 8.3 + t * 0.0113, py + 2.4 * qy + 2.8 - t * 0.029)];
+}
 /** 去背金色 LOGO：拿 APP 圖示（大張 512）在手機上把白底變透明，只留金色（不用另外放圖檔） */
 function fgGoldLogo(img) {
   const im = new Image();
@@ -4684,16 +4709,28 @@ function fgSplash() {
   if (FG_SPLASHED || TXPREV) return; FG_SPLASHED = true;
   const key = fgTheme(), pal = FG_PALETTES[key];
   const el = document.createElement('div'); el.id = 'fg-splash'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundColor = pal.fallback;
-  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><div class="fg-logo"><img alt=""><b>皇家團隊</b></div><i>‹‹ 往左滑，直接進入</i>';
+  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><div class="fg-logo"><span class="fg-mark"><img alt=""></span><b>皇家團隊</b></div><i>‹‹ 往左滑，直接進入</i>';
   document.body.appendChild(el); fgGoldLogo(el.querySelector('img'));
   let api = null, done = false, t1 = 0;
   const skip = () => { done = true; clearTimeout(t1); try { if (api) api.destroy(); } catch (e) {} el.remove(); };   // 跑不動：直接不要開場
   try { api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: skip }); } catch (e) { skip(); }
   if (done) return;
+  // 🌊 21:15 使用者「順著後面的水流」：每一格算畫面中間水流被推到哪，LOGO 跟著漂（字不動）
+  const mark = el.querySelector('.fg-mark'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fr = 0, r0 = null;
+  const flow = () => {
+    if (done || !api || !api.time) return; fr = requestAnimationFrame(flow);
+    const r = fgFlow(0.5, 0.5, api.time(), innerWidth / Math.max(1, innerHeight));
+    if (!r0) r0 = r;   // 從現在的位置開始漂，不會一出現就跳
+    const s = Math.min(innerWidth, 520) * 0.55, L = 38, soft = v => L * Math.tanh(v / L);   // 最多漂 38px 左右，不會撞到下面的字
+    const dx = soft((r[0] - r0[0]) * s), dy = soft(-(r[1] - r0[1]) * s);   // 畫面往上是 +y
+    mark.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + (dx * 0.08).toFixed(2) + 'deg)';
+  };
+  if (!still) fr = requestAnimationFrame(flow);
   // 20:54 使用者「可以讓她自己往左滑開」：手指往左拖，畫面跟著走；拖超過 1/5 寬（或快速一甩）就整片滑走，不夠就彈回
   let x0 = null, y0 = 0, tS = 0, dx = 0, moved = false;
   const nudge = () => { el.style.transform = 'translateX(-36px)'; setTimeout(() => { if (!done && x0 == null) el.style.transform = ''; }, 260); };
-  const away = () => { if (done) return; done = true; clearTimeout(t1); el.classList.remove('drag'); el.style.transform = ''; el.classList.add('away');
+  const away = () => { if (done) return; done = true; clearTimeout(t1); cancelAnimationFrame(fr); el.classList.remove('drag'); el.style.transform = ''; el.classList.add('away');
     setTimeout(() => { try { if (api) api.destroy(); } catch (e) {} el.remove(); }, 400); };
   el.addEventListener('pointerdown', e => { if (done) return; x0 = e.clientX; y0 = e.clientY; tS = Date.now(); dx = 0; moved = false; el.classList.add('drag'); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
   el.addEventListener('pointermove', e => { if (x0 == null || done) return; dx = Math.min(0, e.clientX - x0); if (Math.abs(e.clientX - x0) > 8 || Math.abs(e.clientY - y0) > 8) moved = true; el.style.transform = dx ? 'translateX(' + dx + 'px)' : ''; });
