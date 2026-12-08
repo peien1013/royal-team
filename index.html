@@ -4581,7 +4581,15 @@ function createFluidGlass(canvas, opts) {
     gl.uniform2f(U.uCss, cssW, cssH);
     gl.uniform1f(U.uTime, simTime);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (o.onTint && !(tintN++ % 10)) tint();   // 🌊 狀態列跟著水流變色
   };
+  let tintN = 0, tintPx = null;
+  const tint = () => { try {   // 剛畫完、還沒交給螢幕前讀最上面一排（不用 preserveDrawingBuffer）
+    const w = canvas.width; if (!tintPx || tintPx.length !== w * 4) tintPx = new Uint8Array(w * 4);
+    gl.readPixels(0, canvas.height - 1, w, 1, gl.RGBA, gl.UNSIGNED_BYTE, tintPx);
+    let r = 0, g = 0, b = 0; for (let i = 0; i < tintPx.length; i += 4) { r += tintPx[i]; g += tintPx[i+1]; b += tintPx[i+2]; }
+    o.onTint('rgb(' + Math.round(r / w) + ',' + Math.round(g / w) + ',' + Math.round(b / w) + ')');
+  } catch (e) {} };
   const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let reduced = !!(mq && mq.matches);
   let raf = 0, last = 0, acc = 0;
@@ -4648,7 +4656,8 @@ function fgShow() {
   FG = { el: el, key: key, api: null };
   const flat = () => { if (!FG || FG.el !== el) return; FG.flat = true; el.classList.add('fg-flat'); el.style.display = 'none';   // WebGL 不能用／中途掛掉：不用單色，回到原本的淺色登入畫面
     document.body.classList.remove('fg-on'); document.body.style.backgroundColor = ''; };
-  try { FG.api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: flat }); } catch (e) { flat(); }
+  const onTint = c => { if (!FG || FG.el !== el || FG.flat) return; el.style.backgroundColor = c; document.body.style.backgroundColor = c; };   // 🌊 狀態列跟著水流變色
+  try { FG.api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: flat, onTint: onTint }); } catch (e) { flat(); }
   if (!FG_OBS && window.MutationObserver && $('#app')) { FG_OBS = new MutationObserver(fgSync); FG_OBS.observe($('#app'), { childList: true }); }   // 畫面換掉（進首頁等）就收起來
 }
 function fgHide() {
@@ -4697,7 +4706,7 @@ function fgSplash() {
   document.body.appendChild(el); fgGoldLogo(el.querySelector('img'));
   let api = null, done = false, t1 = 0;
   const skip = () => { done = true; clearTimeout(t1); try { if (api) api.destroy(); } catch (e) {} el.remove(); };   // 跑不動：直接不要開場
-  try { api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: skip }); } catch (e) { skip(); }
+  try { api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: skip, onTint: c => { if (!done) el.style.backgroundColor = c; } }); } catch (e) { skip(); }   // 🌊 onTint：狀態列跟著水流變色
   if (done) return;
   // 20:54 使用者「可以讓她自己往左滑開」：手指往左拖，畫面跟著走；拖超過 1/5 寬（或快速一甩）就整片滑走，不夠就彈回
   let x0 = null, y0 = 0, tS = 0, dx = 0, moved = false;
