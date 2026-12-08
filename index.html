@@ -2056,6 +2056,14 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .install-cta b{font-size:18px}
 .ic-n{display:inline-block;justify-self:center;margin:4px auto 2px;padding:2px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:700}
 .login>.ic-n{display:block;width:max-content}
+/* 🌌 登入頁流體長虹玻璃背景（2026-12-08 使用者）：只有登入畫面有；進 APP 就拿掉。白色登入卡加深一點，字、按鈕不受背景影響 */
+#fg-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:background-color .4s}
+#fg-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fg-bg .fg-edge{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.16) 1px 2px,transparent 2px);background-size:calc(100% / 12) 100%;
+  -webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55) 55%,rgba(0,0,0,.22));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.55) 55%,rgba(0,0,0,.22))}
+#fg-bg.fg-flat canvas,#fg-bg.fg-flat .fg-edge{display:none}
+body.fg-on .bubbles{display:none}
+body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.55)}
 .ig-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ig-step:last-of-type{border-bottom:0}
 .ig-n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
@@ -3730,7 +3738,7 @@ const MockApi = {
     const p = ro.find(x=>x.no===no); if (!p) throw new Error('NOT_FOUND'); if (memberId && ro.some(x=>x.no!==no && x.memberId===memberId)) throw new Error('DUP'); p.memberId = memberId || ''; return { ok:true }; },
   async adminTravelTrip(tripId, hidden){ await this._wait(); const t = mockTravel().trips.find(x=>x.id===tripId); if (!t) throw new Error('NOT_FOUND'); t.hidden = !!hidden; return { ok:true }; },
   async adminLinkAll(){ await this._wait(); return { links: MockDB.links.map(l=>({...l})) }; },
-  async textsGet(){ await this._wait(); return { texts: { ...(MockDB.texts || {}) } }; },   // ✏️ 示範版：改字後台
+  async textsGet(){ await this._wait(); return { texts: { ...(MockDB.texts || {}) }, loginTheme: (MockDB.loginTheme || 'auto') }; },   // ✏️ 示範版：改字後台
   async adminTextSet(key, text){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN');
     if (!/^[a-z][a-zA-Z0-9_.-]{0,59}$/.test(String(key||''))) throw new Error('BAD_REQUEST');
     text = String(text == null ? '' : text).replace(/\r/g, ''); if (text.length > 400) throw new Error('TEXT_TOO_LONG'); if (!text.trim()) text = '';
@@ -4405,6 +4413,235 @@ function confirmBox(msg, okText='確定', danger=false){
 }
 
 /* =====================================================================
+   🌌 登入頁流體長虹玻璃背景（2026-12-08 使用者：「只放登入畫面」）
+   素材：D:\claude\_共用素材\流體玻璃登入頁（createFluidGlass，不用 React）。
+   - 只有 renderLogin 畫出來的登入畫面有（含「第 1 步放桌面、第 2 步用 LINE 登入」）；畫面換成 APP、邀請頁、繳費頁就 destroy()。
+   - 一週換一色：台灣時間每週一 00:00 換，royal 皇家紫金 → ocean 深海碧 → dusk 暮光珊瑚；2026-12-07（一）那週＝royal。
+   - 設定分頁 loginTheme：auto（預設，每週輪流）／royal／ocean／dusk（固定一色）。texts.get 帶回來，手機記住（royal_login_theme）。
+   - WebGL 不能用：不顯示單色（12/8 19:37 使用者：「不用單色」），整個收起來，回到原本的淺色登入畫面。quality 0.5（長輩舊手機）。手機開「減少動態」只顯示靜止畫面。
+   ===================================================================== */
+const FG_VERT = `
+attribute vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const FG_FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2  uRes;
+uniform vec2  uCss;
+uniform float uTime;
+uniform float uStrips;
+uniform vec3  uC0, uC1, uC2, uC3;
+float hash(vec2 p){
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float a = hash(i), b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+const mat2 ROT = mat2(0.8, 0.6, -0.6, 0.8);
+float fbm(vec2 p){
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++){
+    v += a * noise(p);
+    p = ROT * p * 2.03 + vec2(1.7, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+vec3 fluid(vec2 uv, float t, out float lum){
+  float aspect = uCss.x / uCss.y;
+  vec2 p = vec2(uv.x * aspect, uv.y) * 0.95;
+  vec2 q = vec2(fbm(p + t * vec2( 0.0310,  0.0170)),
+                fbm(p + vec2(5.2, 1.3) + t * vec2(-0.0190,  0.0270)));
+  vec2 r = vec2(fbm(p + 2.4 * q + vec2(1.7, 9.2) + t * vec2(-0.0230,  0.0131)),
+                fbm(p + 2.4 * q + vec2(8.3, 2.8) + t * vec2( 0.0113, -0.0290)));
+  float f = fbm(p + 2.8 * r + t * vec2(0.0071, 0.0053));
+  vec3 col = mix(uC0, uC1, smoothstep(0.10, 0.70, f));
+  col = mix(col, uC2, smoothstep(0.45, 1.10, length(q) + 0.35 * f) * 0.85);
+  col = mix(col, uC3, smoothstep(0.50, 1.00, r.y * 0.6 + f * 0.7) * 0.50);
+  lum = f;
+  return col;
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 css = uv * uCss;
+  float N  = uStrips;
+  float sx = uv.x * N;
+  float id = floor(sx);
+  float lx = fract(sx);
+  float w  = 1.0 / N;
+  float h1 = hash(vec2(id, 7.13));
+  float h2 = hash(vec2(id, 3.71));
+  float shift = (h1 - 0.5) * w * 2.4;
+  float lens  = (lx - 0.5) * w * mix(0.45, 0.75, h2)
+              + sin((lx - 0.5) * 3.14159) * w * 0.10;
+  vec2 suv = vec2((id + 0.5) * w + lens + shift, uv.y);
+  float f;
+  vec3 col = fluid(suv, uTime, f);
+  float d = clamp((uv.x * 0.55 + uv.y * 0.45), 0.0, 1.0);
+  col *= mix(0.34, 1.18, smoothstep(0.05, 0.95, d));
+  col = mix(col, uC3, smoothstep(0.60, 1.0, d) * smoothstep(0.35, 0.80, f) * 0.42);
+  float shade = mix(0.90, 1.06, smoothstep(0.0, 1.0, lx));
+  shade *= 1.0 - 0.10 * pow(abs(lx - 0.5) * 2.0, 4.0);
+  col *= shade;
+  col += uC3 * 0.04 * smoothstep(0.72, 0.99, lx) * (0.4 + 0.6 * uv.y);
+  vec2 lp = (css - vec2(0.0, uCss.y)) / vec2(min(520.0, uCss.x * 0.85), 230.0);
+  float logo = 1.0 - smoothstep(0.25, 1.0, length(lp));
+  float foot = 1.0 - smoothstep(0.0, max(240.0, uCss.y * 0.34), css.y);
+  vec3 deep = uC0 * 0.55;
+  col = mix(col, deep, logo * 0.72);
+  col = mix(col, deep, foot * foot * 0.80);
+  col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+function fgHexToRgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+/** createFluidGlass(canvas, { palette, strips, fps, quality, onFallback }) → { setPalette, destroy }；WebGL 不能用時呼叫 onFallback() */
+function createFluidGlass(canvas, opts) {
+  const o = Object.assign({ strips: 12, fps: 30, quality: 0.6, onFallback: () => {} }, opts);
+  let palette = o.palette;
+  const fail = () => { o.onFallback(); return { setPalette() {}, destroy() {} }; };
+  let gl = null;
+  try {
+    const attrs = { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' };
+    gl = canvas.getContext('webgl', attrs) || canvas.getContext('experimental-webgl', attrs);
+  } catch (e) { gl = null; }
+  if (!gl) return fail();
+  const sh = (type, src) => {
+    const x = gl.createShader(type);
+    gl.shaderSource(x, src); gl.compileShader(x);
+    if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; }
+    return x;
+  };
+  const vs = sh(gl.VERTEX_SHADER, FG_VERT), fs = sh(gl.FRAGMENT_SHADER, FG_FRAG);
+  if (!vs || !fs) return fail();
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return fail();
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  const U = {};
+  ['uRes', 'uCss', 'uTime', 'uStrips', 'uC0', 'uC1', 'uC2', 'uC3'].forEach(k => { U[k] = gl.getUniformLocation(prog, k); });
+  const applyPalette = () => { palette.colors.forEach((hex, i) => gl.uniform3fv(U['uC' + i], fgHexToRgb(hex))); };
+  applyPalette();
+  gl.uniform1f(U.uStrips, o.strips);
+  let simTime = 200 + Math.random() * 800;   // 每次從不同時間點開始
+  let cssW = 1, cssH = 1;
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * o.quality;
+    const w = Math.max(1, Math.round(cssW * scale)), h = Math.max(1, Math.round(cssH * scale));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+  };
+  const draw = () => {
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform2f(U.uCss, cssW, cssH);
+    gl.uniform1f(U.uTime, simTime);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let reduced = !!(mq && mq.matches);
+  let raf = 0, last = 0, acc = 0;
+  const frameMs = 1000 / o.fps;
+  const loop = (now) => {
+    raf = requestAnimationFrame(loop);
+    if (!last) { last = now; return; }
+    const dt = now - last; last = now;
+    acc += Math.min(dt, 100);
+    if (acc < frameMs - 1) return;            // 約 30fps
+    simTime += acc / 1000; acc = 0;
+    draw();
+  };
+  const start = () => { if (!raf && !reduced && !document.hidden) { last = 0; acc = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const onMotion = () => { reduced = mq.matches; if (reduced) { stop(); draw(); } else start(); };
+  const onVis = () => { document.hidden ? stop() : start(); };
+  const onLost = (e) => { e.preventDefault(); stop(); o.onFallback(); };
+  const onResize = () => { resize(); draw(); };
+  const ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;   // 舊手機沒有 ResizeObserver：改聽視窗大小
+  if (ro) ro.observe(canvas); else window.addEventListener('resize', onResize);
+  if (mq) (mq.addEventListener ? mq.addEventListener('change', onMotion) : mq.addListener(onMotion));
+  document.addEventListener('visibilitychange', onVis);
+  canvas.addEventListener('webglcontextlost', onLost);
+  resize(); draw(); start();
+  return {
+    setPalette(p) { palette = p; applyPalette(); draw(); },
+    destroy() {
+      stop(); if (ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
+      if (mq) (mq.removeEventListener ? mq.removeEventListener('change', onMotion) : mq.removeListener(onMotion));
+      document.removeEventListener('visibilitychange', onVis);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      gl.deleteBuffer(buf); gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
+      try { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e) {}   // 馬上把顯示卡資源還給手機
+    },
+  };
+}
+const FG_PALETTES = {
+  royal: { name: '皇家紫金', colors: ['#0b0820', '#2b1a5c', '#6a3fb0', '#f2c47c'], fallback: '#1b1340' },
+  ocean: { name: '深海碧',   colors: ['#031119', '#0b3b57', '#1d8c9c', '#c4f2e2'], fallback: '#0a2a3c' },
+  dusk:  { name: '暮光珊瑚', colors: ['#12080f', '#43173a', '#c2456b', '#ffc39a'], fallback: '#2a1026' },
+};
+const FG_ORDER = ['royal', 'ocean', 'dusk'];
+const FG_WEEK0 = Date.UTC(2026, 11, 6, 16, 0, 0);   // 2026-12-07（一）00:00 台灣時間（UTC+8，台灣沒有夏令時間）
+/** 這週的顏色：台灣時間每週一 00:00 換 */
+function fgWeekTheme(now) {
+  const n = Math.floor(((now == null ? Date.now() : now) - FG_WEEK0) / 604800000);
+  return FG_ORDER[((n % 3) + 3) % 3];
+}
+/** 設定分頁 loginTheme：auto＝每週輪流；royal／ocean／dusk＝固定 */
+function fgTheme(now) {
+  const v = String(store('royal_login_theme') || 'auto').trim().toLowerCase();
+  return FG_PALETTES[v] ? v : fgWeekTheme(now);
+}
+let FG = null, FG_OBS = null;   // FG：{ el, key, api }
+function fgShow() {
+  if (FG && FG.flat) return;   // 跑不動的手機：維持原本的淺色登入畫面
+  const key = fgTheme(), pal = FG_PALETTES[key];
+  document.body.classList.add('fg-on'); document.body.style.backgroundColor = pal.fallback;
+  if (FG) { if (FG.key !== key) { FG.key = key; FG.el.style.backgroundColor = pal.fallback; if (FG.api) FG.api.setPalette(pal); } return; }
+  const el = document.createElement('div'); el.id = 'fg-bg'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundColor = pal.fallback;
+  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div>';
+  document.body.insertBefore(el, document.body.firstChild);
+  FG = { el: el, key: key, api: null };
+  const flat = () => { if (!FG || FG.el !== el) return; FG.flat = true; el.classList.add('fg-flat'); el.style.display = 'none';   // WebGL 不能用／中途掛掉：不用單色，回到原本的淺色登入畫面
+    document.body.classList.remove('fg-on'); document.body.style.backgroundColor = ''; };
+  try { FG.api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: flat }); } catch (e) { flat(); }
+  if (!FG_OBS && window.MutationObserver && $('#app')) { FG_OBS = new MutationObserver(fgSync); FG_OBS.observe($('#app'), { childList: true }); }   // 畫面換掉（進首頁等）就收起來
+}
+function fgHide() {
+  if (!FG) return;
+  try { if (FG.api) FG.api.destroy(); } catch (e) {}
+  FG.el.remove(); FG = null;
+  document.body.classList.remove('fg-on'); document.body.style.backgroundColor = '';
+}
+/** 現在是登入畫面（renderLogin 畫的）才有背景 */
+function fgSync() { if (document.querySelector('#app > .login[data-fg]')) fgShow(); else fgHide(); }
+/** texts.get 帶回來的 loginTheme：記住，登入畫面開著就馬上換色 */
+function fgSetTheme(v) {
+  v = String(v == null ? 'auto' : v).trim().toLowerCase(); if (!FG_PALETTES[v]) v = 'auto';
+  if (v === String(store('royal_login_theme') || 'auto')) return;
+  store('royal_login_theme', v === 'auto' ? null : v);
+  if (FG) fgShow();
+}
+
+/* =====================================================================
    登入流程（示範）
    ===================================================================== */
 function renderLogin(step='start', extra={}){
@@ -4552,6 +4789,8 @@ async function sha256Hex(s){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+{ const raw = renderLogin;   // 🌌 登入畫面畫好：標記＋打開流體玻璃背景（2026-12-08）
+  renderLogin = function(){ const r = raw.apply(this, arguments); const l = document.querySelector('#app > .login'); if (l) l.setAttribute('data-fg', '1'); fgSync(); return r; }; }
 function randStr(n=32){ const a=new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
 /** 「用 LINE 登入」要是使用者「手指點的連結」，手機才會直接打開 LINE APP 自動登入；
@@ -12684,6 +12923,7 @@ async function txPrevMark(k){
   if (CONFIG.MODE==='live' && pend && Date.now() - pend.at < 15*60000) return pollLine(pend);
   const sess = store(SESSION_KEY);
   if (!(sess && sess.expiresAt > Date.now())) api.textsGet().then(r => {   // ✏️ 還沒登入：拿最新改過的字，有變就重畫登入頁／邀請頁
+    if (r && 'loginTheme' in r) fgSetTheme(r.loginTheme);   // 🌌 登入背景配色（設定分頁 loginTheme）
     if (!r || !setTexts(r.texts || {}) || S.session) return;
     if (document.activeElement && document.activeElement.matches('input,textarea')) return;
     if ($('.inv-page') && inviteGet()) renderInvite(inviteGet()); else if ($('.login [data-act="login-email"]')) renderLogin('start');
