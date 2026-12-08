@@ -2692,6 +2692,14 @@ const TXT = {
   'share.head':      ['share', '傳出去的文字：第一行', '📚 皇家學院邀請你來上課！'],
   'share.cta':       ['share', '傳出去的文字：連結上面那句', '點這裡看課程介紹、用 LINE 報名 👇'],
   'share.sign':      ['share', '傳出去的文字：最後一行', '—— {名字} 邀請你', '{名字} 會自動換成分享的人'],
+  'share.zCta':      ['share', '有 Zoom 的課・傳出去的文字：Zoom 連結上面那句', '👇 時間到直接點這裡進 Zoom 教室（不用註冊）'],
+  'share.zOpen':     ['share', '有 Zoom 的課・傳出去的文字：幾點開放', '⏰ {時間} 開放進入', '{時間} 會自動換成開課前 15 分鐘'],
+  'share.zWait':     ['share', '有 Zoom 的課・傳出去的文字：等候室', '🚪 進去會先在「等候室」，等主持人讓你進來就好'],
+  'share.zName':     ['share', '有 Zoom 的課・傳出去的文字：改名字', '✏️ 進 Zoom 請把名字改成本名，比較快讓你進來'],
+  'share.zStep1':    ['share', '有 Zoom 的課・三個步驟：第 1 步', '點連結\n進 Zoom'],
+  'share.zStep2':    ['share', '有 Zoom 的課・三個步驟：第 2 步', '在等候室\n等一下'],
+  'share.zStep3':    ['share', '有 Zoom 的課・三個步驟：第 3 步', '主持人\n讓你進來'],
+  'share.zMe':       ['share', '有 Zoom 的課・最下面的小字', '✨ 朋友**不用註冊 APP**，點連結就能上課'],
   'inv.hi':          ['invite', '大標題（前面會自動加邀請人的名字）', '邀請你一起來上課'],
   'inv.sub':         ['invite', '大標題下面的小字', '皇家團隊・皇家學院'],
   'inv.fee':         ['invite', '費用那一行', '單堂費用'],
@@ -6804,15 +6812,22 @@ async function courseOpenNow(id, undo){
 }
 /* ---------- 📤 分享給朋友（2026-11-30 00:45 使用者：「我想要分享這堂課程給我的朋友或者是潛在經營者看」；選了「要註冊才能上課」）
  *  連結：APP 網址?c=課程&inv=我 → 朋友沒登入也看得到課程介紹 → 用 LINE 註冊（訪客，邀請人自動填好）→ 報名、付款 → 管理員確認後上課。 */
+/** 有 Zoom 的課（線上、線上＋現場）：分享直接傳 Zoom 連結，朋友不用註冊 APP（2026-12-08 使用者：「現在的 Zoom 變成等候室，可以直接傳課程連結給朋友嗎」「就不用再跳到對方一定要註冊皇家 APP」） */
+const shareZoom = c => !!(c && c.zoom && c.zoom !== '#' && c.mode !== 'onsite' && /^https:\/\//i.test(c.zoom));
 function courseShareText(c){
-  const url = `${CONFIG.APP_URL}?c=${encodeURIComponent(c.id)}&inv=${encodeURIComponent((S.me && S.me.id) || '')}`;
   const where = isOnsite(c) ? `📍 ${c.venue ? c.venue.split('（')[0] : '現場上課'}${c.mode==='hybrid' ? '（也可以線上 Zoom）' : ''}` : '💻 線上 Zoom（在家就能上）';
+  if (shareZoom(c)) {
+    const st = classTimes(c).st, at = st == null ? '' : `${String(Math.floor((st-15)/60)).padStart(2,'0')}:${String((st-15+1440)%60).padStart(2,'0')}`;
+    return { url: c.zoom, zoom: true, text: [txv('share.head'), `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
+      '', txv('share.zCta'), c.zoom, at ? txv('share.zOpen', { 時間: at }) : null, txv('share.zWait'), txv('share.zName'), '', txv('share.sign', { 名字: (S.me && S.me.name) || '' })].filter(x => x !== null).join('\n') };
+  }
+  const url = `${CONFIG.APP_URL}?c=${encodeURIComponent(c.id)}&inv=${encodeURIComponent((S.me && S.me.id) || '')}`;
   return { url, text: [txv('share.head'), `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
     '', txv('share.cta'), url, '', txv('share.sign', { 名字: (S.me && S.me.name) || '' })].filter(x => x !== null).join('\n') };
 }
 function courseShare(id){
   const c = (ACAD||[]).find(x=>x.id===id); if (!c) return;
-  const { url, text } = courseShareText(c), line = 'https://line.me/R/share?text=' + encodeURIComponent(text);
+  const { url, text, zoom } = courseShareText(c), line = 'https://line.me/R/share?text=' + encodeURIComponent(text), zk = k => zoom ? k.replace('share.', 'share.z').replace(/\.z(\w)/, (m, a) => '.z' + a.toUpperCase()) : k;
   const bg = document.createElement('div'); bg.className = 'dialog-bg';
   // 一個畫面看完（2026-11-30 10:25 使用者：「可以變成一個頁面就看完嗎？」）：課程縮成一張小卡、要傳的文字收起來（想看再按）、按鈕兩顆並排、三個步驟排一排
   const fee = (S.guestFee||100).toLocaleString(), where = isOnsite(c) ? (c.mode==='hybrid' ? '📍 現場＋💻 線上' : '📍 現場') : '💻 線上 Zoom';
@@ -6823,8 +6838,8 @@ function courseShare(id){
       <button class="sh-peek" data-r="peek" aria-expanded="false">👀 看要傳的文字</button><div class="sh-msg" hidden>${esc(text)}</div></div>
     <a class="btn btn-line sh-line" href="${esc(line)}" target="_blank" rel="noopener" data-r="line">${typeof LINE_IC==='string'?LINE_IC:''}<span data-tx="share.line">${txh('share.line')}</span></a>
     <div class="sh-two"><button class="btn btn-outline" data-r="copy">📋 複製文字</button>${navigator.share ? '<button class="btn btn-outline" data-r="more">📱 其他方式</button>' : ''}</div>
-    <div class="sh-how"><div class="sh-st"><i>1</i><span data-tx="share.step1">${txh('share.step1')}</span></div><div class="sh-st"><i>2</i><span data-tx="share.step2">${txh('share.step2', { 費用: '$' + fee })}</span></div><div class="sh-st"><i>3</i><span data-tx="share.step3">${txh('share.step3')}</span></div></div>
-    <div class="sh-me" data-tx="share.me">${txh('share.me')}</div></div>`;
+    <div class="sh-how"><div class="sh-st"><i>1</i><span data-tx="${zk('share.step1')}">${txh(zk('share.step1'))}</span></div><div class="sh-st"><i>2</i><span data-tx="${zk('share.step2')}">${txh(zk('share.step2'), { 費用: '$' + fee })}</span></div><div class="sh-st"><i>3</i><span data-tx="${zk('share.step3')}">${txh(zk('share.step3'))}</span></div></div>
+    <div class="sh-me" data-tx="${zk('share.me')}">${txh(zk('share.me'))}</div></div>`;
   bg.addEventListener('click', async e => {
     const b = e.target.closest('[data-r]');
     if (!b && e.target !== bg) return;
