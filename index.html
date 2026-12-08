@@ -395,7 +395,8 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .nw-card h3{margin:4px 0 6px;font-size:19px;line-height:1.45;word-break:break-word}
 .nw-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nw-date{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
 .nw-pin{font-size:13px;font-weight:800;color:#9A6700;background:#FFF1CC;border-radius:999px;padding:2px 10px}
-.nw-body{white-space:pre-line;font-size:16px;line-height:1.65;color:#2A3642;word-break:break-word}
+.nw-body{white-space:pre-line;font-size:16px;line-height:1.65;color:#2A3642;word-break:break-word;text-wrap:wrap}   /* 2026-12-09 使用者截圖：iPhone 的 text-wrap:pretty（body 繼承下來）會把整段縮窄、每句硬切兩半、右邊空一大塊 → 這裡照寬度排滿 */
+.nw-ts{white-space:nowrap}   /* 「（影片 25:24 起）」不拆成兩行 */
 .nw-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .nw-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border-radius:14px;background:#EAF3FC;color:#0A4E8C;font-weight:800;font-size:16px;
   text-decoration:none;border:1px solid #CFE2F6;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
@@ -9645,15 +9646,25 @@ function nwLinksHTML(x){
   return x.links.length ? `<div class="nw-links">${x.links.map(l => { const pv = drivePreview(l.u);
     return `<a class="nw-link" href="${esc(l.u)}" target="_blank" rel="noopener"${pv ? ` data-act="drive-view" data-u="${esc(pv)}" data-t="${esc(l.t || '')}"` : ''}><span>📎 ${esc(l.t || '打開連結')}</span><i aria-hidden="true">${pv ? '📄' : '↗'}</i></a>`; }).join('')}</div>` : '';
 }
+/** 如新訊息內文（2026-12-09 使用者：「排序也是」）：連在一起、有「影片 25:24」的那幾行照影片時間排；「（影片 25:24 起）」黏成一塊 */
+const NW_TS = /影片\s*(\d{1,2}(?::\d{2}){1,2})/;
+const nwSec = s => s.split(':').reduce((a, n) => a * 60 + +n, 0);
+function nwBody(s){
+  const out = [], run = [];
+  const flush = () => { if (run.length > 1) run.sort((a, b) => a[0] - b[0]); run.forEach(r => out.push(r[1])); run.length = 0; };
+  String(s || '').split('\n').forEach((l, i) => { const m = l.match(NW_TS); if (m) run.push([nwSec(m[1]) * 1000 + i, l]); else { flush(); out.push(l); } });
+  flush();
+  return calLinkify(out.join('\n')).replace(/[（(]影片\s*\d{1,2}(?::\d{2}){1,2}\s*起?[）)]/g, t => `<span class="nw-ts">${t}</span>`);
+}
 function nwCard(x, admin){
   const edit = admin ? `<button class="btn btn-ghost btn-sm nw-edit" data-nw="edit" data-id="${esc(x.id)}">✏️ 修改</button>` : '';
   const hid = x.hidden ? '<span class="pill gray">藏起來了（夥伴看不到）</span>' : '';
   if (x.kind === 'course') { const d = parseYmd(x.date);
     return `<article class="nw-card course${x.hidden ? ' hid' : ''}"><div class="nw-cdate"><small>${d.getMonth() + 1} 月</small><b>${d.getDate()}</b><small>星期${WD[d.getDay()]}</small></div>
       <div class="nw-cm">${hid}<h3>${esc(x.title)}</h3>${x.time ? `<div class="nw-ln">🕖 ${esc(x.time)}</div>` : ''}${x.place ? `<div class="nw-ln">📍 ${esc(x.place)}</div>` : ''}
-      ${x.body ? `<div class="nw-body">${calLinkify(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</div></article>`; }
+      ${x.body ? `<div class="nw-body">${nwBody(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</div></article>`; }
   return `<article class="nw-card msg${x.pin ? ' pin' : ''}${x.hidden ? ' hid' : ''}"><div class="nw-top">${x.pin ? '<span class="nw-pin">📌 置頂</span>' : ''}${hid}<span class="nw-date">${mdZh(x.date)}</span></div>
-    <h3>${esc(x.title)}</h3>${x.body ? `<div class="nw-body">${calLinkify(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</article>`;
+    <h3>${esc(x.title)}</h3>${x.body ? `<div class="nw-body">${nwBody(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</article>`;
 }
 /* 公司專區（2026-12-01 09:26 使用者：「這裡再切換的時候超卡」→ 原本每切一次分頁都重新跟後台拿一次資料（要等 1～3 秒）。
    改成：切分頁＝馬上用手上的資料重畫下面那一塊（標題那塊不動）；進來時有舊資料就先畫，再到後台拿新的，有變才重畫。 */
