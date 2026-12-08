@@ -2068,7 +2068,7 @@ body.fg-on .bubbles{display:none}
   transition:opacity .45s ease,transform .38s cubic-bezier(.23,1,.32,1);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
 #fg-splash.drag{transition:none}
 #fg-splash.away{transform:translateX(-100%)!important;pointer-events:none}
-#fg-splash i{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font-style:normal;color:rgba(255,255,255,.85);font-size:16px;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:fgHint 1.6s .8s ease-in-out infinite both}
+#fg-splash i{position:absolute;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;font-style:normal;color:#fff;font-size:19px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:fgHint 1.6s .8s ease-in-out infinite both}
 @keyframes fgHint{0%,100%{opacity:.55;transform:none}50%{opacity:1;transform:translateX(-10px)}}
 #fg-splash canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fg-splash .fg-edge{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,rgba(255,255,255,.16) 1px 2px,transparent 2px);background-size:calc(100% / 12) 100%}
@@ -4656,8 +4656,8 @@ function fgSetTheme(v) {
   if (FG) fgShow();
 }
 
-/** 🌌 開場畫面（2026-12-08 使用者）：已登入的人打開 APP，當週配色的流體玻璃閃一下，至少 2.5 秒，等首頁內容真的載好才淡出（最多 10 秒）再 destroy()。
- *  APP 在底下照常載入，不會變慢；點一下或往左滑馬上跳過；WebGL 不能用的舊手機直接跳過（不顯示）。一次打開只出現一次。 */
+/** 🌌 開場畫面（2026-12-08 使用者）：已登入的人打開 APP，當週配色的流體玻璃閃一下，不會自己消失，往左滑開才進首頁（滑走就 destroy()）。
+ *  APP 在底下照常載入，不會變慢；點一下會往左晃一下提示；WebGL 不能用的舊手機直接跳過（不顯示）。一次打開只出現一次。 */
 let FG_SPLASHED = false;
 function fgSplash() {
   if (FG_SPLASHED || TXPREV) return; FG_SPLASHED = true;
@@ -4666,31 +4666,21 @@ function fgSplash() {
   el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><img src="' + LOGO + '" alt=""><b>皇家團隊</b><i>‹‹ 往左滑，直接進入</i>';
   document.body.appendChild(el);
   let api = null, done = false, t1 = 0;
-  const end = () => {   // 淡出 → 停掉動畫、拿掉
-    if (done) return; done = true; clearTimeout(t1);
-    el.classList.add('out');
-    setTimeout(() => { try { if (api) api.destroy(); } catch (e) {} el.remove(); }, 480);
-  };
   const skip = () => { done = true; clearTimeout(t1); try { if (api) api.destroy(); } catch (e) {} el.remove(); };   // 跑不動：直接不要開場
   try { api = createFluidGlass(el.querySelector('canvas'), { palette: pal, quality: 0.5, onFallback: skip }); } catch (e) { skip(); }
   if (done) return;
   // 20:54 使用者「可以讓她自己往左滑開」：手指往左拖，畫面跟著走；拖超過 1/5 寬（或快速一甩）就整片滑走，不夠就彈回
   let x0 = null, y0 = 0, tS = 0, dx = 0, moved = false;
+  const nudge = () => { el.style.transform = 'translateX(-36px)'; setTimeout(() => { if (!done && x0 == null) el.style.transform = ''; }, 260); };
   const away = () => { if (done) return; done = true; clearTimeout(t1); el.classList.remove('drag'); el.style.transform = ''; el.classList.add('away');
     setTimeout(() => { try { if (api) api.destroy(); } catch (e) {} el.remove(); }, 400); };
   el.addEventListener('pointerdown', e => { if (done) return; x0 = e.clientX; y0 = e.clientY; tS = Date.now(); dx = 0; moved = false; el.classList.add('drag'); try { el.setPointerCapture(e.pointerId); } catch (_) {} });
   el.addEventListener('pointermove', e => { if (x0 == null || done) return; dx = Math.min(0, e.clientX - x0); if (Math.abs(e.clientX - x0) > 8 || Math.abs(e.clientY - y0) > 8) moved = true; el.style.transform = dx ? 'translateX(' + dx + 'px)' : ''; });
   const up = () => { if (x0 == null || done) return; x0 = null; el.classList.remove('drag');
     const fast = dx < -40 && dx / Math.max(1, Date.now() - tS) < -0.5;
-    if (dx < -innerWidth / 5 || fast) away(); else { el.style.transform = ''; if (!moved) end(); } };   // 沒拖動＝點一下：照舊跳過
+    if (dx < -innerWidth / 5 || fast) away(); else { el.style.transform = ''; if (!moved) nudge(); } };   // 沒拖動＝點一下：輕輕往左晃一下，提示要往左滑
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { x0 = null; el.classList.remove('drag'); el.style.transform = ''; });
-  // 蓋在原本的讀取時間上（20:34 使用者：「本來就會讀取一下下」）：20:53「開場也太快了」、20:54「等首頁內容真的載好才淡出」
-  // → 至少 2.5 秒；首頁畫好、而且裡面沒有灰色讀取塊（.skeleton）和轉圈圈（.spinner）才淡出；網路很慢最多等 10 秒
-  const t0 = Date.now(), ready = () => { const m = document.querySelector('#shell #main'); return !!(m && m.children.length && !m.querySelector('.skeleton,.spinner')); };
-  let okSince = 0;   // 連續 0.3 秒都好了才算（避免剛好在兩段讀取中間）
-  const tick = () => { if (done) return; const dt = Date.now() - t0, ok = ready(); okSince = ok ? (okSince || Date.now()) : 0;
-    if ((dt >= 2500 && ok && Date.now() - okSince >= 300) || dt >= 10000) end(); else t1 = setTimeout(tick, 100); };
-  t1 = setTimeout(tick, 100);
+  // 21:03 使用者「讓人家往左滑，不要自己消失」：不再自動淡出，一定要往左滑才進去（APP 在底下照常載入）
 }
 
 /* =====================================================================
