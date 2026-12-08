@@ -783,6 +783,8 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.6}
 .class-banner .cb-sub{opacity:.92;font-size:15px}
 .class-banner .btn-class{background:#fff;color:#0B5FA5;font-size:21px;font-weight:800;min-height:62px;margin-top:10px;border:0;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px}
 .class-banner.live .btn-class{color:#0E7A3E}
+.zn-tip{margin-top:6px;padding:6px 10px;border-radius:12px;background:var(--gold-soft);color:var(--gold-dark);font-size:14px;font-weight:700;text-align:center;line-height:1.45;text-wrap:balance}
+.class-banner .zn-tip{background:rgba(255,255,255,.18);color:#fff;margin-top:8px}
 @keyframes cb-pulse{0%,100%{opacity:0}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.class-banner.live::before{animation:none}}
 /* 後台課程管理 */
@@ -2660,6 +2662,7 @@ const TXT = {
   'home.feedTeam':   ['home', '動態牆標題（看自己團隊時）', '我的團隊動態'],
   'home.feedAll':    ['home', '動態牆標題（訪客、還沒繳月費的人）', '全部動態'],
   'home.classBtn':   ['home', '上課當天的大按鈕', '▶ 進入教室'],
+  'zoom.nameTip':    ['home', '進 Zoom 按鈕下面的提醒（首頁、皇家學院都有）', '✏️ Zoom 名字請用本名，主持人在等候室才認得出你'],
   'home.classSoon':  ['home', '上課當天：快開始了的標籤', '⏰ 快開始了'],
   'home.classLive':  ['home', '上課當天：上課中的標籤', '🔴 上課中'],
   'acad.tabOnline':  ['academy', '上面切換：第 1 顆', '線上課程'],
@@ -2695,9 +2698,9 @@ const TXT = {
   'share.zCta':      ['share', '有 Zoom 的課・傳出去的文字：Zoom 連結上面那句', '👇 時間到直接點這裡進 Zoom 教室（不用註冊）'],
   'share.zOpen':     ['share', '有 Zoom 的課・傳出去的文字：幾點開放', '⏰ {時間} 開放進入', '{時間} 會自動換成開課前 15 分鐘'],
   'share.zWait':     ['share', '有 Zoom 的課・傳出去的文字：等候室', '🚪 進去會先在「等候室」，等主持人讓你進來就好'],
-  'share.zName':     ['share', '有 Zoom 的課・傳出去的文字：改名字', '✏️ 進 Zoom 請把名字改成本名，比較快讓你進來'],
+  'share.zName':     ['share', '有 Zoom 的課・傳出去的文字：改名字', '✏️ Zoom 問名字時，請打「本名」或寫上你是誰（例如：王小明・{名字}邀請），主持人才知道要讓你進來', '{名字} 會自動換成分享的人'],
   'share.zStep1':    ['share', '有 Zoom 的課・三個步驟：第 1 步', '點連結\n進 Zoom'],
-  'share.zStep2':    ['share', '有 Zoom 的課・三個步驟：第 2 步', '在等候室\n等一下'],
+  'share.zStep2':    ['share', '有 Zoom 的課・三個步驟：第 2 步', '打本名\n在等候室等'],
   'share.zStep3':    ['share', '有 Zoom 的課・三個步驟：第 3 步', '主持人\n讓你進來'],
   'share.zMe':       ['share', '有 Zoom 的課・最下面的小字', '✨ 朋友**不用註冊 APP**，點連結就能上課'],
   'inv.hi':          ['invite', '大標題（前面會自動加邀請人的名字）', '邀請你一起來上課'],
@@ -5578,7 +5581,7 @@ function classBannerHTML(cs){
   const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">${txs('home.classBtn')}</a>`
     : `<button class="btn btn-class" data-act="zoom" data-id="${esc(c.id)}">${txs('home.classBtn')}</button>`;
   return `<div class="class-banner${soon?' live':''}"><span class="cb-tag">${tag}</span><b>${esc(c.title)}</b>
-    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}</div>${btn}</div>`;
+    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}</div>${btn}<div class="zn-tip cb-tip">${txs('zoom.nameTip')}</div></div>`;
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.session && S.tab==='home' && !S.sub) fillClassBanner(); });
 /* 開著首頁等上課：每分鐘用手上的課表再算一次（不另外跟後台拿）→ 前 15 分鐘自動出現、時間到變「上課中」、下課後收起來 */
@@ -6647,7 +6650,7 @@ function guestCourseHTML(c, T){
   const tk = (c.myTickets||[]).find(t => t.status==='active') || c.myTicket, full = c.capacity && c.taken >= c.capacity, fee = c.guestFee || S.guestFee || 100;
   const online = !c.mode || c.mode==='online' || c.mode==='hybrid', site = c.mode==='onsite' || c.mode==='hybrid';
   const zoomBtn = () => !c.zoom ? '' : zoomOpen(c, T) ? (CONFIG.MODE==='live' ? `<a class="btn btn-primary" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">▶ 進入 Zoom 上課</a>`
-      : `<button class="btn btn-primary" data-act="g-zoom" data-id="${esc(c.id)}">▶ 進入 Zoom 上課</button>`) : `<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`;
+      : `<button class="btn btn-primary" data-act="g-zoom" data-id="${esc(c.id)}">▶ 進入 Zoom 上課</button>`) + `<div class="zn-tip">${txs('zoom.nameTip')}</div>` : `<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`;
   let st;
   if (c.sprintOnly) st = '<div class="notice info small">🔒 這堂是衝刺班專屬，訪客不能報名。</div>';
   else if (!tk) st = full ? '<button class="btn btn-ghost" disabled>名額已滿</button>' : `<button class="btn btn-primary" data-act="g-reg" data-id="${esc(c.id)}" data-title="${esc(c.title)}">🙋 我要報名（NT$${fee.toLocaleString()}）</button>`;
@@ -6719,7 +6722,7 @@ async function drawAcademy(main, cs){
           <div class="row" style="gap:6px;justify-content:center">${ticketPills(tk)}</div>
           ${isUp&&!full?`<button class="btn btn-outline btn-sm" data-act="course-register" data-id="${c.id}">＋ 加買同行票</button>`:''}`:''}
         ${showOnsite&&!tk&&isUp?(full?'<button class="btn btn-ghost" disabled>名額已滿</button>':`<button class="btn btn-primary" data-act="course-register" data-id="${c.id}">🙋 我要報名現場上課</button>`):''}
-        ${showOnline&&isUp&&c.zoom?(zoomOpen(c, T)?link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id):`<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`):''}
+        ${showOnline&&isUp&&c.zoom?(zoomOpen(c, T)?link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id):`<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`)+`<div class="zn-tip">${txs('zoom.nameTip')}</div>`:''}
         ${showOnline&&isUp&&c.zoom ? openNowHTML(c, T) : ''}
         ${c.sprintOnly?`<div class="notice info small">🔒 衝刺班專屬：有報名衝刺班的夥伴才進得去${S.reg&&S.reg.canApply?'<br><button class="link-btn" data-act="reg-apply">我要報名衝刺班 ›</button>':''}</div>`:''}
         ${''/* 看回放：在課卡下面那一排（2026-11-30） */}
@@ -6819,7 +6822,7 @@ function courseShareText(c){
   if (shareZoom(c)) {
     const st = classTimes(c).st, at = st == null ? '' : `${String(Math.floor((st-15)/60)).padStart(2,'0')}:${String((st-15+1440)%60).padStart(2,'0')}`;
     return { url: c.zoom, zoom: true, text: [txv('share.head'), `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
-      '', txv('share.zCta'), c.zoom, at ? txv('share.zOpen', { 時間: at }) : null, txv('share.zWait'), txv('share.zName'), '', txv('share.sign', { 名字: (S.me && S.me.name) || '' })].filter(x => x !== null).join('\n') };
+      '', txv('share.zCta'), c.zoom, at ? txv('share.zOpen', { 時間: at }) : null, txv('share.zWait'), txv('share.zName', { 名字: (S.me && S.me.name) || '' }), '', txv('share.sign', { 名字: (S.me && S.me.name) || '' })].filter(x => x !== null).join('\n') };
   }
   const url = `${CONFIG.APP_URL}?c=${encodeURIComponent(c.id)}&inv=${encodeURIComponent((S.me && S.me.id) || '')}`;
   return { url, text: [txv('share.head'), `「${c.title}」`, `🗓 ${fullZh(c.date)} ${c.time||''}`.trim(), c.teacher ? `👩‍🏫 講師：${c.teacher}` : null, where,
