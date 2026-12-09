@@ -979,6 +979,33 @@ body.play-on .bubbles{display:none}
 .upd-bar:active{transform:translateX(-50%) scale(.97)}
 @keyframes upd-in{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
 @media (prefers-reduced-motion: reduce){.upd-bar{animation:upd-fade .2s ease backwards}@keyframes upd-fade{from{opacity:0}}}
+/* 🔴 提醒通知＋「皇家小幫手提醒您」（2026-12-09） */
+.push-card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.push-card .pc-st{font-size:16px;line-height:1.6;margin:4px 0 10px}
+.push-card .pc-ok{color:var(--ok);font-weight:800}
+.push-card .pc-send{display:flex;gap:8px;margin-top:8px}.push-card .pc-send input{flex:1;min-width:0}
+.push-card .pc-adm{margin-top:12px;padding-top:12px;border-top:1px dashed #D9E2EC}
+.pm-sheet{border-radius:22px 22px 0 0}
+.pm-head{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 10px;text-align:center}
+.pm-head .pm-ic{font-size:40px;line-height:1;animation:pm-ring 1.2s ease .2s 2}
+.pm-head b{font-size:21px;color:#0B4F8A}.pm-head small{font-size:15px;color:#5B6B7C}
+@keyframes pm-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.pm-list{display:flex;flex-direction:column;gap:14px;padding:4px 4px 18px}
+.pm-bub{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 16px;border:2.5px dashed var(--pb,#0B72C4);border-radius:20px;background:var(--pbg,#F2F8FE);
+  color:#1C2B3A;font:inherit;font-size:17px;font-weight:700;line-height:1.45;text-align:left;cursor:pointer;animation:pm-in .35s cubic-bezier(.2,.8,.2,1) backwards}
+.pm-bub::after{content:"";position:absolute;left:26px;bottom:-11px;width:16px;height:16px;background:var(--pbg,#F2F8FE);border-right:2.5px dashed var(--pb,#0B72C4);border-bottom:2.5px dashed var(--pb,#0B72C4);transform:rotate(45deg);border-radius:0 0 4px 0}
+.pm-bub .pm-e{font-size:24px;flex:none}.pm-bub .pm-t{flex:1}.pm-bub .pm-go{flex:none;color:var(--pb,#0B72C4);font-size:15px;font-weight:800}
+.pm-bub:active{transform:scale(.98)}
+.pm-bub.k-course{--pb:#1683D8;--pbg:#EEF6FE}.pm-bub.k-replay{--pb:#7A6AA8;--pbg:#F4F1FA}.pm-bub.k-notice{--pb:#C9971C;--pbg:#FFF8E6}.pm-bub.k-news{--pb:#2E9E6B;--pbg:#EDF8F2}.pm-bub.k-msg{--pb:#D2557A;--pbg:#FDF0F4}
+@keyframes pm-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (prefers-reduced-motion: reduce){.pm-bub,.pm-head .pm-ic{animation:none}}
+/* 有新版本：畫面中間的大按鈕（長輩比較看得到；2026-12-09） */
+.upd-bar.big{top:50%;transform:translate(-50%,-50%);flex-direction:column;gap:4px;min-height:0;width:max-content;padding:20px 30px;border-radius:24px;font-size:21px;white-space:nowrap;text-align:center;animation:upd-pop .45s cubic-bezier(.2,.8,.2,1) backwards, upd-pulse 2.2s ease-in-out .6s infinite}
+.upd-bar.big small{font-size:15px;font-weight:700;opacity:.9}
+.upd-bar.big:active{transform:translate(-50%,-50%) scale(.97)}
+@keyframes upd-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+@keyframes upd-pulse{0%,100%{box-shadow:0 10px 30px rgba(11,114,196,.35),0 0 0 0 rgba(22,131,216,.45)}50%{box-shadow:0 10px 30px rgba(11,114,196,.35),0 0 0 14px rgba(22,131,216,0)}}
+@media (prefers-reduced-motion: reduce){.upd-bar.big{animation:upd-fade .2s ease backwards}}
 /* 👥 訪客（2026-11-29） */
 .guest-on .nav [data-tab="progress"],.guest-on .nav .post-btn,.guest-on .post [data-act="like"],.basic-on .nav [data-tab="progress"],.basic-on .nav .post-btn,.basic-on .post [data-act="like"]{display:none!important}
 .app-tile.lk .ai{filter:grayscale(.55);opacity:.7}
@@ -5461,7 +5488,7 @@ async function maybePair(){
   document.body.appendChild(bg);
 }
 function goStart(){
-  setTimeout(maybePair, 900); freshInit();
+  setTimeout(maybePair, 900); freshInit(); setTimeout(pushOnOpen, 2500);
   let rs = null; try { rs = JSON.parse(sessionStorage.getItem('royal_resume') || 'null'); sessionStorage.removeItem('royal_resume'); } catch(_){}
   if (rs && Date.now() - rs.at < 120000 && (FRESH_TABS.includes(rs.tab) || rs.tab === 'compose')) { const sub = FRESH_SUBS.includes(rs.sub) ? rs.sub : null; go(rs.tab === 'compose' ? 'home' : rs.tab, sub ? {sub} : {}); setTimeout(() => toast('已換成最新版 ✨', 'ok'), 700); return; }   // 剛剛自動換新版：回到原本那一頁
   { const iv = inviteGet(); if (iv) { store('royal_invite', null); ACAD_FOCUS = iv.c; go('academy'); return; } }   // 📤 從分享連結進來的：直接打開那堂課
@@ -5473,6 +5500,131 @@ function goStart(){
   if (location.hash==='#admin') history.replaceState(null, '', location.pathname + location.search);
   go(wantAdmin ? 'account' : 'home', wantAdmin ? {sub:'admin'} : {});
 }
+/* =====================================================================
+   🔴 圖示紅點數字＋「皇家小幫手提醒您」（2026-12-09 使用者：「如果你改了什麼，可以讓 APP 的圖片上多一個 1 那種嗎」→
+   「那紅點的意思就可以改了」：數字＝新公告＋新課程＋新回放還沒看的件數；「通知的東西用虛線氣泡框框」「皇家小幫手提醒您」）
+   ・功能選單「🔔 提醒通知」按「開啟」→ 手機問允許通知 → 地址交給後端（push.subscribe）。試用期（設定 pushOn≠Y）只有管理員看得到。
+   ・有新東西：後端敲門 → sw.js 問後端「幾件沒看」→ 跳通知、圖示掛數字。
+   ・打開皇家：問「錯過什麼」（push.missed）→ 跳「皇家小幫手提醒您」小卡，一件一個虛線氣泡，點了直接去；數字歸零。
+   ・iPhone：16.4 以上、從主畫面打開的皇家才可以；LINE 裡不行（系統不支援）。
+   ===================================================================== */
+const PUSH = { key:'', on:false, open:false, at:0, demoSub:false };
+const PM_EMOJI = { course:'📚', replay:'🎬', notice:'📢', news:'🏢', msg:'💌' };
+const PM_GO = { course:'去報名 ›', replay:'去看 ›', notice:'去看 ›', news:'去看 ›', msg:'' };
+const pushIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const pushInLine = () => /\bLine\//i.test(navigator.userAgent);
+function pushCan(){
+  if (CONFIG.MODE !== 'live') return '';
+  if (pushInLine()) return 'line';
+  if (pushIOS() && !isStandalone()) return 'home';
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return pushIOS() ? 'old' : 'no';
+  return '';
+}
+async function pushApi(action, payload){
+  if (CONFIG.MODE === 'live') return GasApi.call(action, payload || {}, { retry: action === 'push.missed' || action === 'push.key' ? 1 : 0 });
+  await sleep(300);   // 示範版
+  if (action === 'push.key') return { on:true, open:!!Demo.pushOpen, key:'demo' };
+  if (action === 'admin.push.status') return { on:!!Demo.pushOpen, devices: PUSH.demoSub ? 3 : 2, people:2, mine: PUSH.demoSub ? 1 : 0, recent:[] };
+  if (action === 'admin.push.send') return { ok:true, sent: PUSH.demoSub ? 1 : 0, open:!!Demo.pushOpen };
+  return { ok:true, items:[] };
+}
+async function pushSub(){
+  if (CONFIG.MODE !== 'live') return PUSH.demoSub ? { endpoint:'demo' } : null;
+  if (pushCan() || Notification.permission !== 'granted') return null;
+  try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch(_) { return null; }
+}
+function b64uBytes(s){ s = String(s).replace(/-/g, '+').replace(/_/g, '/'); s += '==='.slice((s.length + 3) % 4); const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+
+/** 功能選單的卡片 */
+async function pushCardFill(){
+  const box = $('#push-card'); if (!box) return;
+  let k; try { k = await pushApi('push.key'); } catch(_) { return; }
+  if (!box.isConnected || !k || !k.on) return;
+  PUSH.key = k.key; PUSH.on = true; PUSH.open = !!k.open;
+  const admin = isAdminMe(), can = pushCan(), sub = await pushSub();
+  const denied = CONFIG.MODE === 'live' && !can && Notification.permission === 'denied';
+  const only = PUSH.open ? '' : '<span class="pill">試用中・只有管理員看得到</span>';
+  let st;
+  if (can === 'line') st = '在 LINE 裡打開的皇家收不到提醒。請從手機桌面上的「皇家」打開，再來這裡按開啟。';
+  else if (can === 'home') st = 'iPhone 要先把皇家<b>加到主畫面</b>，從主畫面的「皇家」打開，再來這裡按開啟。';
+  else if (can === 'old') st = '這支 iPhone 的系統比較舊，收不到提醒。更新到 16.4 以上就可以了（設定 → 一般 → 軟體更新）。';
+  else if (can === 'no') st = '這支手機的瀏覽器不支援提醒通知。';
+  else if (denied) st = '你之前按了「不允許」。請到手機的<b>設定 → 通知 → 皇家</b>，把「允許通知」打開，再回來按一次。';
+  else if (sub) st = '<span class="pc-ok">✅ 這支手機已經開好了</span><br>有新公告、新課程、新回放，皇家圖示右上角會出現紅色數字。';
+  else st = '有新公告、新課程、新回放時，手機會跳通知，皇家圖示右上角出現<b style="color:#E0383E">紅色數字</b>，打開看過就消失。';
+  box.innerHTML = `<div class="card push-card"><h3>🔔 提醒通知 ${only}</h3><div class="pc-st">${st}</div>
+    ${!can && !denied && !sub ? '<button class="btn btn-primary" data-act="push-on">開啟提醒</button>' : ''}
+    ${sub ? '<button class="link-btn" data-act="push-off">這支手機不要收了</button>' : ''}
+    ${admin ? `<div class="pc-adm"><div class="muted" id="pc-stat">讀取中…</div>
+      <div class="pc-send"><input id="pc-msg" maxlength="120" placeholder="自己寫一句話送出，例如：今晚 8 點上課記得進教室"><button class="btn btn-primary btn-sm" style="width:auto" data-act="push-send">送出</button></div>
+      <div class="row mt" style="gap:8px;flex-wrap:wrap">${PUSH.open ? '<button class="btn btn-ghost btn-sm" style="width:auto" data-act="push-open" data-v="N">改回只有管理員（試用）</button>' : '<button class="btn btn-outline btn-sm" style="width:auto" data-act="push-open" data-v="Y">開放給大家</button>'}</div></div>` : ''}</div>`;
+  if (admin) pushApi('admin.push.status').then(r => { const x = $('#pc-stat'); if (x) x.textContent = `${r.on ? '已開放給大家' : '試用中，只有管理員收得到'}・目前 ${r.devices} 支手機會收到（你自己的 ${r.mine} 支）`; }).catch(()=>{});
+}
+/** 開啟：先問手機（要在按的當下），再把地址交給後端 */
+async function pushEnable(){
+  if (CONFIG.MODE !== 'live') { PUSH.demoSub = true; toast('開好了！有新東西會通知你 🔔'); pushCardFill(); return; }
+  if (pushCan()) return pushCardFill();
+  let perm = 'default';
+  try { perm = await Notification.requestPermission(); } catch(_) {}
+  if (perm !== 'granted') { toast(perm === 'denied' ? '沒有開成功：你按了「不允許」' : '沒有開成功，請再按一次', 'err'); return pushCardFill(); }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      try { sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: b64uBytes(PUSH.key) }); }
+      catch(e) { const old = await reg.pushManager.getSubscription(); if (old) { await old.unsubscribe(); sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: b64uBytes(PUSH.key) }); } else throw e; }
+    }
+    await pushApi('push.subscribe', Object.assign(sub.toJSON(), { ua: navigator.userAgent.slice(0, 160) }));
+    store('royal_push_sent', Date.now());
+    toast('開好了！有新東西會通知你 🔔');
+  } catch(e) { toast(e && e.message && /^[A-Z_]+$/.test(e.message) ? errText(e) : '沒有開成功，請稍後再試一次', 'err'); }
+  pushCardFill();
+}
+async function pushDisable(){
+  if (!await confirmBox('這支手機不要再收皇家的提醒了嗎？', '不要收了')) return;
+  if (CONFIG.MODE !== 'live') { PUSH.demoSub = false; return pushCardFill(); }
+  try { const sub = await pushSub(); if (sub) { await pushApi('push.unsubscribe', { endpoint: sub.endpoint }); await sub.unsubscribe(); } toast('好，這支手機不會再收到提醒'); }
+  catch(e) { toast(errText(e), 'err'); }
+  store('royal_push_sent', null); pushCardFill();
+}
+async function pushAdminSend(){
+  const x = $('#pc-msg'), v = x ? x.value.trim() : '';
+  if (!v) { toast('先寫一句話'); return; }
+  if (!await confirmBox(PUSH.open ? `要送給大家嗎？「${v}」` : `試用中，只會送到管理員的手機：「${v}」`, '送出')) return;
+  try { const r = await pushApi('admin.push.send', { body: v }); x.value = ''; toast(`送出了（${r.sent} 支手機）`); pushCardFill(); }
+  catch(e) { toast(errText(e), 'err'); }
+}
+async function pushAdminOpen(v){
+  if (v === 'Y' && !await confirmBox('開放給大家：夥伴在功能選單會看到「提醒通知」，自己按開啟才會收到。之後有新公告、新課程、新回放，大家都會收到通知。', '開放')) return;
+  try { if (CONFIG.MODE === 'live') await api.adminSettingSet('pushOn', v === 'Y' ? 'Y' : 'N'); else Demo.pushOpen = v === 'Y'; toast(v === 'Y' ? '已開放給大家' : '已改回只有管理員'); pushCardFill(); }
+  catch(e) { toast(errText(e), 'err'); }
+}
+/** 打開皇家／切回來：數字歸零、跳「皇家小幫手提醒您」 */
+async function pushOnOpen(){
+  if (!S.session || S.guest) return;
+  try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(()=>{}); } catch(_) {}
+  if (Date.now() - PUSH.at < 30000) return;
+  PUSH.at = Date.now();
+  const sub = await pushSub(); if (!sub) return;
+  try { const reg = await navigator.serviceWorker.ready; (await reg.getNotifications()).forEach(n => n.close()); } catch(_) {}
+  const sent = +store('royal_push_sent') || 0;
+  if (Date.now() - sent > 7*86400000) pushApi('push.subscribe', Object.assign(sub.toJSON(), { ua: navigator.userAgent.slice(0, 160) })).then(() => store('royal_push_sent', Date.now())).catch(()=>{});   // 一週報到一次（換人登入、地址換了）
+  let r; try { r = await pushApi('push.missed', { endpoint: sub.endpoint }); } catch(_) { return; }
+  if (r && r.items && r.items.length) pushShowMissed(r.items);
+}
+function pushShowMissed(items){
+  if (document.querySelector('.pm-bg')) return;
+  if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(() => pushShowMissed(items), 4000); return; }   // 有別的視窗開著：等一下
+  const bg = document.createElement('div'); bg.className = 'sheet-bg pm-bg';
+  bg.innerHTML = `<div class="sheet pm-sheet" role="dialog" aria-modal="true" aria-label="皇家小幫手提醒您"><div class="sheet-b">
+    <div class="pm-head"><span class="pm-ic" aria-hidden="true">🔔</span><b>皇家小幫手提醒您</b><small>${items.length > 1 ? `有 ${items.length} 件新東西` : '有新東西'}，點一下就過去</small></div>
+    <div class="pm-list">${items.slice(0, 8).map((x, i) => `<button class="pm-bub k-${esc(x.k)}" data-act="push-go" data-k="${esc(x.k)}" style="animation-delay:${0.08 * i}s"><span class="pm-e" aria-hidden="true">${PM_EMOJI[x.k] || '✨'}</span><span class="pm-t">${esc(x.t)}</span>${PM_GO[x.k] ? `<span class="pm-go">${PM_GO[x.k]}</span>` : ''}</button>`).join('')}</div>
+    <button class="btn btn-primary" data-x>知道了</button></div></div>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); });
+  document.body.appendChild(bg);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(pushOnOpen, 1200); });
+
 /* 沒關掉 APP 也收得到更新（2026-11-29 22:01 使用者：「我一直在更新、一直在增加東西，如果他還沒有關閉重啟 APP，這樣收得到訊息和更新嗎」；
  *  22:02「更新是 1.2.3」）
  *  1 從 LINE／別的 APP 切回來：首頁資料（跑馬燈、公告、課程…）自動換最新的（一分鐘內不重複問）
@@ -5506,7 +5658,7 @@ function freshReload(){
 function freshBar(){
   if ($('#upd-bar')) return;
   const b = document.createElement('button'); b.id = 'upd-bar'; b.className = 'upd-bar'; b.type = 'button'; b.dataset.act = 'app-reload';
-  b.innerHTML = '<span aria-hidden="true">✨</span>有新版本，點一下更新'; document.body.appendChild(b);
+  b.classList.add('big'); b.innerHTML = '<span><span aria-hidden="true">✨</span> 皇家有新版本</span><small>點這裡更新（打的字不會不見）</small>'; document.body.appendChild(b);   // 2026-12-09：改成畫面中間的大按鈕
 }
 /** 有新版本嗎？有：可以換就直接換（回傳 true），不能換就出現提示條 */
 async function freshVersion(){
@@ -5535,6 +5687,8 @@ async function freshResume(){
   prefetchPages(1500);   // 其他頁先準備好最新的
 }
 document.addEventListener('visibilitychange', () => { freshResume().catch(()=>{}); });
+/* 2026-12-09 使用者：「假設對方一直在最舊的版本開啟 APP（老人家）」→ APP 一直開在畫面上、沒切走過：每 5 分鐘也看一次有沒有新版（只問檔案指紋，很省） */
+setInterval(() => { if (document.visibilityState === 'visible' && S.session && Date.now() - FRESH.at >= 5*60000) { FRESH.at = Date.now(); freshVersion().catch(()=>{}); } }, 60000);
 /** 3：往下拉更新、「↻ 更新」：新版本、跑馬燈、動態一起。回傳 true＝正在換新版 */
 async function homeRefresh(){
   FRESH.at = Date.now();
@@ -8210,6 +8364,7 @@ function renderAccount(main){
       <button class="link-btn tiles-edit-link" data-act="tiles-edit">↕ 排列圖示</button>
       <div class="tile-bar hidden" id="tile-bar"><div class="muted">按住圖示，拖到想放的位置。<br>或先點一個，再點要放的位置。</div>
         <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-primary btn-sm" data-act="tiles-done">完成</button><button class="btn btn-ghost btn-sm" data-act="tiles-reset">恢復原本順序</button></div></div></div>
+    <div id="push-card"></div>
     ${admin && CONFIG.MODE==='live' ? '<div class="card"><h3>管理員</h3><button class="btn btn-primary" data-act="open-admin">進入管理後台</button></div>' : ''}
     ${(me.role==='staff' && CONFIG.MODE==='live') || (CONFIG.MODE!=='live' && S.role==='staff') ? '<div class="card"><h3>🧑‍💼 工作人員</h3><div class="muted mb">現場課入場時，用手機鏡頭或掃描槍掃夥伴的 QR。</div><button class="btn btn-primary" data-act="open-staff">📷 掃描入場</button></div>' : ''}
     ${CONFIG.MODE==='live' ? '' : `<div class="card" style="border:2px dashed var(--pend)"><h3>檢視設定</h3>
@@ -8220,7 +8375,7 @@ function renderAccount(main){
       <div class="switch"><span>模擬網路很慢</span><input type="checkbox" id="sw-slow" ${Demo.slow?'checked':''}></div>
       ${S.role==='admin'?'<button class="btn btn-primary mt" data-act="open-admin">進入管理後台</button>':''}
     </div>`}`;
-  initTileGrid();
+  initTileGrid(); pushCardFill();
   if (CONFIG.MODE==='live') return;
   $('#sw-admin').addEventListener('change', e=>{ S.role = e.target.checked?'admin':'member'; S.me.role = S.role; renderAccount(main); });
   $('#sw-staff').addEventListener('change', e=>{ S.role = e.target.checked?'staff':'member'; S.me.role = S.role; renderAccount(main); });
@@ -12372,7 +12527,13 @@ document.addEventListener('click', async e=>{
     /* 動態牆 */
     case 'feed-more': loadFeed(); break;
     case 'feed-refresh': if (!await homeRefresh()) toast('已更新'); break;   // 2026-11-29：跑馬燈、新版本一起
-    case 'app-reload': freshReload(); break;   // 「有新版本，點一下更新」
+    case 'app-reload': freshReload(); break;
+    case 'push-on': pushEnable(); break;              // 🔴 開啟提醒（一定要在按的當下問手機，iPhone 才肯）
+    case 'push-off': pushDisable(); break;
+    case 'push-send': pushAdminSend(); break;
+    case 'push-open': pushAdminOpen(el.dataset.v); break;
+    case 'push-go': { const k = el.dataset.k; const bg = el.closest('.sheet-bg'); if (bg) bg.remove();
+      if (k==='course' || k==='replay') go('academy'); else if (k==='notice') go('home'); else if (k==='news') go('account', {sub:'news'}); break; }   // 「有新版本，點一下更新」
     case 'honors': S.honBack = S.sub; go(S.tab, {sub:'honors'}); break;
     case 'person': if (el.dataset.id === (S.me && S.me.id)) { go('progress'); break; } S.personId = el.dataset.id; S.personBack = S.sub; go(S.tab, {sub:'person'}); break;
     case 'dreams': go(S.tab, {sub:'dreams'}); break;
