@@ -2184,7 +2184,7 @@ body.fg-on .bubbles{display:none}
 #fg-splash b{color:#fff;font-size:24px;letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.5);animation:fgPop .6s .1s cubic-bezier(.23,1,.32,1) both}
 #fg-splash.out{opacity:0;pointer-events:none}
 @keyframes fgPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#fg-splash img,#fg-splash b,#fg-splash i,#fg-splash .fg-mark::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#fg-splash b{animation:none}}
 body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.55)}
 .ig-step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ig-step:last-of-type{border-bottom:0}
@@ -4654,7 +4654,7 @@ function fgHexToRgb(hex) {
 }
 /** createFluidGlass(canvas, { palette, strips, fps, quality, onFallback }) → { setPalette, destroy }；WebGL 不能用時呼叫 onFallback() */
 function createFluidGlass(canvas, opts) {
-  const o = Object.assign({ strips: 12, fps: 30, quality: 0.6, onFallback: () => {} }, opts);
+  const o = Object.assign({ strips: 'auto', fps: 30, quality: 0.6, onFallback: () => {} }, opts);
   let palette = o.palette;
   const fail = () => { o.onFallback(); return { setPalette() {}, destroy() {} }; };
   let gl = null;
@@ -4685,12 +4685,14 @@ function createFluidGlass(canvas, opts) {
   ['uRes', 'uCss', 'uTime', 'uStrips', 'uC0', 'uC1', 'uC2', 'uC3'].forEach(k => { U[k] = gl.getUniformLocation(prog, k); });
   const applyPalette = () => { palette.colors.forEach((hex, i) => gl.uniform3fv(U['uC' + i], fgHexToRgb(hex))); };
   applyPalette();
-  gl.uniform1f(U.uStrips, o.strips);
   let simTime = 200 + Math.random() * 800;   // 每次從不同時間點開始
   let cssW = 1, cssH = 1;
   const resize = () => {
     const r = canvas.getBoundingClientRect();
     cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
+    const N = o.strips === 'auto' ? Math.max(12, Math.min(64, Math.round(cssW / 34))) : o.strips;   // 🖥 電腦畫面寬：條數變多，每條一樣細
+    gl.uniform1f(U.uStrips, N);
+    const ed = canvas.parentNode && canvas.parentNode.querySelector('.fg-edge'); if (ed) ed.style.backgroundSize = 'calc(100% / ' + N + ') 100%';
     const scale = Math.min(window.devicePixelRatio || 1, 1.5) * o.quality;
     const w = Math.max(1, Math.round(cssW * scale)), h = Math.max(1, Math.round(cssH * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -4720,12 +4722,12 @@ function createFluidGlass(canvas, opts) {
     const dt = now - last; last = now;
     acc += Math.min(dt, 100);
     if (acc < frameMs - 1) return;            // 約 30fps
-    simTime += acc / 1000; acc = 0;
+    simTime += acc / 1000 * (reduced ? 0.5 : 1); acc = 0;   // 🖥 系統設定「減少動態」：慢一半，不停住（12/9 使用者「電腦版不會流」）
     draw();
   };
-  const start = () => { if (!raf && !reduced && !document.hidden) { last = 0; acc = 0; raf = requestAnimationFrame(loop); } };
+  const start = () => { if (!raf && !document.hidden) { last = 0; acc = 0; raf = requestAnimationFrame(loop); } };
   const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
-  const onMotion = () => { reduced = mq.matches; if (reduced) { stop(); draw(); } else start(); };
+  const onMotion = () => { reduced = mq.matches; };
   const onVis = () => { document.hidden ? stop() : start(); };
   const onLost = (e) => { e.preventDefault(); stop(); o.onFallback(); };
   const onResize = () => { resize(); draw(); };
@@ -4799,6 +4801,7 @@ function fgSetTheme(v) {
 /** 🌌 開場畫面（2026-12-08 使用者）：已登入的人打開 APP，當週配色的流體玻璃閃一下，不會自己消失，往左滑開才進首頁（滑走就 destroy()）。
  *  APP 在底下照常載入，不會變慢；點一下會往左晃一下提示；WebGL 不能用的舊手機直接跳過（不顯示）。一次打開只出現一次。 */
 let FG_SPLASHED = false;
+const FG_MOUSE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);   // 🖥 電腦（滑鼠）：點一下就進入
 /** 去背金色 LOGO：拿 APP 圖示（大張 512）在手機上把白底變透明，只留金色（不用另外放圖檔） */
 function fgGoldLogo(img) {
   const im = new Image();
@@ -4821,7 +4824,7 @@ function fgSplash() {
   if (FG_SPLASHED || TXPREV) return; FG_SPLASHED = true;
   const key = fgTheme(), pal = FG_PALETTES[key];
   const el = document.createElement('div'); el.id = 'fg-splash'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundColor = pal.fallback;
-  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><div class="fg-logo"><span class="fg-mark"><img alt=""></span><b>皇家團隊</b></div><i>‹‹ 往左滑，直接進入</i>';
+  el.innerHTML = '<canvas></canvas><div class="fg-edge"></div><div class="fg-logo"><span class="fg-mark"><img alt=""></span><b>皇家團隊</b></div><i>' + (FG_MOUSE ? '點一下，直接進入' : '‹‹ 往左滑，直接進入') + '</i>';
   el.classList.add(Math.random() < 0.5 ? 'fx-shine' : 'fx-breath');   // 22:29 使用者「1和2 隨機」
   document.body.appendChild(el); fgGoldLogo(el.querySelector('img'));
   let api = null, done = false, t1 = 0;
@@ -4837,7 +4840,7 @@ function fgSplash() {
   el.addEventListener('pointermove', e => { if (x0 == null || done) return; dx = Math.min(0, e.clientX - x0); if (Math.abs(e.clientX - x0) > 8 || Math.abs(e.clientY - y0) > 8) moved = true; el.style.transform = dx ? 'translateX(' + dx + 'px)' : ''; });
   const up = () => { if (x0 == null || done) return; x0 = null; el.classList.remove('drag');
     const fast = dx < -40 && dx / Math.max(1, Date.now() - tS) < -0.5;
-    if (dx < -innerWidth / 5 || fast) away(); else { el.style.transform = ''; if (!moved) nudge(); } };   // 沒拖動＝點一下：輕輕往左晃一下，提示要往左滑
+    if (dx < -innerWidth / 5 || fast) away(); else { el.style.transform = ''; if (!moved) { if (FG_MOUSE) away(); else nudge(); } } };   // 沒拖動＝點一下：輕輕往左晃一下，提示要往左滑
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { x0 = null; el.classList.remove('drag'); el.style.transform = ''; });
   // 21:03 使用者「讓人家往左滑，不要自己消失」：不再自動淡出，一定要往左滑才進去（APP 在底下照常載入）
 }
