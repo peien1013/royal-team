@@ -411,6 +411,10 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .nw-chead{display:flex;gap:12px;align-items:center;padding:12px 14px}.nw-chead h3{margin:0}
 .nw-cnt{display:inline-block;margin-top:4px;font-size:13px;font-weight:900;color:#C2410C;background:#FFF1E6;border-radius:999px;padding:2px 9px}.nw-cnt.past{color:#667;background:#EEF1F4}
 .nw-more{margin-left:auto;flex:none;font-size:14px;font-weight:900;color:#0A4E8C;background:#EAF3FC;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.nw-card.msgc .nw-cx>.nw-body{margin-top:12px}.nw-cnt.pin{color:#9A6700;background:#FFF1CC}
+.nw-card.msgc.warn{--cc:#D64545!important;--cb:#FDECEC!important;--cd:#9B1C1C!important}.nw-wi{font-size:26px!important;line-height:1.15}
+.hm-nwseg{margin-bottom:12px}.hm-nwseg~.hm-sec .hm-sh>b,.hm-nwseg~.hm-sec .hm-n{display:none}.hm-nwseg~.hm-sec .hm-more{margin-left:auto}
+.nw-chead h3{text-wrap:wrap;word-break:normal;overflow-wrap:anywhere}.nw-card.msgc h3{font-size:18px}.nw-cm{flex:1;min-width:0}
 .nw-card.course details[open] .nw-more b{display:inline-block;transform:rotate(180deg)}
 .nw-cx{padding:2px 14px 14px;background:#fff;border-top:2px solid var(--cc)}
 .nw-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
@@ -2351,6 +2355,14 @@ body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0
 .card.course .c-poster.c-cover{margin:-16px -16px 14px;width:calc(100% + 32px);border-radius:0;box-shadow:none;aspect-ratio:16/9}
 .card.course .cc-pills{margin:6px 0 0}
 .card.course .nw-cnt{display:inline-block;font-size:13px;font-weight:900;color:#C2410C;background:#FFF1E6;border-radius:999px;padding:1px 9px}
+.card.course.ac-fold{padding:0}
+.ac-d>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.ac-d>summary::-webkit-details-marker{display:none}
+.ac-fold .nw-cdate{background:var(--cc)}.ac-fold .nw-cdate b,.ac-fold .nw-cdate small{color:#fff}
+.ac-fold .nw-chead .c-title{margin:0;font-size:19px;line-height:1.4;text-wrap:wrap;word-break:normal;overflow-wrap:anywhere}
+.ac-d[open] .nw-more b{display:inline-block;transform:rotate(180deg)}
+.ac-x{padding:2px 14px 14px;background:#fff;border-top:2px solid var(--cc)}.ac-x .cc-pills{margin:12px 0 4px}.ac-x .c-poster{margin-top:10px}
+.ac-tp.has-t{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:start}.ac-tp .c-teacher{width:64px;height:auto;margin-top:8px}
+.ac-live{padding:0 14px 14px}.ac-live .btn{width:100%}
 .cc-more{margin-top:10px;background:#fff;border-radius:14px;border:1px solid #DDE6EF}
 .cc-more>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:900;color:#0A4E8C;font-size:15px}.cc-more>summary::-webkit-details-marker{display:none}
 .cc-more[open]>summary b{display:inline-block;transform:rotate(180deg)}.cc-more .c-intro{margin:0 10px 10px}
@@ -5210,7 +5222,7 @@ const FEE_WHAT = '<div class="fee-what"><div>✅ 使用皇家 APP（打卡、動
 /* 👥 訪客模式（其他團隊）（2026-11-29 22:42 使用者：「他們只能看到大家的動態，其他一律無法使用；課程可以報名，一樣繳錢再讓他可以進去上課」）
    能按的：看動態（照片、影片、留言、誰按心情）、更新、皇家學院報名／取消、看入場 QR、海報、公告、登出。後端也只開放這些（95_Guest.gs）。 */
 let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去吧」→ 打開。   // 入口開關：使用者看過畫面、說可以才打開（登入頁按鈕、申請時切換、後台卡片）。後端第 53 版以後才有訪客功能
-const GUEST_OK = new Set(['hseg','hm-news','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
+const GUEST_OK = new Set(['hseg','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
   'poster-open','g-reg','g-cancel','my-ticket','acad-fold']);
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
 function feeLockBannerHTML(){
@@ -6276,7 +6288,10 @@ function drawHomeNews(body){
     const sec = (ic, t, list, tab, empty) => `<section class="hm-sec hs-nu"><div class="hm-sh"><b>${ic} ${t}</b>${list.length ? `<span class="hm-n">${list.length}</span>` : ''}<button class="hm-more" data-act="hm-news" data-t="${tab}">看全部 ›</button></div>
       ${list.length ? `<div class="nw-list">${list.slice(0, 5).map(x => nwCard(x, false)).join('')}</div>${list.length > 5 ? `<button class="btn btn-ghost hm-all" data-act="hm-news" data-t="${tab}">還有 ${list.length - 5} 則，到如新專區看 ›</button>` : ''}`
         : `<div class="hm-empty">${empty}</div>`}</section>`;
-    body.innerHTML = sec('📣', '如新訊息', msg, 'msg', '目前沒有如新訊息') + sec('📅', '如新活動', course, 'course', '目前沒有如新活動')
+    const ht = NW.home || (!msg.length && course.length ? 'course' : 'msg');
+    const seg = `<div class="nw-seg hm-nwseg" role="tablist"><button role="tab" aria-selected="${ht === 'msg'}" class="${ht === 'msg' ? 'on' : ''}" data-act="hm-nwtab" data-t="msg">📣 如新訊息<small>${msg.length}</small></button>
+      <button role="tab" aria-selected="${ht === 'course'}" class="${ht === 'course' ? 'on' : ''}" data-act="hm-nwtab" data-t="course">📅 如新活動<small>${course.length}</small></button></div>`;
+    body.innerHTML = seg + (ht === 'course' ? sec('📅', '如新活動', course, 'course', '目前沒有如新活動') : sec('📣', '如新訊息', msg, 'msg', '目前沒有如新訊息'))
       + (D.isAdmin ? '<button class="btn btn-outline hm-all" data-act="hm-news" data-t="msg">✏️ 新增、修改：到如新專區 ›</button>' : '');
   };
   paint();
@@ -7266,12 +7281,15 @@ async function drawAcademy(main, cs){
   const card = c => { const isUp = !courseOver(c, T), tk = c.myTicket, full = c.capacity && c.taken>=c.capacity;
     const showOnsite = view==='onsite' && isOnsite(c), showOnline = view==='online', tp = teacherPhoto(c.teacher);
     const ci = Math.max(0, up.indexOf(c)) % 4, left = calDiff(T, c.date), cnt = !isUp ? '' : left > 1 ? `⏳ 還有 ${left} 天` : left === 1 ? '⏳ 明天' : '';   // 🎨 每堂一個顏色（綠藍橘紫）、倒數天數（2026-12-09）
-    return `<div class="card course cc-col${ci}${c.poster?' cc-has-cover':''}" id="crs-${esc(c.id)}">${c.poster?posterBtnHTML(c).replace('class="c-poster"','class="c-poster c-cover"'):''}
-      <div class="c-head${tp?' has-t':''}">${dateTile(c.date, !isUp)}<div class="c-main">
-        <div class="c-tags">${modeTag(c)}${isUp?(c.date===T?`<span class="pill ok" data-tx="acad.tagToday">${txh('acad.tagToday')}</span>`:`<span class="pill brand" data-tx="acad.tagSoon">${txh('acad.tagSoon')}</span>`):'<span class="pill gray">已結束</span>'}${c.mustMe?`<span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}${cnt?`<span class="nw-cnt">${cnt}</span>`:''}</div>
-        <h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>
-        ${c.time||c.teacher?`<div class="nw-pills cc-pills">${c.time?`<span class="nw-pill g">🕖 ${esc(c.time)}</span>`:''}${c.teacher?`<span class="nw-pill b">👤 ${esc(c.teacher)}</span>`:''}</div>`:''}</div>${tp}</div>
-      ${showOnsite&&onsiteIntro(c.intro)?`<details class="cc-more"><summary>📖 課程詳情 <b>▾</b></summary><div class="c-intro">${introBlocks(onsiteIntro(c.intro))}</div></details>`:''}
+    const live = showOnline && isUp && c.zoom && zoomOpen(c, T), dO = (S.acadDet || (S.acadDet = new Set())).has(c.id) || ACAD_FOCUS === c.id, dd = parseYmd(c.date);
+    const tag = c.date===T && isUp ? '<span class="nw-cnt">🔴 今天</span>' : cnt ? `<span class="nw-cnt">${cnt}</span>` : !isUp ? '<span class="nw-cnt past">已結束</span>' : '';
+    return `<div class="card course ac-fold cc-col${ci}" id="crs-${esc(c.id)}"><details class="ac-d" data-id="${esc(c.id)}"${dO?' open':''}><summary>${c.poster?`<img class="nw-cover" src="${esc(posterSrc(c.poster, 800))}" alt="${esc(c.title)} 海報" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}
+      <div class="nw-chead"><div class="nw-cdate" aria-label="${fullZh(c.date)}"><small>${dd.getMonth()+1} 月</small><b>${dd.getDate()}</b><small>星期${WD[dd.getDay()]}</small></div>
+      <div class="nw-cm"><h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>${tag}${c.mustMe?` <span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
+      <div class="ac-x">
+      <div class="ac-tp${tp?' has-t':''}"><div class="c-main"><div class="nw-pills cc-pills">${c.time?`<span class="nw-pill g">🕖 ${esc(c.time)}</span>`:''}${c.teacher?`<span class="nw-pill b">👤 ${esc(c.teacher)}</span>`:''}<span class="nw-pill o">${c.mode==='hybrid'?'💻 線上＋📍 現場':isOnsite(c)?'📍 現場':'💻 線上'}</span></div></div>${tp}</div>
+      ${c.poster?posterBtnHTML(c):''}
+      ${showOnsite&&onsiteIntro(c.intro)?`<div class="c-intro">${introBlocks(onsiteIntro(c.intro))}</div>`:''}
       ${showOnsite?`<div class="onsite-info"><div>📍 ${esc(c.venue||'地點另行通知')}</div><div>💰 ${c.fee?'單場 NT$'+c.fee.toLocaleString():'免費'}</div>
         <div>👥 已報名 ${c.taken} 人${c.capacity?`（名額 ${c.capacity} 人）`:''}</div></div>`:''}
       ${c.announce?`<div class="announce">📢 ${esc(c.announce)}</div>`:''}
@@ -7281,16 +7299,16 @@ async function drawAcademy(main, cs){
           <div class="row" style="gap:6px;justify-content:center">${ticketPills(tk)}</div>
           ${isUp&&!full?`<button class="btn btn-outline btn-sm" data-act="course-register" data-id="${c.id}">＋ 加買同行票</button>`:''}`:''}
         ${showOnsite&&!tk&&isUp?(full?'<button class="btn btn-ghost" disabled>名額已滿</button>':`<button class="btn btn-primary" data-act="course-register" data-id="${c.id}">🙋 我要報名現場上課</button>`):''}
-        ${showOnline&&isUp&&c.zoom?(zoomOpen(c, T)?link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id):`<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div>`)+`<div class="zn-tip">${txs('zoom.nameTip')}</div>`:''}
+        ${showOnline&&isUp&&c.zoom&&!live?`<div class="zoom-later">🔒 ${zoomOpenText(c, T)}開啟</div><div class="zn-tip">${txs('zoom.nameTip')}</div>`:''}
         ${showOnline&&isUp&&c.zoom ? openNowHTML(c, T) : ''}
         ${c.sprintOnly?`<div class="notice info small">🔒 衝刺班專屬：有報名衝刺班的夥伴才進得去${S.reg&&S.reg.canApply?'<br><button class="link-btn" data-act="reg-apply">我要報名衝刺班 ›</button>':''}</div>`:''}
-        ${''/* 看回放：在課卡下面那一排（2026-11-30） */}
         ${showOnline ? '' : c.date > T ? '' : c.myNoteAt ? `<div class="row" style="justify-content:center"><span class="pill ok">✓ 已交課後心得（${mdZh(c.myNoteAt)}）</span></div>`
           : `<button class="btn btn-outline" data-act="share-course" data-id="${c.id}" data-title="${esc(c.title)}">✍️ 寫課後心得</button>`}
         ${showOnsite && isUp && canShare(c) ? `<button class="btn btn-ghost btn-sm" data-act="c-share" data-id="${esc(c.id)}">📤 分享給朋友</button>` : ''}
       </div>
       ${showOnline && !c.sprintOnly ? courseActsHTML(c, T) : ''}
-      ${showOnline && c.shareCount ? `<div class="hint">已有 ${c.shareCount} 位夥伴交課後心得</div>` : ''}</div>`; };
+      ${showOnline && c.shareCount ? `<div class="hint">已有 ${c.shareCount} 位夥伴交課後心得</div>` : ''}</div></details>
+      ${live?`<div class="ac-live">${link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id)}<div class="zn-tip">${txs('zoom.nameTip')}</div></div>`:''}</div>`; };
   // 我的學習：我報名、還沒上完的現場課（入場 QR 一鍵打開）
   const mine = cs.filter(c=>c.myTicket && c.date>=T).sort((a,b)=>a.date<b.date?-1:1);
   const mlTm = c => { const m = String(c.time||'').match(/\d{1,2}\s*[:：]\s*\d{2}/g) || [], z = s => s.replace(/\s/g,'').replace('：',':');
@@ -7688,6 +7706,7 @@ function watchFit(box){
    ・看海報：黑底整張，左右滑換下一張；「放大看」另開大圖，可以兩指放大、長按存到手機。
    ===================================================================== */
 const posterSrc = (u, w) => /^https:\/\/drive\.google\.com\/thumbnail\?/.test(u||'') ? String(u).replace(/([?&]sz=)w\d+/, '$1w' + w) : (u || '');
+document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('ac-d')) return; const o = S.acadDet || (S.acadDet = new Set()); if (d.open) o.add(d.dataset.id); else o.delete(d.dataset.id); }, true);   // 🎓 學院課卡「詳情」開著的記住（2026-12-09）
 const posterBtnHTML = c => `<button class="c-poster" data-act="poster-open" data-ids="${esc(c.id)}" aria-label="看海報：${esc(c.title)}">
     <img src="${esc(posterSrc(c.poster, 800))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-tag">🔍 看完整海報</span></button>`;
 const normTitle = t => String(t||'').replace(/[／]/g,'/').replace(/[\s　、，,.。:：!！?？「」『』（）()]/g,'').toLowerCase();
@@ -9929,8 +9948,13 @@ function nwCard(x, admin){
       ${body ? `<div class="nw-body">${calLinkify(body)}</div>` : ''}
       ${steps.length ? `<div class="nw-steps"><b>怎麼上課</b>${steps.map((t, n) => `<div class="nw-st"><i>${n + 1}</i><span>${calLinkify(t)}</span></div>`).join('')}</div>` : ''}
       ${nwLinksHTML(links)}${edit}</div></details></article>`; }
-  return `<article class="nw-card msg${x.pin ? ' pin' : ''}${x.hidden ? ' hid' : ''}"><div class="nw-top">${x.pin ? '<span class="nw-pin">📌 置頂</span>' : ''}${hid}<span class="nw-date">${mdZh(x.date)}</span></div>
-    <h3>${esc(x.title)}</h3>${x.body ? `<div class="nw-body">${nwBody(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</article>`;
+  { const d = parseYmd(x.date), warn = /^⚠/.test(x.title || '');
+    const pl = (x.links || []).find(l => /海報|圖/.test(l.t || '') && drivePreview(l.u)), pid = pl && (String(pl.u).match(/[\w-]{25,}/) || [])[0];
+    const cover = pid ? `<img class="nw-cover" src="https://drive.google.com/thumbnail?id=${esc(pid)}&sz=w1000" alt="${esc(x.title)}" loading="lazy">` : '';
+    const title = warn ? String(x.title).replace(/^⚠️?\s*/u, '') : x.title;
+    return `<article class="nw-card course msgc${warn ? ' warn' : ''}${x.hidden ? ' hid' : ''}"><details><summary>${cover}<div class="nw-chead"><div class="nw-cdate">${warn ? '<b class="nw-wi">⚠️</b><small>提醒</small>' : `<small>${d.getMonth() + 1} 月</small><b>${d.getDate()}</b><small>星期${WD[d.getDay()]}</small>`}</div>
+      <div class="nw-cm">${hid}<h3>${esc(title)}</h3>${x.pin ? '<span class="nw-cnt pin">📌 重要</span>' : ''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
+      <div class="nw-cx">${x.body ? `<div class="nw-body">${nwBody(x.body)}</div>` : ''}${nwLinksHTML(x)}${edit}</div></details></article>`; }
 }
 /* 公司專區（2026-12-01 09:26 使用者：「這裡再切換的時候超卡」→ 原本每切一次分頁都重新跟後台拿一次資料（要等 1～3 秒）。
    改成：切分頁＝馬上用手上的資料重畫下面那一塊（標題那塊不動）；進來時有舊資料就先畫，再到後台拿新的，有變才重畫。 */
@@ -12856,6 +12880,7 @@ document.addEventListener('click', async e=>{
     case 'hm-news': NW.tab = el.dataset.t === 'course' ? 'course' : 'msg'; go('account', { sub:'news' }); break;
     case 'hm-cal': { const d = el.dataset.d; calInit(true); CAL.back = 'home'; CAL.direct = true; CAL.d = d; CAL.y = +d.slice(0,4); CAL.m = +d.slice(5,7); CAL.view = 'day'; CAL.anim = 'zoom'; go('account', { sub:'cal' }); break; }
     case 'hm-reload': { NW.at = 0; drawHomeSeg(); break; }
+    case 'hm-nwtab': { NW.home = el.dataset.t === 'course' ? 'course' : 'msg'; drawHomeSeg(); break; }   // 🏠 如新活動：左訊息、右活動（2026-12-09）
     case 'rc-news': NW.tab = 'course'; go('account', {sub:'news'}); break;   // 🏢 行事曆的如新活動 → 如新專區「📅 如新活動」那一頁（2026-12-01）
     case 'leave-on': await leaveAsk(el.dataset.id); break;
     case 'c-share': courseShare(el.dataset.id); break;   // 📤 分享給朋友（2026-11-30）
