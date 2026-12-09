@@ -2367,6 +2367,20 @@ body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0
 .ac-x{padding:2px 14px 14px;background:#fff;border-top:2px solid var(--cc)}.ac-x .cc-pills{margin:12px 0 4px}.ac-x .c-poster{margin-top:10px}
 .ac-tp.has-t{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:start}.ac-tp .c-teacher{width:64px;height:auto;margin-top:8px}
 .ac-live{padding:0 14px 14px}.ac-live .btn{width:100%}
+/* 統一排法（2026-12-09 使用者選 B）：卡片左邊是大字時間，日期和倒數在上面的日期標題 */
+.ac-fold .nw-cdate.cc-tm{width:74px;align-self:center;justify-content:center;padding:8px 0}
+.ac-fold .cc-tm b{font-size:22px;line-height:1.15;white-space:nowrap}.ac-fold .cc-tm small{font-size:13px;white-space:nowrap;opacity:.95}
+.cf-dh .tm{color:#C2410C;background:#FFF1E6;font-weight:900;font-size:14px}.cf-dh .tm.hot{color:#B91C1C;background:#FDE8E8}
+.cf-dh+.card.course{margin-top:0}
+.cf-dh{flex-wrap:wrap;row-gap:4px}
+.cc-day{padding:0;overflow:hidden;--cc:#1E9E62;--cb:#EAF7F0;--cd:#0F6A3C;background:var(--cb);border:2px solid var(--cc)}
+.cc-day.cc-col1{--cc:#3B82C4;--cb:#EAF2FB;--cd:#0A4E8C}.cc-day.cc-col2{--cc:#D9822B;--cb:#FFF3E6;--cd:#9A4A00}.cc-day.cc-col3{--cc:#0E8C8C;--cb:#E6F6F5;--cd:#0A5C5C}   /* 第四色用青綠，不用紫色：紫灰是回放的顏色 */
+.cc-day>.card.course.cc-col3{--cc:#0E8C8C;--cb:#E6F6F5;--cd:#0A5C5C}
+.cc-day>.card.course{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.cc-day>.card.course+.card.course{border-top:1.5px solid rgba(23,33,43,.12)}
+.ac-fold .nw-chead .c-title{word-break:keep-all;overflow-wrap:anywhere}   /* 課名照空白分行：「歲末一切如新／表揚事業分享派對」 */
+@media (max-width:380px){.cf-dh b{font-size:21px}.cf-dh span{font-size:15px}}
+@media (max-width:330px){.ac-fold .nw-cdate.cc-tm{width:64px}.ac-fold .cc-tm b{font-size:19px}}
 .cc-more{margin-top:10px;background:#fff;border-radius:14px;border:1px solid #DDE6EF}
 .cc-more>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:900;color:#0A4E8C;font-size:15px}.cc-more>summary::-webkit-details-marker{display:none}
 .cc-more[open]>summary b{display:inline-block;transform:rotate(180deg)}.cc-more .c-intro{margin:0 10px 10px}
@@ -7285,14 +7299,15 @@ async function drawAcademy(main, cs){
   const link = (url, cls, label, act, id) => (CONFIG.MODE==='live' && url && url!=='#')
     ? `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener"${act==='zoom'?` data-cid="${esc(id)}"`:''}>${label}</a>` : `<button class="btn ${cls}" data-act="${act}" data-id="${id}">${label}</button>`;
   const modeTag = c => c.mode==='hybrid' ? '<span class="pill mode-both">線上＋現場</span>' : isOnsite(c) ? '<span class="pill mode-onsite">📍 現場</span>' : '<span class="pill mode-online">💻 線上</span>';
+  let dayCi = 0;   // 同一天同一個顏色（2026-12-09 使用者）
   const card = c => { const isUp = !courseOver(c, T), tk = c.myTicket, full = c.capacity && c.taken>=c.capacity;
     const showOnsite = view==='onsite' && isOnsite(c), showOnline = view==='online', tp = teacherPhoto(c.teacher);
-    const ci = Math.max(0, up.indexOf(c)) % 4, left = calDiff(T, c.date), cnt = !isUp ? '' : left > 1 ? `⏳ 還有 ${left} 天` : left === 1 ? '⏳ 明天' : '';   // 🎨 每堂一個顏色（綠藍橘紫）、倒數天數（2026-12-09）
+    const ci = dayCi, left = calDiff(T, c.date), cnt = !isUp ? '' : left > 1 ? `⏳ 還有 ${left} 天` : left === 1 ? '⏳ 明天' : '';   // 🎨 每堂一個顏色（綠藍橘紫）、倒數天數（2026-12-09）
     const live = showOnline && isUp && c.zoom && zoomOpen(c, T), dO = (S.acadDet || (S.acadDet = new Set())).has(c.id) || ACAD_FOCUS === c.id, dd = parseYmd(c.date);
     const tag = c.date===T && isUp ? '<span class="nw-cnt">🔴 今天</span>' : cnt ? `<span class="nw-cnt">${cnt}</span>` : !isUp ? '<span class="nw-cnt past">已結束</span>' : '';
     return `<div class="card course ac-fold cc-col${ci}" id="crs-${esc(c.id)}"><details class="ac-d" data-id="${esc(c.id)}"${dO?' open':''}><summary>${c.poster?`<img class="nw-cover" src="${esc(posterSrc(c.poster, 800))}" alt="${esc(c.title)} 海報" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}
-      <div class="nw-chead"><div class="nw-cdate" aria-label="${fullZh(c.date)}"><small>${dd.getMonth()+1} 月</small><b>${dd.getDate()}</b><small>星期${WD[dd.getDay()]}</small></div>
-      <div class="nw-cm"><h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>${tag}${c.mustMe?` <span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
+      <div class="nw-chead"><div class="nw-cdate cc-tm" aria-label="${esc(fullZh(c.date)+' '+(c.time||''))}">${tmBlk(c)}</div>
+      <div class="nw-cm"><h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>${c.mustMe?` <span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
       <div class="ac-x">
       <div class="ac-tp${tp?' has-t':''}"><div class="c-main"><div class="nw-pills cc-pills">${c.time?`<span class="nw-pill g">🕖 ${esc(c.time)}</span>`:''}${c.teacher?`<span class="nw-pill b">👤 ${esc(c.teacher)}</span>`:''}<span class="nw-pill o">${c.mode==='hybrid'?'💻 線上＋📍 現場':isOnsite(c)?'📍 現場':'💻 線上'}</span></div></div>${tp}</div>
       ${c.poster?posterBtnHTML(c):''}
@@ -7343,15 +7358,16 @@ async function drawAcademy(main, cs){
       <span class="cf-tm">${tmBlk(c)}</span><span class="cf-bar" aria-hidden="true"></span>
       <span class="cf-ttl">${c.poster?'<span class="cf-pic" aria-label="有海報">🖼️</span> ':''}${esc(c.title)}${c.mustMe?' <span class="pill must">📌 必到</span>':c.sprintOnly?' <span class="pill gray">衝刺班</span>':''}</span><span class="cf-plus" aria-hidden="true">＋</span></button>`;
   const dayHead = ds => { const d = parseYmd(ds), y = d.getFullYear() !== parseYmd(T).getFullYear() ? d.getFullYear() + ' 年 ' : '';
-    return `<div class="cf-dh"><b>${y}${d.getMonth()+1} 月 ${d.getDate()} 日</b><span>週${WD[d.getDay()]}</span>${ds===addDays(T,1)?'<span class="tm">明天</span>':''}<i aria-hidden="true"></i></div>`; };
-  const listHTML = arr => { let h = '', day = '', grp = [];
-    const flush = () => { if (grp.length) h += `<div class="card cf-grp">${grp.join('')}</div>`; grp = []; };
+    const n = calDiff(T, ds), cd = n <= 0 ? '<span class="tm hot">🔴 今天</span>' : n === 1 ? '<span class="tm">⏳ 明天</span>' : `<span class="tm">⏳ 還有 ${n} 天</span>`;
+    return `<div class="cf-dh"><b>${y}${d.getMonth()+1} 月 ${d.getDate()} 日</b><span>週${WD[d.getDay()]}</span>${cd}<i aria-hidden="true"></i></div>`; };
+  // 2026-12-09 22:13 使用者選「日期分組＋色塊卡」：每天一個日期標題，同一天的課放在下面，每堂都是色塊卡（點「詳情」展開）
+  // 22:34 使用者：「同一天的課程同一個顏色，然後跟之前那樣連在一起」→ 同一天的課放進同一個色框，一列一列、細線隔開
+  const listHTML = arr => { let h = '', day = '', k = -1, inG = false;
     for (const c of arr) {
-      if (c.date === firstDay) { flush(); h += card(c); continue; }
-      if (c.date !== day) { flush(); day = c.date; h += dayHead(c.date); }
-      if (open.has(c.id)) { flush(); h += item(c); } else grp.push(row(c));
+      if (c.date !== day) { if (inG) h += '</div>'; day = c.date; k++; dayCi = k % 4; h += dayHead(c.date) + `<div class="card cc-day cc-col${dayCi}">`; inG = true; }
+      h += card(c);
     }
-    flush(); return h; };
+    if (inG) h += '</div>'; return h; };
   const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = inSprint() ? noteTodo(cs, T).length : 0;   // 不用寫心得的人：不算「可補心得」
   const emptyK = view==='online' ? 'acad.emptyOnline' : 'acad.emptyOnsite';
   const sw = `<div class="acad-switch${canReplay() ? '' : ' n3'}" role="tablist">
