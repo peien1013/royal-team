@@ -1645,6 +1645,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rp-x:active{transform:scale(.97)}
 .rp-video{position:relative;width:min(100%, calc((100dvh - 90px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#000}
 .rp-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rp-video.rp-drv{aspect-ratio:auto;height:calc(min(100vw, 960px) * 9 / 16 + 96px);max-height:calc(100dvh - 90px)}   /* 雲端硬碟播放器上面有一條黑邊、下面有控制列：框加高，影片和聲音按鈕才不會被切掉（2026-12-09） */
 .rp-meta{padding:16px 18px 28px;color:#fff}
 .rp-meta h3{margin:0 0 4px;font-size:21px;line-height:1.35}
 .rp-meta .rp-sub{color:rgba(255,255,255,.72)}
@@ -7641,7 +7642,7 @@ function openReplay(c){
   const bg = document.createElement('div'); bg.className = 'rp-bg'; bg.id = 'rp-player';
   bg.innerHTML = `<div class="rp-box" role="dialog" aria-modal="true" aria-label="回放：${esc(c.title)}">
     <div class="rp-top"><button class="rp-x" data-x>✕ 關閉</button></div>
-    ${k.embed ? `<div class="rp-video"><iframe src="${esc(k.embed)}" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+    ${k.embed ? `<div class="rp-video${k.k==='drive'?' rp-drv':''}"><iframe src="${esc(k.embed)}" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
       : `<div class="rp-novid"><div class="rp-ic" aria-hidden="true">🎬</div><div>這部錄影在${zoom?' Zoom ':'別的網站'}上，按下面的按鈕打開${pass?'；<b>先複製密碼</b>，打開後貼上':''}</div></div>`}
     <div class="rp-meta"><h3>${esc(c.title)}</h3><div class="rp-sub">${fullZh(c.date)}${c.teacher?`・${esc(c.teacher)}`:''}</div>
       <div class="rp-until">🗓 這部影片保留到 ${fullZh(rpUntil(c))}，之後就會刪除</div>
