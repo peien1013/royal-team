@@ -1601,6 +1601,10 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rp-intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rp-intro-t{min-width:0}
 .rp-grid{display:grid;gap:14px}
+.rp-card.rp-fold{--cc:#6B5B95;background:#F5F2FA;border:2px solid #6B5B95}
+.rp-fold .nw-cdate{background:#6B5B95}.rp-fold .nw-cdate b,.rp-fold .nw-cdate small{color:#fff}.rp-fold h3{margin:0;font-size:19px;line-height:1.4;color:#3E3263;text-wrap:wrap;word-break:normal;overflow-wrap:anywhere}
+.nw-cnt.rp-c{color:#4A3D78;background:#E6E0F3;margin-top:4px}.nw-cnt.rp-c.ok{color:#0F6A3C;background:#DDF4E7}
+.rp-x{border-top:2px solid #6B5B95;background:#fff}.rp-fold .rp-info{border-top:0}.rp-fold .rp-info .rp-title{display:none}.rp-fold .rp-when .rp-tag{display:none}
 @media (min-width:700px){.rp-grid{grid-template-columns:1fr 1fr}}
 .rp-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(21,40,74,.10)}
 .rp-th{position:relative;display:block;width:100%;border:0;padding:0;margin:0;aspect-ratio:16/9;background:linear-gradient(135deg,#15284A 0%,#1F3E6E 55%,#0B72C4 100%);overflow:hidden;cursor:pointer;touch-action:manipulation;font:inherit;transition:filter 160ms ease}
@@ -7549,7 +7553,7 @@ function replayKind(u){
   let m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/i);
   if (m) return { k:'yt', id:m[1], embed:`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1`, thumb:`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, open:'改用 YouTube 看', app:'YouTube' };
   m = u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/i);
-  if (m) return { k:'drive', id:m[1], embed:`https://drive.google.com/file/d/${m[1]}/preview`, thumb:'', open:'改用雲端硬碟看', app:'雲端硬碟' };
+  if (m) return { k:'drive', id:m[1], embed:`https://drive.google.com/file/d/${m[1]}/preview`, thumb:`https://drive.google.com/thumbnail?id=${m[1]}&sz=w640`, open:'改用雲端硬碟看', app:'雲端硬碟' };
   return { k:'link', embed:'', thumb:'', open: /zoom\.us\//i.test(u) ? '打開 Zoom 錄影' : '打開回放', app:'' };
 }
 const replayList = (cs, T) => (cs||[]).filter(c => c.replay && !c.replayGone && c.date <= T).sort((a,b) => a.date<b.date ? 1 : a.date>b.date ? -1 : 0);
@@ -7584,11 +7588,13 @@ function replayHTML(cs, T){
       <button class="btn btn-primary" data-act="share-course" data-id="${esc(c.id)}" data-title="${esc(c.title)}">✍️ 補課後心得</button></div></div>`;
   const gone = admin ? (cs||[]).filter(c => c.replayGone).sort((a,b) => a.date<b.date ? 1 : -1) : [];
   const card = c => { const k = replayKind(c.replay), sn = seen.has(c.id);
-    return `<div class="rp-card" data-id="${esc(c.id)}">
+    const dO = (S.acadDet || (S.acadDet = new Set())).has(c.id), dd = parseYmd(c.date);
+    return `<div class="rp-card rp-fold" data-id="${esc(c.id)}"><details class="ac-d rp-d" data-id="${esc(c.id)}"${dO?' open':''}><summary><div class="nw-chead"><div class="nw-cdate" aria-label="${fullZh(c.date)}"><small>${dd.getMonth()+1} 月</small><b>${dd.getDate()}</b><small>星期${WD[dd.getDay()]}</small></div>
+      <div class="nw-cm"><h3>${esc(c.title)}</h3><span class="nw-cnt rp-c">🎬 錄影回放</span>${sn?' <span class="nw-cnt rp-c ok">✓ 看過了</span>':''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary><div class="rp-x">
       <button class="rp-th" data-act="replay-open" data-id="${esc(c.id)}" aria-label="播放回放：${esc(c.title)}"><span class="rp-ph">${esc(c.title)}</span>${k.thumb?`<img src="${esc(k.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
         <span class="rp-play" aria-hidden="true">▶</span>${sn?'<span class="rp-seen">✓ 看過了</span>':''}${k.k==='link'?'<span class="rp-ext">另開</span>':''}</button>
       <div class="rp-info"><b class="rp-title">${esc(c.title)}</b><div class="rp-when"><span class="rp-tag">🎬 錄影回放</span><b>${dayZh(c.date)} ${wkZh(c.date)} 上的課</b>${c.teacher?`<span class="who">${esc(c.teacher)}</span>`:''}</div>
-        <div class="rp-row">${rpKeepHTML(c, T)}${notes ? rpNoteHTML(c) : ''}</div></div></div>`; };
+        <div class="rp-row">${rpKeepHTML(c, T)}${notes ? rpNoteHTML(c) : ''}</div></div></div></details></div>`; };
   let html = '', lastM = '';
   vids.forEach(c => { const m = c.date.slice(0,7);
     if (m !== lastM) { html += `${lastM?'</div>':''}<h2 class="acad-h">${+m.slice(0,4)} 年 ${+m.slice(5)} 月</h2><div class="rp-grid">`; lastM = m; }
