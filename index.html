@@ -354,18 +354,34 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .nw-seg button small{font-size:13px;font-weight:800;background:rgba(0,0,0,.07);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .nw-seg button.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 4px rgba(20,40,60,.14)}.nw-seg button:active{transform:scale(0.97)}
 .nw-add{margin-bottom:10px}
-/* 🏠 首頁三格：🏢 如新活動／👑 皇家活動／📝 打卡動態（2026-12-01 23:28 使用者選 A）。三種顏色分清楚，字不換行 */
-.hm-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
-.hm-seg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:70px;padding:6px 2px;border:0;border-radius:16px;font:inherit;cursor:pointer;
-  touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 180ms ease,color 180ms ease,box-shadow 180ms ease}
-.hm-seg button:active{transform:scale(0.97)}
-.hm-seg .hs-ic{font-size:25px;line-height:1}
-.hm-seg b{font-size:17px;font-weight:800;white-space:nowrap;letter-spacing:.02em}
-.hm-seg .hs-nu{background:#E7F1FB;color:#0A5A9E}.hm-seg .hs-ro{background:#FFF3D1;color:#7E5A05}.hm-seg .hs-feed{background:#E4F5EC;color:#11643A}
-.hm-seg .hs-nu.on{background:#0B72C4;color:#fff;box-shadow:0 6px 16px rgba(11,114,196,.3)}
-.hm-seg .hs-ro.on{background:#B8860B;color:#fff;box-shadow:0 6px 16px rgba(184,134,11,.3)}
-.hm-seg .hs-feed.on{background:#17894F;color:#fff;box-shadow:0 6px 16px rgba(23,137,79,.3)}
-.hm-seg .hs-lock{position:absolute;top:5px;right:7px;font-style:normal;font-size:13px;line-height:1}
+/* 🏠 首頁四格（2026-12-10 使用者：「三顆改成四顆，排成一排，按鈕縮小」「四顆的字都要在同一行，320 寬也不能斷行，放不下就把字縮小一點」）
+   🏢 如新活動／👑 皇家活動／📖 皇家生活誌（粉紅）／📝 打卡動態。選到的底色（.hs-pill）從上一格「滑」過去（俐落彈簧 300ms）。
+   字：clamp 跟著螢幕寬；JS hsegFit() 量過還放不下（手機開大字）再一點一點縮，最小 10px。 */
+.hm-seg{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 12px;padding:4px;border-radius:18px;
+  background:rgba(255,255,255,.72);box-shadow:0 1px 3px rgba(20,40,60,.06),0 6px 18px rgba(20,40,60,.06);--i:0}
+.hm-seg .hs-pill{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 20px) / 4);border-radius:14px;background:#0B72C4;box-shadow:0 5px 14px rgba(11,114,196,.32);
+  transform:translateX(calc(var(--i) * (100% + 4px)));transition:transform 300ms cubic-bezier(0.2,0.9,0.3,1),background-color 300ms ease,box-shadow 300ms ease;pointer-events:none}
+.hm-seg[data-on="ro"] .hs-pill{background:#B8860B;box-shadow:0 5px 14px rgba(184,134,11,.32)}
+.hm-seg[data-on="life"] .hs-pill{background:#D6457A;box-shadow:0 5px 14px rgba(214,69,122,.32)}
+.hm-seg[data-on="feed"] .hs-pill{background:#17894F;box-shadow:0 5px 14px rgba(23,137,79,.32)}
+.hm-seg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:58px;padding:6px 1px 5px;border:0;border-radius:14px;background:none;font:inherit;cursor:pointer;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),color 220ms ease}
+.hm-seg button:active{transform:scale(0.96)}
+.hm-seg .hs-ic{font-size:21px;line-height:1}
+.hm-seg b{display:block;max-width:100%;overflow:hidden;font-size:var(--hs-fs,clamp(12px,3.7vw,15.5px));font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:0}
+.hm-seg .hs-nu{color:#0A5A9E}.hm-seg .hs-ro{color:#7E5A05}.hm-seg .hs-life{color:#A8295A}.hm-seg .hs-feed{color:#11643A}
+.hm-seg button.on{color:#fff}
+.hm-seg .hs-lock{position:absolute;top:3px;right:4px;font-style:normal;font-size:11px;line-height:1}
+/* 🎨 背板跟著選到的那一格換淡色（2026-12-10「要淡淡的、不要太明顯，但看得出來現在在哪一區；換的時候顏色慢慢過渡」）：四層淡色疊著，只換透明度 */
+.hm-tint{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.hm-tint i{position:absolute;inset:0;opacity:0;transition:opacity 700ms ease}
+.hm-tint .t-nu{background:linear-gradient(180deg,#DAEAFB 0%,#EEF6FE 48%,#E0EDFA 100%)}
+.hm-tint .t-ro{background:linear-gradient(180deg,#F8EDD2 0%,#FFF9EC 48%,#F6EBD0 100%)}
+.hm-tint .t-life{background:linear-gradient(180deg,#FAE2EB 0%,#FFF4F8 48%,#F8E1EA 100%)}
+.hm-tint .t-feed{background:linear-gradient(180deg,#DCF0E4 0%,#F1FAF4 48%,#DDF0E3 100%)}
+body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb="life"] .hm-tint .t-life,body[data-hb="feed"] .hm-tint .t-feed{opacity:.88}
+/* 下面內容換格：舊的（複製一份）往反方向淡出 */
+.hm-ghost{position:absolute;z-index:1;pointer-events:none;overflow:hidden}
 .hm-sec{border-radius:20px;padding:12px 12px 14px;margin-bottom:14px}
 .hm-sec.hs-nu{background:#EEF5FC}.hm-sec.hs-ro{background:#FFF8E6}
 .hm-sh{display:flex;align-items:center;gap:8px;margin:2px 4px 10px}
@@ -387,6 +403,50 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .hm-lock .hl-ic{font-size:38px;line-height:1.1}
 .hm-lock .hl-t{display:block;font-size:20px;margin:6px 0 6px;color:#11643A}
 .hm-lock p{margin:4px 0;font-size:16px;line-height:1.65;color:#41524A}
+/* 📖 皇家生活誌（2026-12-10）：粉專 ROYAL LIFESTYLE 的非課程貼文，先做「皇家人物誌」。像雜誌：照片、ROYAL STORIES｜皇家人物誌、名字、稱號 */
+.lf-mast{text-align:center;padding:6px 8px 14px;color:#7A2448}
+.lf-mast .lf-brand{display:block;font-size:13px;font-weight:800;letter-spacing:.32em;color:#B4547C;text-indent:.32em}
+.lf-mast h2{margin:2px 0 6px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:32px;font-weight:900;letter-spacing:.12em;text-indent:.12em;line-height:1.2;color:#5E1A37}
+.lf-mast .lf-rule{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;font-weight:800;color:#9B3A63;letter-spacing:.04em}
+.lf-mast .lf-rule::before,.lf-mast .lf-rule::after{content:'';flex:1;max-width:72px;height:1px;background:linear-gradient(90deg,rgba(180,84,124,0),rgba(180,84,124,.7))}
+.lf-mast .lf-rule::after{background:linear-gradient(270deg,rgba(180,84,124,0),rgba(180,84,124,.7))}
+.lf-card{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  box-shadow:0 2px 6px rgba(94,26,55,.06),0 12px 30px rgba(94,26,55,.10);touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.lf-card:active{transform:scale(0.98)}
+.lf-ph{display:block;position:relative;overflow:hidden;aspect-ratio:6/7;background:linear-gradient(160deg,#FBE7EF,#F3D3E0)}
+.lf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}   /* 照片下面印了名字字條：從上面對齊、底下裁掉 */
+.lf-ph::after{content:'';position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(40,8,22,.28));pointer-events:none}
+.lf-ph .lf-ini{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:64px;font-weight:900;color:#C2668F}
+.lf-ph.lf-noimg img{display:none}.lf-ph.lf-noimg .lf-ini{display:flex}
+.lf-ph .lf-soon{position:absolute;left:10px;right:10px;top:10px;z-index:1;padding:7px 12px;border-radius:12px;background:rgba(40,8,22,.78);color:#fff;font-size:14px;font-weight:800;line-height:1.4;text-align:center}
+.lf-tx{display:block;padding:14px 18px 16px}
+.lf-kick{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;color:#B4547C}
+.lf-name{display:block;margin:2px 0 0;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:30px;font-weight:900;line-height:1.25;letter-spacing:.06em;color:#3A1424}
+.lf-title{display:block;font-size:16px;font-weight:700;color:#8A6A1E;line-height:1.4}
+.lf-ex{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font-size:17px;line-height:1.7;color:#4A3A41}
+.lf-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.lf-date{font-size:14px;color:#8B7680;font-variant-numeric:tabular-nums}
+.lf-go{flex:none;padding:7px 14px;border-radius:999px;background:#FCE4EE;color:#A8295A;font-size:15px;font-weight:800;white-space:nowrap}
+.lf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lf-grid .lf-card{margin:0;border-radius:18px}
+.lf-grid .lf-tx{padding:10px 12px 12px}
+.lf-grid .lf-name{font-size:21px}.lf-grid .lf-title{font-size:14px}.lf-grid .lf-kick{font-size:11px;letter-spacing:.04em}
+.lf-grid .lf-ini{font-size:44px}
+.lf-empty{background:rgba(255,255,255,.85);border-radius:18px;padding:22px 14px;text-align:center;color:#7A5A68;font-size:17px;line-height:1.7}
+/* 📖 點進去：大照片＋全文 */
+.lf-view{margin:-2px 0 0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(94,26,55,.06),0 14px 34px rgba(94,26,55,.10)}
+.lf-view .lf-ph{aspect-ratio:6/7}
+.lf-view .lf-ph::after{height:18%}
+.lf-vb{padding:18px 20px 24px}
+.lf-vb .lf-name{font-size:34px;margin-top:4px}
+.lf-vb .lf-title{font-size:17px;margin-top:2px}
+.lf-vb .lf-date{display:block;margin-top:6px}
+.lf-txt{margin-top:16px;padding-top:16px;border-top:1px solid #F1D9E3}
+.lf-txt p{margin:0 0 1.05em;font-size:18px;line-height:1.95;color:#2E2228;text-wrap:wrap}
+.lf-txt p:first-child{font-size:19px}
+.lf-txt .lf-q{margin:1.2em 0;padding:4px 0 4px 16px;border-left:3px solid #D6457A;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:20px;font-weight:700;line-height:1.75;color:#6B1E3F}
+.lf-txt .lf-sign{margin-top:1.4em;text-align:right;font-size:16px;font-weight:800;letter-spacing:.04em;color:#8A6A1E}
+.lf-back{margin-top:14px;width:100%}
 .hm-lock .hl-st{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#FFF3D1;color:#7E5A05;font-weight:700}
 .nw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .nw-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);border-top:5px solid #6FA8E0}
@@ -2382,13 +2442,14 @@ body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0
 .ac-fold .nw-chead .c-title{word-break:keep-all;overflow-wrap:anywhere}   /* 課名照空白分行：「歲末一切如新／表揚事業分享派對」 */
 @media (max-width:380px){.cf-dh b{font-size:21px}.cf-dh span{font-size:15px}}
 @media (max-width:330px){.ac-fold .nw-cdate.cc-tm{width:64px}.ac-fold .cc-tm b{font-size:19px}}
+.ac-fold .nw-cover{object-position:50% 12%}   /* 2026-12-10：學院海報講師在上半部，從上面一點開始裁，臉才不會被切掉 */
 .cc-more{margin-top:10px;background:#fff;border-radius:14px;border:1px solid #DDE6EF}
 .cc-more>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:900;color:#0A4E8C;font-size:15px}.cc-more>summary::-webkit-details-marker{display:none}
 .cc-more[open]>summary b{display:inline-block;transform:rotate(180deg)}.cc-more .c-intro{margin:0 10px 10px}
 </style>
 </head>
 <body>
-<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="play-bg" aria-hidden="true"></div>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="hm-tint" aria-hidden="true"><i class="t-nu"></i><i class="t-ro"></i><i class="t-life"></i><i class="t-feed"></i></div><div class="play-bg" aria-hidden="true"></div>
 <div id="app"></div>
 <script>
 /* 掃描音效：取自 D:\claude\其他\出貨作業系統\姓名貼紙\出貨核對.html（與出貨核對同一組）
@@ -3205,6 +3266,12 @@ function mockHonorBoard(){
 }
 /** 示範：有沒有參加衝刺班（名單是空的＝全部都算） */
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
+/** 📖 皇家生活誌的示範資料：12/10 粉專發布的第一篇皇家人物誌（已公開） */
+function mockLife(){
+  return MockDB.life || (MockDB.life = [{ id:'L-demo-1', kind:'story', name:'王人美', title:'四星白金寰宇領袖', at:'2026-12-10 20:00', soon:false,
+    photo:'https://drive.google.com/thumbnail?id=1ovb4FwIerBlNIku3_I6kG4zSln4hsJUI&sz=w1080',
+    body:'二十多年前，人美姊是一位全職媽媽。走進如新的理由很單純：想多一份收入，好好把孩子養大。\n\n從一個人開始，到後來帶出一整個皇家團隊，這些年過去，她的生活多了選擇的自由，孩子也接受了很好的教育。\n\n問她一路上最難忘的事，她說，經營二十多年，很多事早就翻頁了。現在的她，把最多的時間花在陪伴夥伴：每個星期一晚上的皇家課程，她總是在台下陪著大家一起學習，看著夥伴一個一個走出自己的路。\n\n就像她的座右銘：無私地共同成長，付出比接受更有福氣。對她來說，自己成功不算數，身邊的人一起成功，才是真的。\n\n給正在猶豫的人，她的話很簡單：把握當下，人生是可以翻轉的。\n\nROYAL 四星白金寰宇領袖｜王人美' }]);
+}
 /** 🏢 公司專區的示範資料：兩則公司訊息（一則置頂）＋一堂公司課程 */
 function mockNews(){
   if (MockDB.news) return MockDB.news;
@@ -3958,6 +4025,8 @@ const MockApi = {
     if (p.op === 'pay') { if (!['cash','transfer'].includes(p.method)) throw new Error('PAY_REQUIRED'); r.paidAt = r.way ? r.paidAt : T; r.way = p.method; r.amount = r.qty*200; }
     else if (p.op === 'unpay') { r.way = ''; r.amount = 0; r.paidAt = ''; } else if (p.op === 'pick') r.pickedAt = r.pickedAt || T; else if (p.op === 'unpick') r.pickedAt = '';
     return this.adminSimList(); },
+  // 📖 皇家生活誌（示範版；後端 A2_Life.gs 讀皇家人物誌回覆表）
+  async lifeList(){ await this._wait(); return { on: true, items: mockLife().map(x => ({ ...x })) }; },
   // 🏢 公司專區（示範版；跟後端 96_News.gs 同一套規則）
   async newsList(){ await this._wait();   // 👥 訪客也看得到（首頁第一格；2026-12-01）
     return { items: mockNews().filter(x => !x.deleted && (S.role === 'admin' || !x.hidden)).map(x => ({ ...x, links: x.links.map(l => ({ ...l })) })), today: todayStr(), isAdmin: S.role === 'admin' }; },
@@ -4398,6 +4467,7 @@ const GasApi = {
   adminHealthPkgs(){ return this.call('admin.health.pkgs', {}, {retry:1}); },
   adminHealthPkgSave(k){ return this.call('admin.health.pkgSave', k, {retry:0}); },
   newsList(){ return this.call('news.list', {}, {retry:1}); },   // 🏢 公司專區（2026-12-01）
+  lifeList(){ return this.call('life.list', {}, {retry:1}); },   // 📖 皇家生活誌（2026-12-10）
   adminNewsSave(n){ return this.call('admin.news.save', n, {retry:0}); },
   adminNewsDelete(id){ return this.call('admin.news.delete', {id}, {retry:0}); },
   simMine(){ return this.call('sim.mine', {}, {retry:1}); },   // 📶 泰國網卡（2026-12-01）
@@ -5244,7 +5314,7 @@ const FEE_WHAT = '<div class="fee-what"><div>✅ 使用皇家 APP（打卡、動
 /* 👥 訪客模式（其他團隊）（2026-11-29 22:42 使用者：「他們只能看到大家的動態，其他一律無法使用；課程可以報名，一樣繳錢再讓他可以進去上課」）
    能按的：看動態（照片、影片、留言、誰按心情）、更新、皇家學院報名／取消、看入場 QR、海報、公告、登出。後端也只開放這些（95_Guest.gs）。 */
 let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去吧」→ 打開。   // 入口開關：使用者看過畫面、說可以才打開（登入頁按鈕、申請時切換、後台卡片）。後端第 53 版以後才有訪客功能
-const GUEST_OK = new Set(['hseg','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
+const GUEST_OK = new Set(['hseg','life-open','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
   'poster-open','g-reg','g-cancel','my-ticket','acad-fold']);
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
 function feeLockBannerHTML(){
@@ -5804,7 +5874,7 @@ async function homeRefresh(){
   FRESH.at = Date.now();
   if (await freshVersion()) return true;
   try { await loadHome(); setNav(); } catch(_){ api._prefetch = null; }
-  if (!S.feeLocked && $('#hm-body') && homeSeg() !== 'feed') { const bar = $('.hm-seg'); if (bar) bar.outerHTML = hsegHTML(); await homeSegRefresh(); }   // 🏠 首頁三格：看哪一格就更新哪一格
+  if (!S.feeLocked && $('#hm-body') && homeSeg() !== 'feed') { const bar = $('.hm-seg'); if (bar) { bar.outerHTML = hsegHTML(); hsegFit(); } await homeSegRefresh(); }   // 🏠 首頁三格：看哪一格就更新哪一格
   else await loadFeed(true);
   return false;
 }
@@ -6038,6 +6108,7 @@ function go(tab, opts={}){
   stopReadTracking(); if (WALK.on && opts.sub !== 'walk') walkStop(true); manClose(); driveClose();
   { const m = $('#main'); if (m) { m.onclick = null; m.oninput = null; m.onchange = null; } }
   S.tab = tab; S.sub = opts.sub || null; S.navSeq = (S.navSeq || 0) + 1;
+  if (tab !== 'home' || S.sub) hmTint('');   // 🎨 背板淡色只在首頁四格
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
   document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen'].includes(S.sub));
@@ -6067,6 +6138,7 @@ function go(tab, opts={}){
   if (S.sub==='healthView') return renderHealthView(main);
   if (S.sub==='healthPkgs') return renderHealthPkgs(main);
   if (S.sub==='news') return renderNews(main);   // 🏢 公司專區（2026-12-01）
+  if (S.sub==='life') return renderLifeView(main);   // 📖 皇家生活誌：大照片＋全文（2026-12-10）
   if (S.sub==='newsEdit') return renderNewsEdit(main);
   if (S.sub==='venue') return renderVenue(main);   // 🏛 會場租借（2026-11-30）
   if (S.sub==='venueBook') return renderVenueBook(main);
@@ -6226,7 +6298,8 @@ async function drawTeamPick(){
   const sel = $('#tp-sel'); if (sel) sel.addEventListener('change', e=>{ S.teamRoot = e.target.value; S.feed = { items:[], cursor:0, done:false, loading:false }; renderHome($('#main')); });
 }
 function renderHome(main){
-  if (S.feeLocked) {   // 沒繳月費（場地費）：只看得到動態（2026-11-28 18:41 使用者）；🔒 2026-12-01 起動態只給衝刺班看
+  if (S.feeLocked) {
+    hmTint('');   // 沒繳月費（場地費）：只看得到動態（2026-11-28 18:41 使用者）；🔒 2026-12-01 起動態只給衝刺班看
     main.innerHTML = `${feeLockBannerHTML()}${S.feedOpen ? '' : hmLockHTML()}<div class="feed-head" style="margin-top:4px"><h2 data-tx="home.feedAll">${S.feedOpen ? txh('home.feedAll') : '我寫的動態'}</h2><button class="btn btn-ghost btn-sm" data-act="feed-refresh">↻ 更新</button></div>
       <div id="feed"></div><div id="feed-foot"></div>`;
     S.scope = 'all';
@@ -6248,30 +6321,172 @@ function renderHome(main){
      其他人只看得到自己寫的（23:20「裡面會寫到 CASE 的細節」；後端 50_Posts.gs canSeeFeed_ 把關）
    ・一打開 APP 先看如新；這次打開 APP 期間記得上次看哪一格（重新整理也記得，關掉 APP 再開就回到如新）
    ===================================================================== */
-const HSEG = [ { k:'nu', ic:'🏢', t:'如新活動' }, { k:'ro', ic:'👑', t:'皇家活動' }, { k:'feed', ic:'📝', t:'打卡動態' } ];
+const HSEG = [ { k:'nu', ic:'🏢', t:'如新活動' }, { k:'ro', ic:'👑', t:'皇家活動' }, { k:'life', ic:'📖', t:'皇家生活誌' }, { k:'feed', ic:'📝', t:'打卡動態' } ];   // 📖 2026-12-10 加皇家生活誌（第三格）
 function homeSeg(){
   if (!S.hseg) { let v = ''; try { v = sessionStorage.getItem('royal_hseg') || ''; } catch(_){} S.hseg = HSEG.some(x => x.k === v) ? v : 'nu'; }
   return S.hseg;
 }
+const hsegIdx = k => HSEG.findIndex(x => x.k === k);
 function hsegHTML(){
   const cur = homeSeg();
-  return `<div class="hm-seg" role="tablist" aria-label="首頁要看什麼">${HSEG.map(x => `<button role="tab" aria-selected="${cur===x.k}" class="hs-${x.k}${cur===x.k?' on':''}" data-act="hseg" data-k="${x.k}">
+  return `<div class="hm-seg" role="tablist" aria-label="首頁要看什麼" data-on="${cur}" style="--i:${hsegIdx(cur)}"><i class="hs-pill" aria-hidden="true"></i>${HSEG.map(x => `<button role="tab" aria-selected="${cur===x.k}" class="hs-${x.k}${cur===x.k?' on':''}" data-act="hseg" data-k="${x.k}">
     <span class="hs-ic" aria-hidden="true">${x.ic}</span><b>${x.t}</b>${x.k==='feed' && !S.feedOpen ? '<i class="hs-lock" aria-label="衝刺班專屬">🔒</i>' : ''}</button>`).join('')}</div>`;
 }
-function setHomeSeg(k){
+/** 四格的字一律同一行：量過放不下（小手機、手機開大字）就一點一點縮小 */
+function hsegFit(){
+  const bar = $('.hm-seg'); if (!bar) return;
+  bar.style.removeProperty('--hs-fs');
+  const bs = [...bar.querySelectorAll('b')]; if (!bs.length || !bs[0].clientWidth) return;
+  let fs = parseFloat(getComputedStyle(bs[0]).fontSize) || 14;
+  for (let n = 0; n < 12 && fs > 10 && bs.some(b => b.scrollWidth > b.clientWidth + 0.5); n++) { fs -= 0.5; bar.style.setProperty('--hs-fs', fs + 'px'); }
+}
+window.addEventListener('resize', () => requestAnimationFrame(hsegFit));
+/** 🎨 背板淡色：k＝nu／ro／life／feed，''＝回原本（離開首頁） */
+function hmTint(k){ if ((document.body.dataset.hb || '') !== (k || '')) { if (k) document.body.dataset.hb = k; else delete document.body.dataset.hb; } }
+const hmCalm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;   // 手機開了「減少動態」：不移動、只淡入淡出
+function setHomeSeg(k, o = {}){
   if (!HSEG.some(x => x.k === k) || k === homeSeg()) return;
+  const from = hsegIdx(homeSeg()), to = hsegIdx(k), dir = to > from ? 1 : -1;
   S.hseg = k; try { sessionStorage.setItem('royal_hseg', k); } catch(_){}
-  const bar = $('.hm-seg'); if (bar) bar.outerHTML = hsegHTML();
-  stopReadTracking(); drawHomeSeg();
-  const b = $('.hm-seg'); if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block:'start' });
+  const bar = $('.hm-seg');
+  if (bar) {   // 原地換：底色那塊才滑得過去（不重畫整排）
+    bar.dataset.on = k; bar.style.setProperty('--i', to);
+    bar.querySelectorAll('button[data-k]').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  }
+  stopReadTracking();
+  const body = $('#hm-body');
+  if (body) hmLeave(body, dir, o.dx || 0);
+  drawHomeSeg();
+  if (body) hmEnter(body, dir);
+  const b = $('.hm-seg');
+  if (b) { const tb = $('.topbar'), off = (tb ? tb.getBoundingClientRect().bottom : 0) + 6, top = b.getBoundingClientRect().top; if (top < off) window.scrollTo(0, Math.max(0, window.scrollY + top - off)); }
+}
+/** 舊內容：複製一份蓋在原地，往反方向淡出（160～200ms），真的那塊馬上換新內容 */
+function hmLeave(body, dir, dx){
+  try {
+    const host = body.offsetParent || document.body, g = body.cloneNode(true);
+    g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); g.querySelectorAll('iframe,video,audio').forEach(e => e.remove());
+    g.className = 'hm-ghost'; g.setAttribute('aria-hidden', 'true');
+    Object.assign(g.style, { left: body.offsetLeft + 'px', top: body.offsetTop + 'px', width: body.offsetWidth + 'px', height: Math.min(body.offsetHeight, innerHeight * 1.5) + 'px', transform: dx ? `translateX(${dx}px)` : '', opacity: body.style.opacity || '' });
+    host.appendChild(g);
+    const calm = hmCalm(), a = g.animate(calm ? [{ opacity: 1 }, { opacity: 0 }]
+      : [{ transform: `translateX(${dx}px)`, opacity: g.style.opacity || 1 }, { transform: `translateX(${dx - dir * 72}px)`, opacity: 0 }], { duration: calm ? 140 : 200, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'forwards' });
+    const done = () => g.remove(); a.onfinish = done; a.oncancel = done; setTimeout(done, 600);
+  } catch(_){}
+  body.style.transform = ''; body.style.opacity = '';
+}
+/** 新內容：從那一格的方向滑進來（往右邊的格子＝從右邊進來） */
+function hmEnter(body, dir){
+  try {
+    if (hmCalm()) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease' });
+    else body.animate([{ transform: `translateX(${dir * 56}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+  } catch(_){}
 }
 function drawHomeSeg(){
   const body = $('#hm-body'); if (!body) return;
   const k = homeSeg();
   body.className = 'hm-body hb-' + k;
+  hmTint(k); requestAnimationFrame(hsegFit);
   if (k === 'nu') return drawHomeNews(body);
   if (k === 'ro') return drawHomeRoyal(body);
+  if (k === 'life') return drawHomeLife(body);
   drawHomeFeed(body);
+}
+/* 👆 內容區手指左右滑＝換到隔壁那一格（2026-12-10）。
+   上下捲、往下拉更新照舊：一開始比較像上下就整個不管；螢幕最左最右 18px 留給瀏覽器的「上一頁」；
+   裡面有自己會左右捲的東西（例如照片一排）、輸入框、影片就不搶。手指拉的時候內容跟著走，最左／最右那格拉不太動（橡皮筋）。 */
+const HSW = { ok:false, on:false, x0:0, y0:0, dx:0, t0:0, el:null, base:0, tg:null };
+function hswScrollerX(t, stop){
+  for (let e = t; e && e !== stop; e = e.parentElement) {
+    if (e.scrollWidth > e.clientWidth + 2) { const ox = getComputedStyle(e).overflowX; if (ox === 'auto' || ox === 'scroll') return true; }
+  }
+  return false;
+}
+function hswReset(){ const el = HSW.el; HSW.ok = HSW.on = false; HSW.el = null; hswOff(); return el; }
+/* 手指放下的那個東西，滑到一半可能被換掉（例如動態剛載好、骨架換成貼文）；被拿掉的東西的觸控事件不會往上傳到 document，
+   所以 move／end 直接掛在手指放下的那個東西上（拿掉了也收得到），放開就拆掉 */
+function hswOff(){ const t = HSW.tg; if (!t) return; HSW.tg = null; t.removeEventListener('touchmove', hswMove); t.removeEventListener('touchend', hswUp); t.removeEventListener('touchcancel', hswCancel); }
+document.addEventListener('touchstart', e => {
+  hswOff(); HSW.ok = HSW.on = false;
+  if (e.touches.length !== 1 || !S.session || S.tab !== 'home' || S.sub || S.feeLocked) return;
+  const t = e.target, body = t && t.closest && t.closest('#hm-body'); if (!body) return;
+  if (t.closest('input,textarea,select,iframe,video,audio,[contenteditable="true"],.no-hswipe') || document.querySelector('.sheet-bg,.dialog-bg')) return;
+  const x = e.touches[0].clientX; if (x < 18 || x > innerWidth - 18) return;
+  if (hswScrollerX(t, body)) return;
+  Object.assign(HSW, { ok:true, x0:x, y0:e.touches[0].clientY, dx:0, t0:performance.now(), el:body, base:0, tg:t });
+  t.addEventListener('touchmove', hswMove, { passive:false }); t.addEventListener('touchend', hswUp); t.addEventListener('touchcancel', hswCancel);
+}, { passive:true });
+function hswMove(e){
+  if (!HSW.ok) return;
+  const t = e.touches[0], dx = t.clientX - HSW.x0, dy = t.clientY - HSW.y0;
+  if (!HSW.on) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    if (PTR.on || Math.abs(dx) < Math.abs(dy) * 1.2) { HSW.ok = false; return; }   // 比較像上下：讓它捲、讓它往下拉更新
+    HSW.on = true; HSW.base = dx > 0 ? 10 : -10;
+  }
+  if (e.cancelable) e.preventDefault();
+  const i = hsegIdx(homeSeg()), edge = (dx > 0 && i <= 0) || (dx < 0 && i >= HSEG.length - 1);
+  const d = (dx - HSW.base) * (edge ? 0.22 : 0.9);
+  HSW.dx = d; HSW.el.style.transform = `translateX(${d}px)`; HSW.el.style.opacity = String(1 - Math.min(0.4, Math.abs(d) / innerWidth * 0.7));
+}
+function hswUp(){ hswEnd(false); }
+function hswCancel(){ hswEnd(true); }
+function hswEnd(cancel){
+  if (!HSW.on) { HSW.ok = false; hswOff(); return; }
+  const d = HSW.dx, ms = Math.max(1, performance.now() - HSW.t0), el = hswReset(); if (!el) return;
+  const ni = hsegIdx(homeSeg()) + (d < 0 ? 1 : -1);
+  const far = Math.abs(d) > Math.min(90, innerWidth * 0.22) || (Math.abs(d) > 28 && Math.abs(d) / ms > 0.45);
+  if (!cancel && far && ni >= 0 && ni < HSEG.length && el.isConnected) { setHomeSeg(HSEG[ni].k, { dx: d }); return; }
+  const op = el.style.opacity || 1; el.style.transform = ''; el.style.opacity = '';   // 不夠遠：彈回原位
+  try { el.animate([{ transform: `translateX(${d}px)`, opacity: op }, { transform: 'translateX(0)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(0.23,1,0.32,1)' }); } catch(_){}
+}
+/* 📖 皇家生活誌（2026-12-10 使用者）：粉專「ROYAL LIFESTYLE 皇家生活誌」的非課程貼文（先做皇家人物誌；課程照舊在皇家活動）。
+   資料：後端 life.list 直接讀「皇家人物誌 回覆表」（同意＋全文＋發布時間到了才有；A2_Life.gs）。不上鎖：訪客、只繳場地費的人也看得到。
+   卡片像雜誌：照片（從上面對齊、底下名字字條裁掉）、ROYAL STORIES｜皇家人物誌、名字、稱號；第一篇大張，後面兩欄。點進去看大照片＋全文。 */
+const LF = { data:null, at:0 };
+const LF_KICK = 'ROYAL STORIES｜皇家人物誌';
+function lifeMastHTML(){ return `<header class="lf-mast"><small class="lf-brand">ROYAL LIFESTYLE</small><h2>皇家生活誌</h2><div class="lf-rule">${esc(LF_KICK)}</div></header>`; }
+function lifeDate(at){ const d = parseYmd(String(at || '').slice(0, 10)); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; }
+function lifeExcerpt(body){ const p = String(body || '').split(/\n\s*\n/).map(x => x.replace(/\s+/g, ' ').trim()).find(x => x && !/^ROYAL\s/i.test(x)) || ''; return p.length > 70 ? p.slice(0, 68) + '…' : p; }
+function lifePhotoHTML(x){
+  return `<span class="lf-ph">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy" data-lf>` : ''}<span class="lf-ini" aria-hidden="true">${esc(String(x.name || '皇').slice(0, 1))}</span>
+    ${x.soon ? `<span class="lf-soon">⏰ ${esc(lifeDate(x.at))} ${esc(String(x.at).slice(11, 16))} 上架・現在只有你看得到</span>` : ''}</span>`;
+}
+function lifeCardHTML(x, big){
+  return `<button class="lf-card${big ? ' lf-cover' : ''}" data-act="life-open" data-id="${esc(x.id)}" aria-label="${esc(LF_KICK + '：' + x.name)}">${lifePhotoHTML(x)}
+    <span class="lf-tx"><small class="lf-kick">${big ? esc(LF_KICK) : '皇家人物誌'}</small><b class="lf-name">${esc(x.name)}</b>${x.title ? `<span class="lf-title">${esc(x.title)}</span>` : ''}
+    ${big ? `<span class="lf-ex">${esc(lifeExcerpt(x.body))}</span><span class="lf-foot"><span class="lf-date">${esc(lifeDate(x.at))}</span><span class="lf-go">閱讀全文 ›</span></span>` : ''}</span></button>`;
+}
+function drawHomeLife(body){
+  const paint = () => {
+    if (!body.isConnected || homeSeg() !== 'life') return;
+    const D = LF.data;
+    if (!D) { body.innerHTML = lifeMastHTML() + '<div class="skeleton" style="height:420px;border-radius:22px"></div>'; return; }
+    const list = D.items || [];
+    body.innerHTML = lifeMastHTML() + (!D.on ? '<div class="lf-empty">皇家生活誌準備中，敬請期待 ✨</div>'
+      : !list.length ? '<div class="lf-empty">粉專的新文章上架後，<span class="nw">這裡就看得到 ✨</span></div>'
+      : lifeCardHTML(list[0], true) + (list.length > 1 ? `<div class="lf-grid">${list.slice(1).map(x => lifeCardHTML(x, false)).join('')}</div>` : ''));
+  };
+  paint();
+  if (LF.data && Date.now() - (LF.at || 0) < 60000) return;
+  api.lifeList().then(d => { const same = LF.data && JSON.stringify(LF.data) === JSON.stringify(d); LF.data = d; LF.at = Date.now(); if (!same) paint(); })
+    .catch(err => { if (!LF.data && body.isConnected && homeSeg() === 'life') body.innerHTML = lifeMastHTML() + `<div class="card center"><div class="muted">${esc(errText(err))}</div><button class="btn btn-outline mt" data-act="hm-reload">再試一次</button></div>`; });
+}
+/** 內文：空一行＝一段；「」開頭整段＝引言；ROYAL …｜名字 那行＝署名（靠右） */
+function lifeTextHTML(body){
+  return String(body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+    const h = esc(p).replace(/\n/g, '<br>');
+    if (/^ROYAL\s.+｜/.test(p) && p.length < 60) return `<p class="lf-sign">${h}</p>`;
+    if (/^[「『“]/.test(p) && /[」』”]\s*$/.test(p)) return `<p class="lf-q">${h}</p>`;
+    return `<p>${h}</p>`;
+  }).join('');
+}
+function renderLifeView(main){
+  const x = LF.data && (LF.data.items || []).find(y => y.id === S.lifeId);
+  if (!x) { go('home'); return; }
+  main.innerHTML = `<article class="lf-view">${lifePhotoHTML(x)}<div class="lf-vb"><small class="lf-kick">${esc(LF_KICK)}</small><h1 class="lf-name">${esc(x.name)}</h1>${x.title ? `<div class="lf-title">${esc(x.title)}</div>` : ''}
+    <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(x.body)}</div></div></article>
+    <button class="btn btn-outline lf-back" data-act="back">‹ 回皇家生活誌</button>`;
 }
 /** 📝 打卡動態（原本的首頁動態牆） */
 function drawHomeFeed(body){
@@ -6346,6 +6561,7 @@ async function homeSegRefresh(){
   const k = homeSeg();
   if (k === 'nu') { NW.at = 0; const body = $('#hm-body'); if (body) drawHomeNews(body); return; }
   if (k === 'ro') { try { await calLoad(true); } catch(_){} const body = $('#hm-body'); if (body) drawHomeRoyal(body); return; }
+  if (k === 'life') { LF.at = 0; const body = $('#hm-body'); if (body) drawHomeLife(body); return; }   // 📖 皇家生活誌
   await loadFeed(true);
 }
 /* 往下拉更新（2026-11-27 12:01 使用者：「除了按更新可以更新之外，讓使用者可以往下拉來進行更新，就像蘋果手機…」）
@@ -6566,6 +6782,7 @@ document.addEventListener('error', e=>{
     const d = document.createElement('div'); d.className = t.className; d.style.background = t.style.background || '#8A97A5';
     d.textContent = t.dataset.ini || ''; t.replaceWith(d); return;
   }
+  if (t && t.tagName==='IMG' && t.hasAttribute('data-lf') && (t.dataset.fb || !/drive\.google\.com\/thumbnail/.test(t.src))) { const ph = t.closest('.lf-ph'); if (ph) ph.classList.add('lf-noimg'); return; }   // 📖 生活誌照片讀不到
   if (t && t.tagName==='IMG' && !t.dataset.fb && /drive\.google\.com\/thumbnail/.test(t.src)) {
     t.dataset.fb = '1'; const id = new URL(t.src).searchParams.get('id'); t.src = 'https://lh3.googleusercontent.com/d/' + id + '=w1080';
   }
@@ -12656,6 +12873,7 @@ document.addEventListener('click', async e=>{
     /* 導覽 */
     case 'tab': if (el.dataset.tab==='compose' && !S.draft){ S.draft=newDraft(); const dr=store('royal_draft'); if(dr&&dr.text) S.draft.text=dr.text; } go(el.dataset.tab); break;
     case 'back': { if (S.sub==='tmember' && S.tmBack==='team'){ go(S.tab,{sub:'team'}); break; }
+      if (S.sub==='life') { const y = S.lifeY || 0; go('home'); requestAnimationFrame(() => window.scrollTo(0, y)); break; }   // 📖 回到剛剛看的位置
       if (S.sub==='cal') { if (CAL.view==='day' && CAL.direct) { go(CAL.back==='home' ? 'home' : 'account'); break; }   // 從首頁「👑 皇家活動」直接點進那一天：返回就回首頁
         if (CAL.view==='day') { CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }   // 📅 日曆 → 月曆 → 年曆 → 來的地方
         if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
@@ -12902,7 +13120,8 @@ document.addEventListener('click', async e=>{
       if (box) { box.classList.toggle('open', on); el.setAttribute('aria-expanded', String(on)); } break; }
     case 'rc-today': { const t = todayStr(); CAL.y = +t.slice(0,4); CAL.m = +t.slice(5,7); CAL.d = t; CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
     case 'rc-academy': go('academy'); break;
-    case 'hseg': setHomeSeg(el.dataset.k); break;   // 🏠 首頁三格（2026-12-01）
+    case 'hseg': setHomeSeg(el.dataset.k); break;   // 🏠 首頁四格（2026-12-01；12-10 加皇家生活誌）
+    case 'life-open': { S.lifeId = el.dataset.id; S.lifeY = window.scrollY; go('home', { sub:'life' }); break; }   // 📖 皇家生活誌：看全文
     case 'hm-news': NW.tab = el.dataset.t === 'course' ? 'course' : 'msg'; go('account', { sub:'news' }); break;
     case 'hm-cal': { const d = el.dataset.d; calInit(true); CAL.back = 'home'; CAL.direct = true; CAL.d = d; CAL.y = +d.slice(0,4); CAL.m = +d.slice(5,7); CAL.view = 'day'; CAL.anim = 'zoom'; go('account', { sub:'cal' }); break; }
     case 'hm-reload': { NW.at = 0; drawHomeSeg(); break; }
