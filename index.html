@@ -447,6 +447,17 @@ body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb
 .lf-txt .lf-q{margin:1.2em 0;padding:4px 0 4px 16px;border-left:3px solid #D6457A;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:20px;font-weight:700;line-height:1.75;color:#6B1E3F}
 .lf-txt .lf-sign{margin-top:1.4em;text-align:right;font-size:16px;font-weight:800;letter-spacing:.04em;color:#8A6A1E}
 .lf-back{margin-top:14px;width:100%}
+/* 📖 12/10 21:30：粉專其他主題（如新品牌與產品、美好生活提案、輕鬆話題…）：臉書那張配圖（3:4 整張）＋單元（各自的顏色）＋第一句 */
+.lf-post .lf-kick{color:var(--u,#B4547C)}
+.lf-ph.lf-pp{aspect-ratio:3/4;background:linear-gradient(160deg,#FBF1F5,#F1E2E9)}
+.lf-ph.lf-pp img{object-position:50% 50%}
+.lf-grid .lf-ph.lf-pp{aspect-ratio:6/7}.lf-grid .lf-ph.lf-pp img{object-position:50% 0}
+.lf-ph.lf-pp::after{display:none}
+.lf-view .lf-ph.lf-pp{aspect-ratio:3/4}
+.lf-hl{display:block;margin:4px 0 0;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:23px;font-weight:900;line-height:1.45;letter-spacing:.02em;color:#3A1424;text-wrap:balance}
+.lf-grid .lf-hl{font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lf-vb .lf-hl{font-size:25px;margin-top:6px}
+.lf-txt a{color:#A8295A;font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 .hm-lock .hl-st{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#FFF3D1;color:#7E5A05;font-weight:700}
 .nw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .nw-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);border-top:5px solid #6FA8E0}
@@ -3266,11 +3277,13 @@ function mockHonorBoard(){
 }
 /** 示範：有沒有參加衝刺班（名單是空的＝全部都算） */
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
-/** 📖 皇家生活誌的示範資料：12/10 粉專發布的第一篇皇家人物誌（已公開） */
+/** 📖 皇家生活誌的示範資料：12/10 粉專發布的第一篇皇家人物誌（已公開）＋一篇示範用的「美好生活提案」 */
 function mockLife(){
   return MockDB.life || (MockDB.life = [{ id:'L-demo-1', kind:'story', name:'王人美', title:'四星白金寰宇領袖', at:'2026-12-10 20:00', soon:false,
     photo:'https://drive.google.com/thumbnail?id=1ovb4FwIerBlNIku3_I6kG4zSln4hsJUI&sz=w1080',
-    body:'二十多年前，人美姊是一位全職媽媽。走進如新的理由很單純：想多一份收入，好好把孩子養大。\n\n從一個人開始，到後來帶出一整個皇家團隊，這些年過去，她的生活多了選擇的自由，孩子也接受了很好的教育。\n\n問她一路上最難忘的事，她說，經營二十多年，很多事早就翻頁了。現在的她，把最多的時間花在陪伴夥伴：每個星期一晚上的皇家課程，她總是在台下陪著大家一起學習，看著夥伴一個一個走出自己的路。\n\n就像她的座右銘：無私地共同成長，付出比接受更有福氣。對她來說，自己成功不算數，身邊的人一起成功，才是真的。\n\n給正在猶豫的人，她的話很簡單：把握當下，人生是可以翻轉的。\n\nROYAL 四星白金寰宇領袖｜王人美' }]);
+    body:'二十多年前，人美姊是一位全職媽媽。走進如新的理由很單純：想多一份收入，好好把孩子養大。\n\n從一個人開始，到後來帶出一整個皇家團隊，這些年過去，她的生活多了選擇的自由，孩子也接受了很好的教育。\n\n問她一路上最難忘的事，她說，經營二十多年，很多事早就翻頁了。現在的她，把最多的時間花在陪伴夥伴：每個星期一晚上的皇家課程，她總是在台下陪著大家一起學習，看著夥伴一個一個走出自己的路。\n\n就像她的座右銘：無私地共同成長，付出比接受更有福氣。對她來說，自己成功不算數，身邊的人一起成功，才是真的。\n\n給正在猶豫的人，她的話很簡單：把握當下，人生是可以翻轉的。\n\nROYAL 四星白金寰宇領袖｜王人美' },
+    { id:'L-demo-2', kind:'post', unit:'美好生活提案', name:'冬天早上起床，先喝一杯溫開水。', title:'', at:'2026-12-08 20:00', soon:false, photo:'',
+      body:'冬天早上起床，先喝一杯溫開水。\n\n天氣一冷，很多人一整天都忘了喝水。起床先喝一杯，提醒自己今天也要好好照顧身體。\n\n（示範文章）' }]);
 }
 /** 🏢 公司專區的示範資料：兩則公司訊息（一則置頂）＋一堂公司課程 */
 function mockNews(){
@@ -6442,17 +6455,35 @@ function hswEnd(cancel){
 }
 /* 📖 皇家生活誌（2026-12-10 使用者）：粉專「ROYAL LIFESTYLE 皇家生活誌」的非課程貼文（先做皇家人物誌；課程照舊在皇家活動）。
    資料：後端 life.list 直接讀「皇家人物誌 回覆表」（同意＋全文＋發布時間到了才有；A2_Life.gs）。不上鎖：訪客、只繳場地費的人也看得到。
+   12/10 21:30 改版（她：生活誌＝臉書貼文轉過來，之後還有其他主題）：後端改讀「皇家粉專 貼文排程表」，多了其他單元的貼文（kind=post）：
+   卡片＝臉書那張配圖（3:4 整張）＋單元（各自顏色）＋第一句；點進去配圖＋全文。順序跟臉書一樣（新的在前）。課程文不放（照舊在皇家活動）。
    卡片像雜誌：照片（從上面對齊、底下名字字條裁掉）、ROYAL STORIES｜皇家人物誌、名字、稱號；第一篇大張，後面兩欄。點進去看大照片＋全文。 */
 const LF = { data:null, at:0 };
 const LF_KICK = 'ROYAL STORIES｜皇家人物誌';
-function lifeMastHTML(){ return `<header class="lf-mast"><small class="lf-brand">ROYAL LIFESTYLE</small><h2>皇家生活誌</h2><div class="lf-rule">${esc(LF_KICK)}</div></header>`; }
+function lifeMastHTML(){ return `<header class="lf-mast"><small class="lf-brand">ROYAL LIFESTYLE</small><h2>皇家生活誌</h2><div class="lf-rule">粉絲專頁同步更新</div></header>`; }
+/** 單元的顏色（字在白底上都夠深）：人物誌粉紅、如新產品藍、美好生活綠、輕鬆話題紫、愛心義賣暖紅，其他金色 */
+function lifeUnitColor(u){ u = String(u || ''); return /人物誌/.test(u) ? '#B4547C' : /如新|產品/.test(u) ? '#1F6FB0' : /生活/.test(u) ? '#26784D' : /輕鬆|星座|電影/.test(u) ? '#7A57B5' : /愛心|義賣|慈善/.test(u) ? '#B04A2E' : '#8A6A1E'; }
+/** 標題＝第一句；最後的句號不顯示（不然常常自己掉到下一行） */
+function lifeHlText(x){ return String(x.name || '').replace(/[。．.]$/, ''); }
+/** 貼文全文去掉第一句（第一句已經當標題了） */
+function lifeRest(x){
+  const lines = String(x.body || '').split('\n'), hl = String(x.name || ''), i = lines.findIndex(l => l.trim());
+  if (i < 0 || !hl || hl.endsWith('…') || !lines[i].trim().startsWith(hl)) return String(x.body || '');
+  lines[i] = lines[i].trim().slice(hl.length).trim();
+  return lines.join('\n').replace(/^\s+/, '');
+}
 function lifeDate(at){ const d = parseYmd(String(at || '').slice(0, 10)); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; }
 function lifeExcerpt(body){ const p = String(body || '').split(/\n\s*\n/).map(x => x.replace(/\s+/g, ' ').trim()).find(x => x && !/^ROYAL\s/i.test(x)) || ''; return p.length > 70 ? p.slice(0, 68) + '…' : p; }
 function lifePhotoHTML(x){
-  return `<span class="lf-ph">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy" data-lf>` : ''}<span class="lf-ini" aria-hidden="true">${esc(String(x.name || '皇').slice(0, 1))}</span>
+  const post = x.kind === 'post';
+  if (post && !x.photo && !x.soon) return '';
+  return `<span class="lf-ph${post ? ' lf-pp' : ''}${post && !x.photo ? ' lf-noimg' : ''}">${x.photo ? `<img src="${esc(x.photo)}" alt="${esc(x.name)}" loading="lazy" data-lf>` : ''}<span class="lf-ini" aria-hidden="true">${esc(post ? '📖' : String(x.name || '皇').slice(0, 1))}</span>
     ${x.soon ? `<span class="lf-soon">⏰ ${esc(lifeDate(x.at))} ${esc(String(x.at).slice(11, 16))} 上架・現在只有你看得到</span>` : ''}</span>`;
 }
 function lifeCardHTML(x, big){
+  if (x.kind === 'post') return `<button class="lf-card lf-post${big ? ' lf-cover' : ''}" data-act="life-open" data-id="${esc(x.id)}" aria-label="${esc((x.unit || '皇家生活誌') + '：' + x.name)}" style="--u:${lifeUnitColor(x.unit)}">${lifePhotoHTML(x)}
+    <span class="lf-tx"><small class="lf-kick">${esc(x.unit || '皇家生活誌')}</small><b class="lf-hl">${esc(lifeHlText(x))}</b>
+    ${big ? `<span class="lf-ex">${esc(lifeExcerpt(lifeRest(x)))}</span><span class="lf-foot"><span class="lf-date">${esc(lifeDate(x.at))}</span><span class="lf-go">閱讀全文 ›</span></span>` : ''}</span></button>`;
   return `<button class="lf-card${big ? ' lf-cover' : ''}" data-act="life-open" data-id="${esc(x.id)}" aria-label="${esc(LF_KICK + '：' + x.name)}">${lifePhotoHTML(x)}
     <span class="lf-tx"><small class="lf-kick">${big ? esc(LF_KICK) : '皇家人物誌'}</small><b class="lf-name">${esc(x.name)}</b>${x.title ? `<span class="lf-title">${esc(x.title)}</span>` : ''}
     ${big ? `<span class="lf-ex">${esc(lifeExcerpt(x.body))}</span><span class="lf-foot"><span class="lf-date">${esc(lifeDate(x.at))}</span><span class="lf-go">閱讀全文 ›</span></span>` : ''}</span></button>`;
@@ -6475,7 +6506,7 @@ function drawHomeLife(body){
 /** 內文：空一行＝一段；「」開頭整段＝引言；ROYAL …｜名字 那行＝署名（靠右） */
 function lifeTextHTML(body){
   return String(body || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
-    const h = esc(p).replace(/\n/g, '<br>');
+    const h = esc(p).replace(/\n/g, '<br>').replace(/https?:\/\/[^\s<>"'（）「」，。、！？]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);   // 網址可以點（12/10）
     if (/^ROYAL\s.+｜/.test(p) && p.length < 60) return `<p class="lf-sign">${h}</p>`;
     if (/^[「『“]/.test(p) && /[」』”]\s*$/.test(p)) return `<p class="lf-q">${h}</p>`;
     return `<p>${h}</p>`;
@@ -6484,6 +6515,12 @@ function lifeTextHTML(body){
 function renderLifeView(main){
   const x = LF.data && (LF.data.items || []).find(y => y.id === S.lifeId);
   if (!x) { go('home'); return; }
+  if (x.kind === 'post') {
+    main.innerHTML = `<article class="lf-view lf-post" style="--u:${lifeUnitColor(x.unit)}">${lifePhotoHTML(x)}<div class="lf-vb"><small class="lf-kick">${esc(x.unit || '皇家生活誌')}</small><h1 class="lf-hl">${esc(lifeHlText(x))}</h1>
+      <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(lifeRest(x))}</div></div></article>
+      <button class="btn btn-outline lf-back" data-act="back">‹ 回皇家生活誌</button>`;
+    return;
+  }
   main.innerHTML = `<article class="lf-view">${lifePhotoHTML(x)}<div class="lf-vb"><small class="lf-kick">${esc(LF_KICK)}</small><h1 class="lf-name">${esc(x.name)}</h1>${x.title ? `<div class="lf-title">${esc(x.title)}</div>` : ''}
     <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(x.body)}</div></div></article>
     <button class="btn btn-outline lf-back" data-act="back">‹ 回皇家生活誌</button>`;
