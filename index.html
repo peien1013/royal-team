@@ -7171,7 +7171,7 @@ function openVideo(p){
   const r = p.video.ratio > 0 ? p.video.ratio : 16/9, fresh = Date.now() - (p.postedAt || 0) < 15*60000;
   const lb = document.createElement('div'); lb.className = 'lightbox vplay';
   lb.innerHTML = `<div class="vp-box" style="--vr:${r}">${p.video.local ? `<video src="${esc(p.video.local)}" controls autoplay playsinline></video>`
-      : `<iframe src="${esc(p.video.url)}" title="${esc(p.author.name)} 的影片" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`}</div>
+      : `<iframe credentialless src="${esc(p.video.url)}" title="${esc(p.author.name)} 的影片" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`}</div>
     ${fresh && !p.video.local ? '<div class="vp-hint">剛上傳的影片，雲端硬碟要幾分鐘整理；還不能播的話，等一下再點開</div>' : ''}<button>關閉 ✕</button>`;
   lb.addEventListener('click', e => { if (e.target.tagName === 'BUTTON' || e.target === lb) lb.remove(); });
   document.body.appendChild(lb);
@@ -7821,6 +7821,8 @@ async function leaveAsk(id){
      過期後端就不給夥伴連結（replayGone），卡片上寫「保留到幾月幾號」，剩 3 天變橘色提醒。
    ・15:24 使用者：「這個會議他需要回覆心得，還有回放功能」→ 每部影片下面直接有「✍️ 寫心得」，播放畫面也有「看完寫心得」。
    ・連結只給登入的夥伴看到；但影片本身是「知道連結就能看」，所以課程公告可以寫「請勿轉傳」，播放時會顯示。
+   ・2026-12-10 別人的 vivo 播雲端硬碟回放出現 Google「401 格式錯誤」：手機瀏覽器登入的 Google 要重新登入，Google 不准在內嵌框登入。
+     → 雲端硬碟的內嵌框都加 credentialless（不帶手機的 Google 登入，當沒登入的人看；檔案本來就公開）。iPhone 等不支援的會忽略、照舊。
    ===================================================================== */
 function replayKind(u){
   u = String(u||'');
@@ -7896,7 +7898,7 @@ function openReplay(c){
   const bg = document.createElement('div'); bg.className = 'rp-bg'; bg.id = 'rp-player';
   bg.innerHTML = `<div class="rp-box" role="dialog" aria-modal="true" aria-label="回放：${esc(c.title)}">
     <div class="rp-top"><button class="rp-x" data-x>✕ 關閉</button></div>
-    ${k.embed ? `<div class="rp-video${k.k==='drive'?' rp-drv':''}"><iframe src="${esc(k.embed)}" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+    ${k.embed ? `<div class="rp-video${k.k==='drive'?' rp-drv':''}"><iframe${k.k==='drive'?' credentialless':''} src="${esc(k.embed)}" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
       : `<div class="rp-novid"><div class="rp-ic" aria-hidden="true">🎬</div><div>這部錄影在${zoom?' Zoom ':'別的網站'}上，按下面的按鈕打開${pass?'；<b>先複製密碼</b>，打開後貼上':''}</div></div>`}
     <div class="rp-meta"><h3>${esc(c.title)}</h3><div class="rp-sub">${fullZh(c.date)}${c.teacher?`・${esc(c.teacher)}`:''}</div>
       <div class="rp-until">🗓 這部影片保留到 ${fullZh(rpUntil(c))}，之後就會刪除</div>
@@ -8268,7 +8270,7 @@ function driveView(pv, orig, title){
   driveClose();
   const d = document.createElement('div'); d.className = 'dv'; d.id = 'dv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', title || '檔案');
   d.innerHTML = `<div class="dv-bar"><button type="button" class="dv-back" data-dv="close">‹ 返回</button><b>${esc(title || '檔案')}</b>${orig ? `<a class="dv-out" href="${esc(orig)}" target="_blank" rel="noopener" aria-label="用別的方式打開">↗</a>` : ''}</div>
-    <div class="dv-load">檔案打開中…</div><iframe src="${esc(pv)}" title="${esc(title || '檔案')}" allow="fullscreen"></iframe>`;
+    <div class="dv-load">檔案打開中…</div><iframe credentialless src="${esc(pv)}" title="${esc(title || '檔案')}" allow="fullscreen"></iframe>`;
   d.querySelector('iframe').onload = () => d.classList.add('ok');
   d.addEventListener('click', e => { if (e.target.closest('[data-dv="close"]')) driveClose(); });
   document.body.appendChild(d); document.body.classList.add('dv-on');
