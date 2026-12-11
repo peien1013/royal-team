@@ -2222,6 +2222,8 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .btn-xl{min-height:64px;font-size:20px}
 .install-cta{background:var(--gold-soft);border:2px solid var(--gold-line);border-radius:16px;padding:14px;margin-bottom:6px;text-align:center;display:grid;gap:6px}
 .install-cta b{font-size:18px}
+.bind-tip{background:var(--gold-soft);border:2px solid var(--gold-line);border-radius:16px;padding:12px 14px;margin:2px 0 8px;text-align:center;display:grid;gap:6px}
+.bind-tip b{font-size:18px}.bind-tip .small{line-height:1.5}.bind-tip .btn{margin-top:4px;background:#fff}
 .ic-n{display:inline-block;justify-self:center;margin:4px auto 2px;padding:2px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:13px;font-weight:700}
 .login>.ic-n{display:block;width:max-content}
 /* 🌌 登入頁流體長虹玻璃背景（2026-12-08 使用者）：只有登入畫面有；進 APP 就拿掉。白色登入卡加深一點，字、按鈕不受背景影響 */
@@ -2850,6 +2852,9 @@ const NU_IC = '<img class="nu-ic" src="'+'badges/logo-nuskin.png'+'" alt="">';
 CONFIG.MODE = (CONFIG.API_URL && !CONFIG.API_URL.startsWith('__')) ? 'live' : 'demo';   // 沒填後端網址＝示範模式
 CONFIG.APP_URL = location.origin + location.pathname.replace(/index\.html$/, '');
 const SESSION_KEY = CONFIG.MODE === 'live' ? 'royal_session' : 'royal_demo_session';
+/** 🔐 有登入憑證就先用，到期以後端為準（2026-12-11）：後端每天第一次使用會自動延長，但手機上存的到期日是登入那天算的、不會跟著改，
+ *  原本拿它判斷 → 登入滿 30 天的人一打開就被當成過期、要重新登入。真的過期時後端會回 LOGIN_EXPIRED，照常回登入頁。 */
+const hasSess = s => !!(s && s.token);
 
 /* ---------- 小工具 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -4348,7 +4353,7 @@ const GasApi = {
   liffLogin(idToken){ return this.call('auth.liff', { idToken }, {retry:1}); },
   pairFinish(pair){ return this.call('auth.pairFinish', { pair }, {retry:0}); },
   emailSend(email){ return this.call('auth.emailSend', {email}, {retry:0}); },
-  emailVerify(email, code){ return this.call('auth.emailVerify', {email, code}, {retry:0}); },
+  emailVerify(email, code, bind){ return this.call('auth.emailVerify', bind ? {email, code, bind} : {email, code}, {retry:0}); },
   apply(p){ return this.call('member.apply', p, {retry:0}); },
   setAvatar(avatar){ return this.call('member.avatar', {avatar}, {retry:1}); },
   logout(){ return this.call('auth.logout', {}, {retry:0}); },
@@ -4994,8 +4999,8 @@ function renderLogin(step='start', extra={}){
       <button class="btn btn-ghost" data-act="login-new" data-method="${esc(extra.method)}">我是第一次加入（看申請流程）</button>
       <button class="btn btn-outline" data-act="login-back">回上一步</button></div>`;
   } else if (step==='email') {
-    app.innerHTML = `<div class="login">${head}
-      <label class="lbl" for="em">你的 Email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" placeholder="例如：xiaomei@gmail.com">
+    app.innerHTML = `<div class="login">${head}${msg}${S.bindTicket ? '<div class="notice info mb">請用<b>你之前加入時的 Email</b> 登入。<br>登入後會幫你把這個 LINE 綁好，以後在 LINE 打開皇家就自動登入。</div>' : ''}
+      <label class="lbl" for="em">你的 Email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" placeholder="例如：xiaomei@gmail.com" value="${esc(CONFIG.MODE==='live' ? store('royal_email_last')||'' : '')}">
       <div id="em-err" class="notice err hidden"></div>
       <button class="btn btn-primary mt" data-act="email-send">寄驗證碼給我</button>
       <button class="btn btn-outline" data-act="login-back">回上一步</button></div>`;
@@ -5062,7 +5067,7 @@ function renderLogin(step='start', extra={}){
       <div id="ap-err" class="notice err hidden"></div>
       <button class="btn btn-primary mt" data-act="apply-send" data-ticket="${esc(A.ticket)}">${S.apAuto===false?'送出申請':'送出，加入皇家團隊'}</button>
       <button class="btn btn-outline mt" data-act="ap-prev">上一步</button>`;
-    app.innerHTML = `<div class="login" style="justify-content:flex-start">${head}${dots}${body}</div>`;
+    app.innerHTML = `<div class="login" style="justify-content:flex-start">${head}${A.step===1 && A.ticket && !S.apEmail && !owner ? bindTipHTML(A.ticket) : ''}${dots}${body}</div>`;
     if (A.step===3) (async () => {
       const box = $('#ap-ups'), inp = $('#ap-upname'); let ups = A.ups;
       const sync = () => { $$('[data-up]', box).forEach(x=>x.classList.toggle('on', x.dataset.up===A.uplineId));
@@ -5158,7 +5163,7 @@ async function handleLineReturn(params){
   const pend = store('royal_line_pending');
   if (pend && pend.state === st) return pollLine(pend);   // 同一個視窗：直接領結果
   const mine = store(SESSION_KEY);
-  if (inLineApp() && mine && mine.expiresAt > Date.now()) {   // LINE 裡本來就登入了：直接進去，提醒他回主畫面（主畫面的皇家會自己領到結果）
+  if (inLineApp() && hasSess(mine)) {   // LINE 裡本來就登入了：直接進去，提醒他回主畫面（主畫面的皇家會自己領到結果）
     await enterWithSession(mine);
     return toast('LINE 確認完成 ✅ 回到手機主畫面的「皇家」，就會自動登入', 'ok');
   }
@@ -5167,6 +5172,18 @@ async function handleLineReturn(params){
     return startLineLogin();
   }
   renderLogin('line-other');                               // 另一個瀏覽器：請他回到 APP
+}
+/** 🟢 這張「等待中」的單子是在 LINE 裡、同一個畫面跳去 LINE 確認的（不是桌面的皇家請 LINE 幫忙的號碼登入）。
+ *  這種單子 LINE 確認完會帶著結果跳回同一個畫面；打開 APP 時還留著單子＝上次沒走完，不要一直等（2026-12-11 16:15 使用者「進不去」）。 */
+const lineSameWin = pend => !!pend && !pend.pair && inLineApp();
+async function quickLinePoll(pend){
+  store('royal_line_pending', null);
+  renderLogin('busy', {text:'登入中…'});
+  try {
+    const r = await api.linePoll({ state:pend.state, secret:pend.secret });
+    if (r && r.status && r.status !== 'waiting') { store('royal_line_done', { state:pend.state, r, at:Date.now() }); await handleAuth(r); return true; }
+  } catch(_){}
+  return false;
 }
 /** 第三步：原本的 APP 用自己的鑰匙去領登入結果 */
 let polling = false;
@@ -5222,26 +5239,54 @@ function loadLiffSdk(){
   if (window.liff) return Promise.resolve();
   return new Promise((res, rej) => { const el = document.createElement('script'); el.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js'; el.onload = () => res(); el.onerror = () => rej(new Error('LOAD')); document.head.appendChild(el); });
 }
+/** 🟢 LINE 給的身分證明只能用 1 小時，LINE 的工具卻會一直拿手機裡存的那張（2026-12-11）：過期就丟掉，讓 LINE 重給一張 */
+const LIFF_KEY = () => 'LIFF_STORE:' + CONFIG.LIFF_ID + ':';
+function liffForget(){
+  try { [localStorage, sessionStorage].forEach(st => Object.keys(st).forEach(k => { if (k.indexOf(LIFF_KEY()) === 0) st.removeItem(k); })); } catch(_){}
+}
+function liffIdOld(){
+  try { const d = JSON.parse(localStorage.getItem(LIFF_KEY() + 'decodedIDToken') || 'null'); return !!(d && d.exp && d.exp * 1000 < Date.now() + 60000); } catch(_) { return false; }
+}
+/** 身分證明不能用：丟掉、重新打開一次（同一次只重來一次，免得一直重開） */
+function liffRetry(){
+  try { if (sessionStorage.getItem('royal_liff_retry')) return false; sessionStorage.setItem('royal_liff_retry', '1'); } catch(_) { return false; }
+  try { liff.logout(); } catch(_){}
+  liffForget();
+  location.reload();
+  return true;
+}
 async function liffLogin(){
   renderLogin('busy', {text:'LINE 自動登入中…'});
   try {
     await loadLiffSdk();
-    await liff.init({ liffId: CONFIG.LIFF_ID }); window.__liffReady = 1;
+    if (liffIdOld()) liffForget();
+    try { await liff.init({ liffId: CONFIG.LIFF_ID }); } catch(e) { return liffRetry(); }   // 舊的登入資料讓 LINE 工具打不開：丟掉重來一次
+    window.__liffReady = 1;
     if (!liff.isInClient()) return false;
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: CONFIG.APP_URL }); return true; }
     const idToken = liff.getIDToken();
-    if (!idToken) return false;
-    const r = await api.liffLogin(idToken);
+    if (!idToken) return liffRetry();
+    let r;
+    try { r = await api.liffLogin(idToken); }
+    catch(e) { if (e && e.message === 'LINE_FAILED' && liffRetry()) return true; throw e; }
+    try { sessionStorage.removeItem('royal_liff_retry'); } catch(_){}
     await handleAuth(r);
     return true;
   } catch(e) { return false; }
 }
 /** 登入結果：已核准→進入；第一次→填申請；審核中→等待 */
-async function handleAuth(r){
+async function handleAuth(r, o={}){
+  S.apEmail = !!o.email;   // 📧 用 Email 驗證完才到填資料：不用再問「之前用 Email 加入過嗎」
   if (r.status === 'ok') return enterWithSession(r);
   if (r.status === 'new') { S.apAuto = r.auto !== false; return renderLogin('apply', {ticket:r.ticket, suggestedName:r.suggestedName, suggestedPicture:r.suggestedPicture||''}); }
   if (r.status === 'pending') return renderLogin('wait');
   return renderLogin('rejected');
+}
+/** 📧 Email 加入的夥伴在 LINE 裡打開（2026-12-11）：他的 LINE 還沒綁到帳號，會被當成新朋友、帶去填資料。
+ *  多一顆「我之前用 Email 加入過」→ 用 Email 驗證一次 → 後端順便把這個 LINE 綁到他的帳號，以後在 LINE 裡打開就自動登入。 */
+function bindTipHTML(ticket){
+  return `<div class="bind-tip"><b>已經是皇家夥伴了嗎？</b><div class="small">之前是用 <b>Email</b> 登入的，不用再填一次資料。<br>按下面登入一次，以後在 LINE 打開皇家就會自動登入。</div>
+    <button class="btn btn-outline" data-act="bind-email" data-ticket="${esc(ticket)}">📧 我之前用 Email 加入過</button></div>`;
 }
 async function enterWithSession(r){
   S.session = { token:r.token, expiresAt:r.expiresAt };
@@ -10627,6 +10672,7 @@ function renderSettings(main){
       <div class="muted small mb">綁好就不用再登入，平常不用登出。</div>
       <div class="kv"><span class="k">LINE</span><span class="v">${has('LINE')?'<span class="pill ok">已綁定</span>':'<span class="pill gray">未綁定</span>'}</span></div>
       <div class="kv"><span class="k">Email</span><span class="v">${has('EMAIL')?'<span class="pill ok">已綁定</span>':'<span class="pill gray">未綁定</span>'}</span></div>
+      ${has('EMAIL') && !has('LINE') ? '<div class="hint">想綁 LINE：在 LINE 群組點皇家的連結打開，看到填資料的畫面時，按「📧 我之前用 Email 加入過」登入一次就綁好了，以後在 LINE 裡自動登入。</div>' : ''}
       <button class="btn btn-outline mt" data-act="logout">登出</button>
       <button class="link-btn danger mt" data-act="logout-all">換手機或不放心？登出所有裝置</button></details>`;
 }
@@ -12844,14 +12890,15 @@ document.addEventListener('click', async e=>{
     case 'login-line': store('royal_guest_intent', null); if (S.ap) { S.ap.kind = undefined; S.ap.step = 1; } if (CONFIG.MODE==='live') lineLinkTapped(e); else renderLogin('who',{method:'LINE'}); break;
     case 'login-guest': store('royal_guest_intent', Date.now()); if (S.ap) { S.ap.kind = undefined; S.ap.step = 1; } if (CONFIG.MODE==='live') { if (el.getAttribute('href')) lineLinkTapped(e); else { e.preventDefault(); toast('LINE 準備中，請等一下再按'); } } else renderLogin('who',{method:'LINE'}); break;   // 👥 訪客
     case 'login-oauth': store('royal_line_pending', null); startLineLogin(); break;   // 號碼登入不成：改回原本的 LINE 登入
-    case 'login-email': renderLogin('email'); break;
-    case 'login-back': store('royal_line_pending', null); renderLogin('start'); break;
+    case 'login-email': S.bindTicket = ''; renderLogin('email'); break;
+    case 'bind-email': S.bindTicket = el.dataset.ticket || ''; renderLogin('email'); break;   // 📧 LINE 的新朋友頁：我之前用 Email 加入過
+    case 'login-back': store('royal_line_pending', null); store('royal_email_pending', null); S.bindTicket = ''; renderLogin('start'); break;
     case 'email-send': {
       const v=$('#em').value.trim(), x=$('#em-err');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ x.textContent='Email 格式看起來不對，請再檢查一次。'; x.classList.remove('hidden'); return; }
       if (CONFIG.MODE!=='live') { renderLogin('code',{email:v}); break; }
       el.disabled=true; el.innerHTML='<span class="spinner"></span> 寄送中…';
-      try { await api.emailSend(v); renderLogin('code',{email:v}); }
+      try { await api.emailSend(v); store('royal_email_pending', {email:v, at:Date.now(), bind:S.bindTicket||''}); renderLogin('code',{email:v}); }
       catch(err){ el.disabled=false; el.textContent='寄驗證碼給我'; x.textContent=errText(err); x.classList.remove('hidden'); }
       break; }
     case 'email-verify': {
@@ -12859,7 +12906,15 @@ document.addEventListener('click', async e=>{
       if (CONFIG.MODE!=='live') { if (!/^\d{6}$/.test(code)){ x.textContent='請輸入信裡的 6 位數驗證碼。'; x.classList.remove('hidden'); return; } renderLogin('who',{method:'Email'}); break; }
       if (!/^\d{6}$/.test(code)) { x.textContent='請輸入信裡的 6 位數字。'; x.classList.remove('hidden'); return; }
       el.disabled=true; el.innerHTML='<span class="spinner"></span> 確認中…';
-      try { await handleAuth(await api.emailVerify(el.dataset.email, code)); }
+      try {
+        const r = await api.emailVerify(el.dataset.email, code, S.bindTicket || '');
+        store('royal_email_pending', null); store('royal_email_last', el.dataset.email);
+        if (S.bindTicket && r.status === 'new') { renderLogin('email', {msg:'「' + el.dataset.email + '」還沒有加入過皇家。請看看 Email 有沒有打錯，再試一次。'}); break; }   // 綁 LINE 時打錯 Email：不要帶去重新申請
+        S.bindTicket = '';
+        if (r.bound) store('royal_line_tip', Date.now());
+        await handleAuth(r, {email:true});
+        if (r.bound) setTimeout(() => toast('已經幫你綁好 LINE ✅ 以後在 LINE 打開皇家，就會自動登入', 'ok'), 900);
+      }
       catch(err){ el.disabled=false; el.textContent='確認'; x.textContent=errText(err); x.classList.remove('hidden'); }
       break; }
     case 'login-existing': el.disabled=true; el.innerHTML='<span class="spinner"></span> 登入中…'; await enterApp(el.dataset.method); break;
@@ -13575,7 +13630,7 @@ async function txPrevMark(k){
   const params = new URLSearchParams(location.search);
   if (TXPREV) txPrevInit();   // ✏️ 改字後台右邊的手機預覽
   if (params.get('texts') === '1') {   // ✏️ 改字後台（2026-11-30）
-    const ss = store(SESSION_KEY); if (ss && ss.expiresAt > Date.now()) S.session = ss;
+    const ss = store(SESSION_KEY); if (hasSess(ss)) S.session = ss;
     return renderTextConsole();
   }
   try {   // 被手機桌面的皇家叫起來（?pair=…，LIFF 會包在 liff.state 裡）：記下來，登入後問他要不要幫桌面的皇家登入
@@ -13593,20 +13648,27 @@ async function txPrevMark(k){
   const lr = CONFIG.MODE==='live' ? lineReturnParams() : null;
   if (lr) return handleLineReturn(lr);
   const pend = store('royal_line_pending');
-  if (CONFIG.MODE==='live' && pend && Date.now() - pend.at < 15*60000) return pollLine(pend);
+  if (CONFIG.MODE==='live' && pend && Date.now() - pend.at < 15*60000) {
+    if (!lineSameWin(pend)) return pollLine(pend);
+    if (await quickLinePoll(pend)) return;   // 🟢 LINE 裡上次沒走完：有結果就進去，沒有就照平常自動登入（2026-12-11 卡在「等待 LINE 確認」）
+  }
   const sess = store(SESSION_KEY);
-  if (!(sess && sess.expiresAt > Date.now())) api.textsGet().then(r => {   // ✏️ 還沒登入：拿最新改過的字，有變就重畫登入頁／邀請頁
+  if (!hasSess(sess)) api.textsGet().then(r => {   // ✏️ 還沒登入：拿最新改過的字，有變就重畫登入頁／邀請頁
     if (r && 'loginTheme' in r) fgSetTheme(r.loginTheme);   // 🌌 登入背景配色（設定分頁 loginTheme）
     if (!r || !setTexts(r.texts || {}) || S.session) return;
     if (document.activeElement && document.activeElement.matches('input,textarea')) return;
     if ($('.inv-page') && inviteGet()) renderInvite(inviteGet()); else if ($('.login [data-act="login-email"]')) renderLogin('start');
   }).catch(()=>{});
-  if (!(sess && sess.expiresAt > Date.now()) && GUEST_ON && inviteGet()) return renderInvite(inviteGet());   // 還沒登入：先看課程介紹，再用 LINE 註冊
-  if (!(sess && sess.expiresAt > Date.now()) && liffWanted()) {   // 在 LINE 裡打開、還沒登入：直接用 LINE 的身分登入
+  if (!hasSess(sess) && GUEST_ON && inviteGet()) return renderInvite(inviteGet());   // 還沒登入：先看課程介紹，再用 LINE 註冊
+  if (CONFIG.MODE==='live' && !hasSess(sess)) {   // 📧 剛寄了驗證碼、跑去看信，回來 APP 被手機重新整理了：直接回到「輸入驗證碼」（2026-12-11）
+    const ep = store('royal_email_pending');
+    if (ep && ep.email && Date.now() - ep.at < 10*60000) { S.bindTicket = ep.bind || ''; return renderLogin('code', {email:ep.email}); }
+  }
+  if (!hasSess(sess) && liffWanted()) {   // 在 LINE 裡打開、還沒登入：直接用 LINE 的身分登入
     if (await liffLogin()) return;
     return renderLogin('start');
   }
-  if (sess && sess.expiresAt > Date.now()) {
+  if (hasSess(sess)) {
     S.session = sess;
     fgSplash();   // 🌌 開場畫面（APP 在底下照常載入）
     const last = CONFIG.MODE==='live' ? store('royal_home_last') : null;
@@ -13633,7 +13695,13 @@ async function txPrevMark(k){
 // iPhone 主畫面 APP：從 LINE 切回來時，繼續領登入結果
 document.addEventListener('visibilitychange', ()=>{
   const pend = store('royal_line_pending');
-  if (document.visibilityState==='visible' && CONFIG.MODE==='live' && pend && !S.session) pollLine(pend);
+  if (document.visibilityState==='visible' && CONFIG.MODE==='live' && pend && !S.session && !lineSameWin(pend)) pollLine(pend);
+});
+// 🟢 LINE 裡：從「正在前往 LINE…」按返回回來（手機把舊畫面原封不動拿出來）→ 回到登入頁，不要一直轉圈
+window.addEventListener('pageshow', e => {
+  const pend = store('royal_line_pending');
+  if (!e.persisted || CONFIG.MODE!=='live' || S.session || !pend || !lineSameWin(pend)) return;
+  store('royal_line_pending', null); renderLogin('start');
 });
 </script>
 </body>
