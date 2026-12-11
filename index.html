@@ -4985,6 +4985,14 @@ function renderLogin(step='start', extra={}){
       <span class="spinner" style="border-color:#cfe0f0;border-top-color:var(--brand);width:30px;height:30px"></span></div>
       <button class="btn btn-outline" data-act="login-back">取消，回登入頁</button>
       <button class="btn btn-ghost btn-sm" data-act="login-oauth">LINE 沒有打開？改用另一種方式登入</button></div>`;
+  } else if (step==='pair-noline') {   // 🤖 安卓：本來要打開 LINE，卻又回到皇家（2026-12-11）
+    app.innerHTML = `<div class="login">${head}<div class="card center" style="box-shadow:none;border:2px solid var(--line)">
+      <div style="font-size:34px">📱</div><h2 style="margin:2px 0 6px">LINE 沒有打開</h2>
+      <p class="muted" style="margin:0 0 12px">請按綠色按鈕再試一次，<br>LINE 打開後核對號碼 <b>${esc(extra.no||'')}</b>。</p>
+      <a class="btn btn-line" href="${esc(extra.url||'')}" data-act="pair-retry">${LINE_IC}<span>打開 LINE 再試一次</span></a></div>
+      <button class="btn btn-outline" data-act="login-oauth">改用 LINE 帳號密碼登入</button>
+      <button class="btn btn-ghost btn-sm" data-act="login-back">取消，回登入頁</button>
+      <div class="hint center">還是不行：打開 LINE、點群組裡皇家的連結，<br>在 LINE 裡就能直接用。</div></div>`;
   } else if (step==='line-other') {
     app.innerHTML = `<div class="login">${head}<div class="card center" style="box-shadow:none;border:2px solid var(--line)"><div style="font-size:44px">✅</div>
       <h2>LINE 確認完成</h2><p class="muted" style="margin:0">請回到手機主畫面上的「皇家」APP，<br>它會自動幫你登入。</p></div>
@@ -5113,7 +5121,14 @@ function lineAuthUrl(st, nonce){
 /** 手機（還沒在 LINE 裡）：「用 LINE 登入」改成打開 LINE 裡的皇家（LIFF，會自動登入），在那邊按確定幫這裡登入，
  *  不用等 LINE 確認完再跳回瀏覽器（2026-11-26 夥伴 iPhone、安卓都卡在「等待 LINE 確認」）。電腦、LINE 裡照舊。 */
 const usePair = () => CONFIG.MODE==='live' && /^\d+-\w+$/.test(CONFIG.LIFF_ID||'') && !inLineApp() && (isIOS() || /Android/i.test(navigator.userAgent));
-const pairUrl = st => 'https://liff.line.me/' + CONFIG.LIFF_ID + '?pair=' + st;
+const pairUrlPlain = st => 'https://liff.line.me/' + CONFIG.LIFF_ID + '?pair=' + st;
+/** 🤖 安卓：直接指定「用 LINE 打開」，不讓手機自己猜（2026-12-11 使用者「轉出去主畫面上的 一直串不到」）。
+ *  有些安卓手機（三星、OPPO 等）點 liff.line.me 不會開 LINE，而是又打開桌面的皇家自己 → 一直停在核對號碼。沒裝 LINE 時照舊打開網址。 */
+const isAndroidPhone = () => /Android/i.test(navigator.userAgent) && !isIOS();
+const pairUrl = st => !isAndroidPhone() ? pairUrlPlain(st)
+  : 'intent://liff.line.me/' + CONFIG.LIFF_ID + '?pair=' + st + '#Intent;scheme=https;package=jp.naver.line.android;S.browser_fallback_url=' + encodeURIComponent(pairUrlPlain(st)) + ';end';
+/** 🤖 本來要打開 LINE，手機卻又打開皇家自己（網址帶著號碼、不在 LINE 裡）：記下號碼，不要一直等 */
+let PAIR_BACK = '';
 const pairNo = st => String(parseInt(String(st).slice(0, 6), 16) % 90 + 10);
 function prepLineLogin(force){
   if (!force && LINE_PREP && Date.now() - LINE_PREP.at < 10*60000) return LINE_PREP;
@@ -5187,9 +5202,9 @@ async function quickLinePoll(pend){
 }
 /** 第三步：原本的 APP 用自己的鑰匙去領登入結果 */
 let polling = false;
-async function pollLine(pend){
+async function pollLine(pend, o){
   if (polling) return; polling = true;
-  if (pend.pair) renderLogin('pair-wait', {no:pairNo(pend.state)});
+  if (pend.pair) renderLogin(o && o.noline ? 'pair-noline' : 'pair-wait', {no:pairNo(pend.state), url:pairUrl(pend.state)});
   else renderLogin('busy', {text:'等待 LINE 確認…（確認完請回到這個畫面）', cancel:true});
   try {
     // 只有「看得到的那個畫面」去領結果：同一支手機開了兩個分頁時，不會兩邊搶（2026-11-25 夥伴看到「登入等太久了」）
@@ -12890,6 +12905,7 @@ document.addEventListener('click', async e=>{
     case 'login-line': store('royal_guest_intent', null); if (S.ap) { S.ap.kind = undefined; S.ap.step = 1; } if (CONFIG.MODE==='live') lineLinkTapped(e); else renderLogin('who',{method:'LINE'}); break;
     case 'login-guest': store('royal_guest_intent', Date.now()); if (S.ap) { S.ap.kind = undefined; S.ap.step = 1; } if (CONFIG.MODE==='live') { if (el.getAttribute('href')) lineLinkTapped(e); else { e.preventDefault(); toast('LINE 準備中，請等一下再按'); } } else renderLogin('who',{method:'LINE'}); break;   // 👥 訪客
     case 'login-oauth': store('royal_line_pending', null); startLineLogin(); break;   // 號碼登入不成：改回原本的 LINE 登入
+    case 'pair-retry': { const pd = store('royal_line_pending'); if (pd) store('royal_line_pending', Object.assign(pd, { at:Date.now() })); } break;   // 🤖 再試一次打開 LINE（連結自己開，不擋）
     case 'login-email': S.bindTicket = ''; renderLogin('email'); break;
     case 'bind-email': S.bindTicket = el.dataset.ticket || ''; renderLogin('email'); break;   // 📧 LINE 的新朋友頁：我之前用 Email 加入過
     case 'login-back': store('royal_line_pending', null); store('royal_email_pending', null); S.bindTicket = ''; renderLogin('start'); break;
@@ -13637,6 +13653,11 @@ async function txPrevMark(k){
     let pv = params.get('pair'); const ls = params.get('liff.state');
     if (!pv && ls) { const i = ls.indexOf('?'); pv = new URLSearchParams(i >= 0 ? ls.slice(i + 1) : ls).get('pair'); }
     if (pv && /^[\w-]{16,80}$/.test(pv) && inLineApp()) sessionStorage.setItem('royal_pair', JSON.stringify({ p:pv, at:Date.now() }));
+    else if (pv && !inLineApp()) {   // 🤖 LINE 沒打開、又回到皇家自己（2026-12-11）
+      PAIR_BACK = pv;
+      ['pair', 'liff.state', 'liff.referrer', 'from'].forEach(k => params.delete(k));
+      history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+    }
   } catch(_){}
   if (params.get('install') === '1') {   // 從 LINE 按「用 Safari 打開，教我放」過來：網址先清乾淨（放到桌面才不會帶參數），再直接出現放桌面的步驟
     params.delete('install'); params.delete('openExternalBrowser');
@@ -13649,7 +13670,7 @@ async function txPrevMark(k){
   if (lr) return handleLineReturn(lr);
   const pend = store('royal_line_pending');
   if (CONFIG.MODE==='live' && pend && Date.now() - pend.at < 15*60000) {
-    if (!lineSameWin(pend)) return pollLine(pend);
+    if (!lineSameWin(pend)) return pollLine(pend, PAIR_BACK && pend.pair && PAIR_BACK === pend.state ? { noline:true } : undefined);
     if (await quickLinePoll(pend)) return;   // 🟢 LINE 裡上次沒走完：有結果就進去，沒有就照平常自動登入（2026-12-11 卡在「等待 LINE 確認」）
   }
   const sess = store(SESSION_KEY);
