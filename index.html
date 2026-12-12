@@ -727,6 +727,7 @@ label.lbl.lbl-row{display:flex;justify-content:space-between;align-items:baselin
 .wk-row .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-row .t{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.wk-row .t b{font-size:19px}
 .wk-row .t small{display:block;font-size:13px;color:var(--muted)}
+.wk-row .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted);white-space:normal}   /* ⏱️ 大家玩多久：名字下面一行小字 */
 .compose .photo-btns .btn{min-height:52px}
 .compose .sticky-submit{margin-top:14px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -921,6 +922,12 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.6}
 .man-load small{font-size:15px;color:var(--muted)}
 /* 滿版閱讀（2026-11-27 20:07）：目錄、手冊；按鈕半透明浮在上面（浮水印），一陣子沒碰更淡 */
 body.fv-on .topbar, body.fv-on .nav, body.fv-on #ptr, body.fv-on .bubbles{display:none!important}
+/* 🧩 產品消消樂（2026-12-11）：整個畫面都是遊戲；瀏海、底部橫條的空間 APP 這邊留（iframe 裡量不到） */
+.m3-fv{background:#2A1755;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+.m3-fv iframe{display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s ease}
+.m3-fv.ok iframe{opacity:1}
+.m3-load{position:absolute;inset:0;display:grid;place-items:center;color:#EDE4FF;font-size:18px;font-weight:700}
+.m3-fv.ok .m3-load{display:none}
 .fv{position:fixed;inset:0;z-index:60;background:#fff}
 .fv.fv-dark{background:#2B3038}
 .fv .fv-box{position:absolute;inset:0;height:auto!important;min-height:0;border-radius:0;background:transparent}
@@ -2819,6 +2826,7 @@ var QR = (function(){
 })();
 
 </script>
+
 <script>
 'use strict';
 /* =====================================================================
@@ -3475,7 +3483,7 @@ function mockClassSeed(c){
   ['蘇小姐（朋友）','訪客 Amy'].forEach((n,i)=>MockDB.classJoins.push({ id:'CJG'+c.id+i, courseId:c.id, memberId:'', name:n, zoomName:n, minutes:60+i, source:'zoom', at:c.date+' 21:30:00', status:'' }));
 }
 function mockMe(m){
-  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', venue: { on: MockDB.venueOn==='Y', can: mockVenueCan(m) }, newsAt: mockNewsAt(), voteOn: MockDB.voteOn==='Y', events: m.events || [],
+  return { ...m, twStatus:'confirmed', role: S.role, joined:m.joined, card:'RM1.'+m.id+'.DEMO000000', mealView: S.role==='admin' || !!m.mealView, teamPick: S.role==='admin' || !!m.teamPick, travelRecv: MockDB.travelRecvOn==='Y', manualOn: MockDB.manualOn==='Y', healthOn: MockDB.healthOn==='Y', gameOn: MockDB.gameOn==='Y', venue: { on: MockDB.venueOn==='Y', can: mockVenueCan(m) }, newsAt: mockNewsAt(), voteOn: MockDB.voteOn==='Y', events: m.events || [],
     sameTw: MockDB.members.filter(x=>x.tw===m.tw && x.id!==m.id).map(x=>x.name) };
 }
 
@@ -4160,7 +4168,7 @@ const MockApi = {
   async adminVoteResults(id){ await this._wait(); this._mvAdmin(); const p = this._mvPoll(id), bs = this._mvBallots(id), nm = Object.fromEntries(p.groups.map(g=>[g.id, g.name]));
     return { poll:{ ...this._mvPub(p), count:bs.length }, count:bs.length, results:this._mvTally(p, bs),
       voters: bs.slice().reverse().map(b=>({ id:b.id, name:b.name, at:b.at, myGroup: b.myGroup==='none' ? '沒有參賽' : (nm[b.myGroup]||''), picks:b.picks.map(g=>nm[g]||g) })) }; },
-  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], healthOn:['Y','N'], venueOn:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'] }[key];
+  async adminSettingSet(key, value){ await this._wait(); const ok = { marqueeMode:['v','h'], marqueeTimes:['loop','3'], marqueeNext:['Y','N'], healthOn:['Y','N'], venueOn:['Y','N'], autoApprove:['Y','N'], travelRecvOn:['Y','N'], manualOn:['Y','N'], voteOn:['Y','N'], gameOn:['Y','N'] }[key];
     if (!ok || !ok.includes(value)) throw new Error('BAD_REQUEST'); MockDB[key] = value; return { ok:true, key, value }; },
   async meTilesSet(order){ await this._wait(); const m = this._me(); m.tiles = order.slice(); return { ok:true, tiles:m.tiles }; },
   async walkSave(days){ await this._wait(); const W = MockDB.walk || (MockDB.walk = {}), id = this._me().id, mine = W[id] || (W[id] = {}), T = todayStr();   // 跟後端一樣的規則
@@ -4179,6 +4187,22 @@ const MockApi = {
     MockDB.manualReads = (MockDB.manualReads||0) + 1;
     const all = atob(MOCK_MANUAL.pdf), part = all.slice(i*MOCK_MANUAL.partBytes, (i+1)*MOCK_MANUAL.partBytes); return { id, i, parts: it.parts, size: all.length, data: btoa(part) }; },
   async adminWalkProbe(s, steps, algo){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN'); MockDB.walkProbe = { s, steps, algo }; return { ok:true, name:'walkprobe_demo.txt' }; },
+  async gameSave(game, stars){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); stars = String(stars||''); if (!/^[0-3]{0,100}$/.test(stars)) throw new Error('BAD_REQUEST');
+    const G = MockDB.game || (MockDB.game = {}), id = this._me().id, had = G[id] || ''; let out = '';
+    for (let i = 0; i < 100; i++) out += Math.max(+had[i] || 0, +stars[i] || 0); G[id] = mockGameStat(out).stars.replace(/0.*$/, m => '0'.repeat(m.length)); return mockGameStat(G[id]); },
+  async gameMine(game){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); return mockGameStat((MockDB.game||{})[this._me().id]); },
+  async gameRank(game){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN');
+    const me = this._me(), s = mockGameStat((MockDB.game||{})[me.id]), all = [['美玲',46,121],['志明',38,97],['淑芬',31,80],['家豪',27,70],['雅婷',22,58]].map(([name,floor,stars])=>({ name, floor, stars }));
+    if (s.floor) all.push({ name: me.name, floor: s.floor, stars: s.total, me: true });
+    const rows = all.sort((a,b)=>(b.floor-a.floor)||(b.stars-a.stars)).map((x,i)=>({ ...x, rank: i + 1 })); return { rows, mine: rows.find(x=>x.me) || null, count: rows.length }; },
+  async gamePlay(game, days){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); if (!days || typeof days!=='object' || Array.isArray(days)) throw new Error('BAD_REQUEST');
+    const P = MockDB.gamePlay || (MockDB.gamePlay = {}), mine = P[this._me().id] || (P[this._me().id] = {}); let saved = 0;
+    Object.keys(days).forEach(d => { const v = Math.floor(+days[d] || 0); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && v > 0) { mine[d] = Math.min(86400, (mine[d] || 0) + Math.min(v, 14400)); saved++; } }); return { ok:true, saved }; },
+  async adminGamePlay(game){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN'); const T = todayStr(), from = addDays(T,-6), P = MockDB.gamePlay || {};
+    const sum = (id, name, d, extra) => { let week = 0, total = 0, last = ''; Object.keys(d).forEach(k => { total += d[k]; if (k>=from && k<=T) week += d[k]; if (k > last) last = k; }); return { id, name, avatarUrl:'', color:'', today: d[T] || 0, week, total, last, ...extra }; };
+    const rows = [sum('d1','美玲',{ [T]:2460, [addDays(T,-1)]:1500 }), sum('d2','志明',{ [T]:620, [addDays(T,-3)]:3900 }), sum('d3','淑芬',{ [addDays(T,-2)]:900 })];
+    Object.keys(P).forEach(id => { const m = MockDB.byId[id]; if (m) rows.push(sum(id, m.name, P[id], { avatarUrl: m.avatarUrl || '', color: m.color })); });
+    return { today:T, from, rows: rows.sort((a,b)=>(b.today-a.today)||(b.week-a.week)||(b.total-a.total)) }; },
   async walkMine(){ await this._wait(); return { today: todayStr(), days: { ...((MockDB.walk||{})[this._me().id] || {}) } }; },
   async adminWalkList(){ await this._wait(); const T = todayStr(), from = addDays(T,-6), W = MockDB.walk || {};
     const rows = Object.keys(W).map(id=>{ const m = MockDB.byId[id], d = W[id]; if (!m) return null; let week = 0; Object.keys(d).forEach(k=>{ if (k>=from && k<=T) week += d[k]; });
@@ -4466,6 +4490,11 @@ const GasApi = {
   meTilesSet(order){ return this.call('me.tiles.set', {order}); },
   walkSave(days){ return this.call('walk.save', {days}, {retry:1}); },   // 一起走走（2026-11-27）
   walkMine(){ return this.call('walk.mine', {}, {retry:1}); },
+  gameSave(game, stars){ return this.call('game.save', {game, stars}, {retry:1}); },   // 🧩 產品消消樂（2026-12-11）
+  gameMine(game){ return this.call('game.mine', {game}, {retry:1}); },
+  gameRank(game){ return this.call('game.rank', {game}, {retry:1}); },
+  gamePlay(game, days){ return this.call('game.play', {game, days}, {retry:1}); },   // ⏱️ 玩多久（2026-12-13）：遊戲在背後送，玩的人看不到
+  adminGamePlay(game){ return this.call('admin.game.play', {game}, {retry:1}); },
   manualList(fresh){ return this.call('manual.list', fresh ? { fresh:true } : {}, {retry:1}); },
   manualPart(id, i){ return this.call('manual.part', { id, i }, {retry:2}); },
   manualFast(id, k){ return this.call('manual.fast', { id, k }, {retry:2}); },
@@ -6184,7 +6213,8 @@ function go(tab, opts={}){
   if (tab !== 'home' || S.sub) hmTint('');   // 🎨 背板淡色只在首頁四格
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
-  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen'].includes(S.sub));
+  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen','m3'].includes(S.sub));
+  if (S.sub !== 'm3' && window.M3_AC) m3Sleep();   // 🔊 離開一起滑滑：聲音關掉
   if (S.sub !== 'voteScreen') clearInterval(VOTE.timer);   // 大螢幕每 4 秒更新：離開就停   // 目錄、手冊閱讀：滿版（上面標題列、下面導覽列先藏起來）
   const main = $('#main');
   if (S.sub==='admin') return renderAdmin(main);
@@ -6206,6 +6236,8 @@ function go(tab, opts={}){
   if (S.sub==='walk') return renderWalk(main);
   if (S.sub==='walkAdmin') return renderWalkAdmin(main);
   if (S.sub==='play') return renderPlay(main);
+  if (S.sub==='m3') return renderM3(main);   // 🧩 產品消消樂（2026-12-11）
+  if (S.sub==='m3Admin') return renderM3Admin(main);   // ⏱️ 大家玩多久（管理員）
   if (S.sub==='health') return renderHealth(main);   // ⚖️ 健康評量（2026-11-30）
   if (S.sub==='healthEdit') return renderHealthEdit(main);
   if (S.sub==='healthView') return renderHealthView(main);
@@ -8860,7 +8892,7 @@ function tripTile(kind){
 }
 /** 圖示圖片（2026-11-25 09:12 使用者請 GPT 做的一整套：藍底金線；新享購用它自己的 APP 圖示；09:35 會員卡＝金色皇冠卡）。 */
 const TILE_IMG = { dreams:'tiles/dreams.jpg', honors:'tiles/honors.jpg', travel:'tiles/travel.jpg', hsr:'tiles/hsr.jpg', meal:'tiles/meal.jpg',
-  team:'tiles/team.jpg', tickets:'tiles/tickets.jpg', card:'tiles/card.jpg', settings:'tiles/settings.jpg', nushop:'tiles/nushop.jpg', manual:'tiles/manual.jpg', play:'tiles/play.jpg', walk:'tiles/walk.jpg', catalog:'tiles/catalog.jpg',
+  team:'tiles/team.jpg', tickets:'tiles/tickets.jpg', card:'tiles/card.jpg', settings:'tiles/settings.jpg', nushop:'tiles/nushop.jpg', manual:'tiles/manual.jpg', play:'tiles/play.jpg', walk:'tiles/walk.jpg', m3:'tiles/m3.webp', catalog:'tiles/catalog.jpg',
   rules:'tiles/rules.webp', vote:'tiles/vote.webp', cal:'tiles/cal.webp',
   news:'tiles/news.webp', health:'tiles/health.webp', venue:'tiles/venue.webp' };   // 2026-12-01 08:16 使用者請 GPT 做的：公司專區（如新標誌＋金色擴音喇叭）、健康評量（體脂計＋金色軟尺＋綠葉）、會場租借（白色會場＋金色鑰匙）   // cal：行事曆（立式桌曆＋紅圈＋小皇冠；2026-11-29 20:58 使用者請 GPT 做的）   // rules：活動辦法（卷軸＋終點旗＋碼錶）、vote：投票（投票箱＋打勾選票）（2026-11-29 11:16 使用者請 GPT 做的，同一套藍底金線；webp 檔案小一半）   // catalog：目錄（2026-11-28 00:35 使用者請 GPT 做的：產品型錄＋金色放大鏡書籤）   // walk：一起走走（2026-11-27 16:10 使用者請 GPT 做的鞋子＋地圖）   // manual：手冊（2026-11-26 12:51 使用者請 GPT 做的）
 /** 身分（2026-11-25 10:50 使用者：公司專員、皇家CEO，這兩個不用繳錢） */
@@ -9600,7 +9632,7 @@ function appTilesHTML(){
    功能選單：如新專區、票券、會員卡、設定、活動辦法、新享購照常；其他圖示加 🔒，點了說明「衝刺班專屬」＋報名衝刺班。後端 98_Basic.gs 也擋。 */
 const BASIC_TILES = ['news', 'tickets', 'card', 'settings', 'rules', 'nushop'];
 const BASIC_NO = new Set(['compose-today', 'share-course', 'rc-open', 'scope', 'vote-open', 'vote-tile', 'team', 'honors', 'dreams', 'walk-open', 'play-open',
-  'health-open', 'venue-open', 'manual-open', 'catalog-open', 'trip-open', 'hsr-open', 'my-rank']);
+  'health-open', 'venue-open', 'manual-open', 'catalog-open', 'trip-open', 'hsr-open', 'my-rank', 'm3-open']);
 function basicTile(x){ return S.basic && !BASIC_TILES.includes(x.key) ? { ...x, act:'basic-lock', href:'', k:'', tag:'🔒', off:false, lk:true } : x; }
 async function basicLocked(){
   const r = S.reg;
@@ -9613,8 +9645,8 @@ async function basicLocked(){
 /** 💪 健康遊樂場（2026-11-27 14:53 使用者：「這是遊樂區還是休閒區？幫我想個名稱，我不只這個遊戲而已」→ 選「健康遊樂場」；15:04 給了 GPT 做的摩天輪圖示）
  *  功能選單裡一個「遊樂場」圖示（摩天輪），點進去是遊戲清單（走路，以後的小遊戲）。以後新增遊戲：PLAY_DEFAULT 加一個 key、playTiles() 加一行。
  *  一個遊戲都沒有（夥伴、還沒開放）就不出現；全部還在試用 → 圖示右上角「試用」。 */
-const PLAY_DEFAULT = ['walk'];
-function playTiles(){ const T = { walk: walkTile() }; return PLAY_DEFAULT.filter(k=>T[k]).map(k=>({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })); }
+const PLAY_DEFAULT = ['walk', 'm3'];
+function playTiles(){ const T = { walk: walkTile(), m3: m3Tile() }; return PLAY_DEFAULT.filter(k=>T[k]).map(k=>({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img })); }
 function playTile(){ const L = playTiles(); return L.length ? { act:'play-open', ic:'🎡', t:'遊樂場', c:'#E3EEF9', tag: L.every(x=>x.trial) ? '試用' : '' } : null; }
 function renderPlay(main){
   const L = playTiles();
@@ -9624,6 +9656,63 @@ function renderPlay(main){
     ${L.length && L.every(x=>x.trial) ? '<div class="notice info small">🔒 試用中：只有你（管理員）看得到「遊樂場」。要開給大家再跟 Claude 說。</div>' : ''}
     ${PLAY_BACK('回到功能選單')}`;
 }
+/** 🧩 產品消消樂（2026-12-11 22:01 使用者：「產品消消樂」1～100 層、每層地圖形狀不一樣、分數 100～1000、「排名你可以先做」；方塊是 17 樣產品的 Q 版瓶身）
+ *  遊戲本體在 m3_game.js（原始檔在「產品消消樂」資料夾），這裡用全畫面的 iframe 打開；
+ *  進度（每層幾顆星）和排行榜透過 window.M3_HOST 存到後台（A3_Game.gs，GameScores 分頁），換手機也在。
+ *  開關 gameOn（後台「🧩 產品消消樂」卡片）關著＝試玩：只有管理員看得到、玩得到。 */
+function m3Tile(){ const on = !!(S.me && S.me.gameOn); if (!on && !isAdminMe()) return null; return { act:'m3-open', ic:'🧩', t:'一起滑滑', c:'#FFF1DC', tag: on ? '' : '試玩', trial: !on }; }
+/** 🔊 一起滑滑的聲音（2026-12-13 她：「不能直接進來就有音樂嗎」「不用點一下」「以他在聽的音樂為主」）
+ *  點圖示的那一下叫醒聲音（手機規定要碰一下才能出聲），遊戲打開直接用它放音樂；設成 ambient＝跟夥伴自己在聽的音樂混著放，不打斷他 */
+function m3Wake(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'ambient') navigator.audioSession.type = 'ambient'; } catch(_){}
+    if (!window.M3_AC || window.M3_AC.state === 'closed') window.M3_AC = new AC();
+    if (window.M3_AC.state !== 'running') window.M3_AC.resume().catch(()=>{});
+  } catch(_){}
+}
+function m3Sleep(){ const a = window.M3_AC; if (!a) return; window.M3_AC = null; try { a.close().catch(()=>{}); } catch(_){} }   // 離開遊戲：聲音整個關掉，下次點圖示再叫醒
+/** 🧩 遊戲程式點圖示才下載（2026-12-13 省流量）：m3art/game.js 定義 window.M3_GAME_HTML；網址帶指紋，改版才重新下載 */
+function m3Load(){
+  if (typeof M3_GAME_HTML === 'string') return Promise.resolve();
+  if (window.M3_LOADING) return window.M3_LOADING;
+  return window.M3_LOADING = new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=c6910140747b';
+    sc.onload = () => typeof M3_GAME_HTML === 'string' ? ok() : no(new Error('M3_EMPTY'));
+    sc.onerror = () => { sc.remove(); no(new Error('M3_LOAD')); };
+    document.head.appendChild(sc);
+  }).catch(e => { window.M3_LOADING = null; throw e; });
+}
+function renderM3(main){
+  const seq = S.navSeq, here = () => S.sub === 'm3' && S.navSeq === seq;
+  main.innerHTML = `<div class="fv m3-fv" id="fv"><div class="m3-load">一起滑滑 準備中…</div><iframe id="m3-if" title="一起滑滑"></iframe></div>`;
+  m3Load().then(() => {
+    if (!here()) return;
+    window.M3_HOST = { uid: (S.me && S.me.id) || 'demo', skin: '',
+      load: () => api.gameMine('m3'), save: stars => api.gameSave('m3', stars), rank: () => api.gameRank('m3'), play: days => api.gamePlay('m3', days), ac: window.M3_AC || null,
+      close: () => { if (here()) go('account', {sub:'play'}); } };
+    const f = $('#m3-if'); if (!f) return;
+    f.onload = () => { const v = $('#fv'); if (v) v.classList.add('ok'); }; f.srcdoc = M3_GAME_HTML;
+  }, () => {
+    if (!here()) return;
+    main.innerHTML = `<div class="card center muted" style="margin-top:24px">一起滑滑 還沒下載好，請確認有網路再點一次。</div>${PLAY_BACK('回到遊樂場')}`;
+  });
+}
+/** ⏱️ 大家玩多久（2026-12-13，只有管理員）：玩的人自己看不到；今天玩最多的排前面，名字下面的小字是最近 7 天合計、最後一次玩的日子 */
+function m3Dur(sec){ sec = Math.floor(+sec || 0); if (!sec) return '0 分'; if (sec < 60) return '不到 1 分'; const m = Math.round(sec / 60); return m < 60 ? m + ' 分' : Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + (m % 60) + ' 分' : ''); }
+async function renderM3Admin(main){
+  main.innerHTML = '<div class="card center muted">讀取中…</div>';
+  const back = '<button class="btn btn-outline play-back" data-act="back">‹ 回到後台</button>';
+  let r; try { r = await api.adminGamePlay('m3'); } catch(e) { if (S.sub==='m3Admin') main.innerHTML = `<div class="card center">${esc(errText(e))}</div>${back}`; return; }
+  if (S.sub !== 'm3Admin') return;
+  main.innerHTML = `<div class="card"><h2 style="margin:0">👀 一起滑滑：大家玩多久</h2><div class="muted mt">今天 ${mdZh(r.today)}，玩比較久的排前面；名字下面的小字是最近 7 天合計、最後一次玩的日子。只有管理員看得到，玩的人自己看不到。</div></div>
+    <div class="card">${r.rows.length ? `<div class="wk-list">${r.rows.map((x,i)=>`<div class="wk-row"><span class="rk">${i+1}</span>${avatarHTML(x)}<span class="nm">${esc(x.name)}<small>7 天 ${m3Dur(x.week)}・最後 ${x.last ? (+x.last.slice(5, 7)) + '/' + (+x.last.slice(8)) : '—'}</small></span><span class="t"><b${(+x.today||0) >= 3600 ? ' style="color:#C2410C"' : ''}>${m3Dur(x.today)}</b></span></div>`).join('')}</div>`
+      : '<div class="muted center" style="padding:12px">還沒有人玩</div>'}
+      <div class="hint mt">只算「真的在玩」的時間：畫面開著、一分半鐘內有碰。今天玩超過 1 小時的會變橘色。<br>連續玩 30 分鐘，遊戲會跳「讓眼睛休息一下」（可以關掉繼續玩，不會強制停）；離開超過 10 分鐘就重新算。<br>完整紀錄在雲端硬碟「紀錄」試算表的 GamePlay 分頁（一人一天一列，單位是秒）。</div></div>
+    ${back}`;
+}
+/** 示範模式：跟後端一樣的規則（每層留比較多的星星；中間斷掉後面不算） */
+function mockGameStat(m){ m = String(m || '').padEnd(100, '0').slice(0, 100); let floor = 0, total = 0; for (const c of m) { if (c === '0') break; floor++; total += +c; } return { stars: m, floor, total }; }
 /** 遊樂場裡每一頁最下面都有大大的「返回」（2026-11-27 16:10 使用者：「所有點進去的地方都可以點返回回到 APP 上」；上面的「‹ 返回」也可以） */
 const PLAY_BACK = t => `<button class="btn btn-outline play-back" data-act="back">‹ ${t}</button>`;
 /* =====================================================================
@@ -12363,6 +12452,8 @@ async function renderAdmin(main){
     <div class="card"><h3>⚖️ 健康評量</h3><div class="muted small">夥伴幫朋友量完，APP 會推薦方案、算金額。<br>${S.me && S.me.healthOn ? '<b>已開放</b>：夥伴的功能選單有「健康評量」。' : '<b>還沒開放</b>：只有你看得到，先試用、改好價格再打開。'}</div>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-outline btn-sm" data-act="admin-health-pkgs">改方案和價格</button>
       <button class="btn ${S.me && S.me.healthOn ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="health-toggle" data-on="${S.me && S.me.healthOn ? '0' : '1'}">${S.me && S.me.healthOn ? '先關起來' : '打開給夥伴用'}</button></div></div>
+    <div class="card"><h3>🧩 一起滑滑（產品消除小遊戲）</h3><div class="muted small">健康遊樂場的小遊戲：1～100 關、排行榜，進度存在後台（換手機也在）。連續玩 30 分鐘會跳「讓眼睛休息一下」。<br>${S.me && S.me.gameOn ? '<b>已開放</b>：夥伴在健康遊樂場玩得到，排行榜大家一起排。' : '<b>試玩中</b>：只有你玩得到，排行榜也只有你。'}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ${S.me && S.me.gameOn ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="game-toggle" data-on="${S.me && S.me.gameOn ? '0' : '1'}">${S.me && S.me.gameOn ? '先關起來' : '打開給夥伴玩'}</button><button class="btn btn-outline btn-sm" data-act="m3-admin">👀 大家玩多久</button></div></div>
     <div class="card"><h3>🏛 會場租借</h3><div class="muted small">夥伴選日期、幾點到幾點，送出後等你核准（會傳 LINE 給你）。<br>${S.me && S.me.venue && S.me.venue.on ? '<b>已開放</b>：紅寶以上的夥伴看得到。' : '<b>還沒開放</b>：只有你看得到，先試用再打開。'}</div>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" data-act="admin-venue">管理預約・改規則</button>
       <button class="btn ${S.me && S.me.venue && S.me.venue.on ? 'btn-ghost' : 'btn-outline'} btn-sm" data-act="venue-toggle" data-on="${S.me && S.me.venue && S.me.venue.on ? '0' : '1'}">${S.me && S.me.venue && S.me.venue.on ? '先關起來' : '打開給夥伴用'}</button></div></div>
@@ -12989,6 +13080,8 @@ document.addEventListener('click', async e=>{
         if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
         go(CAL.back==='academy' ? 'academy' : CAL.back==='home' ? 'home' : 'account'); break; }
       if (S.sub==='walk') { go('account',{sub:'play'}); break; }   // 走路 → 回遊樂場
+      if (S.sub==='m3') { go('account',{sub:'play'}); break; }   // 🧩 產品消消樂 → 回遊樂場
+      if (S.sub==='m3Admin') { go('account',{sub:'admin'}); break; }   // ⏱️ 大家玩多久 → 後台
       if (S.sub==='healthView') { go('account',{sub:'health'}); break; }   // ⚖️ 健康評量：報告 → 列表
       if (S.sub==='healthEdit') { if (HL.step > 1) { HL.step--; HL.err = ''; renderHealthEdit($('#main')); window.scrollTo(0,0); } else { HL.d = null; go('account',{sub:'health'}); } break; }
       if (S.sub==='healthPkgs') { go('account',{sub:'admin'}); break; }
@@ -13075,6 +13168,11 @@ document.addEventListener('click', async e=>{
       if (!await confirmBox(on ? '打開「健康評量」？所有夥伴的功能選單都會出現健康評量。' : '關掉「健康評量」？夥伴就看不到了（只有你看得到）。', on ? '打開' : '關掉')) break;
       try { await api.adminSettingSet('healthOn', on ? 'Y' : 'N'); if (S.me) S.me.healthOn = on; QuickCache.dropPrefix('home');
         toast(on ? '已打開，大家都看得到健康評量' : '已關掉', 'ok'); if (S.sub==='admin') renderAdmin($('#main')); else rerenderAcct(); }
+      catch(err){ toast(errText(err),'err'); } break; }
+    case 'game-toggle': { const on = el.dataset.on==='1';   // 🧩 產品消消樂開放給夥伴
+      if (!await confirmBox(on ? '打開「一起滑滑」？所有夥伴在健康遊樂場都玩得到，排行榜大家一起排。' : '關掉「一起滑滑」？夥伴就玩不到了（只有你玩得到）。', on ? '打開' : '關掉')) break;
+      try { await api.adminSettingSet('gameOn', on ? 'Y' : 'N'); if (S.me) S.me.gameOn = on; QuickCache.dropPrefix('home');
+        toast(on ? '已打開，夥伴都玩得到一起滑滑' : '已關掉', 'ok'); if (S.sub==='admin') renderAdmin($('#main')); else rerenderAcct(); }
       catch(err){ toast(errText(err),'err'); } break; }
     case 'venue-toggle': { const on = el.dataset.on==='1';   // 🏛 會場租借開放給夥伴
       if (!await confirmBox(on ? '打開「會場租借」？紅寶以上的夥伴，功能選單會出現會場租借，可以送出預約。' : '關掉「會場租借」？夥伴就看不到了（只有你看得到）。', on ? '打開' : '關掉')) break;
@@ -13331,6 +13429,8 @@ document.addEventListener('click', async e=>{
     case 'catalog-open': go('account', {sub:'catalog'}); break;
     case 'rules-open': if (rulesLink()) { S.rulesBack = { tab:S.tab, sub:S.sub }; go('account', {sub:'rulesView'}); } break;
     case 'walk-open': go('account', {sub:'walk'}); break;
+    case 'm3-open': m3Wake(); go('account', {sub:'m3'}); break;   // 🧩 產品消消樂（點圖示那一下就叫醒聲音，一進去就有音樂）
+    case 'm3-admin': go('account', {sub:'m3Admin'}); break;   // ⏱️ 大家玩多久
     case 'walk-start': walkStart(); break;
     case 'walk-stop': walkStop(); break;
     case 'walk-reset': if (await confirmBox('今天的步數歸零？', '歸零', true)) { const w = walkLoad(); w.steps = 0; w.reset = w.date; walkSave(w); renderWalk($('#main')); } break;   // 後台也跟著歸零（renderWalk 會送）
