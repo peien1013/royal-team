@@ -6045,20 +6045,24 @@ function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; d
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
 function setTopTitle(){
   const t = $('#tb-title'), sub = $('#tb-sub'); if (!t) return;
-  const hasAct = !!(S.act && S.act.name);
+  // 🏆 衝刺班金框＋跑馬燈只掛在首頁「打卡動態」（2026-12-15 使用者：「那個提醒不用掛在首頁，感覺很亂」「就放在打卡動態的首頁上就好，不用每個地方都掛著」）
+  const here = tbHere(), hasAct = here && !!(S.act && S.act.name);
   t.textContent = hasAct ? S.act.name : '皇家團隊';
   t.classList.toggle('act', hasAct); sub.classList.toggle('hidden', !hasAct);
   const T = todayStr(), live = hasAct && S.act.end >= T;   // 活動還沒結束：金框看板
   const bar = t.closest('.topbar'); if (bar) bar.classList.toggle('event', live);
   sub.textContent = !hasAct ? '皇家團隊' : S.act.start > T ? '🏆 皇家團隊・即將開始' : S.act.end >= T ? '🏆 皇家團隊・進行中' : '皇家團隊';
   // 有公告：大字那一行變成跑馬燈，活動名稱移到上面小字（2026-11-25 08:13 使用者：「這裡變成我的通知跑馬燈」）
-  const ns = marqueeItems(), mq = $('#tb-marq');
+  const ns = here ? marqueeItems() : [], mq = $('#tb-marq');
   if (mq) {
     mq.classList.toggle('hidden', !ns.length); t.classList.toggle('hidden', !!ns.length);
     if (ns.length) { sub.classList.remove('hidden'); sub.textContent = hasAct ? '🏆 ' + S.act.name : '🏆 皇家團隊'; drawMarquee(ns); }
+    else mqStop();
   }
   requestAnimationFrame(fitTopTitle);
 }
+/** 標題列要不要掛衝刺班金框＋跑馬燈：只有首頁「打卡動態」那一格 */
+function tbHere(){ return S.tab === 'home' && !S.sub && homeSeg() === 'feed'; }
 const nowHmStr = () => { const d = new Date(); return todayStr() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
 const endZh = v => v ? `${mdZh(v.slice(0,10))} ${v.slice(11,16)}` : '';
 /** 自己寫的公告；⏰ 設了「幾點收起來」的，時間過了就不播（開著 APP 也會自己收；2026-11-30 11:47 使用者：「時間過了就收起來」） */
@@ -6126,6 +6130,10 @@ setInterval(() => {
  *  h 從右到左：所有公告接成一條一直跑（每秒約 45px）
  *  手機設定「減少動態」就停著不跑；點一下都可以看全部內容。 */
 let mqTimer = null;
+function mqStop(){
+  clearTimeout(mqTimer); const tr = $('#mq-track'); if (!tr || !tr.dataset.text) return;
+  tr.dataset.text = ''; tr.classList.remove('run','vert'); tr.style.animationDuration = ''; tr.innerHTML = '';
+}
 const reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function drawMarquee(ns){
   const tr = $('#mq-track'), box = $('#tb-marq'); if (!tr || !box) return;
@@ -6538,6 +6546,7 @@ function setHomeSeg(k, o = {}){
   if (!HSEG.some(x => x.k === k) || k === homeSeg()) return;
   const from = hsegIdx(homeSeg()), to = hsegIdx(k), dir = to > from ? 1 : -1;
   S.hseg = k; try { sessionStorage.setItem('royal_hseg', k); } catch(_){}
+  setTopTitle();   // 🏆 衝刺班金框只在「打卡動態」
   const bar = $('.hm-seg');
   if (bar) {   // 原地換：底色那塊才滑得過去（不重畫整排）
     bar.dataset.on = k; bar.style.setProperty('--i', to);
