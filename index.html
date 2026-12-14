@@ -498,6 +498,14 @@ body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb
 .lf-grid .lf-hl{font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lf-vb .lf-hl{font-size:25px;margin-top:6px}
 .lf-txt a{color:#A8295A;font-weight:700;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+/* 📖 12/15 到粉專看留言（她：「我先要過去看別人的留言，點進去看？」）：文章最下面一顆臉書藍的大按鈕；刊頭「粉絲專頁同步更新」也可以按 */
+.lf-fbx{margin-top:20px;padding-top:20px;border-top:1px solid #F1D9E3;text-align:center}
+.lf-fb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 18px;border-radius:16px;background:#1877F2;color:#fff;font-size:18px;font-weight:800;line-height:1.3;text-decoration:none;
+  box-shadow:0 6px 16px rgba(24,119,242,.26);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.lf-fb:active{transform:scale(0.97)}
+.lf-fb .lf-fbi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#1877F2;font-family:Helvetica,Arial,sans-serif;font-size:21px;font-weight:900;line-height:1;padding-top:3px}
+.lf-fbn{margin:8px 0 0;font-size:14px;line-height:1.5;color:#8B7680}
+a.lf-rule{text-decoration:none;-webkit-tap-highlight-color:transparent}
 .hm-lock .hl-st{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#FFF3D1;color:#7E5A05;font-weight:700}
 .nw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .nw-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);border-top:5px solid #6FA8E0}
@@ -3340,7 +3348,7 @@ function mockHonorBoard(){
 /** 示範版：衝刺班週一會議（跟後端 89_Leave.gs 同一套規則） */
 /** 📖 皇家生活誌的示範資料：12/10 粉專發布的第一篇皇家人物誌（已公開）＋一篇示範用的「美好生活提案」 */
 function mockLife(){
-  return MockDB.life || (MockDB.life = [{ id:'L-demo-1', kind:'story', name:'王人美', title:'四星白金寰宇領袖', at:'2026-12-10 20:00', soon:false,
+  return MockDB.life || (MockDB.life = [{ id:'L-demo-1', kind:'story', name:'王人美', title:'四星白金寰宇領袖', at:'2026-12-10 20:00', soon:false, fb:'https://www.facebook.com/1759470162856487/posts/1759640889506081',
     photo:'https://drive.google.com/thumbnail?id=1ovb4FwIerBlNIku3_I6kG4zSln4hsJUI&sz=w1080',
     body:'二十多年前，人美姊是一位全職媽媽。走進如新的理由很單純：想多一份收入，好好把孩子養大。\n\n從一個人開始，到後來帶出一整個皇家團隊，這些年過去，她的生活多了選擇的自由，孩子也接受了很好的教育。\n\n問她一路上最難忘的事，她說，經營二十多年，很多事早就翻頁了。現在的她，把最多的時間花在陪伴夥伴：每個星期一晚上的皇家課程，她總是在台下陪著大家一起學習，看著夥伴一個一個走出自己的路。\n\n就像她的座右銘：無私地共同成長，付出比接受更有福氣。對她來說，自己成功不算數，身邊的人一起成功，才是真的。\n\n給正在猶豫的人，她的話很簡單：把握當下，人生是可以翻轉的。\n\nROYAL 四星白金寰宇領袖｜王人美' },
     { id:'L-demo-2', kind:'post', unit:'美好生活提案', name:'冬天早上起床，先喝一杯溫開水。', title:'', at:'2026-12-08 20:00', soon:false, photo:'',
@@ -4101,7 +4109,7 @@ const MockApi = {
     else if (p.op === 'unpay') { r.way = ''; r.amount = 0; r.paidAt = ''; } else if (p.op === 'pick') r.pickedAt = r.pickedAt || T; else if (p.op === 'unpick') r.pickedAt = '';
     return this.adminSimList(); },
   // 📖 皇家生活誌（示範版；後端 A2_Life.gs 讀皇家人物誌回覆表）
-  async lifeList(){ await this._wait(); return { on: true, items: mockLife().map(x => ({ ...x })) }; },
+  async lifeList(){ await this._wait(); return { on: true, page: 'https://www.facebook.com/1759470162856487', items: mockLife().map(x => ({ ...x })) }; },
   // 🏢 公司專區（示範版；跟後端 96_News.gs 同一套規則）
   async newsList(){ await this._wait();   // 👥 訪客也看得到（首頁第一格；2026-12-01）
     return { items: mockNews().filter(x => !x.deleted && (S.role === 'admin' || !x.hidden)).map(x => ({ ...x, links: x.links.map(l => ({ ...l })) })), today: todayStr(), isAdmin: S.role === 'admin' }; },
@@ -6646,7 +6654,19 @@ function hswEnd(cancel){
    卡片像雜誌：照片（從上面對齊、底下名字字條裁掉）、ROYAL STORIES｜皇家人物誌、名字、稱號；第一篇大張，後面兩欄。點進去看大照片＋全文。 */
 const LF = { data:null, at:0 };
 const LF_KICK = 'ROYAL STORIES｜皇家人物誌';
-function lifeMastHTML(){ return `<header class="lf-mast"><small class="lf-brand">ROYAL LIFESTYLE</small><h2>皇家生活誌</h2><div class="lf-rule">粉絲專頁同步更新</div></header>`; }
+function lifeMastHTML(){
+  const pg = lifeFbUrl(LF.data && LF.data.page);   // 12/15：可以按，連到粉專
+  return `<header class="lf-mast"><small class="lf-brand">ROYAL LIFESTYLE</small><h2>皇家生活誌</h2>${pg ? `<a class="lf-rule" href="${esc(pg)}" target="_blank" rel="noopener">粉絲專頁同步更新 ›</a>` : '<div class="lf-rule">粉絲專頁同步更新</div>'}</header>`;
+}
+/** 📖 12/15 到粉專看留言：只收 https 的 facebook.com／fb.watch 網址 */
+function lifeFbUrl(u){ u = String(u || ''); return /^https:\/\/((www|m|web)\.)?(facebook\.com|fb\.watch)\/[^\s"'<>\\]*$/i.test(u) ? u : ''; }
+/** 文章最下面的「到粉專看留言」：那篇在臉書的網址（後端 fb）；沒有就連粉專首頁（page）。還沒發出的（⏰ 管理員先看）不放 */
+function lifeFbHTML(x){
+  if (x.soon) return '';
+  const one = lifeFbUrl(x.fb), u = one || lifeFbUrl(LF.data && LF.data.page);
+  if (!u) return '';
+  return `<div class="lf-fbx"><a class="lf-fb" href="${esc(u)}" target="_blank" rel="noopener"><span class="lf-fbi" aria-hidden="true">f</span>${one ? '到粉專看留言' : '到粉絲專頁看看'}<span aria-hidden="true">›</span></a>${one ? '<p class="lf-fbn">在臉書上看大家的留言，也可以按讚、分享</p>' : ''}</div>`;
+}
 /** 單元的顏色（字在白底上都夠深）：人物誌粉紅、如新產品藍、美好生活綠、輕鬆話題紫、愛心義賣暖紅，其他金色 */
 function lifeUnitColor(u){ u = String(u || ''); return /人物誌/.test(u) ? '#B4547C' : /如新|產品/.test(u) ? '#1F6FB0' : /生活/.test(u) ? '#26784D' : /輕鬆|星座|電影/.test(u) ? '#7A57B5' : /愛心|義賣|慈善/.test(u) ? '#B04A2E' : '#8A6A1E'; }
 /** 標題＝第一句；最後的句號不顯示（不然常常自己掉到下一行） */
@@ -6703,12 +6723,12 @@ function renderLifeView(main){
   if (!x) { go('home'); return; }
   if (x.kind === 'post') {
     main.innerHTML = `<article class="lf-view lf-post" style="--u:${lifeUnitColor(x.unit)}">${lifePhotoHTML(x)}<div class="lf-vb"><small class="lf-kick">${esc(x.unit || '皇家生活誌')}</small><h1 class="lf-hl">${esc(lifeHlText(x))}</h1>
-      <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(lifeRest(x))}</div></div></article>
+      <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(lifeRest(x))}</div>${lifeFbHTML(x)}</div></article>
       <button class="btn btn-outline lf-back" data-act="back">‹ 回皇家生活誌</button>`;
     return;
   }
   main.innerHTML = `<article class="lf-view">${lifePhotoHTML(x)}<div class="lf-vb"><small class="lf-kick">${esc(LF_KICK)}</small><h1 class="lf-name">${esc(x.name)}</h1>${x.title ? `<div class="lf-title">${esc(x.title)}</div>` : ''}
-    <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(x.body)}</div></div></article>
+    <span class="lf-date">${esc(lifeDate(x.at))}・皇家生活誌</span><div class="lf-txt">${lifeTextHTML(x.body)}</div>${lifeFbHTML(x)}</div></article>
     <button class="btn btn-outline lf-back" data-act="back">‹ 回皇家生活誌</button>`;
 }
 /** 📝 打卡動態（原本的首頁動態牆） */
