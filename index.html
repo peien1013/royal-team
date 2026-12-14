@@ -297,6 +297,45 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .pyq-seg{display:grid;gap:10px;margin-top:8px}.pyq-seg button{min-height:60px;font-size:20px;font-weight:800;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--text);font-family:inherit}
 .pyq-seg button.on{border-color:var(--ok);background:var(--ok-soft)}
 .pyq-ok{min-height:62px;font-size:20px}
+/* 💰 收帳表分兩區＋直接記一筆（2026-12-14 使用者：「很難分辨誰收誰沒收」「再好看一點」「這邊讓我可以直接 key 名單＋收現金還是轉帳」） */
+.py-board{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.py-grp{min-width:0}
+.py-gh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:11px 16px;border-radius:16px;margin:0 0 10px;font-size:18px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(20,40,60,.12)}
+.py-gh b{font-variant-numeric:tabular-nums;font-size:20px}
+.py-gh .py-gm{margin-left:auto;font-size:15px;font-weight:700;opacity:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
+.py-gh.bad{background:linear-gradient(135deg,#E0605B,#C43D3D 55%,#A83131)}
+.py-gh.ok{background:linear-gradient(135deg,#27A866,#17894F 55%,#11703F)}
+.py-gh.late{background:linear-gradient(135deg,#5A90E0,#2F6FD0 60%,#2459AD)}
+.py-gl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.py-gl>.py-wrap{margin:0;min-width:0}
+.py-gnone{padding:18px;border-radius:16px;background:rgba(255,255,255,.7);color:var(--muted);text-align:center;font-weight:700}
+.py-wrap>.py-row{border-radius:16px}.py-wrap.has-q>.py-row{border-radius:16px 16px 0 0}
+.py-wrap.st-unpaid>.py-row,.py-wrap.st-part>.py-row{background:#FFF6F6}
+.py-wrap.st-pending>.py-row{background:#FFFAEE}
+.py-wrap.st-paid>.py-row{background:linear-gradient(135deg,#F1FAF4,#E2F4E9)}
+.py-wrap.st-paid .py-name .nw{color:#0F5F35}
+.py-amt .pill{font-weight:800}
+.py-amt .pill.ok{background:var(--ok);color:#fff}.py-amt .pill.bad{background:var(--bad);color:#fff}.py-amt .pill.pend{background:#F2B33D;color:#3F2900}
+.py-wrap.st-unpaid .py-amt b,.py-wrap.st-part .py-amt b{color:var(--bad)}.py-wrap.st-paid .py-amt b{color:var(--ok)}
+.py-quick{background:linear-gradient(135deg,#1683D8,var(--brand) 50%,var(--brand-dark));border-radius:0 0 16px 16px}
+.py-key{margin:0 0 4px}
+.py-kh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:800;margin:0 0 8px}.py-kh span{font-size:15px;font-weight:600;color:var(--muted)}
+.py-kr{display:grid;grid-template-columns:1fr;gap:8px}
+.py-kn{position:relative;min-width:0}
+.py-kn .inp,.py-ka{margin:0;min-height:56px;font-size:19px}
+.py-ka{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.py-kaw{display:flex;align-items:center;gap:8px}.py-kaw .py-ka{flex:1;min-width:0}.py-kaw em{font-style:normal;font-weight:700;color:var(--muted);white-space:nowrap}
+.py-km{grid-template-columns:repeat(3,minmax(0,1fr))}.py-km button{min-height:56px;font-size:17px;white-space:nowrap;padding:0 4px}
+.py-kgo{min-height:58px;font-size:19px;width:100%}
+.py-ks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.py-ks:empty{display:none}
+.py-ks button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 6px;border-radius:999px;border:2px solid var(--brand-line);background:#fff;font:inherit;font-size:17px;font-weight:700;color:var(--text);
+  touch-action:manipulation;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.py-ks button:active{transform:scale(.97)}.py-ks button .avatar{width:34px;height:34px;flex:0 0 34px;font-size:15px}
+.py-ks button small{font-size:13px;font-weight:700;color:var(--muted)}.py-ks button.nm{border-style:dashed;padding-left:14px}
+.py-ks button.on{border-color:var(--brand);background:var(--brand-soft)}
+.py-kmsg{font-size:16px;font-weight:700;margin-top:6px}.py-kmsg:empty{display:none}.py-kmsg.err{color:#8E2323}.py-kmsg.ok{color:var(--ok)}
+.py-kl5{min-width:0}.py-kl5 .inp{margin:0;max-width:260px}
+@media (min-width:560px){.py-kr{grid-template-columns:minmax(0,1fr) 150px}.py-km,.py-kl5,.py-kgo{grid-column:1/-1}}
 .reg-paytip{margin-top:6px;font-size:15px;font-weight:700;color:#6E4800}
 #adm-pay-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;align-content:flex-start;min-height:64px}   /* 先留好高度：數字載入後下面的卡片不會被往下推 */.py-mini-net{width:100%;font-size:15px;color:var(--muted)}.py-mini-net b{color:var(--text);font-size:18px;font-variant-numeric:tabular-nums}
 .notice.pend{background:var(--pend-soft);color:#6E4800}
@@ -1546,7 +1585,15 @@ h1,h2,h3,p,.hint,.muted,.small,.notice,.announce,.toast,.dialog p,.sheet-b,.mt,.
   body.adm-desk[data-asub="adminPay"] .py-tools .inp{margin:0;flex:1 1 260px;max-width:420px}
   body.adm-desk[data-asub="adminPay"] .py-btns{margin:0 0 0 auto;display:flex;gap:8px}
   body.adm-desk[data-asub="adminPay"] .py-btns .btn{min-height:44px;width:auto;padding:0 16px}
-  body.adm-desk[data-asub="adminPay"] #py-list{grid-column:1/-1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));column-gap:12px;align-content:start;padding-right:4px}
+  body.adm-desk[data-asub="adminPay"] #py-list{grid-column:1/-1;min-height:0;overflow:auto;padding-right:4px}
+  body.adm-desk[data-asub="adminPay"] .py-board{grid-template-columns:repeat(var(--gn,2),minmax(0,1fr));gap:16px;align-items:start}
+  body.adm-desk[data-asub="adminPay"] .py-gh{position:sticky;top:0;z-index:2}
+  body.adm-desk[data-asub="adminPay"] .py-gl{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  body.adm-desk[data-asub="adminPay"] .py-key{flex:1 1 100%;margin:0 0 2px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+  body.adm-desk[data-asub="adminPay"] .py-kr{grid-template-columns:minmax(220px,1.6fr) 150px minmax(300px,1.5fr) 150px;align-items:start}
+  body.adm-desk[data-asub="adminPay"] .py-km,body.adm-desk[data-asub="adminPay"] .py-kgo{grid-column:auto}
+  body.adm-desk[data-asub="adminPay"] .py-kl5{grid-column:3;grid-row:2}
+  body.adm-desk[data-asub="adminPay"] .py-ks{position:absolute;left:0;right:-320px;top:100%;z-index:5;background:#fff;border-radius:14px;padding:10px;box-shadow:0 12px 30px rgba(20,40,60,.18)}
   /* 後台的其他頁（課程管理、投票…）：放寬，清單改多欄 */
   body.adm-desk .shell.wide #main{padding-top:12px}
   body.adm-desk .shell.wide #main>.mlist,body.adm-desk .shell.wide #main>.card>.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));column-gap:18px}
@@ -11402,7 +11449,7 @@ function regImport(){
    後台 → 💰 收帳・保證金 → 收帳表：最上面四格（已收齊／等確認／還沒收／要退・已退），點格子只看那一種；
    每人一列，點名字：登記收款（可以分好幾筆）、刪掉記錯的那筆、達標退保證金、退回報名。
    後端 admin.pay.list／add／cancel（91_SprintPay.gs）、admin.deposit.refund（74_Fees.gs）。 */
-const PY = { d:null, f:'all', q:'' };
+const PY = { d:null, f:'all', q:'', k:{ name:'', pick:null, amt:'', m:'cash', l5:'', sure:'' }, ms:null };
 const PAY_NAME = { cash:'現金', transfer:'轉帳', linepay:'LINE Pay' };
 const PAY_IC = { cash:'💵', transfer:'🏦', linepay:'💚' };
 const payText = (m, l5) => (PAY_NAME[m] || '—') + (m === 'transfer' && l5 ? '・後五碼 ' + l5 : '');
@@ -11411,7 +11458,7 @@ const pyMoney = n => 'NT$' + (+n || 0).toLocaleString();
 const pyMd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? mdZh(s) : '';
 const pyAid = () => S.admin.actId || (ADM && ADM.act && ADM.act.id) || undefined;
 async function renderAdminPay(main){
-  main.onclick = pyClick; main.oninput = pyInput; main.onchange = null;
+  main.onclick = pyClick; main.oninput = pyInput; main.onchange = null; main.onkeydown = pyKeyDown;
   if (!PY.d) main.innerHTML = '<div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
   try { PY.d = await api.adminPayList(pyAid()); }
   catch(err){ if (S.sub !== 'adminPay') return; main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>${PLAY_BACK('回到後台')}`; return; }
@@ -11443,7 +11490,7 @@ function pyRowHTML(r){
   const left = pyLeft(r);
   return `<div class="py-wrap st-${r.state}${left ? ' has-q' : ''}"><button class="py-row st-${r.state}" data-py="open" data-k="${esc(r.key)}">${pyAv(r)}
     <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name || r.tw)}</span>${r.reached && r.state === 'paid' ? '<span class="pill late">🎉 達標・要退</span>' : ''}</span><span class="py-sub">${esc(sub)}</span></span>
-    <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>${left ? `<button class="py-quick" data-py="quick" data-k="${esc(r.key)}">✅ 收到 ${left.toLocaleString()}</button>` : ''}</div>`;
+    <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>${left ? `<button class="py-quick" data-py="quick" data-k="${esc(r.key)}">💰 收到 ${left.toLocaleString()}</button>` : ''}</div>`;
 }
 /** 頭像：夥伴用大頭照；TW 登記的放 T；只記在試算表的放名字第一個字（2026-12-14） */
 const pyAv = r => avatarHTML(r.memberId ? r : { name: r.nameOnly ? r.name : 'T', color: r.nameOnly ? '#B08D57' : '#8A97A5' });
@@ -11494,7 +11541,15 @@ function pyQuick(r){
 }
 function pyListHTML(){
   const list = pyList();
-  return list.length ? list.map(pyRowHTML).join('') : `<div class="card center muted" style="padding:18px">${PY.d.rows.length ? '沒有符合的人' : '還沒有人報名。<br>夥伴在 APP 報名、或你按上面「＋ 名單外的人來繳錢」，就會出現在這裡。'}</div>`;
+  if (!list.length) return `<div class="card center muted" style="padding:18px">${PY.d.rows.length ? '沒有符合的人' : '還沒有人報名。<br>夥伴在 APP 報名、或你在上面「直接記一筆」打名字，就會出現在這裡。'}</div>`;
+  /* 分兩區（2026-12-14 使用者：「這個很難分辨誰收誰沒收」）：還沒收（含等確認、收一部分）／已收齊；退了、移出的另外一區 */
+  const G = [
+    { c:'bad', t:'🔴 還沒收', rs:list.filter(r => r.state === 'unpaid' || r.state === 'part' || r.state === 'pending'), m:rs => { const p = rs.filter(r => r.state === 'pending').length; return (p ? `含等確認 ${p}・` : '') + '還差 ' + pyMoney(rs.reduce((n, r) => n + pyLeft(r), 0)); }, none:'都收齊了 🎉' },
+    { c:'ok', t:'✅ 已收齊', rs:list.filter(r => r.state === 'paid'), m:() => '', none:'還沒有人收齊' },   // 金額看上面「已收齊」那格（含收一部分的錢），這裡不再寫一個不一樣的數字
+    { c:'late', t:'↩️ 已退・已移出', rs:list.filter(r => r.state === 'refunded' || r.state === 'out'), m:() => '', none:'' }
+  ].filter((g, i) => g.rs.length || (i < 2 && PY.f === 'all' && !PY.q.trim()));
+  return `<div class="py-board" style="--gn:${Math.min(G.length, 3)}">${G.map(g => `<section class="py-grp" aria-label="${g.t.slice(2).trim()}"><div class="py-gh ${g.c}">${g.t}<b>${g.rs.length}</b> 人<span class="py-gm">${g.rs.length ? g.m(g.rs) : ''}</span></div>
+    ${g.rs.length ? `<div class="py-gl">${g.rs.map(pyRowHTML).join('')}</div>` : `<div class="py-gnone">${g.none}</div>`}</section>`).join('')}</div>`;
 }
 function pyPaint(main){
   const d = PY.d, a = d.act, s = d.sum;
@@ -11511,7 +11566,7 @@ function pyPaint(main){
       ${box('todo', 'bad', '🔴 還沒收', s.unpaidN, s.unpaidN ? '還差 ' + pyMoney(s.unpaidAmt) : '都收了')}
       ${dep ? box('refund', 'late', '↩️ 要退・已退', s.toRefundN + s.refundN, `要退 ${s.toRefundN}・已退 ${s.refundN}`) : box('all', 'gray', '👥 全部', d.rows.length, '')}
     </div>
-    <div class="card py-tools">
+    <div class="card py-tools">${pyKeyHTML()}
       <div class="chipbar"><button class="${PY.f === 'all' ? 'on' : ''}" data-py="f" data-f="all">全部 ${d.rows.length} 人</button>${out ? `<button class="${PY.f === 'out' ? 'on' : ''}" data-py="f" data-f="out">已移出・收過錢 ${out}</button>` : ''}</div>
       <input class="inp mt" id="py-q" placeholder="🔍 找名字或 TW" value="${esc(PY.q)}" inputmode="search" autocomplete="off">
       <div class="py-btns"><button class="btn btn-primary" data-py="add">＋ 名單外的人來繳錢</button><button class="btn btn-ghost" data-py="copy">📋 複製到 Excel</button></div></div>
@@ -11519,8 +11574,95 @@ function pyPaint(main){
     ${PLAY_BACK('回到後台')}`;
 }
 function pyInput(e){
-  if (e.target.id !== 'py-q') return;
+  const id = e.target.id, K = PY.k;
+  if (id === 'pyk-n') { K.name = e.target.value; K.pick = null; K.sure = ''; pyKeyMsg(''); pyKeyMembers(); return pyKeySug(); }
+  if (id === 'pyk-a') { K.amt = e.target.value.replace(/[^\d]/g, ''); K.at = !!K.amt; K.sure = ''; return; }
+  if (id === 'pyk-l5') { K.l5 = e.target.value.replace(/\D/g, ''); return; }
+  if (id !== 'py-q') return;
   PY.q = e.target.value; const l = $('#py-list'); if (l) l.innerHTML = pyListHTML();
+}
+/* ⚡ 直接記一筆（2026-12-14 使用者：「這邊讓我可以直接 key 名單＋收現金還是轉帳」）：
+   打名字或 TW → 下面跳出符合的人（名單上的、還沒報名的夥伴、新的人）→ 點一下或直接按「記下」。
+   名單上的人／夥伴照一般收款記（admin.pay.add memberId／tw），找不到的人用名字記進試算表（只打名字）。 */
+const pyNk = s => String(s || '').replace(/[\s　]+/g, '');
+const pyNameOk = nk => nk.length >= 2 && nk.length <= 20 && !/[0-9０-９<>@:\/\\=+]/.test(nk) && /[㐀-鿿A-Za-z]/.test(nk);
+function pyKeyHTML(){
+  const K = PY.k, fee = PY.d.act.fee || 0;
+  return `<div class="py-key" id="py-key"><div class="py-kh">⚡ 直接記一筆<span>打名字 → 選怎麼付 → 按「記下」</span></div>
+    <div class="py-kr"><div class="py-kn"><input class="inp" id="pyk-n" placeholder="打名字或 TW，例如：陳宜君" value="${esc(K.name)}" autocomplete="off" enterkeyhint="done" aria-label="誰繳錢"><div class="py-ks" id="pyk-s">${pyKeySugHTML()}</div></div>
+      <label class="py-kaw"><input class="inp py-ka" id="pyk-a" inputmode="numeric" value="${esc(K.amt || String(pyKeyLeft() || fee))}" aria-label="收到多少"><em>元</em></label>
+      <div class="seg py-km" role="group" aria-label="怎麼付的">${['cash','transfer','linepay'].map(m => `<button type="button" data-py="km" data-m="${m}" class="${K.m === m ? 'on' : ''}" aria-pressed="${K.m === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>
+      ${K.m === 'transfer' ? `<div class="py-kl5"><input class="inp" id="pyk-l5" inputmode="numeric" maxlength="5" placeholder="匯款後五碼（可以不填）" value="${esc(K.l5)}" aria-label="匯款後五碼"></div>` : ''}
+      <button class="btn btn-primary py-kgo" data-py="kgo">✓ 記下</button></div>
+    <div class="py-kmsg" id="pyk-msg" aria-live="polite"></div></div>`;
+}
+/** 夥伴名單（還沒報名的人也能直接記）：第一次打字才去拿 */
+async function pyKeyMembers(){
+  if (PY.ms || PY.msLoading) return; PY.msLoading = true;
+  try { PY.ms = (await api.adminRegList(pyAid())).members || []; } catch(_){ PY.ms = []; }
+  PY.msLoading = false; if (PY.k.name && !PY.k.pick) pyKeySug();
+}
+/** 打的字 → 符合的人：名單上的、還沒報名的夥伴、TW、新的人（只打名字） */
+function pyKeyCands(){
+  const K = PY.k, raw = K.name.trim(), q = raw.toUpperCase(), nk = pyNk(raw); if (!q) return [];
+  const has = new Set(PY.d.rows.map(r => r.memberId).filter(Boolean)), out = [];
+  PY.d.rows.filter(r => r.state !== 'out' && (String(r.name || '').toUpperCase().includes(q) || String(r.tw || '').toUpperCase().includes(q)))
+    .slice(0, 8).forEach(r => out.push({ t:'row', v:r.key, name:r.name || r.tw, r, exact:pyNk(r.name) === nk || String(r.tw || '').toUpperCase() === q }));
+  (PY.ms || []).filter(m => !has.has(m.id) && (String(m.name || '').toUpperCase().includes(q) || String(m.tw || '').toUpperCase().includes(q)))
+    .slice(0, 8).forEach(m => out.push({ t:'mem', v:m.id, name:m.name || m.tw, m, exact:pyNk(m.name || '') === nk }));
+  const tw = /^(TW)?\d{5,9}$/.test(q) ? (q.startsWith('TW') ? q : 'TW' + q) : '';
+  if (tw && !out.some(x => x.exact)) out.push({ t:'tw', v:tw, name:tw });
+  else if (!tw && pyNameOk(nk) && !out.some(x => x.exact)) out.push({ t:'nm', v:raw.replace(/[\s　]+/g, ' '), name:raw.replace(/[\s　]+/g, ' ') });
+  return out;
+}
+function pyKeySugHTML(){
+  const K = PY.k; if (!K.name.trim() || K.pick) return '';
+  return pyKeyCands().map((c, i) => {
+    const st = c.r ? PY_ST[c.r.state] || ['', 'gray'] : null;
+    const tag = c.t === 'row' ? `<small class="pill ${st[1]}">${st[0]}</small>` : c.t === 'mem' ? '<small>夥伴・還沒報名</small>' : c.t === 'tw' ? '<small>還沒加入 APP</small>' : '<small>新的人・記在試算表</small>';
+    const av = c.t === 'row' ? pyAv(c.r) : c.t === 'mem' ? avatarHTML(c.m) : '';
+    return `<button type="button" class="${c.t === 'nm' || c.t === 'tw' ? 'nm' : ''}" data-py="kpick" data-i="${i}">${av}${c.t === 'nm' ? '✍️ ' : ''}${esc(c.name)}${tag}</button>`;
+  }).join('');
+}
+function pyKeySug(){ const b = $('#pyk-s'); if (b) b.innerHTML = pyKeySugHTML(); }
+function pyKeyMsg(t, cls){ const b = $('#pyk-msg'); if (b) { b.textContent = t; b.className = 'py-kmsg' + (cls ? ' ' + cls : ''); } }
+/** 選到名單上還沒收齊的人：金額帶「還差多少」 */
+function pyKeyLeft(){ const p = PY.k.pick; if (!p || p.t !== 'row') return 0; const r = PY.d.rows.find(x => x.key === p.v); return r ? pyLeft(r) : 0; }
+function pyKeyPick(c){
+  const K = PY.k; K.pick = { t:c.t, v:c.v, name:c.name }; K.name = c.name; K.sure = '';
+  if (!K.at) K.amt = String(pyKeyLeft() || PY.d.act.fee || '');   // 自己改過金額就不蓋掉
+  const n = $('#pyk-n'), a = $('#pyk-a'); if (n) n.value = c.name; if (a && K.amt) a.value = K.amt; pyKeySug();
+  const r = c.t === 'row' ? PY.d.rows.find(x => x.key === c.v) : null;
+  pyKeyMsg(r && r.state === 'paid' ? `${c.name} 已經收齊了；真的又收到錢，再按「記下」。` : c.t === 'nm' ? `${c.name} 還沒加入 APP，會記在你的試算表。` : c.t === 'mem' ? `${c.name} 還沒報名，記下收款會一起加進名單。` : '', r && r.state === 'paid' ? 'err' : '');
+}
+async function pyKeyGo(btn){
+  const K = PY.k, a = PY.d.act; let p = K.pick;
+  if (!p) {
+    const cs = pyKeyCands(), ex = cs.filter(c => c.exact);
+    if (!K.name.trim()) { pyKeyMsg('先打名字或 TW', 'err'); const n = $('#pyk-n'); if (n) n.focus(); return; }
+    if (ex.length === 1) p = ex[0];
+    else if (cs.length === 1 && (cs[0].t === 'nm' || cs[0].t === 'tw')) p = cs[0];
+    else { pyKeySug(); return pyKeyMsg(cs.length === 1 ? `是「${cs[0].name}」嗎？請在下面點一下名字` : cs.length ? '有好幾個很像的名字，請在下面點一下是哪一位' : '這個名字看起來不對，請再打一次', 'err'); }
+    pyKeyPick(p); p = K.pick;
+  }
+  const r = p.t === 'row' ? PY.d.rows.find(x => x.key === p.v) : null;
+  const amt = +String(K.amt || ($('#pyk-a') || {}).value || '').replace(/[^\d]/g, '');
+  if (!(amt > 0)) return pyKeyMsg('請打收到多少錢', 'err');
+  if (K.m === 'transfer' && K.l5 && !/^\d{5}$/.test(K.l5)) return pyKeyMsg(errText(new Error('BAD_LAST5')), 'err');
+  if (r && r.state === 'paid' && K.sure !== r.key) { K.sure = r.key; return pyKeyMsg(`${r.name || r.tw} 已經收齊了；真的又收到 ${pyMoney(amt)}，再按一次「記下」。`, 'err'); }
+  const who = p.t === 'row' ? pyWho(r) : p.t === 'mem' ? { memberId:p.v } : p.t === 'tw' ? { tw:p.v } : { name:p.v };
+  btn.disabled = true; const t0 = btn.textContent; btn.innerHTML = '<span class="spinner"></span> 記錄中…';
+  try {
+    const res = await api.adminPayAdd(Object.assign({ activityId:a.id, amount:amt, method:K.m, last5:K.m === 'transfer' ? K.l5 : '', date:PY.d.today, note:'' }, who));
+    const nm = p.name; PY.k = { name:'', pick:null, amt:'', m:K.m, l5:'', sure:'' };
+    await pyReload(pyDone(r || { name:nm, tw:p.t === 'tw' ? p.v : '' }, amt, K.m, res));
+    const n = $('#pyk-n'); if (n) n.focus();
+  } catch(err){ btn.disabled = false; btn.textContent = t0; pyKeyMsg(errText(err), 'err'); }
+}
+function pyKeyDown(e){
+  if (e.target.id !== 'pyk-n' && e.target.id !== 'pyk-a' && e.target.id !== 'pyk-l5') return;
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault(); const b = $('[data-py="kgo"]'); if (b && !b.disabled) pyKeyGo(b);
 }
 async function pyReload(msg){
   if (msg) toast(msg, 'ok');
@@ -11535,6 +11677,10 @@ async function pyClick(e){
   if (k === 'open') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pySheet(r); return; }
   if (k === 'quick') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pyQuick(r); return; }
   if (k === 'add') return pyAdd();
+  if (k === 'km') { PY.k.m = el.dataset.m; const l5 = $('#pyk-l5'); if (l5) PY.k.l5 = l5.value.replace(/\D/g, '');
+    const box = $('#py-key'); if (box) { box.outerHTML = pyKeyHTML(); } return; }
+  if (k === 'kpick') { const c = pyKeyCands()[+el.dataset.i]; if (c) pyKeyPick(c); return; }
+  if (k === 'kgo') return pyKeyGo(el);
   if (k === 'copy') {
     const H = ['姓名','TW','狀態','應收','已收','還差','收款明細','達標','已退','退款日','退款方式'], fee = PY.d.act.fee;
     const rows = pyList(true).map(r => [r.name || '（還沒加入 APP）', r.tw || '', (PY_ST[r.state] || [''])[0], fee, r.paid, Math.max(0, fee - r.paid),
