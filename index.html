@@ -4187,9 +4187,9 @@ const MockApi = {
     MockDB.manualReads = (MockDB.manualReads||0) + 1;
     const all = atob(MOCK_MANUAL.pdf), part = all.slice(i*MOCK_MANUAL.partBytes, (i+1)*MOCK_MANUAL.partBytes); return { id, i, parts: it.parts, size: all.length, data: btoa(part) }; },
   async adminWalkProbe(s, steps, algo){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN'); MockDB.walkProbe = { s, steps, algo }; return { ok:true, name:'walkprobe_demo.txt' }; },
-  async gameSave(game, stars){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); stars = String(stars||''); if (!/^[0-3]{0,100}$/.test(stars)) throw new Error('BAD_REQUEST');
+  async gameSave(game, stars){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); stars = String(stars||''); if (!/^[0-3]{0,200}$/.test(stars)) throw new Error('BAD_REQUEST');
     const G = MockDB.game || (MockDB.game = {}), id = this._me().id, had = G[id] || ''; let out = '';
-    for (let i = 0; i < 100; i++) out += Math.max(+had[i] || 0, +stars[i] || 0); G[id] = mockGameStat(out).stars.replace(/0.*$/, m => '0'.repeat(m.length)); return mockGameStat(G[id]); },
+    for (let i = 0; i < 200; i++) out += Math.max(+had[i] || 0, +stars[i] || 0); G[id] = mockGameStat(out).stars.replace(/0.*$/, m => '0'.repeat(m.length)); return mockGameStat(G[id]); },
   async gameMine(game){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN'); return mockGameStat((MockDB.game||{})[this._me().id]); },
   async gameRank(game){ await this._wait(); if (S.role!=='admin' && MockDB.gameOn!=='Y') throw new Error('FORBIDDEN');
     const me = this._me(), s = mockGameStat((MockDB.game||{})[me.id]), all = [['美玲',46,121],['志明',38,97],['淑芬',31,80],['家豪',27,70],['雅婷',22,58]].map(([name,floor,stars])=>({ name, floor, stars }));
@@ -9677,7 +9677,7 @@ function m3Load(){
   if (typeof M3_GAME_HTML === 'string') return Promise.resolve();
   if (window.M3_LOADING) return window.M3_LOADING;
   return window.M3_LOADING = new Promise((ok, no) => {
-    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=c6910140747b';
+    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=ff1f9c0dec48';
     sc.onload = () => typeof M3_GAME_HTML === 'string' ? ok() : no(new Error('M3_EMPTY'));
     sc.onerror = () => { sc.remove(); no(new Error('M3_LOAD')); };
     document.head.appendChild(sc);
@@ -9712,7 +9712,7 @@ async function renderM3Admin(main){
     ${back}`;
 }
 /** 示範模式：跟後端一樣的規則（每層留比較多的星星；中間斷掉後面不算） */
-function mockGameStat(m){ m = String(m || '').padEnd(100, '0').slice(0, 100); let floor = 0, total = 0; for (const c of m) { if (c === '0') break; floor++; total += +c; } return { stars: m, floor, total }; }
+function mockGameStat(m){ m = String(m || '').padEnd(200, '0').slice(0, 200); let floor = 0, total = 0; for (const c of m) { if (c === '0') break; floor++; total += +c; } return { stars: m, floor, total }; }
 /** 遊樂場裡每一頁最下面都有大大的「返回」（2026-11-27 16:10 使用者：「所有點進去的地方都可以點返回回到 APP 上」；上面的「‹ 返回」也可以） */
 const PLAY_BACK = t => `<button class="btn btn-outline play-back" data-act="back">‹ ${t}</button>`;
 /* =====================================================================
