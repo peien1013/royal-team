@@ -9773,7 +9773,7 @@ function m3Load(){
   if (typeof M3_GAME_HTML === 'string') return Promise.resolve();
   if (window.M3_LOADING) return window.M3_LOADING;
   return window.M3_LOADING = new Promise((ok, no) => {
-    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=ff1f9c0dec48';
+    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=373ab42cdec0';
     sc.onload = () => typeof M3_GAME_HTML === 'string' ? ok() : no(new Error('M3_EMPTY'));
     sc.onerror = () => { sc.remove(); no(new Error('M3_LOAD')); };
     document.head.appendChild(sc);
