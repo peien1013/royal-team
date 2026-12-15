@@ -1152,6 +1152,18 @@ body.play-on .bubbles{display:none}
 @keyframes upd-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
 @keyframes upd-pulse{0%,100%{box-shadow:0 10px 30px rgba(11,114,196,.35),0 0 0 0 rgba(22,131,216,.45)}50%{box-shadow:0 10px 30px rgba(11,114,196,.35),0 0 0 14px rgba(22,131,216,0)}}
 @media (prefers-reduced-motion: reduce){.upd-bar.big{animation:upd-fade .2s ease backwards}}
+/* 📴 沒有網路（2026-12-15 她：「沒有網路 我打得開 皇家團隊APP嗎」「可以玩一起滑滑」）：導覽列上面一張白卡＋「先玩一起滑滑」大按鈕 */
+.off-bar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + 46px + env(safe-area-inset-bottom));z-index:95;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 12px 32px rgba(20,40,80,.22),0 0 0 1px rgba(20,40,80,.06);animation:off-in .32s cubic-bezier(.23,1,.32,1) backwards}
+.off-bar .ob-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.off-bar .ob-t b{font-size:18px}
+.off-bar .ob-t small{font-size:15px;color:#5b6577}
+.off-bar .ob-go{flex:none;min-height:56px;padding:0 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#8A6BD6,#6E52B5);color:#fff;font:inherit;font-size:18px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px rgba(110,82,181,.35);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.off-bar .ob-go:active{transform:scale(.97)}
+@media (max-width:379px){.off-bar{flex-direction:column;align-items:stretch;gap:10px}.off-bar .ob-go{width:100%}}
+@keyframes off-in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion: reduce){.off-bar{animation:off-fade .2s ease backwards}@keyframes off-fade{from{opacity:0}}}
+body.off-on main{padding-bottom:calc(var(--nav-h) + 170px + env(safe-area-inset-bottom))}
+body.off-on .toast{bottom:calc(var(--nav-h) + 150px + env(safe-area-inset-bottom))}
 /* 👥 訪客（2026-11-29） */
 .guest-on .nav [data-tab="progress"],.guest-on .nav .post-btn,.guest-on .post [data-act="like"],.basic-on .nav [data-tab="progress"],.basic-on .nav .post-btn,.basic-on .post [data-act="like"]{display:none!important}
 .app-tile.lk .ai{filter:grayscale(.55);opacity:.7}
@@ -4425,6 +4437,7 @@ const GasApi = {
         let data; try { data = await res.json(); } catch(_) { throw new Error('NETWORK'); }
         if (!data.ok) { Perf.api(action, performance.now() - t0, data.ms, data.error); const e = new Error(data.error || 'SERVER'); e.server = true; throw e; }
         Perf.api(action, performance.now() - t0, data.ms);
+        if (S.netDown) { S.netDown = false; offBarSync(); }   // 📴 連得上了
         if (data.ok) QuickCache.afterChange(action);   // 有改資料：丟掉受影響的記憶，背景重新準備
         return data.result;
       } catch(e) {
@@ -6290,6 +6303,7 @@ function go(tab, opts={}){
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
   document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen','m3'].includes(S.sub));
   if (S.sub !== 'm3' && window.M3_AC) m3Sleep();   // 🔊 離開一起滑滑：聲音關掉
+  offBarSync();   // 📴 沒有網路：下面出現「先玩一起滑滑」
   if (S.sub !== 'voteScreen') clearInterval(VOTE.timer);   // 大螢幕每 4 秒更新：離開就停   // 目錄、手冊閱讀：滿版（上面標題列、下面導覽列先藏起來）
   const main = $('#main');
   if (S.sub==='admin') return renderAdmin(main);
@@ -7032,14 +7046,14 @@ document.addEventListener('error', e=>{
 }, true);
 /* APP 自己的圖（功能選單圖示、徽章…）沒載入：多半是網路剛好斷一下（手機切 5G／Wi-Fi、剛從背景回來）→ 自動再試 3 次；
    還是不行：功能選單圖示先換成表情符號，其他圖藏起來，不要出現「?」破圖（2026-11-27 22:36 使用者截圖：新享購、榮譽的圖不見了）。 */
-const IMG_FALLBACK = { nushop:'🛍️', honors:'🏆', dreams:'✨', travel:'✈️', hsr:'🚄', meal:'🍱', team:'👥', tickets:'🎫', card:'🪪', settings:'⚙️', manual:'📘', play:'🎡', walk:'🚶', catalog:'📖' };
+const IMG_FALLBACK = { nushop:'🛍️', honors:'🏆', dreams:'✨', travel:'✈️', hsr:'🚄', meal:'🍱', team:'👥', tickets:'🎫', card:'🪪', settings:'⚙️', manual:'📘', play:'🎡', walk:'🚶', catalog:'📖', m3:'🧩' };
 function imgRetry(im){
   const src = im.getAttribute('src') || '';
   if (!src || /^(data|blob):/.test(src) || im.classList.contains('avatar')) return;
   let u; try { u = new URL(src, location.href); } catch(_) { return; }
   if (u.origin !== location.origin) return;
   const n = +(im.dataset.retry || 0), base = im.dataset.src0 || (im.dataset.src0 = src.split('?')[0]);
-  if (n < 3) { im.dataset.retry = n + 1; setTimeout(()=>{ if (im.isConnected) im.src = base + '?r=' + Date.now(); }, 700 * (n + 1)); return; }
+  if (n < 3 && navigator.onLine !== false) { im.dataset.retry = n + 1; setTimeout(()=>{ if (im.isConnected) im.src = base + '?r=' + Date.now(); }, 700 * (n + 1)); return; }
   const sp = im.closest('.ai.img'), key = im.closest('[data-key]') && im.closest('[data-key]').dataset.key;
   if (sp) { sp.classList.remove('img'); sp.style.background = '#EEF3FA'; sp.textContent = IMG_FALLBACK[key] || '⭐'; }
   else im.style.visibility = 'hidden';
@@ -7048,7 +7062,8 @@ document.addEventListener('error', e=>{ const t = e.target; if (t && t.tagName==
 function imgRetryBroken(){ document.querySelectorAll('img').forEach(im=>{ if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) { im.dataset.retry = 0; imgRetry(im); } }); }
 window.addEventListener('online', imgRetryBroken);
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible') imgRetryBroken(); });   // 從背景回來：沒載到的圖再拿一次
-window.addEventListener('offline', ()=>toast('目前沒有網路，連上後再試', 'err'));
+window.addEventListener('offline', ()=>{ if (!offBarSync()) toast('目前沒有網路，連上後再試', 'err'); });   // 📴 有「先玩一起滑滑」白卡就不再跳提示
+window.addEventListener('online', ()=>{ S.netDown = false; offBarSync(); setTimeout(m3Warm, 3000); });
 // 正式網址才註冊「加入主畫面」用的背景程式（預覽畫面不用）
 if (CONFIG.MODE==='live' && 'serviceWorker' in navigator && window.self===window.top) {
   window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
@@ -9789,15 +9804,53 @@ function m3Wake(){
 }
 function m3Sleep(){ const a = window.M3_AC; if (!a) return; window.M3_AC = null; try { a.close().catch(()=>{}); } catch(_){} }   // 離開遊戲：聲音整個關掉，下次點圖示再叫醒
 /** 🧩 遊戲程式點圖示才下載（2026-12-13 省流量）：m3art/game.js 定義 window.M3_GAME_HTML；網址帶指紋，改版才重新下載 */
+const M3_JS = 'm3art/game.js?v=56ce1b968216';   // 🧩 遊戲程式的網址（帶指紋；遊戲改版只改這一行）
 function m3Load(){
   if (typeof M3_GAME_HTML === 'string') return Promise.resolve();
   if (window.M3_LOADING) return window.M3_LOADING;
   return window.M3_LOADING = new Promise((ok, no) => {
-    const sc = document.createElement('script'); sc.src = 'm3art/game.js?v=b5689893faba';
+    const sc = document.createElement('script'); sc.src = M3_JS;
     sc.onload = () => typeof M3_GAME_HTML === 'string' ? ok() : no(new Error('M3_EMPTY'));
     sc.onerror = () => { sc.remove(); no(new Error('M3_LOAD')); };
     document.head.appendChild(sc);
-  }).catch(e => { window.M3_LOADING = null; throw e; });
+  }).catch(m3Old).catch(e => { window.M3_LOADING = null; throw e; });
+}
+/** 📴 一起滑滑離線也能玩（2026-12-15 她：「我想說 離線也可以玩 一起滑滑XD」「雖然沒辦法讀取裡面的東西 但是可以玩一起滑滑」）
+ *  遊戲的圖、音樂、程式玩過一次就存在手機（sw.js 的 royal-m3）。這裡補兩件事：
+ *  m3Old：沒網路、手機裡還沒有這一版（APP 剛更新、還沒連網玩過）→ 先用手機裡存的上一版
+ *  m3Warm：玩過的人（這支手機有遊戲進度）APP 打開、有網路時，先把新版遊戲存進手機；沒玩過的人不下載（省流量） */
+function m3Old(e){
+  if (!window.caches) throw e;
+  const now = new URL(M3_JS, location.href).href;
+  return caches.open('royal-m3').then(c => c.keys()).then(ks => {
+    const k = ks.map(r => r.url).find(u => /\/m3art\/game\.js(\?|$)/.test(u) && u !== now);
+    if (!k) throw e;
+    return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = k;
+      sc.onload = () => typeof M3_GAME_HTML === 'string' ? ok() : no(e); sc.onerror = () => { sc.remove(); no(e); }; document.head.appendChild(sc); });
+  });
+}
+function m3Warm(){
+  try {
+    if (!S.session || !S.me || !m3Tile() || !navigator.onLine || !window.caches || (navigator.connection && navigator.connection.saveData)) return;
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller || !localStorage.getItem('royal_m3_v1_' + S.me.id)) return;
+    caches.open('royal-m3').then(c => c.match(new URL(M3_JS, location.href).href)).then(hit => { if (!hit && navigator.onLine) return fetch(M3_JS).then(r => r.ok && r.blob()); }).catch(()=>{});
+  } catch(_){}
+}
+window.addEventListener('load', () => setTimeout(m3Warm, 8000));
+/** 📴 沒有網路：導覽列上面一張白卡「目前沒有網路／新的內容要連上網才看得到」＋大按鈕「🧩 先玩一起滑滑」；連上網自己收起來。
+ *  S.netDown：打開 APP 時首頁讀不到（有訊號但連不上）也算 */
+function offBarSync(){
+  const want = !!S.session && !!S.me && (navigator.onLine === false || !!S.netDown) && !!m3Tile() && !S.basic && !S.guest && !S.feeLocked
+    && S.sub !== 'm3' && !document.body.classList.contains('fv-on') && !!document.querySelector('#app .nav');
+  let b = document.getElementById('off-bar');
+  if (!want) { if (b) b.remove(); document.body.classList.remove('off-on'); return false; }
+  if (!b) {
+    b = document.createElement('div'); b.id = 'off-bar'; b.className = 'off-bar'; b.setAttribute('role', 'status');
+    b.innerHTML = '<div class="ob-t"><b>📴 目前沒有網路</b><small>新的內容要連上網才看得到</small></div><button type="button" class="ob-go" data-act="m3-open">🧩 先玩一起滑滑</button>';
+    document.body.appendChild(b);
+  }
+  document.body.classList.add('off-on');
+  return true;
 }
 function renderM3(main){
   const seq = S.navSeq, here = () => S.sub === 'm3' && S.navSeq === seq;
@@ -9811,7 +9864,7 @@ function renderM3(main){
     f.onload = () => { const v = $('#fv'); if (v) v.classList.add('ok'); }; f.srcdoc = M3_GAME_HTML;
   }, () => {
     if (!here()) return;
-    main.innerHTML = `<div class="card center muted" style="margin-top:24px">一起滑滑 還沒下載好，請確認有網路再點一次。</div>${PLAY_BACK('回到遊樂場')}`;
+    main.innerHTML = `<div class="card center muted" style="margin-top:24px">${navigator.onLine === false ? '目前沒有網路。<br>一起滑滑要先在有網路的時候打開玩一次，存進手機以後，沒網路也能玩。' : '一起滑滑 還沒下載好，請確認有網路再點一次。'}</div>${PLAY_BACK('回到遊樂場')}`;
   });
 }
 /** ⏱️ 大家玩多久（2026-12-13，只有管理員）：玩的人自己看不到；今天玩最多的排前面，名字下面的小字是最近 7 天合計、最後一次玩的日子 */
@@ -14037,7 +14090,7 @@ async function txPrevMark(k){
           renderHome($('#main')); window.scrollTo(0, y);
         }
         prefetchPages();
-      }).catch(()=>{});
+      }).catch(e=>{ if (e && e.message==='NETWORK') { S.netDown = true; offBarSync(); } });   // 📴 沒網路：首頁先用上一次的，下面出現「先玩一起滑滑」
       return;
     }
     renderLogin('busy', {text:'載入中…'});
