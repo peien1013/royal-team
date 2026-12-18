@@ -1266,6 +1266,24 @@ h1,h2,h3,h4,.btn,.c-title,.inv-hi,.ca-t b,.ca-t small,.pill,.gc-t,.ms-s,.hint,.z
 .g-pay{text-align:left;line-height:1.6}
 .g-acct .g-name{font-size:24px;font-weight:900;margin:10px 0 6px}
 .g-acct .avatar{margin:0 auto}
+/* 💳 沒繳場地費的主任＝訪客（2027/1/1 起；2026-12-17） */
+.vis-card{background:linear-gradient(135deg,#FFF1F0,#FFFFFF);border:1.5px solid #F5C2BE}
+.vis-card .vc-t{font-size:21px;font-weight:900;letter-spacing:-.01em;color:#B42318}
+.vis-card .vc-d{font-size:16.5px;color:#334;margin-top:6px;line-height:1.65}
+.vis-card .vc-d b{color:#B42318}
+.fee-banner .fb-t{font-weight:800}
+.fee-dep{background:#FFF8E6;border:1.5px solid #F1DDA8;border-radius:14px;padding:12px 14px;line-height:1.65;text-align:left}
+.fee-sheet-st{border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.6;font-size:15.5px}
+.fee-sheet-st.ok{background:#EEF8F1;border:1px solid #CBE8D3}
+.fee-sheet-st.bad{background:#FFF1F0;border:1px solid #F5C2BE;color:#8A1C12}
+.fee-sheet-st .row{gap:8px;flex-wrap:wrap;margin-top:6px}
+.fee-cell{font-size:14.5px;color:#1F6B3A;font-weight:700}
+.fee-cell.miss{color:#B42318}
+.fee-un{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fee-un span{background:#F2F4F7;border-radius:999px;padding:4px 10px;font-size:14.5px}
+.fee-un span.paid{background:#EEF8F1;color:#1F6B3A}
+.fee-pair{background:#F7F9FC;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.fee-pair select{width:100%}
 .g-row{padding:10px 0;border-top:1px solid var(--line)}
 .g-row .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .g-tk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#F7F9FC;border-radius:12px;padding:8px 10px;margin-top:6px}
@@ -3558,7 +3576,19 @@ function mockMe(m){
 /* =====================================================================
    api：畫面只透過這裡拿資料。示範模式＝MockApi；正式＝GasApi
    ===================================================================== */
-const Demo = { failNext:false, slow:false, notJoined:false };
+const Demo = { failNext:false, slow:false, notJoined:false, feeMode:'' };
+/** 💳 示範版的繳費狀態（Demo.feeMode：visitor 沒繳變訪客／due 寬限中／remind 月底提醒下個月／sprint 衝刺班保證金沒繳） */
+function mockFeeSum(){
+  const T = todayStr(), ym = T.slice(0,7), nx = ymAddJs(ym,1), mode = Demo.feeMode, until = ym + '-07', nUntil = nx + '-07';
+  const base = { month:ym, fee:300, dueDay:7, start:ym, kind:'director', owe:300, until:'', next:{ month:nx, state:'none' }, nextRemind:false, remind:null };
+  const txt = (m, late, u, k) => k === 'sprint' ? `記得繳衝刺班保證金 2,000 元${late ? '，繳了馬上恢復' : `（${+u.slice(5,7)}/${+u.slice(8,10)} 前）`}` : `記得繳 ${+m.slice(5,7)} 月場地費 300 元${late ? '，繳了馬上恢復' : `（${+u.slice(5,7)}/${+u.slice(8,10)} 前）`}`;
+  if (mode === 'visitor') return { ...base, state:'blocked', until, remind:{ month:ym, kind:'director', owe:300, until, late:true, text:txt(ym, true, until) } };
+  if (mode === 'due') return { ...base, state:'due', until, remind:{ month:ym, kind:'director', owe:300, until, late:false, text:txt(ym, false, until) } };
+  if (mode === 'sprint') return { ...base, state:'due', kind:'sprint', owe:2000, until, remind:{ month:ym, kind:'sprint', owe:2000, until, late:false, text:txt(ym, false, until, 'sprint') } };
+  if (mode === 'remind') return { ...base, state:'trial', nextRemind:true, remind:{ month:nx, kind:'director', owe:300, until:nUntil, late:false, text:txt(nx, false, nUntil) } };
+  return { ...base, state:'paid' };
+}
+const mockGuestLike = me => me.status === 'guest' || (Demo.feeMode === 'visitor' && S.role !== 'admin');
 function mockReactors(likes){ return [...likes.entries()].reverse().slice(0,40).map(([id,r])=>{ const m = MockDB.byId[id] || { name:'（已離開）', color:'#8A97A5' }; return { id, r, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color }; }); }
 function mockCounts(m){ const c={}; m.forEach(t=>{ c[t]=(c[t]||0)+1; }); return c; }
 function publicPost(p, meId){
@@ -3592,11 +3622,14 @@ const MockApi = {
   async getHome(){ await this._wait(); const me=this._me(), joined = mockJoined(me), T = todayStr();
     if (me.status==='guest') return { feedOpen:false, me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null, texts: { ...(MockDB.texts || {}) } };
+    if (Demo.feeMode === 'visitor' && S.role !== 'admin') return { feedOpen:false, me:mockMe(me), guest:true, visitor:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 💳 示範版：沒繳場地費＝訪客
+      honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:mockFeeSum(), texts: { ...(MockDB.texts || {}) } };
     if (Demo.feeBlocked) return { me:mockMe(me), activity:null, joined:false, reg:null, todayDone:false, progress:null, honors:[], dreams:[], teamCount:0, links:[], badges:{},   // 示範版：沒繳月費（測試用）
       fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true, feedOpen: mockFeedOpen(me) };
     return { me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
       links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y', texts: { ...(MockDB.texts || {}) },   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
+      ...(Demo.feeMode && S.role !== 'admin' ? { fee: mockFeeSum() } : {}),   // 💳 示範版：寬限中、月底提醒
       badges: Object.fromEntries(MockDB.members.map(m=>{ const r = S.role==='admin' || RANKS.some(x=>x.k===m.rank && (x.img||x.te)) ? (m.rank||'') : '';
         const e = (m.events||[]).filter(k=>evOf(k)); return [m.id, e.length ? { r, c:m.coe||0, e } : { r, c:m.coe||0 }]; }).filter(([,b])=>b.r||b.c||b.e)) }; },
   async applyUplines(){ await this._wait(); return MockDB.members.map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color })).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')); },
@@ -3775,7 +3808,7 @@ const MockApi = {
   },
   async getCourses(){
     const r = await this._getCourses(), me = this._me();
-    if (me.status !== 'guest') return r;
+    if (!mockGuestLike(me)) return r;
     const T = todayStr(), fee = MockDB.guestFee || 100, scrub = s => String(s||'').split('\n').filter(l => !/zoom|會議\s*(ID|號碼|編號)|密碼|passcode|pwd=|https?:\/\//i.test(l)).join('\n').trim();   // 👥 訪客看到的課程（跟後端 guestCourses_ 一樣）
     return r.filter(c => c.date >= T).map(c => { const mine = MockDB.tickets.filter(t=>t.courseId===c.id && t.memberId===me.id && t.status==='active').map(t=>mockTicketView(t)), paid = mine.some(t=>t.paid);
       return { ...c, fee, guestFee:fee, guestPaid:paid, payInfo:MOCK_PAYINFO, myTickets:mine, myTicket:mine[0]||null, replay:'', replayPass:'', replayGone:false, myNoteAt:'', shareCount:0,
@@ -3824,7 +3857,7 @@ const MockApi = {
   async courseRegister(courseId, count=1, requestId){
     await this._wait();
     const c = MockDB.courses.find(x=>x.id===courseId), me = this._me();
-    if (me.status==='guest') {   // 👥 訪客：線上課也要報名、一人一張、每堂 100
+    if (mockGuestLike(me)) {   // 👥 訪客：線上課也要報名、一人一張、每堂 100（💳 沒繳場地費的主任也是）
       if (!c || c.hidden) throw new Error('NOT_FOUND');
       if (c.date < todayStr()) throw new Error('COURSE_ENDED');
       let t = MockDB.tickets.find(x=>x.courseId===courseId && x.memberId===me.id && x.status==='active');
@@ -3934,18 +3967,28 @@ const MockApi = {
     return { result:'ok', member:who, paidNow:!!payNow && fee>0, fee, at:t.checkedInAt };
   },
   async getFee(){ await this._wait(); const T = todayStr(), ym = T.slice(0,7), nx = ymAddJs(ym,1);
+    if (Demo.feeMode) { const sm = mockFeeSum(); return { summary:sm, fee:300, dueDay:7, payInfo:'請轉帳到：○○銀行（012）帳號 1234-5678-9012，或把現金交給管理員。',
+      months:[{month:ym,state:sm.state==='trial'?'trial':sm.state==='paid'?'paid':'none',method:'',last5:''},{month:nx,state:'none',method:'',last5:''}] }; }
     return { summary:{ state: Demo.feeBlocked ? 'blocked' : 'paid', month:ym, fee:300, dueDay:5, next:{month:nx, state:'none'}, nextRemind:+T.slice(8)>=20 }, fee:300, dueDay:5,
       payInfo:'請轉帳到：○○銀行（012）帳號 1234-5678-9012，或把現金交給管理員。', months:[{month:ym,state:'paid',method:'cash',last5:''},{month:nx,state:'none',method:'',last5:''}] }; },
   async feeApply(){ await this._wait(); toast('示範版：不會真的送出','ok'); return this.getFee(); },
   /* 示範版：Demo.feeBlocked＝true 模擬「過了期限沒繳月費」（測試用） */
   async adminFeeList(month){ await this._wait(); const now = todayStr().slice(0,7), ym = month || now, st = ['paid','pending','none','paid','exempt'];
-    const F = this._fee = this._fee || {};
+    const F = this._fee = this._fee || {}, P = this._pair = this._pair || {}, FR = this._free = this._free || {};
     MockDB.members.slice(1).forEach((m,i)=>{ if (!F[m.id]) { F[m.id] = {}; if (st[i%5]!=='none') F[m.id][now] = st[i%5]; } });
-    const range = Array.from({length:17}, (_,k)=>ymAddJs(now, k-2));
-    const rows = MockDB.members.slice(1).map(m=>{ const f = F[m.id], s1 = f[ym] || 'none';
-      return { id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color, tw:m.tw, state:s1, method:s1==='pending'?'transfer':'', last5:s1==='pending'?'12345':'', cov:{...f} }; });
+    const range = Array.from({length:17}, (_,k)=>ymAddJs(now, k-2)), mo = +ym.slice(5,7), roc = +ym.slice(0,4) - 1911;
+    const cellOf = (m, i) => i % 7 === 3 ? '' : i % 3 === 0 ? `${mo}/3 收300` : i % 3 === 1 ? `${roc - 1}/12/15 收3600` : '300';   // 示範：試算表那一格
+    const rows = MockDB.members.slice(1).map((m,i)=>{ const f = F[m.id], app = f[ym], miss = i % 6 === 5 && !P[m.id], cell = miss ? '' : cellOf(m, i);
+      const s1 = FR[m.id] ? 'exempt' : app || (cell ? 'paid' : Demo.feeEnforce ? 'blocked' : 'none');
+      return { id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color, tw:m.tw, state:s1, method:app==='pending'?'transfer':'', last5:app==='pending'?'12345':'', cov:{...f},
+        src: app ? 'app' : cell ? 'sheet' : '', sheetName: miss ? '' : (P[m.id] || m.name), cell, pair: P[m.id] || '', free: !!FR[m.id], title:'', until:'', kind:'director', sprint: i === 2 ? { name:'2027 皇家早鳥衝刺班', paid:true, owe:0, got:2000 } : null }; });
     const n = k => rows.filter(r=>r.state===k).length;
-    return { month:ym, months:[ymAddJs(now,-1), now, ymAddJs(now,1)], range, fee:300, dueDay:5, enforce:false, rows, counts:{paid:n('paid'),pending:n('pending'),none:n('none'),exempt:n('exempt'),trial:0} }; },
+    return { month:ym, months:[ymAddJs(now,-1), now, ymAddJs(now,1)], range, fee:300, dueDay:7, newDays:7, enforce:!!Demo.feeEnforce, start: now, rows,
+      sheet:{ ok:true, tab: roc + '年場地費', at: Date.now() - 6*60000, count: 121, stale:'', url:'#', unmatched:[{name:'王人美',row:3,paid:false},{name:'洪儷娟',row:40,paid:true},{name:'陳淑芳',row:18,paid:true},{name:'黃碧香',row:61,paid:true}] },
+      counts:{paid:n('paid'),pending:n('pending'),none:n('none')+n('blocked'),exempt:n('exempt'),trial:0,sprint:n('sprint'),due:n('due'),blocked:n('blocked')} }; },
+  async adminFeeReload(month){ return this.adminFeeList(month); },
+  async adminFeePair(id, name, month){ await this._wait(); const P = this._pair = this._pair || {}; if (name) P[id] = name; else delete P[id]; return this.adminFeeList(month); },
+  async adminFeeFree(id, on, month){ await this._wait(); const FR = this._free = this._free || {}; if (on) FR[id] = 1; else delete FR[id]; return this.adminFeeList(month); },
   async adminFeeSet(id, month, to){ await this._wait(); const F = this._fee = this._fee || {}, f = F[id] = F[id] || {}, ms = Array.isArray(month) ? month : [month];
     ms.forEach(k=>{ if (to==='none') delete f[k]; else f[k] = to; }); return { ok:true, state:to, states:Object.fromEntries(ms.map(k=>[k, to])) }; },
   async adminCourseAll(){ await this._wait();
@@ -4616,6 +4659,9 @@ const GasApi = {
   feeApply(p){ return this.call('fee.apply', p, {retry:0}); },
   adminFeeList(month){ return this.call('admin.fee.list', month ? {month} : {}); },
   adminFeeSet(memberId, month, to, method){ return this.call('admin.fee.set', Array.isArray(month) ? {memberId, months:month, to, method} : {memberId, month, to, method}, {retry:0}); },
+  adminFeeReload(month){ return this.call('admin.fee.reload', month ? {month} : {}, {retry:0}); },              // 💳 重讀她的場地費試算表（2026-12-17）
+  adminFeePair(memberId, name, month){ return this.call('admin.fee.pair', {memberId, name, month}, {retry:0}); },  // 💳 APP 的人對到試算表的哪個名字
+  adminFeeFree(memberId, on, month){ return this.call('admin.fee.free', {memberId, on, month}, {retry:0}); },     // 💳 免費全開
   adminDepositRefund(activityId, memberId, on, method){ return this.call('admin.deposit.refund', {activityId, memberId, on, method}, {retry:0}); },
   adminMember(id){ return this.call('admin.member', {memberId:id}); },
   adminReview(postId, decision){ return this.call('admin.review', {postId, decision}); },
@@ -4737,7 +4783,7 @@ function errText(e){
     CODE_WRONG:'驗證碼不對，請再輸入一次。', CODE_EXPIRED:'驗證碼過期了，請重新寄一次。', CODE_LOCKED:'錯太多次了，請重新寄驗證碼。',
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
-    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的月費還沒繳。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', NAME_SHEET_OFF:'收款試算表還沒接上，沒辦法只打名字記帳，請改打 TW 帳號。', NAME_SHEET_FAIL:'試算表暫時寫不進去，這筆還沒記到，請等一下再按一次。', DUP:'這位夥伴已經對到名單上的另一個人了。',
+    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的場地費還沒繳，繳了馬上恢復。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', NAME_SHEET_OFF:'收款試算表還沒接上，沒辦法只打名字記帳，請改打 TW 帳號。', NAME_SHEET_FAIL:'試算表暫時寫不進去，這筆還沒記到，請等一下再按一次。', DUP:'這位夥伴已經對到名單上的另一個人了。',
     VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
@@ -5457,7 +5503,11 @@ function onSessionLost(code){
 /* =====================================================================
    皇家主任月費（每人每月 300；每月 5 號前繳；繳了才能用 APP，每週一 BOM 免費）
    ===================================================================== */
-const FEE_ST = { paid:['已繳','ok'], pending:['等管理員確認','pend'], exempt:['免繳','gray'], trial:['試用期','gray'], none:['還沒繳','bad'], due:['還沒繳','bad'], blocked:['還沒繳','bad'] };
+const FEE_ST = { paid:['已繳','ok'], pending:['等管理員確認','pend'], exempt:['免繳','gray'], trial:['試用期','gray'], none:['還沒繳','bad'], due:['寬限中・還沒繳','pend'], blocked:['沒繳・訪客','bad'], sprint:['衝刺班','ok'], off:['還沒開始收','gray'] };
+/* 💳 2027/1/1 起（2026-12-17 使用者）：主任這個月沒繳 → 1～7 號寬限（新加入的人從加入那天起 7 天）→ 過了變「訪客」（只看如新活動、皇家活動、生活誌，課程單堂 100）；繳了馬上恢復。
+   衝刺班保證金繳了不另繳場地費。誰繳了：後端讀她的「116年場地費」試算表（74_FeeSheet.gs）。 */
+const feeMD = ymd => ymd ? `${+String(ymd).slice(5,7)}/${+String(ymd).slice(8,10)}` : '';
+const feeWhat = f => f && f.kind === 'sprint' ? '衝刺班保證金' : `${f && f.month ? monthZh(f.month) : '這個月'}場地費`;
 const feePill = st => { const x = FEE_ST[st] || FEE_ST.none; return `<span class="pill ${x[1]}">${x[0]}</span>`; };
 /** 繳費表單（鎖定畫面和「我的帳號」共用）。F：{month, payMethod, last5} */
 function feeFormHTML(info, F){
@@ -5490,7 +5540,7 @@ function feeFormBind(box, info, F, redraw, done){
     catch(e2){ b.disabled = false; b.textContent = '送出'; err(errText(e2)); }
   };
 }
-const FEE_WHAT = '<div class="fee-what"><div>✅ 使用皇家 APP（打卡、動態、皇家學院）</div><div>✅ 每週一 BOM 免費參加（線上或現場）</div></div>';
+const FEE_WHAT = '<div class="fee-what"><div>✅ APP 全部功能：上課、回放、打卡、進度</div><div>✅ 功能選單：一起滑滑、一起走走…</div><div>✅ 每週一 BOM 免費參加（線上或現場）</div></div>';
 /* 過了繳費期限還沒繳月費（場地費，不是衝刺班的報名費）：只看得到「全部動態」，其他功能都不能用（2026-11-28 18:41 使用者）
    後端 feeGate_ 只放行 home.get／feed.list／comment.list／read.batch 和繳費；前台把其他按鈕攔下來，跳出繳費單。 */
 /* 👥 訪客模式（其他團隊）（2026-11-29 22:42 使用者：「他們只能看到大家的動態，其他一律無法使用；課程可以報名，一樣繳錢再讓他可以進去上課」）
@@ -5499,6 +5549,28 @@ let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去
 const GUEST_OK = new Set(['hseg','life-open','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
   'poster-open','g-reg','g-cancel','my-ticket','acad-fold']);
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
+const VISITOR_OK = new Set([...GUEST_OK, 'fee-open', 'push-on', 'push-off', 'push-go', 'news-open']);   // 💳 沒繳場地費的主任（訪客）：訪客能按的＋繳費、開啟提醒、如新專區
+/** 💳 訪客按到上鎖的功能：說明繳了就恢復，可以直接繳 */
+async function visitorLocked(){
+  const f = S.fee || {};
+  if (await confirmBox(`🔒 這要繳了${feeWhat(f)}才能用。\n\n繳了馬上恢復全部功能：上課、回放、打卡、進度、一起滑滑、一起走走。`, `💳 我要繳${f.kind === 'sprint' ? '保證金' : '場地費'}`)) openFeeSheet();
+}
+function visitorBannerHTML(){
+  const f = S.fee || {}, fee = (S.guestFee || 100).toLocaleString();
+  return `<div class="card vis-card"><div class="vc-t">💳 ${feeWhat(f)}還沒繳</div>
+    <div class="vc-d">現在是<b>訪客</b>：可以看如新活動、皇家活動、皇家生活誌，課程可以單堂報名（一堂 NT$${fee}）。<br>繳了馬上恢復全部功能。</div>
+    <button class="btn btn-primary mt" data-act="fee-open">💳 我要繳${f.kind === 'sprint' ? '保證金' : '場地費'}</button></div>`;
+}
+function renderVisitorAccount(main){
+  const me = S.me, f = S.fee || {};
+  main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill bad">💳 ${feeWhat(f)}還沒繳</div>
+      <div class="muted mt">繳了馬上恢復全部功能。</div>
+      <button class="btn btn-primary mt" data-act="fee-open">💳 我要繳${f.kind === 'sprint' ? '保證金' : '場地費'}</button></div>
+    <div class="card app-card"><div class="app-grid" id="app-grid">${appTilesHTML()}</div><div class="muted small center mt">🔒 上鎖的功能，繳了就打開</div></div>
+    <div id="push-card"></div>
+    <div class="card vis-set"><button class="btn btn-outline" data-act="logout">登出</button></div>`;
+  pushCardFill();
+}
 function feeLockBannerHTML(){
   const f = S.fee || {};
   return `<div class="card fee-lock"><div class="fl-t">💳 ${f.month ? monthZh(f.month) : '這個月'}的月費（場地費）還沒繳</div>
@@ -5512,6 +5584,9 @@ function feeLockedNotice(){
 }
 /** 後端說要先繳月費：改成「只看全部動態」，並跳出繳費單（只跳一次） */
 async function renderFeeLock(){
+  if (S.feeLocked || S.visitor) return;
+  try { await loadHome(); } catch(_){}   // 💳 2027/1/1 起：沒繳變訪客（首頁跟訪客一樣）
+  if (S.visitor) { setNav(); go('home'); if (!feeSheetOpen) openFeeSheet(); return; }
   if (S.feeLocked) return;
   S.feeLocked = true;
   if (S.tab !== 'home' || S.sub) go('home'); else renderHome($('#main'));
@@ -5540,13 +5615,17 @@ async function openFeeSheet(){
   let info; try { info = await api.getFee(); } catch(e){ feeSheetOpen = false; return toast(errText(e),'err'); }
   const F = { month: ['due','blocked'].includes(info.summary.state) ? info.summary.month : info.summary.next.month, payMethod:'transfer', last5:'' };
   const bg = document.createElement('div'); bg.className='sheet-bg'; feeSheetOpen = true;
+  const sm = info.summary || {}, dep = (sm.kind === 'sprint' && ['due','blocked'].includes(sm.state)) || (sm.remind && sm.remind.kind === 'sprint' && !['due','blocked'].includes(sm.state));
+  const depAmt = (sm.remind && sm.remind.owe) || sm.owe || 2000;
   const draw = () => {
-    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>💳 皇家主任月費</h3><button data-x>關閉</button></div>
-      <div class="sheet-b"><div class="muted mb">每月 <b>NT$${(+info.fee).toLocaleString()}</b>，每月 ${info.dueDay} 號前繳，包含：</div>${FEE_WHAT}
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>💳 ${dep ? '衝刺班保證金' : '皇家主任場地費'}</h3><button data-x>關閉</button></div>
+      <div class="sheet-b">${dep ? `<div class="fee-dep">🏁 你是<b>衝刺班</b>的夥伴：保證金 <b>NT$${(+depAmt).toLocaleString()}</b> 還沒收到${sm.until ? `（${feeMD(sm.until)} 前）` : ''}。<br>衝刺班繳了保證金，就不用另外繳場地費。<br><br><b>怎麼付款</b><br>${esc(info.payInfo || '')}<br>管理員收到就會恢復，不用在這裡送出。</div>
+        <button class="btn btn-primary mt" data-x>知道了</button>` : `<div class="muted mb">每月 <b>NT$${(+info.fee).toLocaleString()}</b>，每月 ${info.dueDay} 號前繳，包含：</div>${FEE_WHAT}
         <div class="fee-months mt">${info.months.map(m=>`<div class="kv"><span class="k">${monthZh(m.month)}</span><span class="v">${feePill(m.state)}${m.last5?` <span class="muted small">後五碼 ${esc(m.last5)}</span>`:''}</span></div>`).join('')}</div>
-        <div id="fee-form" class="mt">${feeFormHTML(info, F)}</div></div></div>`;
+        <div id="fee-form" class="mt">${feeFormHTML(info, F)}</div>`}</div></div>`;
+    if (dep) return;
     feeFormBind(bg.querySelector('#fee-form'), info, F, draw, async r => {
-      if (S.feeLocked && r.summary && r.summary.state !== 'blocked') { toast('已送出，等管理員確認；功能都打開了','ok'); setTimeout(() => location.reload(), 900); return; }
+      if ((S.feeLocked || S.visitor) && r.summary && r.summary.state !== 'blocked') { toast('已送出，等管理員確認；功能都打開了','ok'); setTimeout(() => location.reload(), 900); return; }
       info = r; S.fee = r.summary; toast('已送出，等管理員確認','ok'); QuickCache.dropPrefix('home'); draw(); if (S.tab==='account' && !S.sub) renderAccount($('#main')); });
   };
   bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); feeSheetOpen = false; } });
@@ -5566,9 +5645,19 @@ function adminPeekAfter(before){
 /** 首頁最上面的提醒：這個月還沒繳（還在期限內）、月底提醒下個月 */
 function feeBannerHTML(){
   const f = S.fee; if (!f || f.state==='off') return '';
-  if (f.state==='due') return `<div class="notice err fee-banner"><span>${monthZh(f.month)}的月費還沒繳，${f.dueDay} 號前要繳喔</span><button class="btn btn-sm btn-primary" data-act="fee-open">繳月費</button></div>`;
-  if (f.nextRemind && ['paid','exempt','pending'].includes(f.state)) return `<div class="notice info fee-banner"><span>${monthZh(f.next.month)}的月費可以先繳了</span><button class="btn btn-sm btn-outline" data-act="fee-open">繳月費</button></div>`;
+  const r = f.remind, btn = k => k === 'sprint' ? '怎麼繳' : '繳場地費';
+  if (f.state==='due' && !f.quiet) return `<div class="notice err fee-banner"><span><span class="fb-t">💳 ${feeWhat(f)}還沒繳</span>，${f.until ? feeMD(f.until) : f.dueDay + ' 號'} 前要繳喔</span><button class="btn btn-sm btn-primary" data-act="fee-open">${btn(f.kind)}</button></div>`;
+  if (f.nextRemind && r) return `<div class="notice ${r.kind === 'sprint' ? 'err' : 'info'} fee-banner"><span>💳 ${esc(r.text.replace(/^記得繳\s*/, ''))}，記得繳喔</span><button class="btn btn-sm btn-outline" data-act="fee-open">${btn(r.kind)}</button></div>`;
   return '';
+}
+/** 💳 每天打開 APP 第一次：跳「皇家小幫手提醒您：記得繳…」（推播的小卡已經跳過就不再跳） */
+function feeDailyPop(){
+  const r = S.fee && S.fee.remind;
+  if (!S.session || !r || isAdminMe()) return;
+  const T = todayStr(); if (store('royal_fee_pop') === T) return;
+  if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(feeDailyPop, 4000); return; }
+  store('royal_fee_pop', T);
+  pushShowMissed([{ k:'fee', t:r.text }]);
 }
 /** 後台：月費名單（點名字：已收／免繳／未繳） */
 /** 繳到哪個月：從這個月開始連續已繳／免繳的最後一個月（下個月以後才顯示） */
@@ -5590,10 +5679,17 @@ function feePersonSheet(d, r, onDone){
     return `${add.length?`<div><b>${as==='paid'?'記成已收':'記成免繳'} ${add.length} 個月</b>${as==='paid'?`（NT$${(add.length*d.fee).toLocaleString()}・${method==='transfer'?'轉帳':'現金'}）`:''}</div><div>${add.map(mz).join('、')}</div>`:''}
       ${del.length?`<div class="mt"><b>改回還沒繳 ${del.length} 個月</b></div><div>${del.map(mz).join('、')}</div>`:''}`;
   };
+  const un = ((d.sheet && d.sheet.unmatched) || []).map(x => x.name), names = [...new Set([r.sheetName, r.pair, ...un].filter(x => x && x !== '-'))];
+  const pairHTML = () => !d.sheet || !d.sheet.ok ? '' : `<div class="fee-pair"><label class="lbl" for="fee-pn">📗 在「${esc(d.sheet.tab)}」上的名字</label>
+      <select class="inp" id="fee-pn"><option value=""${!r.pair ? ' selected' : ''}>自動對（同名${r.sheetName && !r.pair ? '：' + esc(r.sheetName) : '，現在對不到'}）</option>
+        ${names.map(n => `<option value="${esc(n)}"${r.pair === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}<option value="-"${r.pair === '-' ? ' selected' : ''}>不在場地費名單</option></select>
+      ${r.cell ? `<div class="fee-cell mt">這個月那一格：${esc(r.cell)}</div>` : ''}
+      ${r.title ? '<div class="muted small mt">有頭銜（公司專員・皇家CEO），本來就免繳。</div>'
+        : `<button class="btn ${r.free ? 'btn-outline' : 'btn-ghost'} btn-sm mt" data-free="${r.free ? '0' : '1'}">${r.free ? '取消「免費全開」' : '設成免費全開（不用繳、全部能用）'}</button>`}</div>`;
   const draw = () => {
     const years = [...new Set(range.map(k=>k.slice(0,4)))];
-    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>${esc(r.name)}・月費</h3><button data-x>取消</button></div>
-      <div class="sheet-b">
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>${esc(r.name)}・場地費</h3><button data-x>取消</button></div>
+      <div class="sheet-b">${pairHTML()}
         ${r.state==='pending'?`<div class="notice info mb">夥伴說已經付了：<br>${r.method==='cash'?'要付現金':'轉帳・後五碼 '+esc(r.last5)}</div>`:''}
         <div class="muted mb">勾選這次收到的月份。<br>年繳、季繳，按一下就幫你勾好。</div>
         <div class="fee-quick">${[[1,'月繳'],[3,'季繳'],[6,'半年'],[12,'年繳']].map(([n,l])=>`<button class="btn btn-ghost" data-n="${n}">${l}<small>${n} 個月</small></button>`).join('')}</div>
@@ -5606,7 +5702,13 @@ function feePersonSheet(d, r, onDone){
         <button class="btn btn-primary mt" data-save>儲存</button>
       </div></div>`;
   };
-  bg.addEventListener('change', e=>{ const c = e.target.closest('input[data-k]'); if (!c) return; c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); draw(); });
+  bg.addEventListener('change', async e=>{
+    if (e.target.id === 'fee-pn') {   // 💳 配對到試算表的名字
+      const v = e.target.value; e.target.disabled = true;
+      try { const nd = await api.adminFeePair(r.id, v, d.month); toast(v === '-' ? `${r.name}：不在場地費名單` : v ? `${r.name} 對到「${v}」` : `${r.name}：改回自動對`, 'ok'); bg.remove(); onDone && onDone(nd); }
+      catch(err){ e.target.disabled = false; toast(errText(err), 'err'); }
+      return; }
+    const c = e.target.closest('input[data-k]'); if (!c) return; c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); draw(); });
   bg.addEventListener('click', async e=>{
     if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); return; }
     const q = e.target.closest('[data-n]');
@@ -5614,6 +5716,11 @@ function feePersonSheet(d, r, onDone){
       const take = range.slice(i, i + +q.dataset.n); take.forEach(k=>sel.add(k));
       if (take.length < +q.dataset.n) toast('後面的月份還沒開放，先勾到能勾的月份');
       draw(); return; }
+    const fr = e.target.closest('[data-free]');
+    if (fr) { const on = fr.dataset.free === '1';
+      if (on && !await confirmBox(`${r.name} 設成免費全開？\n不用繳場地費、APP 全部能用、不會收到繳費提醒。`, '設成免費全開')) return;
+      fr.disabled = true; try { const nd = await api.adminFeeFree(r.id, on, d.month); toast(on ? `${r.name} 設成免費全開` : `${r.name} 取消免費全開`, 'ok'); bg.remove(); onDone && onDone(nd); } catch(err){ fr.disabled = false; toast(errText(err), 'err'); }
+      return; }
     const a = e.target.closest('[data-as]'); if (a) { as = a.dataset.as; draw(); return; }
     const mt = e.target.closest('[data-mt]'); if (mt) { method = mt.dataset.mt; draw(); return; }
     const sv = e.target.closest('[data-save]');
@@ -5633,28 +5740,50 @@ function feePersonSheet(d, r, onDone){
 async function adminFeeSheet(month){
   let d; try { d = await api.adminFeeList(month); } catch(err){ return toast(errText(err),'err'); }
   const bg = document.createElement('div'); bg.className='sheet-bg';
-  const order = { pending:0, none:1, paid:2, exempt:3, trial:4 };
+  const order = { blocked:0, none:1, due:2, pending:3, paid:4, sprint:5, exempt:6, trial:7, off:8 };
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? '剛剛' : m < 60 ? `${m} 分鐘前` : `${Math.round(m / 60)} 小時前`; };
+  const sub = r => {   // 每個人下面那一行：試算表那一格、衝刺班、寬限
+    const out = [];
+    if (r.state==='pending') out.push(r.method==='cash'?'說要付現金':'轉帳・後五碼 '+esc(r.last5));
+    if (r.free) out.push('免費全開'); else if (r.title) out.push('有頭銜，免繳');
+    if (r.sprint) out.push(`🏁 ${esc(r.sprint.name)}・保證金${r.sprint.paid ? '已繳' : `還差 NT$${(+r.sprint.owe).toLocaleString()}`}`);
+    if (r.state==='due' && r.until) out.push(`寬限到 ${feeMD(r.until)}`);
+    if (d.sheet && d.sheet.ok && !r.free && !r.title) out.push(r.sheetName ? `<span class="fee-cell">📗 ${r.pair && r.pair !== r.name ? esc(r.sheetName) + '・' : ''}${r.cell ? esc(r.cell) : '這個月空白'}</span>`
+      : r.pair === '-' ? '不在場地費名單' : '<span class="fee-cell miss">⚠️ 試算表找不到這個名字，點進去配對</span>');
+    if (!out.length && r.tw) out.push(esc(r.tw));
+    return out.join('<br>');
+  };
+  const sheetHTML = () => { const sh = d.sheet; if (!sh) return '';
+    if (!sh.ok) return `<div class="fee-sheet-st bad">⚠️ 讀不到妳的「${esc(sh.tab)}」試算表分頁。<br>分頁名稱要一模一樣；讀到以前，不會有人因為這樣變訪客。<div class="row"><button class="btn btn-sm btn-primary" style="width:auto" data-reload>↻ 重新讀取</button></div></div>`;
+    return `<div class="fee-sheet-st ${sh.stale ? 'bad' : 'ok'}">${sh.stale ? `⚠️ 現在讀不到「${esc(sh.tab)}」，先用 ${ago(sh.at)} 讀到的。` : `📗 照妳的「${esc(sh.tab)}」：${sh.count} 個名字・${ago(sh.at)}讀的（每 15 分鐘自動重讀）`}
+      <div class="row"><button class="btn btn-sm btn-outline" style="width:auto" data-reload>↻ 現在重新讀取</button>${sh.url ? `<a class="btn btn-sm btn-ghost" style="width:auto" href="${esc(sh.url)}" target="_blank" rel="noopener">打開試算表</a>` : ''}</div></div>`; };
   const draw = () => {
-    const c = d.counts, rows = d.rows.slice().sort((a,b)=> (order[a.state]-order[b.state]) || a.name.localeCompare(b.name,'zh-Hant'));
-    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>💳 ${monthZh(d.month)}月費（NT$${d.fee}）</h3><button data-x>完成</button></div>
+    const c = d.counts, rows = d.rows.slice().sort((a,b)=> ((order[a.state]??9)-(order[b.state]??9)) || a.name.localeCompare(b.name,'zh-Hant'));
+    const un = (d.sheet && d.sheet.unmatched) || [], late = (c.blocked||0) + (c.none - (c.blocked||0));
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>💳 ${monthZh(d.month)}場地費（NT$${d.fee}）</h3><button data-x>完成</button></div>
       <div class="sheet-b"><div class="seg mb" style="grid-template-columns:repeat(3,1fr)">${d.months.map(m=>`<button data-m="${m}" class="${m===d.month?'on':''}">${monthZh(m)}</button>`).join('')}</div>
-        ${!d.enforce ? '<div class="notice info mb">目前只記錄，<b>不會擋人</b>，<br>夥伴也看不到月費提醒。</div>'
+        ${!d.enforce ? '<div class="notice info mb">目前只記錄，<b>不會擋人</b>，<br>夥伴也看不到繳費提醒。</div>'
           : d.month < d.start ? `<div class="notice info mb">${monthZh(d.month)}還是試用期（${monthZh(d.start)}開始收），不用繳。</div>` : ''}
-        <div class="admin-grid mb fee-stats"><div class="stat ok"><div class="v">${c.paid}</div><div class="k">已繳</div></div><div class="stat pend"><div class="v">${c.pending}</div><div class="k">等確認</div></div>
-          <div class="stat bad"><div class="v">${c.none}</div><div class="k">還沒繳</div></div><div class="stat"><div class="v">${c.exempt}</div><div class="k">免繳</div></div></div>
-        <div class="muted small mb">點名字，勾選收到的月份。<br>年繳、季繳可以一次勾好。${d.enforce?`<br>過了每月 ${d.dueDay} 號還沒繳的人，<br>會被擋在 APP 外面。`:''}</div>
+        ${sheetHTML()}
+        <div class="admin-grid mb fee-stats"><div class="stat ok"><div class="v">${c.paid + (c.sprint||0)}</div><div class="k">已繳<small>${c.sprint ? `含衝刺班 ${c.sprint}` : ''}</small></div></div><div class="stat pend"><div class="v">${c.pending + (c.due||0)}</div><div class="k">等確認・寬限中</div></div>
+          <div class="stat bad"><div class="v">${late}</div><div class="k">${d.enforce && d.month >= d.start ? '沒繳・變訪客' : '還沒繳'}</div></div><div class="stat"><div class="v">${c.exempt}</div><div class="k">免繳</div></div></div>
+        <div class="muted small mb">妳照舊在試算表記帳就好。<br>點名字：配對試算表的名字、設免費全開、<br>或在 APP 勾收到的月份。${d.enforce?`<br>每月 ${d.dueDay} 號前沒繳、新夥伴加入 ${d.newDays || 7} 天後沒繳，<br>會變訪客，繳了馬上恢復。`:''}</div>
         ${rows.length?'':'<div class="notice info">目前還沒有其他夥伴。</div>'}
         <div class="mlist">${rows.map(r=>{ const u = feeUntil(r.cov); return `<button class="mrow" data-id="${r.id}">${avatarHTML(r)}<div class="info"><b>${esc(r.name)}</b>
-          <div class="muted small">${r.state==='pending'?(r.method==='cash'?'說要付現金':'轉帳・後五碼 '+esc(r.last5)):esc(r.tw||'')}</div>${u?`<div class="small" style="color:var(--ok);font-weight:700">已繳到 ${u.slice(0,4)} 年 ${+u.slice(5)} 月</div>`:''}</div>${feePill(r.state)}</button>`; }).join('')}</div>
-        ${c.none?'<button class="btn btn-outline mt" data-copy>複製「還沒繳」的名單</button>':''}</div></div>`;
+          <div class="muted small">${sub(r)}</div>${u?`<div class="small" style="color:var(--ok);font-weight:700">已繳到 ${u.slice(0,4)} 年 ${+u.slice(5)} 月</div>`:''}</div>${feePill(r.state)}</button>`; }).join('')}</div>
+        ${un.length ? `<div class="card mt"><h3>📗 試算表上有、APP 對不上的名字（${un.length}）</h3><div class="muted small">還沒加入 APP 的人，之後用一樣的名字加入就會自動對上。<br>名字寫法不一樣的，點上面 APP 那個人來配對。</div>
+          <div class="fee-un">${un.map(x => `<span class="${x.paid ? 'paid' : ''}">${esc(x.name)}${x.paid ? ' ✓' : ''}</span>`).join('')}</div></div>` : ''}
+        ${late?'<button class="btn btn-outline mt" data-copy>複製「還沒繳」的名單</button>':''}</div></div>`;
   };
   bg.addEventListener('click', async e=>{
     if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); return; }
     const mb = e.target.closest('[data-m]'); if (mb) { try { d = await api.adminFeeList(mb.dataset.m); draw(); } catch(err){ toast(errText(err),'err'); } return; }
-    if (e.target.closest('[data-copy]')) { const t = d.rows.filter(r=>r.state==='none').map(r=>r.name).join('\n'); try { await navigator.clipboard.writeText(t); toast('已複製','ok'); } catch(_){ toast(t); } return; }
+    if (e.target.closest('[data-copy]')) { const t = d.rows.filter(r=>['none','blocked','due'].includes(r.state)).map(r=>r.name).join('\n'); try { await navigator.clipboard.writeText(t); toast('已複製','ok'); } catch(_){ toast(t); } return; }
+    const rl = e.target.closest('[data-reload]');
+    if (rl) { rl.disabled = true; rl.textContent = '讀取中…'; try { d = await api.adminFeeReload(d.month); toast(d.sheet && d.sheet.ok && !d.sheet.stale ? '已重新讀取試算表' : '還是讀不到，請看分頁名稱', d.sheet && d.sheet.ok && !d.sheet.stale ? 'ok' : 'err'); draw(); } catch(err){ rl.disabled = false; rl.textContent = '↻ 重新讀取'; toast(errText(err),'err'); } return; }
     const b = e.target.closest('.mrow[data-id]'); if (!b) return;
     const r = d.rows.find(x=>x.id===b.dataset.id); if (!r) return;
-    if (d.range) return feePersonSheet(d, r, async () => { try { d = await api.adminFeeList(d.month); draw(); } catch(err){ toast(errText(err),'err'); } });
+    if (d.range) return feePersonSheet(d, r, async nd => { try { d = nd && nd.rows ? nd : await api.adminFeeList(d.month); draw(); } catch(err){ toast(errText(err),'err'); } });
     const opts = r.state==='pending'
       ? [{ v:'paid', label:`✅ 確認收到（${r.method==='cash'?'現金':'後五碼 '+r.last5}）` }, { v:'none', label:'退回（沒收到）', cls:'btn-outline' }, { v:'exempt', label:'改成免繳', cls:'btn-ghost' }]
       : r.state==='none' ? [{ v:'paid', label:'✅ 已收（現金或轉帳）' }, { v:'exempt', label:'免繳（這個月不用繳）', cls:'btn-ghost' }]
@@ -5850,7 +5979,7 @@ async function maybePair(){
   document.body.appendChild(bg);
 }
 function goStart(){
-  setTimeout(maybePair, 900); freshInit(); setTimeout(pushOnOpen, 2500);
+  setTimeout(maybePair, 900); freshInit(); setTimeout(pushOnOpen, 2500); setTimeout(feeDailyPop, 4500);   // 💳 每天第一次打開：記得繳費
   let rs = null; try { rs = JSON.parse(sessionStorage.getItem('royal_resume') || 'null'); sessionStorage.removeItem('royal_resume'); } catch(_){}
   if (rs && Date.now() - rs.at < 120000 && (FRESH_TABS.includes(rs.tab) || rs.tab === 'compose')) { const sub = FRESH_SUBS.includes(rs.sub) ? rs.sub : null; go(rs.tab === 'compose' ? 'home' : rs.tab, sub ? {sub} : {}); setTimeout(() => toast('已換成最新版 ✨', 'ok'), 700); return; }   // 剛剛自動換新版：回到原本那一頁
   { const iv = inviteGet(); if (iv) { store('royal_invite', null); ACAD_FOCUS = iv.c; go('academy'); return; } }   // 📤 從分享連結進來的：直接打開那堂課
@@ -5871,8 +6000,8 @@ function goStart(){
    ・iPhone：16.4 以上、從主畫面打開的皇家才可以；LINE 裡不行（系統不支援）。
    ===================================================================== */
 const PUSH = { key:'', on:false, open:false, at:0, demoSub:false };
-const PM_EMOJI = { course:'📚', replay:'🎬', notice:'📢', news:'🏢', msg:'💌' };
-const PM_GO = { course:'去報名 ›', replay:'去看 ›', notice:'去看 ›', news:'去看 ›', msg:'' };
+const PM_EMOJI = { course:'📚', replay:'🎬', notice:'📢', news:'🏢', msg:'💌', fee:'💳' };
+const PM_GO = { course:'去報名 ›', replay:'去看 ›', notice:'去看 ›', news:'去看 ›', msg:'', fee:'去繳費 ›' };
 const pushIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const pushInLine = () => /\bLine\//i.test(navigator.userAgent);
 function pushCan(){
@@ -5963,7 +6092,7 @@ async function pushAdminOpen(v){
 }
 /** 打開皇家／切回來：數字歸零、跳「皇家小幫手提醒您」 */
 async function pushOnOpen(){
-  if (!S.session || S.guest) return;
+  if (!S.session || (S.guest && !S.visitor)) return;   // 💳 沒繳場地費的主任（訪客）也收「記得繳費」
   try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(()=>{}); } catch(_) {}
   if (Date.now() - PUSH.at < 30000) return;
   PUSH.at = Date.now();
@@ -5972,20 +6101,22 @@ async function pushOnOpen(){
   const sent = +store('royal_push_sent') || 0;
   if (Date.now() - sent > 7*86400000) pushApi('push.subscribe', Object.assign(sub.toJSON(), { ua: navigator.userAgent.slice(0, 160) })).then(() => store('royal_push_sent', Date.now())).catch(()=>{});   // 一週報到一次（換人登入、地址換了）
   let r; try { r = await pushApi('push.missed', { endpoint: sub.endpoint }); } catch(_) { return; }
-  if (r && r.items && r.items.length) pushShowMissed(r.items);
+  let items = (r && r.items) || [];
+  if (items.some(x => x.k === 'fee' && !x.c)) { const T = todayStr(); if (store('royal_fee_pop') === T) items = items.filter(x => x.k !== 'fee' || x.c); else store('royal_fee_pop', T); }   // 💳 今天已經跳過「記得繳費」就不再跳（上課前那則照跳）
+  if (items.length) pushShowMissed(items);
 }
 function pushShowMissed(items){
   if (document.querySelector('.pm-bg')) return;
   if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(() => pushShowMissed(items), 4000); return; }   // 有別的視窗開著：等一下
   const bg = document.createElement('div'); bg.className = 'sheet-bg pm-bg';
   bg.innerHTML = `<div class="sheet pm-sheet" role="dialog" aria-modal="true" aria-label="皇家小幫手提醒您"><div class="sheet-b">
-    <div class="pm-head"><span class="pm-ic" aria-hidden="true">🔔</span><b>皇家小幫手提醒您</b><small>${items.length > 1 ? `有 ${items.length} 件新東西` : '有新東西'}，點一下就過去</small></div>
+    <div class="pm-head"><span class="pm-ic" aria-hidden="true">🔔</span><b>皇家小幫手提醒您</b><small>${items.every(x => x.k === 'fee') ? '點一下就可以繳費' : `${items.length > 1 ? `有 ${items.length} 件新東西` : '有新東西'}，點一下就過去`}</small></div>
     <div class="pm-list">${items.slice(0, 8).map((x, i) => `<button class="pm-bub k-${esc(x.k)}" data-act="push-go" data-k="${esc(x.k)}" style="animation-delay:${0.08 * i}s"><span class="pm-e" aria-hidden="true">${PM_EMOJI[x.k] || '✨'}</span><span class="pm-t">${esc(x.t)}</span>${PM_GO[x.k] ? `<span class="pm-go">${PM_GO[x.k]}</span>` : ''}</button>`).join('')}</div>
     <button class="btn btn-primary" data-x>知道了</button></div></div>`;
   bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); });
   document.body.appendChild(bg);
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(pushOnOpen, 1200); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { setTimeout(pushOnOpen, 1200); setTimeout(feeDailyPop, 3500); } });
 
 /* 沒關掉 APP 也收得到更新（2026-11-29 22:01 使用者：「我一直在更新、一直在增加東西，如果他還沒有關閉重啟 APP，這樣收得到訊息和更新嗎」；
  *  22:02「更新是 1.2.3」）
@@ -6060,7 +6191,7 @@ async function homeRefresh(){
   else await loadFeed(true);
   return false;
 }
-function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
+function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.visitor=!!h.visitor; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); document.body.classList.toggle('visitor-on', S.visitor); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
   S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); if (h.texts) setTexts(h.texts); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
@@ -6480,6 +6611,38 @@ async function classLiveTick(){
 }
 setInterval(classLiveTick, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(classLiveTick, 4000); });   // 切回 APP：首頁已經重拿課程列表的話就不用再問
+/* 💳 上課才更要提醒（2026-12-18 14:09 使用者：「就是上課才更要提醒」）
+ *  還沒繳（寬限中、28 號起下個月還沒繳、沒繳變訪客買單堂）的人按「進入教室」「進入 Zoom 上課」→ 先跳「皇家小幫手提醒您」，
+ *  按「▶ 先進教室」照常進 Zoom（也照常點名）；按提醒那一格去繳費。同一堂一天只跳一次，不會擋人上課。
+ *  要放在下面「自動點名」前面：先攔下來，真的進教室才點名。 */
+function feeClassRemind(){ const f = S.fee; return S.session && f && f.remind && !f.quiet && !isAdminMe() ? f.remind : null; }
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('a[data-cid], button[data-act="zoom"], button[data-act="g-zoom"]');
+  if (!el || el.dataset.feeok) return;
+  const r = feeClassRemind(); if (!r) return;
+  const T = todayStr(), key = T + ':' + (el.dataset.cid || el.dataset.id || ''), seen = (store('royal_fee_cls') || []).filter(k => String(k).startsWith(T));
+  if (seen.includes(key)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  store('royal_fee_cls', [key, ...seen].slice(0, 10));
+  feeClassSheet(el, r);
+}, true);
+function feeClassSheet(el, r){
+  document.querySelectorAll('.pm-bg').forEach(x => x.remove());
+  const go = el.tagName === 'A'
+    ? `<a class="btn btn-primary" href="${esc(el.getAttribute('href'))}" target="_blank" rel="noopener" data-cid="${esc(el.dataset.cid)}" data-feeok="1">▶ 先進教室</a>`
+    : `<button class="btn btn-primary" data-act="${esc(el.dataset.act)}" data-id="${esc(el.dataset.id || '')}" data-feeok="1">▶ 先進教室</button>`;
+  const bg = document.createElement('div'); bg.className = 'sheet-bg pm-bg';
+  bg.innerHTML = `<div class="sheet pm-sheet" role="dialog" aria-modal="true" aria-label="皇家小幫手提醒您"><div class="sheet-b">
+    <div class="pm-head"><span class="pm-ic" aria-hidden="true">🔔</span><b>皇家小幫手提醒您</b><small>上課前，記得繳費喔</small></div>
+    <div class="pm-list"><button class="pm-bub k-fee" data-fc="pay"><span class="pm-e" aria-hidden="true">💳</span><span class="pm-t">${esc(r.text)}</span><span class="pm-go">去繳費 ›</span></button></div>
+    ${go}</div></div>`;
+  bg.addEventListener('click', e => {
+    if (e.target === bg) return bg.remove();
+    if (e.target.closest('[data-fc="pay"]')) { bg.remove(); openFeeSheet(); return; }
+    if (e.target.closest('[data-feeok]')) setTimeout(() => bg.remove(), 0);
+  });
+  document.body.appendChild(bg);
+}
 /* 按「進入教室」「進入 Zoom 上課」：自動點名（2026-11-26，說明在後端 86_ClassAttend.gs）。不等回應，失敗也不影響進教室 */
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-cid]'); if (a && S.session) api.classJoin(a.dataset.cid).catch(()=>{}); }, true);   // 切回 APP：上課狀態（快開始了／上課中）跟著更新
 async function fillClassBanner(){
@@ -6526,7 +6689,7 @@ function renderHome(main){
     if (!S.feed.items.length || S.feed.scope !== 'all') loadFeed(true); else drawFeed();
     return;
   }
-  const top = S.guest ? guestBannerHTML()
+  const top = S.guest ? (S.visitor ? visitorBannerHTML() : guestBannerHTML())
     : `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
   main.innerHTML = `${top}${hsegHTML()}<div id="hm-body" class="hm-body"></div>`;
   if (!S.guest) { fillClassBanner(); fillVoteBanner(); }
@@ -7753,7 +7916,7 @@ async function renderGuestAcademy(main){
   if (S.navSeq !== seq || !main.isConnected) return;
   ACAD = Array.isArray(cs) ? cs : (cs && cs.courses) || [];
   const T = todayStr(), list = ACAD.filter(c => c.date >= T).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (classTimes(a).st??0) - (classTimes(b).st??0));
-  main.innerHTML = `<div class="card g-acad-h"><h2>📚 皇家學院・課程報名</h2>
+  main.innerHTML = `${S.visitor ? `<div class="card vis-card"><div class="vc-t">💳 ${feeWhat(S.fee)}還沒繳</div><div class="vc-d">繳了就能上全部的課、看回放；<br>也可以先<b>單堂報名</b>，一堂 NT$${(S.guestFee||100).toLocaleString()}。</div><button class="btn btn-primary mt" data-act="fee-open">💳 我要繳${S.fee && S.fee.kind === 'sprint' ? '保證金' : '場地費'}</button></div>` : ''}<div class="card g-acad-h"><h2>📚 皇家學院・${S.visitor ? '單堂報名' : '課程報名'}</h2>
       <div class="muted">每堂 NT$${(S.guestFee||100).toLocaleString()}。按「我要報名」，照說明付款；<br>管理員確認收到後，就會出現「進入 Zoom 上課」或入場 QR。</div></div>
     ${list.length ? list.map(c => guestCourseHTML(c, T)).join('') : '<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">目前沒有可以報名的課程，新課程公布後會出現在這裡。</div></div>'}`;
   watchFit(main); acadFocus(main);
@@ -8972,13 +9135,14 @@ async function drawMealStats(quiet){
 /** 我的帳號（2026-11-25 08:02 使用者：「太多東西了」「做成像手機桌面這樣 APP 呈現」「如新 TW，不要寫皇家號碼」）
  *  上面：個人小卡（點進去＝設定）；下面：一排四個、兩個字的圖示。沒開放的不出現。 */
 function renderAccount(main){
+  if (S.visitor) return renderVisitorAccount(main);   // 💳 沒繳場地費的主任：繳費、上鎖的圖示、設定（開啟提醒、登出）
   if (S.guest) return renderGuestAccount(main);   // 👥 訪客：只有名字和登出
   const me = S.me, admin = me.role==='admin';
   main.innerHTML = `
     <button class="card acct-head" data-act="acct-settings">${avatarHTML(me,'lg')}<span class="ah-t">
       <span class="ah-l1"><span class="ah-name">${esc(me.name)}${badgeHTML(me.id)}</span>${admin?'<span class="pill ok">👑 管理員</span>':''}${me.title&&MEMBER_TITLES[me.title]?`<span class="pill gold-pill">${MEMBER_TITLES[me.title]}</span>`:''}</span>
       <span class="ah-tw">${NU_IC}${me.tw ? '如新帳號&ensp;'+esc(me.tw) : '如新帳號　還沒填'}</span></span><span class="ah-go" aria-hidden="true">›</span></button>
-    ${S.fee && !['exempt','trial','off'].includes(S.fee.state) ? `<button class="card entry-card one-row" data-act="fee-open"><span>💳 皇家主任月費</span><span class="muted">${monthZh(S.fee.month)} ${feePill(S.fee.state)} ›</span></button>` : ''}
+    ${S.fee && (!['exempt','trial','off','sprint'].includes(S.fee.state) || S.fee.nextRemind) ? `<button class="card entry-card one-row" data-act="fee-open"><span>💳 皇家主任場地費</span><span class="muted">${S.fee.nextRemind && ['paid','pending','trial','exempt','sprint'].includes(S.fee.state) ? monthZh(S.fee.next.month) + ' ' + feePill('none') : monthZh(S.fee.month) + ' ' + feePill(S.fee.state)} ›</span></button>` : ''}
     <div class="card app-card"><div class="app-grid" id="app-grid">${appTilesHTML()}</div>
       <button class="link-btn tiles-edit-link" data-act="tiles-edit">↕ 排列圖示</button>
       <div class="tile-bar hidden" id="tile-bar"><div class="muted">按住圖示，拖到想放的位置。<br>或先點一個，再點要放的位置。</div>
@@ -9757,14 +9921,16 @@ function appTilesHTML(){
     venue: venueTile(),   // 🏛 會場租借（2026-11-30）
     news: newsTile(),   // 🏢 公司專區（2026-12-01）
     cal: { act:'rc-open', ic:'📅', t:'行事曆', c:'#FDE8EB' } };   // 📅 行事曆（2026-11-29；圖示 TILE_IMG.cal）
-  return tileOrder().filter(k=>T[k]).map(k=>appTile(basicTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img }))).join('');
+  return tileOrder().filter(k=>T[k] && !(S.visitor && k === 'settings')).map(k=>appTile(basicTile({ ...T[k], key:k, img: TILE_IMG[k] || T[k].img }))).join('');
 }
 /* 🔒 只繳 300 場地費（沒參加衝刺班）：試營運結束後只剩課程（2026-12-02 01:00 使用者：「只能看到課程、進課程連結，其他一律鎖起來」）
    功能選單：如新專區、票券、會員卡、設定、活動辦法、新享購照常；其他圖示加 🔒，點了說明「衝刺班專屬」＋報名衝刺班。後端 98_Basic.gs 也擋。 */
 const BASIC_TILES = ['news', 'tickets', 'card', 'settings', 'rules', 'nushop'];
 const BASIC_NO = new Set(['compose-today', 'share-course', 'rc-open', 'scope', 'vote-open', 'vote-tile', 'team', 'honors', 'dreams', 'walk-open', 'play-open',
   'health-open', 'venue-open', 'manual-open', 'catalog-open', 'trip-open', 'hsr-open', 'my-rank', 'm3-open']);
-function basicTile(x){ return S.basic && !BASIC_TILES.includes(x.key) ? { ...x, act:'basic-lock', href:'', k:'', tag:'🔒', off:false, lk:true } : x; }
+function basicTile(x){
+  if (S.visitor) return x.key === 'news' ? x : { ...x, act:'visitor-lock', href:'', k:'', tag:'🔒', off:false, lk:true };   // 💳 沒繳場地費：如新專區照常，其他上鎖，點了說明怎麼繳
+  return S.basic && !BASIC_TILES.includes(x.key) ? { ...x, act:'basic-lock', href:'', k:'', tag:'🔒', off:false, lk:true } : x; }
 async function basicLocked(){
   const r = S.reg;
   if (r && r.canApply) {
@@ -12762,8 +12928,8 @@ async function renderAdmin(main){
     <div class="card"><h3>📋 夥伴總表</h3><div class="muted mb">每個人是誰、誰的下線、哪一條線，<br>這個月月費、參加了哪些班，<br>一張表看完。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-roster">看夥伴總表</button></div>
     <div class="card" id="adm-sec"><h3>🚨 安全・緊急關門</h3><div class="muted">讀取中…</div></div>
-    <div class="card"><h3>💳 皇家主任月費</h3><div class="muted mb">${s.feeEnforce?'每人每月 NT$300，每月 5 號前繳；<br>過期沒繳的人進不了 APP。':'記錄每個人每月的繳費。<br>年繳、季繳可以一次勾好。<br>目前只記錄，不會擋人。'}</div>
-      <button class="btn btn-primary btn-sm" data-act="admin-fee">月費名單・更新繳費</button></div>
+    <div class="card"><h3>💳 皇家主任場地費</h3><div class="muted mb">${s.feeEnforce?'每人每月 NT$300，照妳的「場地費」試算表；<br>每月 7 號前沒繳的人變訪客，<br>繳了馬上恢復。':'記錄每個人每月的繳費。<br>年繳、季繳可以一次勾好。<br>目前只記錄，不會擋人。'}</div>
+      <button class="btn btn-primary btn-sm" data-act="admin-fee">場地費名單・誰繳了</button></div>
     <div class="card"><h3>📚 課程管理</h3><div class="muted mb">星期一 BOM、線上課、現場課，<br>都在這裡新增、修改。<br>夥伴在皇家學院看到的，<br>就是這裡的課。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-courses">課程管理・新增課程</button></div>
     <div class="card"><h3>📢 跑馬燈公告・旅遊・高鐵・便當</h3><div class="muted mb">最上面一直跑的公告，<br>和「功能選單」裡的<br>旅遊、高鐵、便當圖示，<br>都在這裡設定。</div>
@@ -13274,7 +13440,8 @@ document.addEventListener('click', async e=>{
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, postEl = el.closest('.post'), pid = postEl && postEl.dataset.id;
   if (S.feeLocked && S.session && !FEE_LOCK_OK.has(act) && !(act==='tab' && el.dataset.tab==='home')) { e.preventDefault(); feeLockedNotice(); return; }   // 沒繳月費：只能看全部動態
-  if (S.guest && S.session && !GUEST_OK.has(act) && !(act==='tab' && ['home','academy','account'].includes(el.dataset.tab))) { e.preventDefault(); toast('訪客只能看活動訊息、報名課程喔', 'err'); return; }   // 👥 訪客（2026-11-29）
+  if (S.visitor && S.session && !VISITOR_OK.has(act) && !(act==='tab' && ['home','academy','account'].includes(el.dataset.tab))) { e.preventDefault(); visitorLocked(); return; }   // 💳 沒繳場地費的主任（2027/1/1 起）
+  if (S.guest && !S.visitor && S.session && !GUEST_OK.has(act) && !(act==='tab' && ['home','academy','account'].includes(el.dataset.tab))) { e.preventDefault(); toast('訪客只能看活動訊息、報名課程喔', 'err'); return; }   // 👥 訪客（2026-11-29）
   if (S.basic && S.session && (act==='basic-lock' || BASIC_NO.has(act) || (act==='tab' && ['progress','compose'].includes(el.dataset.tab)))) { e.preventDefault(); basicLocked(); return; }   // 🔒 只繳場地費（2026-12-02）
   switch(act){
     /* 登入 */
@@ -13400,7 +13567,7 @@ document.addEventListener('click', async e=>{
     case 'push-send': pushAdminSend(); break;
     case 'push-open': pushAdminOpen(el.dataset.v); break;
     case 'push-go': { const k = el.dataset.k; const bg = el.closest('.sheet-bg'); if (bg) bg.remove();
-      if (k==='course' || k==='replay') go('academy'); else if (k==='notice') go('home'); else if (k==='news') go('account', {sub:'news'}); break; }   // 「有新版本，點一下更新」
+      if (k==='fee') openFeeSheet(); else if (k==='course' || k==='replay') go('academy'); else if (k==='notice') go('home'); else if (k==='news') go('account', {sub:'news'}); break; }   // 「有新版本，點一下更新」
     case 'honors': S.honBack = S.sub; go(S.tab, {sub:'honors'}); break;
     case 'person': if (el.dataset.id === (S.me && S.me.id)) { go('progress'); break; } S.personId = el.dataset.id; S.personBack = S.sub; go(S.tab, {sub:'person'}); break;
     case 'dreams': go(S.tab, {sub:'dreams'}); break;
@@ -13508,6 +13675,7 @@ document.addEventListener('click', async e=>{
     case 'tmcal-day': break;
     case 'reg-manage': regManage(); break;
     case 'fee-open': openFeeSheet(); break;
+    case 'visitor-lock': visitorLocked(); break;   // 💳 沒繳場地費：上鎖的圖示
     case 'admin-fee': adminFeeSheet(); break;
     case 'dep-refund': { const on = el.dataset.on === '1';
       if (on && !await confirmBox(`確定已經把保證金 NT$${(+el.dataset.fee).toLocaleString()} 退給「${el.dataset.name}」了嗎？\n退了之後他還是在班上，照常打卡。`, '已退')) break;
@@ -13632,7 +13800,7 @@ document.addEventListener('click', async e=>{
     case 'share-course': S.editing=null; S.draft=newDraft({kind:'note', courseId:el.dataset.id, courseTitle:el.dataset.title, text:'', actionDate:todayStr(), dateMode:'today'}); go('compose'); break;
     /* 帳號 */
     case 'bind': toast('正式上線後，這裡會引導你用 LINE 或 Email 驗證後綁定'); break;
-    case 'logout': if (await confirmBox('確定要登出嗎？','登出')) { try { await api.logout(); } catch(_){} QuickCache.clear(); S.guest = false; document.body.classList.remove('guest-on'); if (CONFIG.MODE!=='live') MockDB.loginAs = null; store(SESSION_KEY,null); S.session=null; S.feed={items:[],cursor:0,done:false,loading:false}; renderLogin('start'); } break;
+    case 'logout': if (await confirmBox('確定要登出嗎？','登出')) { try { await api.logout(); } catch(_){} QuickCache.clear(); S.guest = false; S.visitor = false; document.body.classList.remove('guest-on', 'visitor-on'); if (CONFIG.MODE!=='live') MockDB.loginAs = null; store(SESSION_KEY,null); S.session=null; S.feed={items:[],cursor:0,done:false,loading:false}; renderLogin('start'); } break;
     case 'logout-all': if (await confirmBox('會讓你在所有手機和電腦上都登出，確定嗎？','全部登出',true)) {
       try { await api.logoutAll(); } catch(err){ toast(errText(err),'err'); break; }
       store(SESSION_KEY,null); S.session=null; S.feed={items:[],cursor:0,done:false,loading:false}; renderLogin('start',{msg:'已登出所有裝置。', ok:true}); } break;
