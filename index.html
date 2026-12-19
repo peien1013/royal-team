@@ -9970,7 +9970,7 @@ function m3Wake(){
 }
 function m3Sleep(){ const a = window.M3_AC; if (!a) return; window.M3_AC = null; try { a.close().catch(()=>{}); } catch(_){} }   // 離開遊戲：聲音整個關掉，下次點圖示再叫醒
 /** 🧩 遊戲程式點圖示才下載（2026-12-13 省流量）：m3art/game.js 定義 window.M3_GAME_HTML；網址帶指紋，改版才重新下載 */
-const M3_JS = 'm3art/game.js?v=56ce1b968216';   // 🧩 遊戲程式的網址（帶指紋；遊戲改版只改這一行）
+const M3_JS = 'm3art/game.js?v=9478ad545ea4';   // 🧩 遊戲程式的網址（帶指紋；遊戲改版只改這一行）
 function m3Load(){
   if (typeof M3_GAME_HTML === 'string') return Promise.resolve();
   if (window.M3_LOADING) return window.M3_LOADING;
