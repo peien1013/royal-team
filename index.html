@@ -7734,7 +7734,8 @@ async function drawProgress(main){
     ${actChips(joinedActs, act, 'prog-act')}
     ${act === S.act ? `<div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>` : ''}
     ${pr.todayDone?'':'<button class="btn btn-primary mb" data-act="compose-today">＋ 今天還沒打卡，現在打卡</button>'}
-    <div class="card"><h2 class="act-name">${esc(act.name)}</h2>
+    <div class="card"><h2 class="act-name">我的衝刺班進度</h2>
+      <div class="muted small">${esc(act.name)}</div>
       <div class="muted small"><span class="nw">${mdZh(act.start)} ～ ${mdZh(act.end)}</span><wbr><span class="nw">${act.threshold?`・門檻 ${act.threshold} 天`:'・只統計打卡天數'}</span></div>
       <div class="bar light" style="margin-top:12px"><i style="width:${pct}%"></i></div>
       <div class="stat-grid mt">
