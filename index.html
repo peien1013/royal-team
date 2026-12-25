@@ -566,6 +566,18 @@ a.lf-rule{text-decoration:none;-webkit-tap-highlight-color:transparent}
 .dv-load{position:absolute;top:50%;left:0;right:0;text-align:center;color:#fff;font-size:17px;font-weight:700;pointer-events:none}
 .dv.ok .dv-load{display:none}
 body.dv-on{overflow:hidden}
+body.dv-on #app{visibility:hidden}   /* 檔案打開時，後面的畫面先收起來，把記憶體還給 iPhone（2026-12-25 看 EDM 會跳掉） */
+/* 檔案閱讀（EDM 這種好幾頁的大圖）：上下滑看頁、兩指或按 －＋ 放大 */
+.dv-pn:empty{display:none}
+.dv-pn{flex:none;font-size:15px;font-weight:700;opacity:.9;white-space:nowrap}
+.dp{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;overflow-anchor:none;padding:8px 8px calc(92px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dp-pg{position:relative;width:calc(var(--z,1) * 100%);margin:0 auto 10px;background:#fff;overflow:hidden}
+.dp-pg canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.dp-no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A97A6;font-size:20px;font-weight:700}
+.dp-zoom{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px}
+.dp-zoom button{width:54px;height:54px;border:0;border-radius:27px;background:rgba(20,26,36,.62);box-shadow:0 0 0 1px rgba(255,255,255,.28);color:#fff;font:inherit;font-size:26px;font-weight:700;touch-action:manipulation;transition:transform 140ms ease-out}
+.dp-zoom button:active{transform:scale(.96)}
+@media (min-width:700px){.dp-pg{width:calc(var(--z,1) * min(100%, 760px))}}
 .ln-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ln-end .inp-mini{min-height:40px;border:1px solid var(--brand-line);border-radius:10px;padding:4px 8px;font:inherit;font-size:16px;background:#fff;max-width:100%}
 .ln-end .btn{width:auto;min-height:40px}
 .topbar .tb-btn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;
@@ -8652,16 +8664,96 @@ function drivePreview(u){
   const d = String(u || '').match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{20,})/);
   return d ? `https://docs.google.com/${d[1]}/d/${d[2]}/preview` : '';
 }
-function driveView(pv, orig, title){
+/* ---------- 檔案閱讀（2026-12-25 使用者：「打開這個會跳掉」「放大也會跳掉」）----------
+   12 月聖誕特惠 EDM 是 14 頁的大圖。iPhone 上雲端硬碟的預覽頁跟皇家算同一份記憶體，往下滑、放大就爆掉，整個 APP 跳掉（「重複發生問題」）。
+   改成：先把每一頁做成圖片放在 edm/<資料夾>/<頁>.webp，edm/list.json 記「雲端硬碟檔案編號 → 資料夾、每頁長寬比」。
+   名單裡有的 → 這裡自己顯示（只畫看得到的附近幾頁，滑走就清掉；一次只處理一頁）；沒有的 → 照舊用雲端硬碟預覽。
+   以後有新的 EDM：用 tools/deploy/edm_make.py 做圖片＋更新 list.json 推上 GitHub 就好，不用改這裡。 */
+const DOCS = { at:0, p:null };
+function docList(){
+  if (!DOCS.p || Date.now() - DOCS.at > 6e5) { DOCS.at = Date.now();
+    DOCS.p = fetch('edm/list.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(() => { DOCS.at = 0; return {}; }); }
+  return DOCS.p;
+}
+const DP_MAX = 4, DP_STEPS = [1, 1.6, 2.4, 4];
+function docView(d, it){
+  const box = document.createElement('div'); box.className = 'dp'; box.tabIndex = 0;
+  box.innerHTML = it.r.map((r, i) => `<div class="dp-pg" data-n="${i + 1}" style="aspect-ratio:1/${+r}"><span class="dp-no">第 ${i + 1} 頁</span></div>`).join('');
+  const zb = document.createElement('div'); zb.className = 'dp-zoom'; zb.innerHTML = '<button type="button" data-z="-1" aria-label="縮小">－</button><button type="button" data-z="1" aria-label="放大">＋</button>';
+  d.querySelector('.dv-load').after(box, zb); d.classList.add('ok');
+  const pages = [...box.children], pn = d.querySelector('.dv-pn');
+  let z = 1, obs = null, chain = Promise.resolve(), dead = false;
+  const alive = el => !dead && el._see;
+  const free = el => { el._see = false; el._px = 0; const cv = el.querySelector('canvas'); if (cv) { cv.width = cv.height = 0; cv.remove(); } };
+  /* 這頁要畫多細：平常＝螢幕的細度；放大後＝圖片原本的細度（字才不會糊）。只有看得到的那一兩頁會用到最細 */
+  const need = el => Math.min(it.w || 2400, Math.ceil(el.clientWidth * Math.min(window.devicePixelRatio || 1, 3)));
+  const draw = el => { chain = chain.then(async () => {   // 排隊：一次只處理一頁，滑很快時中間跳過的頁不畫
+    if (!alive(el) || el.dataset.err || el._px >= need(el)) return;
+    try {
+      const r = await fetch(`edm/${it.dir}/${el.dataset.n}.webp?v=${it.v || 1}`); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const blob = await r.blob(); if (!alive(el)) return;
+      const img = await docImg(blob); if (!alive(el)) { img.close && img.close(); return; }
+      const px = need(el), cv = document.createElement('canvas'); cv.width = Math.min(px, img.width); cv.height = Math.round(cv.width * img.height / img.width);
+      let g = cv.getContext('2d'); if (!g) { cv.width = Math.round(cv.width / 2); cv.height = Math.round(cv.height / 2); g = cv.getContext('2d'); }   // iPhone 畫圖記憶體不夠：這頁先用一半大小
+      if (!g) { img.close && img.close(); throw new Error('MEM'); }
+      g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, cv.width, cv.height); img.close && img.close();
+      const old = el.querySelector('canvas'); el.appendChild(cv); if (old) { old.width = old.height = 0; old.remove(); }
+      el._px = px;
+    } catch(_) { if (alive(el) && !el.querySelector('canvas')) { el.dataset.err = '1'; el.querySelector('.dp-no').textContent = '沒載入，點一下再試'; } }
+  }); };
+  const watch = () => { if (obs) obs.disconnect();
+    obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target._see = true; draw(e.target); } else free(e.target); }), { root: box, rootMargin: z > 1.3 ? '5% 0px' : '60% 0px' });
+    pages.forEach(p => obs.observe(p)); };
+  const pageNo = () => { const top = box.scrollTop, at = top + box.clientHeight * Math.min(1, top / Math.max(1, box.scrollHeight - box.clientHeight));   // 最上面＝第 1 頁、滑到底＝最後一頁（橫的簡報一個畫面有好幾頁）
+    let n = 1; for (const p of pages) { if (p.offsetTop - box.offsetTop <= at) n = +p.dataset.n; else break; } pn.textContent = `${n} / ${pages.length} 頁`; };
+  /* 放大：手指中間（或畫面中間）那一點留在原地 */
+  const setZ = (nz, x, y) => { nz = Math.max(1, Math.min(DP_MAX, nz)); if (Math.abs(nz - z) < .001) return;
+    const b = box.getBoundingClientRect(); if (x == null) { x = b.left + b.width / 2; y = b.top + b.height / 2; }
+    const at = pages.find(p => { const q = p.getBoundingClientRect(); return y <= q.bottom + 10; }) || pages[pages.length - 1], q = at.getBoundingClientRect();
+    const fx = (x - q.left) / q.width, fy = (y - q.top) / q.height;
+    z = nz; box.style.setProperty('--z', z.toFixed(3));
+    const w = at.getBoundingClientRect(); box.scrollLeft += w.left + fx * w.width - x; box.scrollTop += w.top + fy * w.height - y; };
+  const settle = () => { if (z < 1.05) setZ(1); watch(); pageNo(); };
+  let pin = null, tap = 0, tx = 0, ty = 0;
+  const two = t => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+  box.addEventListener('touchstart', e => { if (e.touches.length === 2) { const t = two(e.touches); pin = { d: t.d, z }; tap = 0; if (e.cancelable) e.preventDefault(); } }, { passive:false });
+  box.addEventListener('touchmove', e => { if (!pin || e.touches.length !== 2) return; if (e.cancelable) e.preventDefault(); const t = two(e.touches); setZ(pin.z * t.d / pin.d, t.x, t.y); }, { passive:false });
+  const end = e => { if (pin && e.touches.length < 2) { pin = null; settle(); return; }
+    if (e.type !== 'touchend' || e.changedTouches.length !== 1 || e.touches.length) return;
+    const c = e.changedTouches[0], now = Date.now();   // 點兩下：放大／回原本大小
+    if (now - tap < 320 && Math.hypot(c.clientX - tx, c.clientY - ty) < 30) { tap = 0; if (e.cancelable) e.preventDefault(); setZ(z > 1.3 ? 1 : 2.4, c.clientX, c.clientY); settle(); } else { tap = now; tx = c.clientX; ty = c.clientY; } };
+  box.addEventListener('touchend', end, { passive:false }); box.addEventListener('touchcancel', end);
+  ['gesturestart', 'gesturechange'].forEach(ev => d.addEventListener(ev, e => e.preventDefault()));   // iPhone：不要連整個 APP 一起放大（那樣最吃記憶體）
+  box.addEventListener('contextmenu', e => e.preventDefault());
+  box.addEventListener('scroll', pageNo, { passive:true });
+  box.addEventListener('click', e => { const el = e.target.closest('.dp-pg[data-err]'); if (el) { delete el.dataset.err; el.querySelector('.dp-no').textContent = `第 ${el.dataset.n} 頁`; draw(el); } });
+  zb.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; const up = +b.dataset.z > 0;
+    const nz = up ? DP_STEPS.find(s => s > z + .05) : [...DP_STEPS].reverse().find(s => s < z - .05);
+    if (!nz) return toast(up ? '已經放到最大' : '已經是原本大小'); setZ(nz); settle(); });
+  const onSize = () => { watch(); pageNo(); }; window.addEventListener('resize', onSize);
+  d._end = () => { dead = true; if (obs) obs.disconnect(); window.removeEventListener('resize', onSize); pages.forEach(free); };   // 關掉：馬上把圖還給 iPhone
+  watch(); pageNo();
+}
+async function docImg(blob){
+  if (window.createImageBitmap) { try { return await createImageBitmap(blob); } catch(_) {} }
+  return await new Promise((res, rej) => { const im = new Image(), url = URL.createObjectURL(blob); im.onload = () => { URL.revokeObjectURL(url); res(im); }; im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('IMG')); }; im.src = url; });
+}
+async function driveView(pv, orig, title){
   driveClose();
   const d = document.createElement('div'); d.className = 'dv'; d.id = 'dv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', title || '檔案');
-  d.innerHTML = `<div class="dv-bar"><button type="button" class="dv-back" data-dv="close">‹ 返回</button><b>${esc(title || '檔案')}</b>${orig ? `<a class="dv-out" href="${esc(orig)}" target="_blank" rel="noopener" aria-label="用別的方式打開">↗</a>` : ''}</div>
-    <div class="dv-load">檔案打開中…</div><iframe credentialless src="${esc(pv)}" title="${esc(title || '檔案')}" allow="fullscreen"></iframe>`;
-  d.querySelector('iframe').onload = () => d.classList.add('ok');
+  d.innerHTML = `<div class="dv-bar"><button type="button" class="dv-back" data-dv="close">‹ 返回</button><b>${esc(title || '檔案')}</b><span class="dv-pn"></span>${orig ? `<a class="dv-out" href="${esc(orig)}" target="_blank" rel="noopener" aria-label="用別的方式打開">↗</a>` : ''}</div>
+    <div class="dv-load">檔案打開中…</div>`;
   d.addEventListener('click', e => { if (e.target.closest('[data-dv="close"]')) driveClose(); });
   document.body.appendChild(d); document.body.classList.add('dv-on');
+  const id = (String(pv).match(/\/file\/d\/([\w-]{20,})\//) || [])[1];
+  const all = id ? await Promise.race([docList(), new Promise(r => setTimeout(() => r({}), 4000))]) : {};
+  if (!d.isConnected) return;   // 等的時候已經按返回
+  const it = Object.prototype.hasOwnProperty.call(all, id || '') ? all[id] : null;
+  if (it && /^[\w-]+$/.test(it.dir || '') && Array.isArray(it.r) && it.r.length) return docView(d, it);
+  const f = document.createElement('iframe'); f.setAttribute('credentialless', ''); f.title = title || '檔案'; f.allow = 'fullscreen';
+  f.onload = () => d.classList.add('ok'); f.src = pv; d.appendChild(f);
 }
-function driveClose(){ const d = document.getElementById('dv'); if (d) d.remove(); document.body.classList.remove('dv-on'); }
+function driveClose(){ const d = document.getElementById('dv'); if (d) { if (d._end) d._end(); const f = d.querySelector('iframe'); if (f) f.src = 'about:blank'; d.remove(); } document.body.classList.remove('dv-on'); }
 function calItemHTML(x){
   const K = CAL_N[x.n] || CAL_N.other, lines = [];
   if (x.days > 1) lines.push(`🗓️ 第 ${x.day} 天，共 ${x.days} 天（${calMDW(x.date)}～${calMDW(x.end)}）`);
@@ -10725,6 +10817,7 @@ function nwCard(x, admin){
 /* 公司專區（2026-12-01 09:26 使用者：「這裡再切換的時候超卡」→ 原本每切一次分頁都重新跟後台拿一次資料（要等 1～3 秒）。
    改成：切分頁＝馬上用手上的資料重畫下面那一塊（標題那塊不動）；進來時有舊資料就先畫，再到後台拿新的，有變才重畫。 */
 async function renderNews(main){
+  docList();   // 先拿檔案名單，點 EDM 時不用等
   main.onclick = nwClick; main.oninput = null; main.onchange = null;
   if (NW.data) drawNews(main);
   else main.innerHTML = '<div class="skeleton" style="height:150px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
