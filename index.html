@@ -438,6 +438,13 @@ body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb
 .hm-btns .btn{white-space:nowrap;background:#fff}
 .hm-reg{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px;border:2px solid #E8C55A;background:#FFF8E1;font:inherit;text-align:left;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
 .hm-reg:active{transform:scale(0.98)}
+.hm-reg.has-ps{display:block;padding:0;transition:none}.hm-reg.has-ps:active{transform:none}
+.hm-reg .hr-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;background:none;font:inherit;color:inherit;text-align:left;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hm-ps{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.hm-ps button{display:block;min-width:0;padding:0;border:0;border-radius:12px;overflow:hidden;background:#3B1A6B;color:#fff;font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 2px 10px rgba(59,26,107,.22);transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.hm-reg .hr-row:active,.hm-ps button:active{transform:scale(0.98)}
+.hm-ps img{width:100%;height:auto;aspect-ratio:540/764;object-fit:cover}
+.hm-ps span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;font-size:16px;font-weight:800;line-height:1.3}
 .hm-reg .hr-ic{font-size:28px;line-height:1}.hm-reg .hr-t{flex:1;min-width:0}.hm-reg .hr-t b{display:block;font-size:17px}.hm-reg .hr-t small{display:block;font-size:14px;color:#7E5A05}
 .hm-lock{text-align:center;padding:18px 16px;margin-bottom:12px;background:#F2FAF5;border:2px dashed #9CCFB3}
 .hm-lock .hl-ic{font-size:38px;line-height:1.1}
@@ -6970,6 +6977,17 @@ function drawHomeNews(body){
 }
 /** 👑 皇家活動：接下來 60 天的皇家課程、活動（行事曆同一份資料；點一下打開那一天） */
 const HM_RO_DAYS = 60, HM_RO_MAX = 8;
+/* 🖼 招生海報（2026-12-25）：活動報名期間，「報名中」那一塊下面放海報，點了看整張、左右滑看下一張。
+   大圖＝promo/檔名.jpg，小圖＝promo/檔名-s.jpg；截止隔天跟著「報名中」一起不見。 */
+const ACT_POSTERS = { 'ACT-SPRINT-2701': [ { f:'sprint2701-1', t:'11 位特邀講師' }, { f:'sprint2701-2', t:'課表・怎麼報名' } ] };
+const actPosters = a => (ACT_POSTERS[a.id] || []).map((p, i) => ({ id:`${a.id}#${i+1}`, title:a.name, tag:p.t, poster:`promo/${p.f}.jpg`, thumb:`promo/${p.f}-s.jpg`, cap:`${p.t}・報名到 ${calMDW(a.regDeadline)}` }));
+function hmRegHTML(a, T){
+  const ps = actPosters(a), ids = ps.map(p => p.id).join(',');
+  const row = `<span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} <span class="nw">報名中</span></b><small>報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(T, a.regDeadline)} 天</small></span><span aria-hidden="true">›</span>`;
+  if (!ps.length) return `<button class="card hm-reg" data-act="hm-cal" data-d="${T}">${row}</button>`;
+  return `<div class="card hm-reg has-ps"><button class="hr-row" data-act="hm-cal" data-d="${T}">${row}</button>
+    <div class="hm-ps">${ps.map((p, i) => `<button data-act="poster-open" data-ids="${esc(ids)}" data-at="${i}" aria-label="看海報：${esc(p.tag)}"><img src="${esc(p.thumb)}" alt="" width="540" height="764" decoding="async"><span>${esc(p.tag)}</span></button>`).join('')}</div></div>`;
+}
 function drawHomeRoyal(body){
   const paint = () => {
     if (!body.isConnected || homeSeg() !== 'ro') return;
@@ -6979,7 +6997,7 @@ function drawHomeRoyal(body){
     const rows = calEvRows(T, to, 'royal', T).map(h => h.replace(/data-act="rc-day"/g, noCal ? 'data-act="tab" data-tab="academy"' : 'data-act="hm-cal"'));
     CAL.f = f;
     const reg = (CAL.data.acts || []).filter(a => a.regStart && a.regDeadline && a.regStart <= T && T <= a.regDeadline);
-    body.innerHTML = `${reg.map(a => `<button class="card hm-reg" data-act="hm-cal" data-d="${T}"><span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} 報名中</b><small>報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(T, a.regDeadline)} 天</small></span><span aria-hidden="true">›</span></button>`).join('')}
+    body.innerHTML = `${reg.map(a => hmRegHTML(a, T)).join('')}
       <section class="hm-sec hs-ro"><div class="hm-sh"><b>👑 接下來的皇家課程・活動</b>${rows.length ? `<span class="hm-n">${rows.length}</span>` : ''}</div>
       ${rows.length ? `<div class="hm-rows">${rows.slice(0, HM_RO_MAX).join('')}</div>${rows.length > HM_RO_MAX ? `<button class="btn btn-ghost hm-all" data-act="rc-open" data-from="home">還有 ${rows.length - HM_RO_MAX} 件，到行事曆看 ›</button>` : ''}`
         : `<div class="hm-empty">接下來 ${HM_RO_DAYS} 天還沒有排皇家課程或活動</div>`}
@@ -8398,14 +8416,14 @@ function schedPosters(d, s, r){
   return (ACAD||[]).filter(c => c.poster && c.date===ymd && ((tn && normTitle(c.title)===tn) || (s.kind!=='event' && place && String(c.venue||'').includes(place))))
     .sort((a,b) => (classTimes(a).st??0) - (classTimes(b).st??0));
 }
-function openPosters(ids){
-  const pool = [...(ACAD||[]), ...((CAL.data && CAL.data.cs) || []), ...((CAL.data && CAL.data.evs) || [])];   // 行事曆裡的課、活動也能打開（2026-11-29）
+function openPosters(ids, at = 0){
+  const pool = [...(ACAD||[]), ...((CAL.data && CAL.data.cs) || []), ...((CAL.data && CAL.data.evs) || []), ...((CAL.data && CAL.data.acts) || []).flatMap(actPosters)];   // 行事曆裡的課、活動也能打開（2026-11-29）
   const list = String(ids||'').split(',').map(id => pool.find(c => c.id===id)).filter(c => c && c.poster);
   if (!list.length) return;
   const bg = document.createElement('div'); bg.className = 'pv-bg'; bg.id = 'poster-view';
   bg.innerHTML = `<div class="pv-top"><span class="pv-n" aria-live="polite">${list.length>1?`1 / ${list.length}・左右滑看下一張`:''}</span><button class="rp-x" data-x>✕ 關閉</button></div>
     <div class="pv-strip" role="dialog" aria-modal="true" aria-label="課程海報">${list.map(c=>`<div class="pv-slide"><img src="${esc(posterSrc(c.poster, 1600))}" alt="${esc(c.title)} 海報" decoding="async" referrerpolicy="no-referrer">
-      <div class="pv-cap"><b>${esc(c.title)}</b><small>${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?'・'+esc(c.teacher):c.place?'・'+esc(c.place):''}</small></div></div>`).join('')}</div>
+      <div class="pv-cap"><b>${esc(c.title)}</b><small>${c.cap ? esc(c.cap) : `${mdZh(c.date)}${c.time?' '+esc(c.time):''}${c.teacher?'・'+esc(c.teacher):c.place?'・'+esc(c.place):''}`}</small></div></div>`).join('')}</div>
     <div class="pv-foot"><a href="${esc(posterSrc(list[0].poster, 2000))}" target="_blank" rel="noopener" data-big>🔍 放大看</a></div>
     <div class="pv-hint">打開大圖後，可以兩指放大、長按存到手機</div>`;
   const strip = bg.querySelector('.pv-strip'), n = bg.querySelector('.pv-n'), big = bg.querySelector('[data-big]');
@@ -8416,6 +8434,7 @@ function openPosters(ids){
   bg.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === bg || e.target.classList.contains('pv-slide')) close(); });
   document.addEventListener('keydown', onKey);
   document.body.appendChild(bg);
+  if (at > 0 && at < list.length) strip.scrollLeft = at * strip.clientWidth;   // 從點的那一張開始看
   const x = bg.querySelector('[data-x]'); if (x) x.focus({ preventScroll:true });
 }
 /* =====================================================================
@@ -13859,7 +13878,7 @@ document.addEventListener('click', async e=>{
     case 'zoom': api.classJoin(el.dataset.id).catch(()=>{}); toast('正式上線後，這裡會直接開啟 Zoom 會議（同時自動點名）'); break;
     case 'replay': toast('正式上線後，這裡會開啟回放影片'); break;
     case 'replay-open': openReplay(ACAD.find(x=>x.id===el.dataset.id)); break;
-    case 'poster-open': openPosters(el.dataset.ids); break;   // 🖼 課程海報（2026-11-29）
+    case 'poster-open': openPosters(el.dataset.ids, +el.dataset.at || 0); break;   // 🖼 課程海報（2026-11-29）
     /* 📅 行事曆（2026-11-29）：年曆 → 月曆 → 日曆 */
     case 'rc-open': calInit(true); CAL.back = el.dataset.from || ''; CAL.anim = 'zoom'; go(CAL.back==='academy' ? 'academy' : 'account', {sub:'cal'}); break;   // data-from：academy／home（首頁「👑 皇家活動」）／空白＝功能選單
     case 'rc-year': CAL.y += +el.dataset.n; CAL.anim = +el.dataset.n > 0 ? 'in-r' : 'in-l'; renderCal($('#main')); break;
