@@ -283,6 +283,7 @@ body.txc-on{background:linear-gradient(180deg,#E6F1FC 0%,#F3F8FD 60%)}
 .py-pay{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ok-soft);margin-bottom:6px}
 .py-ic{font-size:22px}.py-pm{flex:1;min-width:0;font-size:16px}.py-pm b{font-variant-numeric:tabular-nums}.py-pm small{display:block;color:var(--muted);font-size:13px}
 .py-pay .btn{flex:0 0 auto;width:auto;min-height:40px}
+.py-pay.back{background:var(--late-soft)}.seg.py-why{grid-template-columns:1fr 1fr}.seg.py-why button{font-size:17px;padding:0 4px}.py-h .py-hs{font-size:14px;font-weight:700;color:var(--muted);margin-left:8px;white-space:nowrap}
 .py-seg button,.seg.pm3 button{font-size:16px;padding:0 2px;white-space:nowrap;letter-spacing:-.01em}
 .py-amt-in{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 /* 收帳表一鍵收款（2026-12-05：核准不再自動記收款，收到錢在這裡按一下） */
@@ -4379,14 +4380,18 @@ const MockApi = {
     const out = [...rows.values()].filter(x=>x.reg || x.paid>0);
     (MockDB.nameRows||[]).forEach(n=>{ const ps = n.pays.slice(-1).map(p=>({ id:'', amount:n.paid, method:p.method, last5:'', note:'', date:p.date, byName:'' }));
       out.push({ key:'n:'+n.row, memberId:'', tw:'', name:n.name, inApp:false, nameOnly:true, sheetRow:n.row, avatarUrl:'', color:'', reg:'sheet', regId:'', apply:null, pays:ps, paid:n.paid, due:fee, refund:0, refundDate:'', refundHow:'', refundBy:'', reached:false, state:'' }); });   // ✍️ 只記在試算表（2026-12-14）
+    const step = act.feeMode==='deposit' && fee ? act.refundStep||0 : 0;   // 分次退（2026-12-28）
     out.forEach(x=>{ const f = x.memberId && MockDB.refunds.get(x.memberId); if (f) { x.refund = f.amount; x.refundDate = f.date; x.refundHow = f.how; x.refundBy = '呂佩恩'; }
-      x.reached = !!(x.memberId && act.feeMode==='deposit' && x.reg==='active' && computeDays(x.memberId, act).reached);
-      x.state = x.refund>0 ? 'refunded' : x.reg==='pending' && !x.paid ? 'pending' : !x.reg && x.paid>0 ? 'out' : fee && x.paid>=fee ? 'paid' : x.paid>0 ? 'part' : 'unpaid'; });
+      x.refunds = f ? (f.list||[]).map(v=>({ ...v, byName:'呂佩恩' })) : [];
+      x.reached = !step && !!(x.memberId && act.feeMode==='deposit' && x.reg==='active' && computeDays(x.memberId, act).reached);
+      if (step) x.cases = x.memberId ? (mockCases(x.memberId, act)||{ total:0 }).total : 0;
+      x.state = x.refund>0 && (!step || x.refund >= Math.min(fee, x.paid)) ? 'refunded' : x.reg==='pending' && !x.paid ? 'pending' : !x.reg && x.paid>0 ? 'out' : fee && x.paid>=fee ? 'paid' : x.paid>0 ? 'part' : 'unpaid';
+      x.toRefund = x.state!=='paid' ? 0 : !step ? (x.reached ? fee : 0) : x.memberId && !x.refund && act.caseGoal>0 && x.cases>=act.caseGoal && T>=act.start ? Math.min(step, x.paid) : 0; });
     const sum = { people:0, paidN:0, paidAmt:0, pendN:0, pendAmt:0, unpaidN:0, unpaidAmt:0, refundN:0, refundAmt:0, net:0, toRefundN:0, toRefundAmt:0 };
     out.forEach(x=>{ if (x.reg) sum.people++; sum.paidAmt += x.paid; if (x.state==='paid') sum.paidN++; if (x.state==='pending'){ sum.pendN++; sum.pendAmt += fee; }
-      if (x.state==='unpaid'||x.state==='part'){ sum.unpaidN++; sum.unpaidAmt += Math.max(0, fee-x.paid); } if (x.refund){ sum.refundN++; sum.refundAmt += x.refund; } if (x.reached && x.state==='paid'){ sum.toRefundN++; sum.toRefundAmt += fee; } });
+      if (x.state==='unpaid'||x.state==='part'){ sum.unpaidN++; sum.unpaidAmt += Math.max(0, fee-x.paid); } if (x.refund){ sum.refundN++; sum.refundAmt += x.refund; } if (x.toRefund>0){ sum.toRefundN++; sum.toRefundAmt += x.toRefund; } });
     sum.net = sum.paidAmt - sum.refundAmt;
-    return { act:{ id:act.id, name:act.name, fee, feeMode:act.feeMode, start:act.start, end:act.end }, rows:out, sum, today:T, sheetUrl:'https://docs.google.com/spreadsheets/' }; },
+    return { act:{ id:act.id, name:act.name, fee, feeMode:act.feeMode, start:act.start, end:act.end, refundStep:step, caseGoal:act.caseGoal||0 }, rows:out, sum, today:T, sheetUrl:'https://docs.google.com/spreadsheets/' }; },
   async adminPayAdd(p){ await this._wait(); this._payInit(); const amt = Math.round(+p.amount);
     if (!(amt>=1)) throw new Error('BAD_AMOUNT'); if (!PAY_NAME[p.method]) throw new Error('PAY_REQUIRED');
     if (p.method==='transfer' && p.last5 && !/^\d{5}$/.test(p.last5)) throw new Error('BAD_LAST5'); if (!p.date || p.date > todayStr()) throw new Error('BAD_PAY_DATE');
@@ -4411,7 +4416,19 @@ const MockApi = {
     if (block) (MockDB.blocked = MockDB.blocked || []).push({ key:'blocked:LINE:'+id, name:m.name, provider:'LINE', loginName:m.name });
     kids.forEach(k=>{ k.uplineId = m.uplineId||''; }); MockDB.members = MockDB.members.filter(k=>k.id!==id); return { ok:true, moved:kids.length, movedTo:(MockDB.byId[m.uplineId]||{}).name||'' }; },
   async adminTree(){ await this._wait(); return { members: MockDB.members.filter(m=>m.status!=='pending').map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color, up:m.uplineId||'', role:m.role||'member', joined:'', upText:m.uplineText||'' })) }; },
-  async adminDepositRefund(a, id, on, how){ await this._wait(); MockDB.refunds = MockDB.refunds || new Map(); if (on) MockDB.refunds.set(id, { amount:MockDB.activity.fee, date:todayStr(), how:PAY_NAME[how]||'' }); else MockDB.refunds.delete(id); return { ok:true, refunded:on }; },
+  async adminDepositRefund(a, id, on, how, why, nth){ await this._wait(); MockDB.refunds = MockDB.refunds || new Map();
+    if (MockDB.activity.refundStep) {   // 分次退（2026-12-28）：規則跟後端一樣
+      const act = MockDB.activity, f = MockDB.refunds.get(id) || { amount:0, list:[] }, n = f.list.length;
+      const paid = Math.min(act.fee, (MockDB.pays||[]).filter(p=>p.key==='m:'+id && p.status==='paid').reduce((t,p)=>t+p.amount,0));
+      if (on && todayStr() < act.start) throw new Error('REFUND_EARLY');
+      if (on && nth && nth<=n) return { ok:true, refunded:true, n, sum:f.amount };
+      if (on) { if (!PY_WHY[why] || (n ? why!=='A2' : why==='A2')) throw new Error('REFUND_WHY'); const amt = Math.min(act.refundStep, paid - f.amount); if (!(paid>0)) throw new Error('NOT_PAID'); if (!(amt>0)) throw new Error('REFUND_DONE');
+        f.list.push({ amount:amt, date:todayStr(), how:PAY_NAME[how]||'', why:PY_WHY[why] }); }
+      else if (n && (!nth || nth===n)) f.list.pop();
+      f.amount = f.list.reduce((t,v)=>t+v.amount,0); const l = f.list[f.list.length-1]; f.date = l ? l.date : ''; f.how = l ? l.how : '';
+      if (l) MockDB.refunds.set(id, f); else MockDB.refunds.delete(id); return { ok:true, refunded:!!l, n:f.list.length, sum:f.amount };
+    }
+    if (on) MockDB.refunds.set(id, { amount:MockDB.activity.fee, date:todayStr(), how:PAY_NAME[how]||'' }); else MockDB.refunds.delete(id); return { ok:true, refunded:on }; },
   async adminDashboard(){
     await this._wait();
     const act = MockDB.activity, T = todayStr();
@@ -4681,7 +4698,7 @@ const GasApi = {
   adminFeeReload(month){ return this.call('admin.fee.reload', month ? {month} : {}, {retry:0}); },              // 💳 重讀她的場地費試算表（2026-12-17）
   adminFeePair(memberId, name, month){ return this.call('admin.fee.pair', {memberId, name, month}, {retry:0}); },  // 💳 APP 的人對到試算表的哪個名字
   adminFeeFree(memberId, on, month){ return this.call('admin.fee.free', {memberId, on, month}, {retry:0}); },     // 💳 免費全開
-  adminDepositRefund(activityId, memberId, on, method){ return this.call('admin.deposit.refund', {activityId, memberId, on, method}, {retry:0}); },
+  adminDepositRefund(activityId, memberId, on, method, why, nth){ return this.call('admin.deposit.refund', {activityId, memberId, on, method, why, nth}, {retry:0}); },   // why、nth：分次退才用（哪個原因、第幾次）
   adminMember(id){ return this.call('admin.member', {memberId:id}); },
   adminReview(postId, decision){ return this.call('admin.review', {postId, decision}); },
   adminApprove(memberId, ok){ return this.call('admin.approve', {memberId, ok}); }
@@ -4802,7 +4819,7 @@ function errText(e){
     CODE_WRONG:'驗證碼不對，請再輸入一次。', CODE_EXPIRED:'驗證碼過期了，請重新寄一次。', CODE_LOCKED:'錯太多次了，請重新寄驗證碼。',
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
-    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的場地費還沒繳，繳了馬上恢復。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', NAME_SHEET_OFF:'收款試算表還沒接上，沒辦法只打名字記帳，請改打 TW 帳號。', NAME_SHEET_FAIL:'試算表暫時寫不進去，這筆還沒記到，請等一下再按一次。', DUP:'這位夥伴已經對到名單上的另一個人了。',
+    COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的場地費還沒繳，繳了馬上恢復。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', REFUND_WHY:'請先選他做到哪一個。', REFUND_DONE:'他的保證金已經退完了。', REFUND_EARLY:'活動還沒開始，還不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', NAME_SHEET_OFF:'收款試算表還沒接上，沒辦法只打名字記帳，請改打 TW 帳號。', NAME_SHEET_FAIL:'試算表暫時寫不進去，這筆還沒記到，請等一下再按一次。', DUP:'這位夥伴已經對到名單上的另一個人了。',
     VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂是衝刺班專屬，訪客不能報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
@@ -11833,6 +11850,10 @@ const PAY_IC = { cash:'💵', transfer:'🏦', linepay:'💚' };
 const payText = (m, l5) => (PAY_NAME[m] || '—') + (m === 'transfer' && l5 ? '・後五碼 ' + l5 : '');
 const PY_ST = { pending:['等確認','pend'], unpaid:['還沒收','bad'], part:['收一部分','bad'], paid:['已收齊','ok'], refunded:['已退','late'], out:['已移出','gray'] };
 const pyMoney = n => 'NT$' + (+n || 0).toLocaleString();
+/** 分次退保證金的原因（跟後端 74_Fees.gs REFUND_WHY 一樣） */
+const PY_WHY = { A1:'A 做到一個月', B:'做到 B', A2:'A 做到兩個月' };
+/** 這個人現在要退多少（後端算好；舊後端沒給就照原本的：達標、收齊、還沒退） */
+const pyDue = r => r.toRefund != null ? r.toRefund : r.reached && r.state === 'paid' ? PY.d.act.fee || 0 : 0;
 const pyMd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? mdZh(s) : '';
 const pyAid = () => S.admin.actId || (ADM && ADM.act && ADM.act.id) || undefined;
 async function renderAdminPay(main){
@@ -11849,11 +11870,11 @@ function pyList(all){
     if (f === 'pending' && r.state !== 'pending') return false;
     if (f === 'todo' && r.state !== 'unpaid' && r.state !== 'part') return false;
     if (f === 'paid' && r.state !== 'paid') return false;
-    if (f === 'refund' && r.state !== 'refunded' && !(r.reached && r.state === 'paid')) return false;
+    if (f === 'refund' && !(r.refund > 0) && !pyDue(r)) return false;
     if (f === 'out' && r.state !== 'out') return false;
     if (q && !String(r.name || '').toUpperCase().includes(q) && !String(r.tw || '').toUpperCase().includes(q)) return false;
     return true;
-  }).sort((a, b) => (rank[a.state] - rank[b.state]) || (b.reached ? 1 : 0) - (a.reached ? 1 : 0) || String(a.name || a.tw).localeCompare(String(b.name || b.tw), 'zh-Hant'));
+  }).sort((a, b) => (rank[a.state] - rank[b.state]) || (pyDue(b) ? 1 : 0) - (pyDue(a) ? 1 : 0) || (b.refund || 0) - (a.refund || 0) || String(a.name || a.tw).localeCompare(String(b.name || b.tw), 'zh-Hant'));
 }
 function pyRowHTML(r){
   const st = PY_ST[r.state] || ['', 'gray'], fee = PY.d.act.fee;
@@ -11867,7 +11888,7 @@ function pyRowHTML(r){
     : r.state === 'unpaid' ? pyMoney(fee) : pyMoney(r.paid);
   const left = pyLeft(r);
   return `<div class="py-wrap st-${r.state}${left ? ' has-q' : ''}"><button class="py-row st-${r.state}" data-py="open" data-k="${esc(r.key)}">${pyAv(r)}
-    <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name || r.tw)}</span>${r.reached && r.state === 'paid' ? '<span class="pill late">🎉 達標・要退</span>' : ''}</span><span class="py-sub">${esc(sub)}</span></span>
+    <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name || r.tw)}</span>${pyDue(r) ? `<span class="pill late">🎉 ${PY.d.act.refundStep ? `做到 B・要退 ${pyDue(r).toLocaleString()}` : '達標・要退'}</span>` : r.refund > 0 && r.state === 'paid' ? `<span class="pill late">↩️ 已退 ${r.refund.toLocaleString()}</span>` : ''}</span><span class="py-sub">${esc(sub)}</span></span>
     <span class="py-amt"><span class="pill ${st[1]}">${st[0]}</span><b>${amt}</b></span></button>${left ? `<button class="py-quick" data-py="quick" data-k="${esc(r.key)}">💰 收到 ${left.toLocaleString()}</button>` : ''}</div>`;
 }
 /** 頭像：夥伴用大頭照；TW 登記的放 T；只記在試算表的放名字第一個字（2026-12-14） */
@@ -11942,7 +11963,7 @@ function pyPaint(main){
       ${box('paid', 'ok', '✅ 已收齊', s.paidN, pyMoney(s.paidAmt))}
       ${box('pending', 'pend', '⏳ 等確認', s.pendN, s.pendN ? '報名了、等你收錢' : '沒有')}
       ${box('todo', 'bad', '🔴 還沒收', s.unpaidN, s.unpaidN ? '還差 ' + pyMoney(s.unpaidAmt) : '都收了')}
-      ${dep ? box('refund', 'late', '↩️ 要退・已退', s.toRefundN + s.refundN, `要退 ${s.toRefundN}・已退 ${s.refundN}`) : box('all', 'gray', '👥 全部', d.rows.length, '')}
+      ${dep ? box('refund', 'late', '↩️ 要退・已退', s.toRefundN + s.refundN, a.refundStep ? `<span class="nw">要退 ${pyMoney(s.toRefundAmt)}</span>・<span class="nw">已退 ${pyMoney(s.refundAmt)}</span>` : `要退 ${s.toRefundN}・已退 ${s.refundN}`) : box('all', 'gray', '👥 全部', d.rows.length, '')}
     </div>
     <div class="card py-tools">${pyKeyHTML()}
       <div class="chipbar"><button class="${PY.f === 'all' ? 'on' : ''}" data-py="f" data-f="all">全部 ${d.rows.length} 人</button>${out ? `<button class="${PY.f === 'out' ? 'on' : ''}" data-py="f" data-f="out">已移出・收過錢 ${out}</button>` : ''}</div>
@@ -12063,16 +12084,35 @@ async function pyClick(e){
     const H = ['姓名','TW','狀態','應收','已收','還差','收款明細','達標','已退','退款日','退款方式'], fee = PY.d.act.fee;
     const rows = pyList(true).map(r => [r.name || '（還沒加入 APP）', r.tw || '', (PY_ST[r.state] || [''])[0], fee, r.paid, Math.max(0, fee - r.paid),
       r.pays.map(x => `${x.date} ${PAY_NAME[x.method] || ''} ${x.amount}${x.last5 ? ' 後五碼' + x.last5 : ''}${x.note ? ' ' + x.note : ''}`).join('；'),
-      r.reached ? '達標' : '', r.refund || '', r.refundDate || '', r.refundHow || '']);
+      r.reached ? '達標' : PY.d.act.refundStep ? [...new Set((r.refunds || []).map(x => x.why))].join('；') || (pyDue(r) ? '做到 B' : '') : '', r.refund || '',
+      PY.d.act.refundStep ? (r.refunds || []).map(x => `${x.date} ${x.amount}`).join('；') : r.refundDate || '', PY.d.act.refundStep ? (r.refunds || []).map(x => x.how).filter(Boolean).join('；') : r.refundHow || '']);
     const tsv = [H].concat(rows).map(r => r.map(v => String(v).replace(/[\t\n]/g, ' ').replace(/^([=+\-@])/, "'$1")).join('\t')).join('\n');
     try { await navigator.clipboard.writeText(tsv); toast(`已複製 ${rows.length} 人，可以直接貼到 Excel 或 Google 試算表`, 'ok'); }
     catch(_){ toast('這個瀏覽器不允許複製，請用電腦版再試一次', 'err'); }
   }
 }
+/** 分次退保證金那一塊（活動設了 refundStep；衝刺班每次 1,000、最多退到他繳的 2,000；2026-12-28 使用者：「做到一個月 退1000」「再做到兩個月 退2000」）：
+ *  第一次先選「A 做到一個月」或「做到 B」；第二次只有「A 做到兩個月」才退。A 由管理員判斷，B 寫出 APP 記到幾個 CASE。 */
+function pyStepBox(r, F, seg){
+  const a = PY.d.act, list = r.refunds || [], n = list.length + 1, max = Math.min(a.fee, r.paid), amt = Math.min(a.refundStep, max - r.refund), goal = a.caseGoal || 0;
+  if (!list.length && r.state !== 'paid') return '';
+  const out = [`<div class="py-h">↩️ 退保證金<span class="py-hs">每次 ${a.refundStep.toLocaleString()}，最多 ${a.fee.toLocaleString()}</span></div>`];
+  list.forEach((x, i) => out.push(`<div class="py-pay back"><span class="py-ic" aria-hidden="true">↩️</span><span class="py-pm"><b>第 ${i + 1} 次，已退 ${pyMoney(x.amount)}</b>
+      <small>${esc(x.why)}<br>${[pyMd(x.date), esc(x.how), x.byName ? esc(x.byName) + ' 經手' : ''].filter(Boolean).join('・')}</small></span>
+      ${i === list.length - 1 ? '<button class="btn btn-ghost btn-sm" data-y="unstep">按錯了</button>' : ''}</div>`));
+  if (amt <= 0) { out.push(`<div class="notice ok">✅ ${max.toLocaleString()} 元都退完了，他還是在班上。</div>`); return out.join(''); }
+  if (PY.d.today < a.start) { out.push(`<div class="hint">活動 ${pyMd(a.start)} 開始。<br>他做到 A 或 B，再來這裡記退費。</div>`); return out.join(''); }
+  if (n === 1) out.push(`<label class="lbl">他做到哪一個？</label><div class="seg py-why">${['A1','B'].map(w => `<button type="button" data-y="why" data-w="${w}" class="${F.why === w ? 'on' : ''}" aria-pressed="${F.why === w}">${PY_WHY[w]}</button>`).join('')}</div>
+      ${F.why === 'A1' ? '<div class="hint">登峰海外旅遊，或武漢星勢力成長營，<br>完成一個月。</div>' : F.why === 'B' ? `<div class="hint">APP 記到他的有效 CASE：<b>${r.cases || 0} 個</b>${goal ? `（要 ${goal} 個）` : ''}</div>` : ''}`);
+  else out.push(`<div class="notice pend">做到兩個月，才再退 ${amt.toLocaleString()}：<br>登峰兩個月，或武漢兩個月。<br>各做一個月不算；只做到 B 也不用再退。</div>`);
+  out.push(`<label class="lbl">第 ${n} 次怎麼退給他？</label>${seg('rm', F.rm)}
+      <button class="btn btn-gold mt" data-y="step">↩️ ${n === 1 ? '' : 'A 做到兩個月，'}已經退 ${pyMoney(amt)} 給他了</button>`);
+  return out.join('');
+}
 /** 一個人的收帳：收款紀錄、登記收款、退保證金 */
 function pySheet(r){
   const a = PY.d.act, dep = a.feeMode === 'deposit', fw = dep ? '保證金' : '報名費';
-  const F = { amount: String(Math.max(0, a.fee - r.paid) || a.fee), method: (r.apply && r.apply.method) || 'cash', last5: (r.apply && r.apply.last5) || '', date: PY.d.today, note: '', rm: 'cash' };
+  const F = { amount: String(Math.max(0, a.fee - r.paid) || a.fee), method: (r.apply && r.apply.method) || 'cash', last5: (r.apply && r.apply.last5) || '', date: PY.d.today, note: '', rm: 'cash', why: pyDue(r) && a.refundStep ? 'B' : '' };
   const bg = document.createElement('div'); bg.className = 'sheet-bg';
   const read = () => { const v = id => { const x = $('#' + id, bg); return x ? x.value : null; };
     if (v('py-amt') != null) F.amount = v('py-amt').replace(/[^\d]/g, ''); if (v('py-l5') != null) F.last5 = v('py-l5').replace(/\D/g, '');
@@ -12080,7 +12120,7 @@ function pySheet(r){
   const seg = (dy, cur) => `<div class="seg py-seg">${['cash','transfer','linepay'].map(m => `<button type="button" data-y="${dy}" data-m="${m}" class="${cur === m ? 'on' : ''}" aria-pressed="${cur === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>`;
   const body = () => {
     const left = Math.max(0, a.fee - r.paid), st = PY_ST[r.state] || ['', 'gray'];
-    const refundBox = !dep || !r.memberId ? '' : r.state === 'refunded'
+    const refundBox = !dep || !r.memberId ? '' : a.refundStep ? pyStepBox(r, F, seg) : r.state === 'refunded'
       ? `<div class="py-h">↩️ 退${fw}</div><div class="notice ok">已退 <b>${pyMoney(r.refund)}</b>・${pyMd(r.refundDate)}${r.refundHow ? '・' + esc(r.refundHow) : ''}${r.refundBy ? '・' + esc(r.refundBy) + ' 經手' : ''}</div>
          <button class="btn btn-ghost btn-sm mt" data-y="unrefund">按錯了，改回還沒退</button>`
       : r.state !== 'paid' ? ''
@@ -12117,7 +12157,17 @@ function pySheet(r){
     const b = e.target.closest('[data-y]'); if (!b || b.disabled) return;
     const y = b.dataset.y, err = m => { const x = $('#py-err', bg); if (x) { x.textContent = m; x.classList.remove('hidden'); } else toast(m, 'err'); };
     if (y === 'm') { read(); F.method = b.dataset.m; return paint(); }
-    if (y === 'rm') { F.rm = b.dataset.m; return paint(); }
+    if (y === 'rm') { read(); F.rm = b.dataset.m; return paint(); }
+    if (y === 'why') { read(); F.why = b.dataset.w; return paint(); }
+    if (y === 'step') {   // 分次退：記這一次
+      const n = (r.refunds || []).length + 1, why = n === 1 ? F.why : 'A2', amt = Math.min(a.refundStep, Math.min(a.fee, r.paid) - r.refund);
+      if (!why) return toast(errText(new Error('REFUND_WHY')), 'err');
+      const few = why === 'B' && a.caseGoal && (r.cases || 0) < a.caseGoal ? `\n⚠️ APP 只記到 ${r.cases || 0} 個 CASE，還沒滿 ${a.caseGoal} 個。` : '';
+      if (!await confirmBox(`確定已經把 ${pyMoney(amt)} 用「${PAY_NAME[F.rm]}」退給「${r.name}」了嗎？\n第 ${n} 次，原因：${PY_WHY[why]}。${few}\n退了之後他還是在班上，照常打卡。`, '已經退了')) return;
+      b.disabled = true; try { await api.adminDepositRefund(a.id, r.memberId, true, F.rm, why, n); close(); pyReload(`已記下退 ${pyMoney(amt)} 給 ${r.name}（第 ${n} 次）`); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
+    if (y === 'unstep') { const n = r.refunds.length, x = r.refunds[n - 1];   // 按錯了：只取消最後一次
+      if (!await confirmBox(`取消第 ${n} 次退的 ${pyMoney(x.amount)}？\n按錯了才取消，錢其實還沒退給他。`, '取消這一次', true)) return;
+      b.disabled = true; try { await api.adminDepositRefund(a.id, r.memberId, false, '', '', n); close(); pyReload(`已取消第 ${n} 次退費`); } catch(e2){ b.disabled = false; toast(errText(e2), 'err'); } return; }
     if (y === 'save') {
       read();
       const amt = +F.amount;
