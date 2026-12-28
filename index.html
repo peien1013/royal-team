@@ -2304,7 +2304,7 @@ body:has(.sheet-bg) .toast,body:has(.scan-bg) .toast{top:calc(16px + env(safe-ar
 .rg-res{margin-top:10px;background:#E7F6EC;color:#11663A;border-radius:12px;padding:8px 12px;font-weight:800;font-size:16px}
 .rg-yn{display:flex;flex-direction:column;gap:6px}
 .rg-yn div{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.55;background:#fff;border-radius:12px;padding:8px 10px}
-.rg-yn .y b{color:#11663A}.rg-yn .n b{color:#B42318}
+.rg-yn .y b{color:#11663A}.rg-yn .n b{color:#B42318}.rg-yn .m b{color:#8A5200}.rg-yn b .w{display:inline-block}
 .rg-yn small{display:block;color:#5B6B7C;font-size:14px}
 @media (prefers-reduced-motion:reduce){.s3-c,.must3-i{transition:none}.must3-i .ck i:after{transition:opacity 160ms ease;transform:none}}
 @keyframes rt-fall{to{transform:translateY(115vh) rotate(420deg)}}
@@ -11407,12 +11407,25 @@ function regCardHTML(){
     <button class="btn btn-primary mt" data-act="reg-apply">${r.status==='rejected'?'重新報名':'我要報名參加'}</button>${rulesBtn}
     <div class="hint">${a.start > T ? `按下報名後，管理員確認${a.fee?'收到'+fw:''}就會加入；<br>加入後可以先暖身，${mdZh(a.start)} 起正式計算。` : '按下報名後，管理員確認就會加入；加入後會開始計算打卡天數和達標。'}</div></div>`;
 }
+/** 活動設定的退費方式（2026-12-28 使用者：衝刺班改成 A 或 B 退 1,000，A 做到兩個月再退 1,000）。
+ *  refundRule 裡寫一行「退費：條件｜結果｜小字；條件｜結果｜小字」→ [{ when, get, tip }]；沒寫就是空的（照舊：達標全額退、沒達標不退）。 */
+const REFUND_LINE = /^退費[：:]\s*/;
+function refundSteps(a){
+  const line = String((a && a.note) || '').split(/\n+/).map(x => x.trim()).find(x => REFUND_LINE.test(x));
+  return line ? line.replace(REFUND_LINE, '').split(/[；;]/).map(x => x.split(/[｜|]/).map(t => t.trim())).filter(x => x[0] && x[1])
+    .map(([when, get, tip]) => ({ when, get, tip: tip || '' })) : [];
+}
+/** 後台收帳那兩處的一句話 */
+function refundBrief(a){
+  const st = refundSteps(a && a.note ? a : S.act && a && S.act.id === a.id ? S.act : null);   // 收帳表的活動資料沒帶規則文字，用首頁那份
+  return st.filter(x => !/不退/.test(x.get)).map(x => x.when + (/[A-Za-z0-9]$/.test(x.when) ? ' ' : '') + x.get).join('；') || '達標才退，照活動規則';
+}
 /** 衝刺班規則頁的分塊（2026-12-07 使用者：重點框起來、不要一坨字）。
  *  活動設定的達標方式（refundRule）寫成「標題：A｜…；B｜…。結果」會拆成 A、B 兩格＋綠底結果，其他行照舊一行一段。 */
 function rgSecs(a, fee, has){
   const sec = (h, body) => `<div class="rg-sec"><h4>${h}</h4>${body}</div>`;
   const goal = [], other = [];
-  String(a.note||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(x => {
+  String(a.note||'').split(/\n+/).map(x=>x.trim()).filter(x => x && !REFUND_LINE.test(x)).forEach(x => {
     const m = x.match(/^(.*?)[：:]\s*([A-Z][｜|].+)$/);
     if (!m) { other.push(`<p>${esc(x)}</p>`); return; }
     let res = '';
@@ -11431,7 +11444,11 @@ function rgSecs(a, fee, has){
   if (a.meetReq && !has('leave')) out.push(sec('🙋 週一會議', `<p>每週一的衝刺班會議一定要參加；不能來，請在<b>開課前請假</b>，請假的人 <b>${a.noteDays} 天內</b>看回放、寫心得補課</p><p>沒請假又缺席、或請假沒補心得，累計 <b>${a.strikeMax} 次</b>就失去資格</p>`));
   if (a.courseNotes && !has('note')) out.push(sec('📚 課後心得', `<p>活動期間每一堂<b>線上課</b>，上完 <b>${a.noteDays} 天內</b>要交課後心得</p>`));
   if (other.length) out.push(sec('📌 其他', other.join('')));
-  if (fee) out.push(a.feeMode==='deposit'
+  const steps = a.feeMode==='deposit' ? refundSteps(a) : [];
+  if (fee && steps.length) out.push(sec(`💰 保證金 NT$${fee.toLocaleString()}，怎麼退？`, `<div class="rg-yn">${steps.map(x => {
+      const [c, ic] = /不退/.test(x.get) ? ['n', '✖️'] : /最多/.test(x.get) ? ['m', '☝️'] : ['y', '✅'];
+      return `<div class="${c}">${ic}<span><b><span class="w">${esc(x.when)}：</span><span class="w">${esc(x.get)}</span></b>${x.tip ? `<small>${esc(x.tip)}</small>` : ''}</span></div>`; }).join('')}</div>`));
+  else if (fee) out.push(a.feeMode==='deposit'
     ? sec(`💰 保證金 NT$${fee.toLocaleString()}`, `<div class="rg-yn"><div class="y">✅<span><b>達標：全額退還</b><small>退了還是在班上，可以繼續激勵夥伴</small></span></div><div class="n">✖️<span><b>沒達標：不退</b></span></div></div>`)
     : sec(`💰 報名費 NT$${fee.toLocaleString()}`, ''));
   return out.join('');
@@ -11918,7 +11935,7 @@ function pyPaint(main){
   const dep = a.feeMode === 'deposit', fw = dep ? '保證金' : '報名費', out = d.rows.filter(r => r.state === 'out').length;
   const box = (f, cls, k, n, amt) => `<button class="py-box ${cls}${PY.f === f ? ' on' : ''}" data-py="f" data-f="${f}" aria-pressed="${PY.f === f}"><span class="k">${k}</span><span class="n">${n}<small> 人</small></span><span class="a">${amt}</span></button>`;
   main.innerHTML = `<div class="card py-head"><h2>💰 收帳・${fw}</h2>
-      <div class="muted small">${esc(a.name)}<br><span class="nw">${fw} ${pyMoney(a.fee)}／人</span>${dep ? '<span class="nw">，達標全額退</span>' : ''}</div>
+      <div class="muted small">${esc(a.name)}<br><span class="nw">${fw} ${pyMoney(a.fee)}／人</span>${dep ? `<br>${esc(refundBrief(a))}` : ''}</div>
       <div class="py-net"><span>手上的${fw}</span><b>${pyMoney(s.net)}</b></div>
       ${s.refundAmt ? `<div class="muted small">已收 ${pyMoney(s.paidAmt)} − 已退 ${pyMoney(s.refundAmt)}</div>` : ''}</div>
     <div class="py-sum">
@@ -13035,7 +13052,7 @@ async function renderAdmin(main){
       <button class="stat pend" data-act="stat-list" data-k="pending"><div class="v">${s.pending}</div><div class="k">待審核</div></button>
     </div>
     <div class="adm-body"><div class="adm-side">
-    ${act&&act.fee>0 ? `<div class="card" id="adm-pay"><h3>💰 收帳・${act.feeMode==='deposit'?'保證金':'報名費'}</h3><div class="muted small">${act.feeMode==='deposit'?`保證金 NT$${act.fee.toLocaleString()}，達標全額退。`:`報名費 NT$${act.fee.toLocaleString()}。`}<br>現金、轉帳、LINE Pay 都可以記，<br>只有你看得到。</div>
+    ${act&&act.fee>0 ? `<div class="card" id="adm-pay"><h3>💰 收帳・${act.feeMode==='deposit'?'保證金':'報名費'}</h3><div class="muted small">${act.feeMode==='deposit'?`保證金 NT$${act.fee.toLocaleString()}。${esc(refundBrief(act))}。`:`報名費 NT$${act.fee.toLocaleString()}。`}<br>現金、轉帳、LINE Pay 都可以記，<br>只有你看得到。</div>
       <div id="adm-pay-sum"><span class="muted small">讀取中…</span></div><button class="btn btn-primary btn-sm mt" data-act="admin-pay">打開收帳表</button></div>` : ''}
     ${todayStr() <= SIM_SHOW_UNTIL ? `<div class="card" id="adm-sim"><h3>📶 泰國網卡</h3><div class="muted small">7 天 15G・一張 200 元・網卡在機場發。<br>大家用連結登記，你在這裡收錢、發卡。</div><button class="btn btn-primary btn-sm mt" data-act="admin-sim">打開網卡名單</button></div>` : ''}
     <div class="card"><h3>📋 夥伴總表</h3><div class="muted mb">每個人是誰、誰的下線、哪一條線，<br>這個月月費、參加了哪些班，<br>一張表看完。</div>
