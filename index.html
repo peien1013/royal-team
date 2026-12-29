@@ -1174,9 +1174,11 @@ body.play-on .bubbles{display:none}
 .pm-bub::after{content:"";position:absolute;left:26px;bottom:-11px;width:16px;height:16px;background:var(--pbg,#F2F8FE);border-right:2.5px dashed var(--pb,#0B72C4);border-bottom:2.5px dashed var(--pb,#0B72C4);transform:rotate(45deg);border-radius:0 0 4px 0}
 .pm-bub .pm-e{font-size:24px;flex:none}.pm-bub .pm-t{flex:1}.pm-bub .pm-go{flex:none;color:var(--pb,#0B72C4);font-size:15px;font-weight:800}
 .pm-bub:active{transform:scale(.98)}
-.pm-bub.k-course{--pb:#1683D8;--pbg:#EEF6FE}.pm-bub.k-replay{--pb:#7A6AA8;--pbg:#F4F1FA}.pm-bub.k-notice{--pb:#C9971C;--pbg:#FFF8E6}.pm-bub.k-news{--pb:#2E9E6B;--pbg:#EDF8F2}.pm-bub.k-msg{--pb:#D2557A;--pbg:#FDF0F4}
+.pm-bub.k-course{--pb:#1683D8;--pbg:#EEF6FE}.pm-bub.k-replay{--pb:#7A6AA8;--pbg:#F4F1FA}.pm-bub.k-notice{--pb:#C9971C;--pbg:#FFF8E6}.pm-bub.k-news{--pb:#2E9E6B;--pbg:#EDF8F2}.pm-bub.k-msg{--pb:#D2557A;--pbg:#FDF0F4}.pm-bub.k-paid{--pb:#1F8A4C;--pbg:#EEF9F1}
+.pm-paid .pm-head .pm-ic{animation:pm-ok .5s cubic-bezier(.2,.8,.2,1) .1s backwards}
+@keyframes pm-ok{from{opacity:0;transform:scale(.6)}}
 @keyframes pm-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
-@media (prefers-reduced-motion: reduce){.pm-bub,.pm-head .pm-ic{animation:none}}
+@media (prefers-reduced-motion: reduce){.pm-bub,.pm-head .pm-ic,.pm-paid .pm-head .pm-ic{animation:none}}
 /* 有新版本：畫面中間的大按鈕（長輩比較看得到；2026-12-09） */
 .upd-bar.big{top:50%;transform:translate(-50%,-50%);flex-direction:column;gap:4px;min-height:0;width:max-content;padding:20px 30px;border-radius:24px;font-size:21px;white-space:nowrap;text-align:center;animation:upd-pop .45s cubic-bezier(.2,.8,.2,1) backwards, upd-pulse 2.2s ease-in-out .6s infinite}
 .upd-bar.big small{font-size:15px;font-weight:700;opacity:.9}
@@ -3654,11 +3656,11 @@ const MockApi = {
   async getHome(){ await this._wait(); const me=this._me(), joined = mockJoined(me), T = todayStr();
     if (me.status==='guest') return { feedOpen:false, me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null, texts: { ...(MockDB.texts || {}) } };
-    if (Demo.feeMode === 'visitor' && S.role !== 'admin') return { feedOpen:false, me:mockMe(me), guest:true, visitor:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 💳 示範版：沒繳場地費＝訪客
+    if (Demo.feeMode === 'visitor' && S.role !== 'admin') return { feedOpen:false, me:mockMe(me), guest:true, visitor:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null, paid: Demo.paid || [],   // 💳 示範版：沒繳場地費＝訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:mockFeeSum(), texts: { ...(MockDB.texts || {}) } };
     if (Demo.feeBlocked) return { me:mockMe(me), activity:null, joined:false, reg:null, todayDone:false, progress:null, honors:[], dreams:[], teamCount:0, links:[], badges:{},   // 示範版：沒繳月費（測試用）
       fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true, feedOpen: mockFeedOpen(me) };
-    return { me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
+    return { me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), paid: Demo.paid || [], todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
       links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y', texts: { ...(MockDB.texts || {}) },   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
       ...(Demo.feeMode && S.role !== 'admin' ? { fee: mockFeeSum() } : {}),   // 💳 示範版：寬限中、月底提醒
@@ -4003,6 +4005,7 @@ const MockApi = {
       months:[{month:ym,state:sm.state==='trial'?'trial':sm.state==='paid'?'paid':'none',method:'',last5:''},{month:nx,state:'none',method:'',last5:''}] }; }
     return { summary:{ state: Demo.feeBlocked ? 'blocked' : 'paid', month:ym, fee:300, dueDay:5, next:{month:nx, state:'none'}, nextRemind:+T.slice(8)>=20 }, fee:300, dueDay:5,
       payInfo:'請轉帳到：○○銀行（012）帳號 1234-5678-9012，或把現金交給管理員。', months:[{month:ym,state:'paid',method:'cash',last5:''},{month:nx,state:'none',method:'',last5:''}] }; },
+  async payNoteSeen(ids){ await this._wait(); const l = Demo.paid || []; Demo.paid = l.filter(x => !ids.includes(x.id)); return { ok:true, n: l.length - Demo.paid.length }; },   // ✅ 示範版
   async feeApply(){ await this._wait(); toast('示範版：不會真的送出','ok'); return this.getFee(); },
   /* 示範版：Demo.feeBlocked＝true 模擬「過了期限沒繳月費」（測試用） */
   async adminFeeList(month){ await this._wait(); const now = todayStr().slice(0,7), ym = month || now, st = ['paid','pending','none','paid','exempt'];
@@ -4631,6 +4634,7 @@ const GasApi = {
   adminCheckin(courseId, code, payNow, method){ return this.call('admin.checkin', {courseId, code, payNow:!!payNow, method}, {retry:1}); },
   adminDashboard(activityId){ return this.call('admin.dashboard', activityId ? {activityId} : {}); },
   getFee(){ return this.call('fee.get', {}); },
+  payNoteSeen(ids){ return this.call('paynote.seen', { ids }); },   // ✅「已收到」小卡看過了（2026-12-29）
   adminTree(){ return this.call('admin.tree', {}); },
   adminRoster(){ return this.call('admin.roster', {}); },
   adminCourseAll(){ return this.call('admin.course.all', {}); },
@@ -6160,8 +6164,35 @@ async function pushOnOpen(){
   if (items.some(x => x.k === 'fee' && !x.c)) { const T = todayStr(); if (store('royal_fee_pop') === T) items = items.filter(x => x.k !== 'fee' || x.c); else store('royal_fee_pop', T); }   // 💳 今天已經跳過「記得繳費」就不再跳（上課前那則照跳）
   if (items.length) pushShowMissed(items);
 }
+/* ✅「已收到」小卡（2026-12-29 小秘書：「讓對方知道 我有收到錢」「要，加通知」）
+   管理員在收款試算表（或收帳表）記了場地費、衝刺班保證金 → 首頁資料帶 paid 回來 → 跳一張小卡；沒開提醒通知的人也看得到。
+   會員卡有「我繳的」（資格認證，card.mine）時，點泡泡會打開會員卡；還沒有的時候泡泡只是文字。
+   按「知道了」或點進會員卡才算看過（paynote.seen），看過就不再跳；手機也記一份編號，沒網路時不會重複跳。 */
+let paidT = 0, paidRe = 0;
+const paidSeenIds = () => store('royal_paid_seen') || [];
+function paidPopSoon(ms){ clearTimeout(paidT); paidT = setTimeout(paidPop, ms); }
+function paidPop(){
+  if (!S.session || !(S.paid || []).length) return;
+  const seen = paidSeenIds(), list = S.paid.filter(x => !seen.includes(x.id)), again = S.paid.filter(x => seen.includes(x.id)).map(x => x.id);
+  if (again.length && !paidRe) { paidRe = 1; api.payNoteSeen(again).catch(()=>{}); }   // 上次沒送成功（沒網路）：補送
+  if (!list.length || document.querySelector('.pm-paid')) return;
+  if (document.hidden || document.getElementById('fg-splash') || document.querySelector('.sheet-bg,.dialog-bg')) return paidPopSoon(2500);   // 開場畫面還沒滑開、別的視窗開著：等一下
+  const card = typeof api.cardMine === 'function', tag = card ? 'button class="pm-bub k-paid" data-act="push-go" data-k="paid"' : 'div class="pm-bub k-paid"';
+  const bg = document.createElement('div'); bg.className = 'sheet-bg pm-bg pm-paid';
+  bg.innerHTML = `<div class="sheet pm-sheet" role="dialog" aria-modal="true" aria-label="皇家小幫手提醒您：已收到您的費用"><div class="sheet-b">
+    <div class="pm-head"><span class="pm-ic" aria-hidden="true">✅</span><b>皇家小幫手提醒您</b><small>收到您繳的費用了，謝謝您！</small></div>
+    <div class="pm-list">${list.map((x, i) => `<${tag} style="animation-delay:${0.08 * i}s"><span class="pm-e" aria-hidden="true">💰</span><span class="pm-t">${esc(x.t).replace(/[0-9]+～[0-9]+[^0-9]?月/g, '<span style="white-space:nowrap">$&</span>')}</span>${card ? '<span class="pm-go">看會員卡 ›</span></button>' : '</div>'}`).join('')}</div>
+    <button class="btn btn-primary" data-x>知道了</button></div></div>`;
+  bg.addEventListener('click', e => {
+    if (e.target !== bg && !e.target.closest('[data-x],[data-act]')) return;
+    const ids = list.map(x => x.id); store('royal_paid_seen', [...ids, ...paidSeenIds()].slice(0, 40));
+    S.paid = S.paid.filter(x => !ids.includes(x.id)); api.payNoteSeen(ids).catch(()=>{});
+    if (!e.target.closest('[data-act]')) bg.remove();   // 點泡泡：下面的 push-go 會收掉、打開會員卡
+  });
+  document.body.appendChild(bg);
+}
 function pushShowMissed(items){
-  if (document.querySelector('.pm-bg')) return;
+  if (document.querySelector('.pm-bg:not(.pm-paid)')) return;
   if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(() => pushShowMissed(items), 4000); return; }   // 有別的視窗開著：等一下
   const bg = document.createElement('div'); bg.className = 'sheet-bg pm-bg';
   bg.innerHTML = `<div class="sheet pm-sheet" role="dialog" aria-modal="true" aria-label="皇家小幫手提醒您"><div class="sheet-b">
@@ -6247,7 +6278,7 @@ async function homeRefresh(){
   else await loadFeed(true);
   return false;
 }
-function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.visitor=!!h.visitor; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); document.body.classList.toggle('visitor-on', S.visitor); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
+function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.visitor=!!h.visitor; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); document.body.classList.toggle('visitor-on', S.visitor); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.paid=h.paid||[]; if (S.paid.length) paidPopSoon(900); S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
   S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); if (h.texts) setTexts(h.texts); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
@@ -13803,7 +13834,7 @@ document.addEventListener('click', async e=>{
     case 'push-send': pushAdminSend(); break;
     case 'push-open': pushAdminOpen(el.dataset.v); break;
     case 'push-go': { const k = el.dataset.k; const bg = el.closest('.sheet-bg'); if (bg) bg.remove();
-      if (k==='fee') openFeeSheet(); else if (k==='course' || k==='replay') go('academy'); else if (k==='notice') go('home'); else if (k==='news') go('account', {sub:'news'}); break; }   // 「有新版本，點一下更新」
+      if (k==='fee') openFeeSheet(); else if (k==='course' || k==='replay') go('academy'); else if (k==='notice') go('home'); else if (k==='news') go('account', {sub:'news'}); else if (k==='paid') go('account', {sub:'memberCard'}); break; }   // 「有新版本，點一下更新」
     case 'honors': S.honBack = S.sub; go(S.tab, {sub:'honors'}); break;
     case 'person': if (el.dataset.id === (S.me && S.me.id)) { go('progress'); break; } S.personId = el.dataset.id; S.personBack = S.sub; go(S.tab, {sub:'person'}); break;
     case 'dreams': go(S.tab, {sub:'dreams'}); break;
