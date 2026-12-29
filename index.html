@@ -437,6 +437,18 @@ body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb
 .hm-rows .rc-row{min-height:58px}
 .hm-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .hm-btns .btn{white-space:nowrap;background:#fff}
+/* 🏁 首頁最上面的衝刺班報名（2026-12-29） */
+.card.rgt{background:linear-gradient(140deg,#0B2C55 0%,#0B4F92 60%,#0B72C4 100%);color:#fff;border:0;box-shadow:0 10px 28px rgba(11,44,85,.28);padding:16px 16px 6px;text-align:center}   /* 要寫 .card.rgt：後面還有一條 .card 會把底色蓋成白的 */
+.rgt b{display:block;color:#FFE08A;font-size:22px;font-weight:900;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.rgt .rgt-d{display:block;margin:4px 0 12px;font-size:17px;line-height:1.5}
+.rgt-go,.hm-reg .hr-go{background:linear-gradient(180deg,#F7D774,#D4A62A);color:#2B1D00;border:0;box-shadow:0 6px 16px rgba(212,166,42,.35);font-weight:900;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.rgt-go:active,.hm-reg .hr-go:active{transform:scale(0.98)}
+.rgt-no{display:block;width:100%;min-height:48px;margin-top:2px;padding:0;border:0;background:none;color:rgba(255,255,255,.92);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}
+.rgt-no:active{opacity:.7}
+.rgt-pop .rgt{margin:6px 0 12px}.rgt-pop .btn-outline{margin-bottom:8px}
+.rgt-off{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.rgt-off button{flex:none;min-height:48px;padding:0 6px;border:0;background:none;color:var(--brand);font:inherit;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.hm-reg .hr-go{display:block;width:calc(100% - 24px);margin:0 12px 12px}
 .hm-reg{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px;border:2px solid #E8C55A;background:#FFF8E1;font:inherit;text-align:left;touch-action:manipulation;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
 .hm-reg:active{transform:scale(0.98)}
 .hm-reg.has-ps{display:block;padding:0;transition:none}.hm-reg.has-ps:active{transform:none}
@@ -6022,7 +6034,7 @@ async function maybePair(){
   document.body.appendChild(bg);
 }
 function goStart(){
-  setTimeout(maybePair, 900); freshInit(); setTimeout(pushOnOpen, 2500); setTimeout(feeDailyPop, 4500);   // 💳 每天第一次打開：記得繳費
+  setTimeout(maybePair, 900); freshInit(); setTimeout(regTopPop, 700); setTimeout(pushOnOpen, 2500); setTimeout(feeDailyPop, 4500);   // 💳 每天第一次打開：記得繳費
   let rs = null; try { rs = JSON.parse(sessionStorage.getItem('royal_resume') || 'null'); sessionStorage.removeItem('royal_resume'); } catch(_){}
   if (rs && Date.now() - rs.at < 120000 && (FRESH_TABS.includes(rs.tab) || rs.tab === 'compose')) { const sub = FRESH_SUBS.includes(rs.sub) ? rs.sub : null; go(rs.tab === 'compose' ? 'home' : rs.tab, sub ? {sub} : {}); setTimeout(() => toast('已換成最新版 ✨', 'ok'), 700); return; }   // 剛剛自動換新版：回到原本那一頁
   { const iv = inviteGet(); if (iv) { store('royal_invite', null); ACAD_FOCUS = iv.c; go('academy'); return; } }   // 📤 從分享連結進來的：直接打開那堂課
@@ -6230,6 +6242,7 @@ async function homeRefresh(){
   FRESH.at = Date.now();
   if (await freshVersion()) return true;
   try { await loadHome(); setNav(); } catch(_){ api._prefetch = null; }
+  { const rt = $('#reg-top'); if (rt) rt.innerHTML = regTopHTML(); }
   if (!S.feeLocked && $('#hm-body') && homeSeg() !== 'feed') { const bar = $('.hm-seg'); if (bar) { bar.outerHTML = hsegHTML(); hsegFit(); } await homeSegRefresh(); }   // 🏠 首頁三格：看哪一格就更新哪一格
   else await loadFeed(true);
   return false;
@@ -6723,6 +6736,42 @@ async function drawTeamPick(){
     : `<div class="muted small">${admin ? '還沒有人設定上線，所以還沒有團隊可以選。' : '你的下線還沒有人有自己的下線；有了就會出現在這裡。'}</div>`;
   const sel = $('#tp-sel'); if (sel) sel.addEventListener('change', e=>{ S.teamRoot = e.target.value; S.feed = { items:[], cursor:0, done:false, loading:false }; renderHome($('#main')); });
 }
+/* 🏁 衝刺班報名放首頁最上面（2026-12-29 使用者：「他們好像找不到報名的地方」「設定在首頁一進來就看到」）
+   ・誰看得到：還沒報名、現在可以報名的夥伴（報名期間；已參加、審核中、訪客、公司專員、皇家CEO 都沒有）。截止隔天自己不見。
+   ・「以後不要再出現提示」（「不是不參加。是不要看到提示」）：只是這支手機的首頁不再提示，不記成不參加；
+     之後照樣可以報：「我的成長」最上面、首頁「皇家活動」的「報名中」。記在手機裡，照人＋活動分開記。 */
+const regTopKey = () => `${S.me ? S.me.id : ''}:${S.act ? S.act.id : ''}`;
+const regCan = () => !!(S.act && S.reg && S.reg.canApply && !S.guest && !S.feeLocked && !(S.reg.deadline && todayStr() > S.reg.deadline));
+const regTopHid = () => (store('royal_reg_hide') || []).includes(regTopKey());
+function regTopHTML(){
+  if (!regCan() || S.reg.status !== 'none' || regTopHid()) return '';
+  const a = S.act, d = S.reg.deadline, n = d ? calDiff(todayStr(), d) : null;
+  return `<div class="card rgt"><b>🏁 ${esc(a.name)}</b>
+    ${d ? `<span class="rgt-d"><span class="nw">報名到 ${calMDW(d)}</span><span class="nw">・${n <= 0 ? '今天最後一天' : `還有 ${n} 天`}</span></span>` : '<span class="rgt-d"></span>'}
+    <button class="btn rgt-go" data-act="reg-apply">我要報名 ›</button>
+    <button class="rgt-no" data-act="reg-hide">以後不要再出現提示</button></div>`;
+}
+/** 收起來／放回來。收起來時留一行說明＋「放回來」（怕按錯），離開首頁就不見 */
+function regTopSet(hide){
+  const k = regTopKey(), L = (store('royal_reg_hide') || []).filter(x => x !== k);
+  store('royal_reg_hide', hide ? [k, ...L].slice(0, 20) : L);
+  const b = $('#reg-top');
+  if (b) b.innerHTML = hide ? '<div class="notice info rgt-off" role="status"><span>好，以後不會再出現。<br>想報名：按下面「我的成長」</span><button data-act="reg-unhide">放回來</button></div>' : regTopHTML();
+  const body = $('#hm-body'); if (body && homeSeg() === 'ro') drawHomeRoyal(body);   // 「報名中」那一塊的按鈕跟著出現／收起來
+}
+/** 每天第一次打開首頁：跳出來提醒一次（按過「以後不要再出現提示」、報名了、截止了就不跳） */
+function regTopPop(){
+  if (!S.session || S.tab !== 'home' || S.sub || document.visibilityState !== 'visible' || !regTopHTML()) return;
+  const T = todayStr(); if (store('royal_reg_pop') === T) return;
+  if (CONFIG.MODE === 'live' && !FRESH.homeJ) { setTimeout(regTopPop, 800); return; }   // 畫面是上一次存的：等最新的回來再決定（已經核准的人不要又跳）
+  if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(regTopPop, 4000); return; }
+  store('royal_reg_pop', T);
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet rgt-pop" role="dialog" aria-modal="true" aria-label="衝刺班報名"><div class="sheet-b">${regTopHTML()}<button class="btn btn-outline" data-x>關閉，先看看</button></div></div>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x],[data-act]')) setTimeout(() => bg.remove(), 0); });
+  document.body.appendChild(bg);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(regTopPop, 2500); });   // APP 一直開著沒關：隔天切回來也算第一次打開
 function renderHome(main){
   if (S.feeLocked) {
     hmTint('');   // 沒繳月費（場地費）：只看得到動態（2026-11-28 18:41 使用者）；🔒 2026-12-01 起動態只給衝刺班看
@@ -6733,7 +6782,7 @@ function renderHome(main){
     return;
   }
   const top = S.guest ? (S.visitor ? visitorBannerHTML() : guestBannerHTML())
-    : `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
+    : `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div><div id="reg-top">${regTopHTML()}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
   main.innerHTML = `${top}${hsegHTML()}<div id="hm-body" class="hm-body"></div>`;
   if (!S.guest) { fillClassBanner(); fillVoteBanner(); }
   drawHomeSeg();
@@ -7010,7 +7059,7 @@ function hmRegHTML(a, T){
   const row = `<span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} <span class="nw">報名中</span></b><small>報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(T, a.regDeadline)} 天</small></span><span aria-hidden="true">›</span>`;
   if (!ps.length) return `<button class="card hm-reg" data-act="hm-cal" data-d="${T}">${row}</button>`;
   return `<div class="card hm-reg has-ps"><button class="hr-row" data-act="hm-cal" data-d="${T}">${row}</button>
-    <div class="hm-ps">${ps.map((p, i) => `<button data-act="poster-open" data-ids="${esc(ids)}" data-at="${i}" aria-label="看海報：${esc(p.tag)}"><img src="${esc(p.thumb)}" alt="" width="540" height="764" decoding="async"><span>${esc(p.tag)}</span></button>`).join('')}</div></div>`;
+    <div class="hm-ps">${ps.map((p, i) => `<button data-act="poster-open" data-ids="${esc(ids)}" data-at="${i}" aria-label="看海報：${esc(p.tag)}"><img src="${esc(p.thumb)}" alt="" width="540" height="764" decoding="async"><span>${esc(p.tag)}</span></button>`).join('')}</div>${regCan() && S.act.id === a.id && !regTopHTML() ? '<button class="btn hr-go" data-act="reg-apply">🏁 我要報名 ›</button>' : ''}</div>`;
 }
 function drawHomeRoyal(body){
   const paint = () => {
@@ -13868,6 +13917,8 @@ document.addEventListener('click', async e=>{
       if (on && !await confirmBox(`確定已經把保證金 NT$${(+el.dataset.fee).toLocaleString()} 退給「${el.dataset.name}」了嗎？\n退了之後他還是在班上，照常打卡。`, '已退')) break;
       el.disabled = true; try { await api.adminDepositRefund(el.dataset.aid, el.dataset.id, on); toast(on?'已標記退還':'已取消退還','ok'); QuickCache.dropPrefix('adm'); renderAdmin($('#main')); } catch(err){ el.disabled = false; toast(errText(err),'err'); } break; }
     case 'acad-fold': { const o = S.acadOpen || (S.acadOpen = new Set()), id = el.dataset.id; if (o.has(id)) o.delete(id); else o.add(id); drawAcademy($('#main'), ACAD); break; }
+    case 'reg-hide': regTopSet(true); break;
+    case 'reg-unhide': regTopSet(false); break;
     case 'reg-apply': S.rg = { step:1, agree:false, payMethod:'transfer', last5:'' }; go(S.tab, {sub:'regApply'}); break;
     case 'rename': { const v = await promptBox('改成真實姓名', el.dataset.name, '儲存'); if (v === null || v === el.dataset.name) break;
       if (!validName(v)) { toast(errText(new Error('BAD_NAME')),'err'); break; }
