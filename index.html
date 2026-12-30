@@ -1424,6 +1424,18 @@ h1,h2,h3,h4,.btn,.c-title,.inv-hi,.ca-t b,.ca-t small,.pill,.gc-t,.ms-s,.hint,.z
 .g-pay{text-align:left;line-height:1.6}
 .g-acct .g-name{font-size:24px;font-weight:900;margin:10px 0 6px}
 .g-acct .avatar{margin:0 auto}
+/* 👑 訪客 → 皇家夥伴（2026-12-30） */
+.bm-card{background:linear-gradient(135deg,#FFF6DC,#FFFFFF);border:1.5px solid #E9CF8B;text-align:center}
+.bm-card .bm-t{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.bm-card .bm-d{font-size:16.5px;color:#334;margin-top:6px;line-height:1.65}
+.bm-page h2{margin:12px 0 4px;font-size:24px}
+.bm-page .bm-none{font-size:16.5px;color:var(--muted);padding:8px 2px}
+.bm-sum{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.bm-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:18px;padding:12px 14px;border-radius:14px;background:#F6F8FB}
+.bm-row span{color:var(--muted);white-space:nowrap}
+.bm-row b{text-align:right;overflow-wrap:anywhere}
+.bm-keep{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--ok-soft);font-size:16.5px;line-height:1.65}
+.bm-fee{margin-top:10px;padding:12px 14px;border-radius:14px;background:#FFF6DC;font-size:16.5px;line-height:1.65}
 /* 💳 沒繳場地費的主任＝訪客（2027/1/1 起；2026-12-17） */
 .vis-card{background:linear-gradient(135deg,#FFF1F0,#FFFFFF);border:1.5px solid #F5C2BE}
 .vis-card .vc-t{font-size:21px;font-weight:900;letter-spacing:-.01em;color:#B42318}
@@ -4479,6 +4491,14 @@ const MockApi = {
       poster:c.poster||'', intro:scrub(c.intro), fee:MockDB.guestFee||100 }, inviter: inv && inv.status!=='guest' ? { id:inv.id, name:inv.name } : null }; },
   async adminCourseOpenNow(courseId, undo){ await this._wait(); if (S.role!=='admin') throw new Error('FORBIDDEN');   // 🔓 示範版：現在打開教室
     const c = MockDB.courses.find(x=>x.id===courseId); if (!c) throw new Error('NOT_FOUND'); c.openAt = undo ? '' : tvNow().slice(0,16); return { ok:true, openAt:c.openAt }; },
+  async guestUpInfo(){ await this._wait(); const me = this._me(), T = todayStr(), ups = MockDB.members.filter(m=>m.id!==me.id).map(m=>({ id:m.id, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color })).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')), inv = ups.find(u=>u.id===me.inviterId);   // 👑 示範版（跟後端 guestUpInfo_ 一樣）
+    const start = '2027-01', month = T.slice(0,7) < start ? start : T.slice(0,7), g = addDays(T, 6), due = month + '-07';
+    return { guest: me.status==='guest', auto:true, uplines:ups, inviter: inv ? { id:inv.id, name:inv.name } : null, inviterText: inv ? '' : (me.inviterText||''), fee:{ amount:300, month, until: g > due ? g : due } }; },
+  async guestUpgrade(q){ await this._wait(); const me = this._me(), up = MockDB.byId[q.uplineId]; if (me.status!=='guest') return { ok:true, already:true };
+    if (MockDB.members.some(m=>m.name===me.name && m.tw===q.tw)) throw new Error('ALREADY_MEMBER');
+    const like = MockDB.members.find(m=>m.id!==MockDB.ME.id) || {};
+    Object.assign(me, { ...like, ...me, status:'approved', role:'member', tw:q.tw, uplineId: up ? up.id : '', joined: todayStr(), events:[], rank:'', coe:0, title:'' });
+    MockDB.members.push(me); return { ok:true }; },
   async adminGuestList(){ await this._wait(); const all = [...(MockDB.guests || []), ...[...new Set(MockDB.tickets.filter(t => t.note==='single' && t.status==='active').map(t => t.memberId))].map(id => ({ ...MockDB.byId[id], phone:'', director:true }))];   // 👥 示範版：訪客名單
     const guests = all.map(g => ({ id:g.id, name:g.name, phone:g.phone, inviter:(MockDB.byId[g.inviterId]||{}).name || g.inviterText || '', joined:'', avatarUrl:'', color:g.color, director:!!g.director,
       tickets: MockDB.tickets.filter(t=>t.memberId===g.id && t.status==='active').map(t => { const c = MockDB.courses.find(x=>x.id===t.courseId) || {}, v = mockTicketView(t, false);
@@ -4796,6 +4816,8 @@ const GasApi = {
   adminVoteResults(pollId){ return this.call('admin.vote.results', {pollId}, {retry:1}); },
   adminNotifyTest(){ return this.call('admin.notify.test', {}, {retry:0}); },
   adminGuestList(){ return this.call('admin.guest.list', {}); },
+  guestUpInfo(){ return this.call('guest.upInfo', {}); },   // 👑 訪客要成為皇家夥伴：選上線的名單、場地費（2026-12-30）
+  guestUpgrade(p){ return this.call('member.upgrade', p); },   // 重複送出沒關係：後端已經轉好就回「好了」
   guestPreview(courseId, inviterId){ return this.call('guest.preview', { courseId, inviterId }, {retry:1}); },   // 📤 朋友點分享連結：沒登入也看得到課程介紹（2026-11-30）
   adminCourseOpenNow(courseId, undo){ return this.call('admin.course.openNow', { courseId, undo:!!undo }, {retry:1}); },   // 🔓 現在打開教室（2026-11-30）   // 👥 訪客名單與報名（2026-11-29）   // 🔔 LINE 通知測試（2026-11-29）
   adminSetUpline(memberId, uplineId){ return this.call('admin.setUpline', {memberId, uplineId}, {retry:0}); },
@@ -5036,7 +5058,7 @@ function errText(e){
     APPLY_EXPIRED:'申請頁停留太久，請重新登入一次再填。', NAME_REQUIRED:'請填寫姓名。', BAD_TW:'TW 帳號只要輸入後面的數字（5～9 碼），例如 1234567。',
     NOT_FOUND:'找不到這筆資料，可能已經被刪除。', BAD_AMOUNT:'退費金額不能超過實際收到的錢。', COURSE_NOT_YET:'這堂課還沒上，上完課再來寫心得喔。', NOT_ONSITE:'這堂課沒有開放現場報名。', COURSE_ENDED:'這堂課已經結束了。',
     COURSE_FULL:'名額已經滿了，請洽管理員。', TICKET_LOCKED:'已經繳費或已經入場，不能自己取消，請洽管理員。', NOT_SETUP:'系統還沒設定完成，請洽管理員。', TITLE_REQUIRED:'請寫上榮譽內容，例如：新晉鑽石。', TOO_MANY:'一次太多筆了，請分批貼上。', REG_CLOSED:'報名已經截止了，有問題請洽管理員。', BAD_NAME:'請填真實姓名（中文或英文全名），不要用暱稱或表情符號。', AGREE_REQUIRED:'請先勾選同意活動規則。', PAY_REQUIRED:'請選擇繳費方式。', BAD_LAST5:'匯款帳號後五碼要填 5 個數字。', TW_REQUIRED:'請填如新 TW 帳號（夫妻、家人共用同一個沒關係）。', UPLINE_LOOP:'不能這樣設：這位是他自己的下線。', HAS_UPLINE:'這位夥伴已經有上線了，要換上線請洽管理員。', BAD_DOWNLINE:'這位不能加成你的下線（可能是你的上線）。', BAD_UPLINE:'這位不能當上線，請選別人。', FEE_REQUIRED:'這個月的場地費還沒繳，繳了馬上恢復。', BAD_MONTH:'只能繳這個月或下個月。', NOT_REACHED:'他還沒達標，保證金不能退。', REFUND_WHY:'請先選他做到哪一個。', REFUND_DONE:'他的保證金已經退完了。', REFUND_EARLY:'活動還沒開始，還不能退。', NOT_PAID:'他還沒有收款紀錄，沒有保證金可以退。', COURSE_TITLE_REQUIRED:'請填課程主題。', BAD_URL:'連結要用 https:// 開頭，請直接從 Zoom 複製邀請連結貼上。', BAD_DATE:'請選上課日期。', LINK_TITLE_REQUIRED:'請填名稱，例如：2027 上海創心之旅。', LINK_URL_REQUIRED:'請貼上網址。', LINK_BAD_URL:'網址要用 https:// 開頭，請從網址列整個複製貼上。', CANVA_EDIT_LINK:'這是 Canva 的「編輯」連結，不能放（拿到的人可能可以改你的簡報）。請到 Canva：分享 → 更多 → 公開檢視連結 → 複製，網址結尾是 /view。', CARD_NO:'細項看起來有卡號，這裡不要寫卡號。', BAD_AMOUNT:'金額請填數字。', BAD_PAY_DATE:'收到的日期不能是明天以後，請重選。', NAME_SHEET_OFF:'收款試算表還沒接上，沒辦法只打名字記帳，請改打 TW 帳號。', NAME_SHEET_FAIL:'試算表暫時寫不進去，這筆還沒記到，請等一下再按一次。', DUP:'這位夥伴已經對到名單上的另一個人了。',
-    VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂只給衝刺班學員，沒有開放單堂報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
+    VOTE_TITLE:'請寫投票的題目，例如：見證照比賽。', VOTE_GROUPS:'至少要 2 組（最多 30 組）。', VOTE_GROUP_NAME:'每一組都要有名稱。', VOTE_PER:'每人的票數不能比可以投的組數多，請少一點。', VOTE_CLOSED:'投票還沒開始或已經結束了。', VOTE_MY_GROUP:'請先選「你是哪一組」。', VOTE_OWN_GROUP:'不能投自己的組喔。', VOTE_BAD_PICK:'選的組別不對，請重新選一次。', VOTE_COUNT:'票數不對，請重新選一次。', VOTE_DONE:'你已經投過了，謝謝！', VOTE_ONE_OPEN:'已經有一個投票在進行，請先結束那一個。', VOTE_LOCKED:'投票開始後就不能改組別和規則了。', VOTE_NOT_STARTED:'還沒開始投票，不能公布。', VOTE_STILL_OPEN:'投票還在進行，請先按「結束投票」。', GUEST_ONLY:'訪客只能看活動訊息、報名課程喔。', ALREADY_MEMBER:'這個姓名和 TW 帳號已經有皇家夥伴的帳號了。請跟管理員說，幫你把兩個帳號合在一起。', UPGRADE_OFF:'現在新夥伴要由管理員審核，請直接跟管理員說你要成為皇家夥伴。', FEED_LOCKED:'打卡動態是衝刺班專屬，參加衝刺班才看得到喔。', BASIC_ONLY:'🔒 這是衝刺班專屬的功能，參加衝刺班就可以用。', BAD_PHONE:'電話號碼好像不對，請輸入手機號碼，例如 0912345678。', SPRINT_ONLY:'這堂只給衝刺班學員，沒有開放單堂報名。', VOTE_HAS_BALLOTS:'已經有人投票，不能改回草稿。要重來請先「作廢全部的票」。' }[k]) || '發生問題，請稍後再試一次。';
 }
 
 /* =====================================================================
@@ -5801,7 +5823,7 @@ const FEE_WHAT = '<div class="fee-what"><div>✅ APP 全部功能：上課、回
    能按的：看動態（照片、影片、留言、誰按心情）、更新、皇家學院報名／取消、看入場 QR、海報、公告、登出。後端也只開放這些（95_Guest.gs）。 */
 let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去吧」→ 打開。   // 入口開關：使用者看過畫面、說可以才打開（登入頁按鈕、申請時切換、後台卡片）。後端第 53 版以後才有訪客功能
 const GUEST_OK = new Set(['hseg','life-open','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
-  'poster-open','g-reg','g-cancel','my-ticket','acad-fold', 'member-card','card-qr']);   // 會員卡（資格認證）：訪客、沒繳場地費的主任也打得開（2026-12-29）
+  'poster-open','g-reg','g-cancel','my-ticket','acad-fold','be-member','bm-next','bm-prev','bm-send','bm-retry', 'member-card','card-qr']);   // 會員卡（資格認證）：訪客、沒繳場地費的主任也打得開（2026-12-29）
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
 const VISITOR_OK = new Set([...GUEST_OK, 'fee-open', 'push-on', 'push-off', 'push-go', 'news-open']);   // 💳 沒繳場地費的主任（訪客）：訪客能按的＋繳費、開啟提醒、如新專區
 /** 💳 訪客按到上鎖的功能：說明繳了就恢復，可以直接繳 */
@@ -6759,6 +6781,7 @@ function go(tab, opts={}){
   if (S.sub==='manualCat') return renderManualCat(main);
   if (S.sub==='manualView') return renderManualView(main);
   if (S.sub==='memberCard') return renderMemberCard(main);
+  if (S.sub==='beMember') return renderBeMember(main);   // 👑 訪客 → 皇家夥伴（2026-12-30）
   if (S.sub==='adminLinkEdit') return renderAdminLinkEdit(main);
   if (S.sub==='tickets') return renderMyTickets(main);
   if (S.sub==='staffScan') return renderStaffScan(main);
@@ -8272,13 +8295,92 @@ async function renderGuestAcademy(main){
     ${list.length ? guestListHTML(list, T) : '<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">目前沒有可以報名的課程，新課程公布後會出現在這裡。</div></div>'}`;
   watchFit(main); acadFocus(main);
 }
+/* ---------- 👑 訪客 → 皇家夥伴（2026-12-30 使用者：「如果他用訪客 進來之後 可以在註冊嗎?」→「好」） ----------
+   一次一步：TW 帳號 → 選上線（點名字直接到下一步，也可以跳過）→ 確認送出。送出後不用重新登入，馬上是夥伴的畫面。
+   規則在後端 95_Guest.gs guestUpgrade_：同一個帳號轉過去，報名、繳費、登入都不動。 */
+let BM = null;
+async function renderBeMember(main){
+  if (!S.guest || S.visitor) return go('account');
+  const seq = S.navSeq;
+  if (!BM) BM = { step:1, tw:'', uplineId:'', uplineName:'', uplineText:'', info:null };
+  if (!BM.info) {
+    main.innerHTML = SKEL;
+    try { const r = await api.guestUpInfo(); if (!BM) return; BM.info = r;
+      if (!r.guest) return bmDone(true);   // 別支手機已經轉好了
+      if (r.inviter) { BM.uplineId = r.inviter.id; BM.uplineName = BM.uplineText = r.inviter.name; } else BM.uplineText = r.inviterText || '';   // 邀請他來的人先帶好
+    } catch(e) { if (S.navSeq===seq) main.innerHTML = `<div class="notice err">${esc(errText(e))}</div><button class="btn btn-outline mt" data-act="bm-retry">再試一次</button>`; return; }
+    if (S.navSeq !== seq || !main.isConnected) return;
+  }
+  const A = BM, I = A.info, me = S.me, err = '<div id="bm-err" class="notice err hidden"></div>';
+  const dots = `<div class="ap-steps">${[1,2,3].map(i=>`<i class="${i<=A.step?'on':''}"></i>`).join('')}</div><div class="muted small center">第 ${A.step} 步／共 3 步</div>`;
+  let body;
+  if (A.step===1) body = `<h2>你的如新 TW 帳號</h2>
+      <label class="lbl" for="bm-tw">TW 帳號<span class="req">必填</span></label>
+      <div class="tw-in"><span class="tw-pre" aria-hidden="true">TW</span><input class="inp" id="bm-tw" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="例如 1234567" maxlength="12" aria-label="TW 帳號的數字" value="${esc(twDigits(A.tw))}"></div>
+      <div class="hint">「TW」已經打好了，只要輸入後面的數字。<br>夫妻、家人共用同一個沒關係。</div>
+      ${err}<button class="btn btn-primary mt" data-act="bm-next">下一步</button>`;
+  else if (A.step===2) body = `<h2>你的上線是誰？</h2>
+      <label class="lbl" for="bm-up">上線的名字</label><input class="inp" id="bm-up" placeholder="例如：王小美" maxlength="30" autocomplete="off" enterkeyhint="next" value="${esc(A.uplineName||A.uplineText||'')}">
+      ${err}<button class="btn btn-primary mt" data-act="bm-next"></button><button class="btn btn-outline mt" data-act="bm-prev">上一步</button>
+      ${I.uplines.length ? '<div class="muted small mt" id="bm-tip" style="margin-bottom:6px">或點一下名字：</div><div id="bm-ups"></div>' : ''}`;
+  else { const f = I.fee, up = A.uplineName || A.uplineText;
+    body = `<h2>確認資料</h2><div class="muted">送出後馬上就是皇家夥伴 🎉</div>
+      <div class="bm-sum"><div class="bm-row"><span>姓名</span><b>${esc(me.name)}</b></div><div class="bm-row"><span>TW 帳號</span><b>${esc(A.tw)}</b></div><div class="bm-row"><span>上線</span><b>${up ? esc(up) : '沒有填，管理員會幫你設定'}</b></div></div>
+      <div class="bm-keep">✓ 你報名、繳費的課都會留著，不用重新登入。</div>
+      ${f ? `<div class="bm-fee">💳 皇家夥伴的場地費<b class="nw">每月 NT$${(+f.amount||0).toLocaleString()}</b>，繳了就能上課、看回放。<br>${+f.month.slice(5)} 月的請在 <b class="nw">${mdZh(f.until)}</b>前繳。</div>` : ''}
+      ${err}<button class="btn btn-primary mt" data-act="bm-send">送出，成為皇家夥伴</button><button class="btn btn-outline mt" data-act="bm-prev">上一步</button>`; }
+  main.innerHTML = `<div class="card bm-page">${dots}${body}</div>`;
+  if (A.step===1) { const i = $('#bm-tw'); i.onkeydown = e => { if (e.key==='Enter' && !e.isComposing) { e.preventDefault(); bmStep(1); } }; if (!i.value) setTimeout(()=>i.focus(), 60); }
+  if (A.step===2) bmUpList();
+}
+/** 選上線：打字時只留對得上的名字；點名字 → 打勾 → 自動到下一步（跟她 12/17 說的一樣：不用再往下滑找「下一步」） */
+function bmUpList(){
+  const A = BM, box = $('#bm-ups'), inp = $('#bm-up'), nb = $('[data-act="bm-next"]'), ups = A.info.uplines;
+  const btn = () => { nb.textContent = A.uplineId || A.uplineText ? '下一步' : '跳過，下一步'; };
+  const draw = () => { btn(); if (!box) return;
+    const q = A.uplineId ? '' : A.uplineText, list = q ? ups.filter(u => u.name.includes(q)) : ups;
+    box.innerHTML = list.length ? `<div class="pick-grid">${list.map(u=>`<button data-up="${esc(u.id)}" class="${A.uplineId===u.id?'on':''}">${avatarHTML(u)}<span>${esc(u.name)}</span></button>`).join('')}</div>`
+      : '<div class="bm-none">名單裡沒有這個名字，也可以直接按「下一步」，管理員會幫你設定。</div>'; };
+  inp.oninput = () => { const v = inp.value.replace(/\s+/g,' ').trim(), hit = ups.filter(u => u.name===v);
+    A.uplineText = v; A.uplineId = hit.length===1 ? hit[0].id : ''; A.uplineName = hit.length===1 ? v : ''; draw(); };
+  inp.onkeydown = e => { if (e.key==='Enter' && !e.isComposing) { e.preventDefault(); bmStep(1); } };
+  if (box) box.onclick = e => { const b = e.target.closest('[data-up]'); if (!b) return; const u = ups.find(x=>x.id===b.dataset.up); if (!u) return;
+    A.uplineId = u.id; A.uplineName = A.uplineText = u.name; inp.value = u.name; btn();
+    $$('[data-up]', box).forEach(x => x.classList.toggle('on', x===b));
+    setTimeout(() => { if (BM===A && A.step===2 && A.uplineId===u.id && S.sub==='beMember') bmStep(1); }, 380); };
+  draw();
+}
+function bmErr(m){ const x = $('#bm-err'); if (x) { x.textContent = m; x.classList.remove('hidden'); x.scrollIntoView({ block:'nearest' }); } }
+function bmStep(d){
+  const A = BM; if (!A) return;
+  if ($('#bm-tw')) A.tw = twFull($('#bm-tw').value);
+  if (d > 0 && A.step===1) { if (!A.tw) return bmErr(errText(new Error('TW_REQUIRED'))); if (!twOk(A.tw)) return bmErr(errText(new Error('BAD_TW'))); }
+  A.step = Math.max(1, Math.min(3, A.step + d)); renderBeMember($('#main')); window.scrollTo(0,0);
+}
+async function bmSend(el){
+  const A = BM; if (!A || el.disabled) return;
+  el.disabled = true; el.innerHTML = '<span class="spinner"></span> 送出中…';
+  try { await api.guestUpgrade({ tw:A.tw, uplineId:A.uplineId || '', uplineText: A.uplineId ? '' : (A.uplineText || '') }); }
+  catch(e) { if (el.isConnected) { el.disabled = false; el.textContent = '送出，成為皇家夥伴'; bmErr(errText(e)); } return; }
+  await bmDone();
+}
+/** 轉好了：重抓首頁，換成夥伴的畫面（訪客時存的課表、會員卡丟掉） */
+async function bmDone(quiet){
+  BM = null; ACAD = []; QuickCache.clear();
+  try { await loadHome(); } catch(_) { location.reload(); return; }
+  renderShell(); go('home'); prefetchPages();
+  toast(quiet ? '你已經是皇家夥伴了 🎉' : ['歡迎加入','皇家團隊'].map(t=>[...t].join('⁠')).join('') + ' 🎉', 'ok');
+}
 function renderGuestAccount(main){
   const me = S.me;
   main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill gray">👥 一般訪客</div>
       <div class="muted mt">可以看如新、皇家的活動訊息，報名皇家學院的課程。</div>
       <button class="btn btn-primary mt" data-act="tab" data-tab="academy">📚 我報名的課程</button>
-      <button class="btn btn-ghost mt" data-act="member-card">🪪 會員卡・我繳的費用</button>
-      <button class="btn btn-outline mt" data-act="logout">登出</button></div>`;
+      <button class="btn btn-ghost mt" data-act="member-card">🪪 會員卡・我繳的費用</button></div>
+    <div class="card bm-card"><div class="bm-t">👑 你也是皇家夥伴嗎？</div>
+      <div class="bm-d">補填 TW 帳號和上線，就能轉成皇家夥伴。<br>報名、繳費的課<span class="nw">都會幫你留著</span>。</div>
+      <button class="btn btn-gold mt" data-act="be-member">我要成為皇家夥伴 ›</button></div>
+    <button class="btn btn-outline" data-act="logout">登出</button>`;
 }
 /** 🎫 衝刺班單堂（2026-12-28 使用者：學員以外「大家都付 200」）：沒參加衝刺班的主任在「線上課程」看到的報名、付款、可以上課。
  *  現場課程那邊照原本的「我要報名現場上課」（可以多買同行票）；兩邊是同一張票，繳了線上、現場都可以。 */
@@ -14415,6 +14517,7 @@ document.addEventListener('click', async e=>{
         if (CAL.view==='day') { CAL.view = 'month'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }   // 📅 日曆 → 月曆 → 年曆 → 來的地方
         if (CAL.view==='month') { CAL.view = 'year'; CAL.anim = 'zoom'; renderCal($('#main')); window.scrollTo(0,0); break; }
         go(CAL.back==='academy' ? 'academy' : CAL.back==='home' ? 'home' : 'account'); break; }
+      if (S.sub==='beMember') { if (BM && BM.step > 1) bmStep(-1); else { BM = null; go('account'); } break; }   // 👑 上一步；第 1 步回「我的帳號」
       if (S.sub==='walk') { go('account',{sub:'play'}); break; }   // 走路 → 回遊樂場
       if (S.sub==='m3') { go('account',{sub:'play'}); break; }   // 🧩 產品消消樂 → 回遊樂場
       if (S.sub==='m3Admin') { go('account',{sub:'admin'}); break; }   // ⏱️ 大家玩多久 → 後台
@@ -14748,6 +14851,11 @@ document.addEventListener('click', async e=>{
     case 'vote-open': VOTE.preview = ''; VOTE.back = ''; go(S.tab, {sub:'vote'}); break;
     case 'acct-settings': go('account', {sub:'settings'}); break;
     case 'member-card': go('account', {sub:'memberCard'}); break;
+    case 'be-member': BM = null; go('account', {sub:'beMember'}); break;   // 👑 訪客 → 皇家夥伴
+    case 'bm-next': bmStep(1); break;
+    case 'bm-prev': bmStep(-1); break;
+    case 'bm-send': await bmSend(el); break;
+    case 'bm-retry': renderBeMember($('#main')); break;
     case 'card-qr': openCardQR(); break;   // 🪪 會員卡 QR 放大
     case 'manual-open': go('account', {sub:'manual'}); break;
     case 'man-cat': S.manCat = +el.dataset.i; go('account', {sub:'manualCat'}); break;
