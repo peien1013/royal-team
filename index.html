@@ -13745,7 +13745,7 @@ async function renderAdmin(main){
       <button class="btn btn-primary btn-sm" data-act="notify-test">傳一則測試到我的 LINE</button><div class="small mt" id="ntf-msg"></div></div>
     <div class="card"><h3>🎫 課程收費與入場</h3><div class="mlist">
       ${onsite.length ? onsite.map(c=>`<button class="mrow" data-act="admin-course" data-id="${c.id}">
-        <div class="info"><b>${esc(c.title)}</b><div class="muted small">${mdZh(c.date)} ${esc(c.time)}・${c.fee?'NT$'+c.fee.toLocaleString():'免費'}</div>
+        <div class="info"><b>${esc(c.title)}</b><div class="muted small">${mdZh(c.date)} ${esc(c.time)}・${(c.mateFee||c.fee)?'NT$'+(c.mateFee||c.fee).toLocaleString():'免費'}</div>
         <div class="chips">${c.date>=T0?(c.date===T0?'<span class="pill ok">今天上課</span>':'<span class="pill brand">即將開課</span>'):'<span class="pill gray">已結束</span>'}</div></div>
         <div class="days">${c.taken}<span class="muted small"> 人報名</span></div></button>`).join('')
         : '<div class="muted">目前沒有現場課程。<br>新增課程時選「現場」或「線上＋現場」，<br>就會出現在這裡。</div>'}</div></div>
