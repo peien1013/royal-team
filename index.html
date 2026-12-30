@@ -4233,7 +4233,7 @@ const MockApi = {
     if (r && (r.withNo || Object.values(act).some(x=>x.item===k && x.withNo===no))) return { result:'busy' };
     if (r){ r.withNo = head; return { result:'added' }; }
     await this.adminTravelReceive(tripId, k, no, h.method, { withNo:head, auto:true }); return { result:'added' }; },
-  async classLive(){ await this._wait(); const T = todayStr(), ended = {}; MockDB.courses.forEach(c => { if (c.date===T && c.zoomEnded) ended[c.id] = c.zoomEnded; }); return { ended, at: Date.now() }; },   // 🔚 示範版：課程上寫 zoomEnded 就算下課
+  async classLive(){ await this._wait(); const T = todayStr(), ended = {}, live = {}; MockDB.courses.forEach(c => { if (c.date===T && c.zoomEnded) ended[c.id] = c.zoomEnded; else if (c.date===T && c.zoomLive) live[c.id] = c.zoomLive; }); return { ended, live, at: Date.now() }; },   // 🔚 示範版：課程上寫 zoomEnded 就算下課
   async classJoin(courseId){ await this._wait(); const c = MockDB.courses.find(x=>x.id===courseId), me = this._me(); MockDB.classJoins = MockDB.classJoins || [];
     if (!c || c.mode==='onsite' || c.date!==todayStr()) return { ok:false };
     if (MockDB.classJoins.some(j=>j.courseId===courseId && j.memberId===me.id && j.status!=='cancelled')) return { ok:true, already:true };
@@ -6793,20 +6793,24 @@ function introHTML(t){
 const hm = t => { const m = String(t).match(/(\d{1,2})\s*[:：]\s*(\d{2})/); return m ? (+m[1])*60 + (+m[2]) : null; };
 function classTimes(c){ const all = String(c.time||'').match(/\d{1,2}\s*[:：]\s*\d{2}/g) || [], st = all[0] ? hm(all[0]) : null;
   return { st, en: all[1] ? hm(all[1]) : (st!=null ? st + 150 : null) }; }   // 沒寫下課時間：當作上 2.5 小時
-function todayClass(cs){
+/** 🟢 Zoom 還開著（後端問 Zoom，zoomLive＝最後一次看到上課中的時間；2026-12-28 21:11 使用者：「還沒下課啦」「有些時候會一直延長」）。
+ *  太久以前看到的不算（手機裡存的舊課表）。Zoom 結束、忘了關超過 4 小時、同一間會議室換下一堂 → 後端就不給 zoomLive。 */
+const zlOn = c => !!c.zoomLive && !c.zoomEnded && Date.now() - c.zoomLive < 40*60000;
+function todayClasses(cs){
   const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes();
   return (cs||[]).filter(c => c.date===T && c.zoom && c.zoom!=='#' && c.mode!=='onsite' && !c.zoomEnded)   // 🔚 Zoom 下課了就收（2026-12-14）
-    .map(c => ({ c, ...classTimes(c), now })).filter(x => (x.st==null || now >= x.st - 15 || x.c.openAt) && (x.en==null || now <= x.en + 15))   // 上課前 15 分鐘才出現（11/28 00:18 使用者：「太早出來啦，大約前 15 分鐘再開啟就好」）、下課 15 分鐘後收起來
-    .sort((a,b) => ((a.en!=null && a.now > a.en) - (b.en!=null && b.now > b.en)) || (a.st??0) - (b.st??0))[0] || null;   // 週一 20:15～20:30：BOM 下課了就換衝刺班（2026-11-28）
+    .map(c => ({ c, ...classTimes(c), now })).filter(x => (x.st==null || now >= x.st - 15 || x.c.openAt) && (x.en==null || now <= x.en + 15 || zlOn(x.c)))   // 上課前 15 分鐘才出現（11/28 00:18 使用者：「太早出來啦，大約前 15 分鐘再開啟就好」）、下課 15 分鐘後收起來
+    .sort((a,b) => ((a.en!=null && a.now > a.en) - (b.en!=null && b.now > b.en)) || (a.st??0) - (b.st??0));   // 週一 20:15～20:30：BOM 下課了就換衝刺班（2026-11-28）
 }
-function classBannerHTML(cs){
-  const x = todayClass(cs); if (!x) return '';
-  const c = x.c, soon = x.st!=null && x.now >= x.st - 15, started = x.st!=null && x.now >= x.st;
+/** 首頁大按鈕：平常只放一堂；上一堂還在延長、下一堂也快開始了 → 兩堂都放（2026-12-28） */
+function classBannerHTML(cs){ const L = todayClasses(cs); return L.filter((x, i) => !i || (x.now > x.en && zlOn(x.c))).map(classBannerOne).join(''); }
+function classBannerOne(x){
+  const c = x.c, late = x.en!=null && x.now > x.en && zlOn(c), soon = x.st!=null && x.now >= x.st - 15, started = x.st!=null && x.now >= x.st;
   const tag = started ? txs('home.classLive') : soon ? txs('home.classSoon') : `📺 今天 ${esc(c.time||'')}`;
   const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">${txs('home.classBtn')}</a>`
     : `<button class="btn btn-class" data-act="zoom" data-id="${esc(c.id)}">${txs('home.classBtn')}</button>`;
   return `<div class="class-banner${soon?' live':''}"><span class="cb-tag">${tag}</span><b>${esc(c.title)}</b>
-    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}</div>${btn}<div class="zn-tip cb-tip">${txs('zoom.nameTip')}</div></div>`;
+    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}${late?'<span class="nw">（延長中）</span>':''}</div>${btn}<div class="zn-tip cb-tip">${txs('zoom.nameTip')}</div></div>`;
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.session && S.tab==='home' && !S.sub) fillClassBanner(); });
 /* 開著首頁等上課：每分鐘用手上的課表再算一次（不另外跟後台拿）→ 前 15 分鐘自動出現、時間到變「上課中」、下課後收起來 */
@@ -6823,10 +6827,12 @@ setInterval(() => {
  *  今天有線上課、過了開課時間、還沒到原本收起來的時間（下課＋15 分鐘；沒寫下課＝開始後 2.5 小時）：
  *  開著 APP 每 3 分鐘問後台一次（後台 2 分鐘最多問 Zoom 一次，73_ZoomLive.gs）。Zoom 結束了 → 首頁「進入教室」收起來、
  *  課卡移到已結束；又重新開會議 → 下一次問到就回來。打開 APP 時的課程列表本來就會帶 zoomEnded，這裡是給一直開著的人。 */
-let ZL_AT = 0;
+let ZL_AT = 0, ZL_OK = 0;   // 上次問、上次問到的時間
+/** 現在要問 Zoom 的課：上課時間內；過了下課時間：Zoom 還開著、剛關 15 分鐘內（可能重開）、或下課後還沒問過（手機放著沒看，2026-12-28） */
 function zlInClass(cs){
-  const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes();
-  return (cs||[]).filter(c => c.date===T && c.zoom && c.mode!=='onsite' && (x => x.st!=null && now >= x.st && now <= x.en + 15)(classTimes(c)));
+  const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes(), asked = Math.max(ZL_OK, QuickCache.at[QuickCache.key('courses')] || 0);
+  return (cs||[]).filter(c => c.date===T && c.zoom && c.mode!=='onsite' && (x => x.st!=null && now >= x.st
+    && (now <= x.en + 15 || c.zoomLive || (c.zoomEnded ? Date.now() - c.zoomEnded < 15*60000 : asked < new Date().setHours(0, x.en + 15, 0, 0))))(classTimes(c)));
 }
 async function classLiveTick(){
   if (CONFIG.MODE!=='live' || !S.session || document.hidden || !api.classLive) return;
@@ -6835,11 +6841,15 @@ async function classLiveTick(){
   if (Date.now() - ZL_AT < (L.every(c => c.zoomEnded) ? 600000 : 170000) || QuickCache.fresh('courses', 60000)) return;   // 剛拿過課程列表＝已經是新的
   ZL_AT = Date.now();
   let r; try { r = await api.classLive(); } catch(_){ return; }
-  const ended = (r && r.ended) || {}, T = todayStr(); let changed = false;
-  const patch = list => (list||[]).forEach(c => { if (c.date !== T) return; const v = ended[c.id] || 0; if ((c.zoomEnded||0) !== v) { if (v) c.zoomEnded = v; else delete c.zoomEnded; changed = true; } });
+  ZL_OK = Date.now();
+  const ended = (r && r.ended) || {}, live = (r && r.live) || {}, T = todayStr(); let changed = false;
+  const patch = list => (list||[]).forEach(c => { if (c.date !== T) return; const v = ended[c.id] || 0, was = zlOn(c);
+    if ((c.zoomEnded||0) !== v) { if (v) c.zoomEnded = v; else delete c.zoomEnded; changed = true; }
+    if (live[c.id]) c.zoomLive = live[c.id]; else delete c.zoomLive;
+    if (zlOn(c) !== was) changed = true; });   // 只是「最後看到」的時間變新：記起來就好，不用重畫
   patch(cs); if (ACAD !== cs) patch(ACAD);
-  if (!changed) return;
   try { store(QuickCache.key('courses'), cs); } catch(_){}
+  if (!changed) return;
   if (S.tab==='home' && !S.sub) { const b = $('#class-banner'); if (b) { const h = classBannerHTML(cs); b._h = h; b.innerHTML = h; } }
   else if (S.tab==='academy' && !S.sub && !S.guest) { const m = $('#main'); if (m && ACAD === cs) drawAcademy(m, cs); }
 }
@@ -8091,7 +8101,7 @@ function sprint3HTML(cs){
   }
   if (a.meetReq) {
     const now = new Date(), hm = now.getHours()*60 + now.getMinutes();
-    const next = cs ? cs.filter(c => c.mustMe && !c.attended && (c.date > T || (c.date === T && (x => x.en == null || hm <= x.en)(classTimes(c)))))
+    const next = cs ? cs.filter(c => c.mustMe && !c.attended && (c.date > T || (c.date === T && (x => x.en == null || hm <= x.en || zlOn(c))(classTimes(c)))))
       .sort((x,y) => x.date < y.date ? -1 : x.date > y.date ? 1 : String(x.time||'') < String(y.time||'') ? -1 : 1)[0] : null;
     const warn = m && m.strikes ? `<span class="s3-warn">違規 ${m.strikes} / ${m.max}</span>` : '';
     if (m && m.out) cells.push(s3Cell('bad', '👥', '週一會議', `<span class="s3-v"><b>${m.strikes}</b> / ${m.max}</span>`, '已經失去資格', '看紀錄 ›', 'data-act="tab" data-tab="progress"'));
@@ -8141,6 +8151,7 @@ function courseOver(c, T){
   if (c.date < T) return true;
   if (c.date > T) return false;
   if (c.zoomEnded) return true;   // 🔚 Zoom 下課了（後端問 Zoom，2026-12-14 使用者：「Zoom 已經下課了，APP 首頁上還有加入課程」）
+  if (zlOn(c)) return false;      // 🟢 過了下課時間、Zoom 還開著：還在上（2026-12-28）
   const { en } = classTimes(c), d = new Date();
   return en != null && d.getHours()*60 + d.getMinutes() > en + 15;
 }
