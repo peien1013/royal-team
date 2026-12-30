@@ -2706,6 +2706,44 @@ body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0
 .ac-fold .nw-chead .c-title{word-break:keep-all;overflow-wrap:anywhere}   /* 課名照空白分行：「歲末一切如新／表揚事業分享派對」 */
 @media (max-width:380px){.cf-dh b{font-size:21px}.cf-dh span{font-size:15px}}
 @media (max-width:330px){.ac-fold .nw-cdate.cc-tm{width:64px}.ac-fold .cc-tm b{font-size:19px}}
+/* BOM 藍、衝刺班金：同一天左右兩張卡（2026-12-29 使用者選第 2 種）；顏色跟行事曆一樣（上課藍、衝刺班金） */
+.cc-day.kd{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.card.course.k-bom,.cc-day>.card.course.k-bom{--cc:#0B72C4;--cb:#EAF3FC;--cd:#0A4E8C}
+.card.course.k-spr,.cc-day>.card.course.k-spr{--cc:#D9A11E;--cb:#FFF8E3;--cd:#5E3C00}
+.cc-day.kd>.card.course{background:var(--cb);border:2px solid var(--cc);border-radius:18px;overflow:hidden}
+.kd.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kd.two.one{grid-template-columns:minmax(0,1fr)}   /* 點小卡：那堂放大成一整排，另一堂縮成一條；再點一下又變回左右 */
+.two.n3:not(.one)>.card.course:nth-child(3){grid-column:1/-1}
+.two>.card.course{transition:transform 160ms cubic-bezier(.23,1,.32,1)}.two>.card.course:not(.opn):active{transform:scale(.97)}
+/* 小卡只放標題列（BOM 19:00～20:15）和海報，不放課名、講師、📌、按鈕（2026-12-29 使用者：「因為你有寫BOM了。詳細點開看」「他點進去後 才有詳情 和加入zoom」）；課名只給讀螢幕的人聽 */
+.two>.card.course:not(.opn) .nw-chead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.two>.card.course>details>summary{position:relative}
+.two:not(.one) .nw-cover{aspect-ratio:16/10;object-position:78% 11%}.two.one>.card.course:not(.opn) .nw-cover,.two.one .k-ph{display:none}
+.k-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:16/10;background:radial-gradient(circle at 75% 15%,#4FA8EA,#0B72C4 55%,#084F8C);color:#fff;line-height:1.3;text-align:center}
+.k-ph b{font-size:32px;font-weight:900;letter-spacing:.03em}.k-ph b.s{font-size:20px;letter-spacing:0;padding:0 8px}.k-ph small{font-size:15px;font-weight:700;white-space:nowrap}
+.k-spr .k-ph{background:radial-gradient(circle at 75% 15%,#FFE9A8,#EDBE45 60%,#D9A11E);color:#4A2F00}.cc-col3:not(.k-bom):not(.k-spr) .k-ph{background:var(--cc)}
+.two .k-band{white-space:nowrap}.two:not(.one) .k-band{padding:8px;gap:5px;font-size:16px}.two:not(.one) .k-nm{min-width:3em}.two:not(.one) .k-band em{display:none}   /* 左右的時候地方小，左邊就是上半場，不寫「上半場」，留給時間 */
+.k-nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.k-spr .k-nm,.k-bom .k-nm{flex:none}
+.k-tm{flex:1 1 40px;min-width:40px;display:flex;flex-wrap:wrap;height:1.35em;line-height:1.35;overflow:hidden;font-size:.9em;font-variant-numeric:tabular-nums}.k-tm b,.k-tm span{flex:none;font-weight:800}   /* 手機窄、放不下整段時，左右兩張都只留開始時間，不會擠成兩行 */
+.k-ar{display:none;margin-left:auto;font-style:normal;font-size:15px}.two.one .card.course:not(.opn) .k-ar{display:block}
+.ac-x>.ac-live{padding:12px 0 0}
+.k-band{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--cc,#0B72C4);color:#fff;font-weight:900;font-size:18px;line-height:1.3}
+.k-band em{font-style:normal;font-size:15px;font-weight:800;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.k-spr .k-band{background:linear-gradient(100deg,#F8D978 0%,#EDBE45 60%,#E0A526 100%);color:#4A2F00}.k-spr .k-band em{background:rgba(255,255,255,.55)}
+.ac-fold.k-spr .nw-cdate{background:#EDBE45}.ac-fold.k-spr .nw-cdate b,.ac-fold.k-spr .nw-cdate small{color:#4A2F00}
+.kd .nw-more{background:#fff;color:var(--cd)}
+.g-course.k-bom,.g-course.k-spr{overflow:hidden}.g-course>.k-band{margin:-18px -18px 14px;padding:8px 18px}
+/* 衝刺班還沒到的月份：一行，點一下才展開 */
+.mon-fold{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:14px 0 0;padding:12px 14px;min-height:72px;border:2px solid #E2B84A;border-radius:18px;background:linear-gradient(180deg,#FFFBEF,#FFF3D2);color:#6E4600;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.mon-fold:active{transform:scale(.98)}
+.mon-fold .mf-t{flex:1;min-width:0;line-height:1.35}.mon-fold .mf-t b{display:block;font-size:20px;font-weight:900}.mon-fold .mf-t small{display:block;font-size:15px;font-weight:700;color:#7A5A1E}
+.mon-fold .mf-x{flex:none;font-size:15px;font-weight:900;background:#fff;border:1.5px solid #E2B84A;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.mon-d{margin:0 0 16px}.mon-d>summary{list-style:none}.mon-d>summary::-webkit-details-marker{display:none}
+.mon-end{display:block;width:100%;margin:12px 0 0;padding:12px;min-height:52px;border:1.5px dashed #D9A11E;border-radius:16px;background:#FFFBEF;color:#6E4600;font:inherit;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.mon-end:active{transform:scale(.98)}
+.mon-box{transition:opacity 160ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)}.mon-box.up{opacity:0;transform:translateY(-24px)}.mon-box.in{animation:monIn 240ms cubic-bezier(.23,1,.32,1)}@keyframes monIn{from{opacity:0;transform:translateY(-16px)}}
+.mon-d .x1,.mon-d[open] .x0{display:none}.mon-d[open] .x1{display:inline}.mon-d[open]>summary{margin-bottom:14px}
+@media (max-width:380px){.kd.two{gap:8px}.k-ph b{font-size:28px}}
+@media (max-width:330px){.kd .nw-chead .c-title{font-size:17px}.kd .pill.must{font-size:13px;padding-left:6px;padding-right:6px}.mon-fold{padding:10px 12px;gap:8px}.mon-fold .mf-t b{font-size:18px}.mon-fold .mf-x{padding:7px 10px}}
+@media (prefers-reduced-motion:reduce){.mon-fold,.mon-end,.mon-box{transition:none}.mon-box.in{animation:none}}
 .ac-fold .nw-cover{object-position:50% 12%}   /* 2026-12-10：學院海報講師在上半部，從上面一點開始裁，臉才不會被切掉 */
 .cc-more{margin-top:10px;background:#fff;border-radius:14px;border:1px solid #DDE6EF}
 .cc-more>summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:900;color:#0A4E8C;font-size:15px}.cc-more>summary::-webkit-details-marker{display:none}
@@ -8201,7 +8239,8 @@ function guestCourseHTML(c, T){
   else st = `<div class="row" style="justify-content:center"><span class="pill ok">✓ 已繳費，可以上課了</span></div>${online ? zoomBtn() : ''}
       ${site ? `<button class="btn btn-outline" data-act="my-ticket" data-id="${esc(c.id)}">🎫 我的入場 QR</button>` : ''}`;
   const modeTag = c.mode==='hybrid' ? '<span class="pill mode-both">線上＋現場</span>' : site ? '<span class="pill mode-onsite">📍 現場</span>' : '<span class="pill mode-online">💻 線上</span>';
-  return `<div class="card course g-course" id="crs-${esc(c.id)}">
+  const kd = courseKind(c);
+  return `<div class="card course g-course${kd ? ' k-' + kd : ''}" id="crs-${esc(c.id)}">${kindBand(c)}
     <div class="c-head">${dateTile(c.date, false)}<div class="c-main">
       <div class="c-tags">${modeTag}${c.date===T?'<span class="pill ok">今天上課</span>':''}</div>
       <h3 class="c-title">${esc(c.title)}</h3>
@@ -8213,6 +8252,14 @@ function guestCourseHTML(c, T){
     ${c.intro?`<div class="c-intro">${introBlocks(c.intro)}</div>`:''}
     <div class="btns">${st}</div></div>`;
 }
+/** 訪客的課程：衝刺班後面的月份一樣摺成一行（2026-12-28）；開著的月份記住，報名完重畫不會又收起來 */
+function guestListHTML(list, T){
+  const ms = sprintMonths(list), inM = new Set(ms.flatMap(x => x.list)); let h = '';
+  const mons = m => { while (ms.length && (!m || ms[0].m <= m)) { const x = ms.shift();
+    h += `<details class="mon-d" data-m="${x.m}"${x.open ? ' open' : ''}><summary class="mon-fold">${monFoldText(x)}<span class="mf-x"><span class="x0">打開 ▾</span><span class="x1">收起來 ▴</span></span></summary>${x.list.map(c => guestCourseHTML(c, T)).join('')}${monEndHTML(x.m, true)}</details>`; } };
+  for (const c of list) if (!inM.has(c)) { const m = c.date.slice(0,7); mons(c.must ? addDays(m + '-01', -1).slice(0,7) : m); h += guestCourseHTML(c, T); }   // 自己報名過的那堂放在那個月的上面，剛按完報名還在原來的位置
+  mons(''); return h;
+}
 async function renderGuestAcademy(main){
   const seq = S.navSeq;
   if (!ACAD.length) main.innerHTML = SKEL;
@@ -8222,7 +8269,7 @@ async function renderGuestAcademy(main){
   const T = todayStr(), list = ACAD.filter(c => c.date >= T).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (classTimes(a).st??0) - (classTimes(b).st??0));
   main.innerHTML = `${S.visitor ? `<div class="card vis-card"><div class="vc-t">💳 ${feeWhat(S.fee)}還沒繳</div><div class="vc-d">繳了就能上全部的課、看回放；<br>也可以先<b>單堂報名</b>，一堂 ${guestFeeZh((list.find(c => c.single)||{}).fee)}。</div><button class="btn btn-primary mt" data-act="fee-open">💳 我要繳${S.fee && S.fee.kind === 'sprint' ? '保證金' : '場地費'}</button></div>` : ''}<div class="card g-acad-h"><h2>📚 皇家學院・${S.visitor ? '單堂報名' : '課程報名'}</h2>
       <div class="muted">每堂 ${guestFeeZh((list.find(c => c.single)||{}).fee)}。<br>按「我要報名」，照說明付款；<br>管理員確認收到後，就會出現「進入 Zoom 上課」或入場 QR。</div></div>
-    ${list.length ? list.map(c => guestCourseHTML(c, T)).join('') : '<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">目前沒有可以報名的課程，新課程公布後會出現在這裡。</div></div>'}`;
+    ${list.length ? guestListHTML(list, T) : '<div class="card center"><div style="font-size:40px">🎓</div><div class="muted">目前沒有可以報名的課程，新課程公布後會出現在這裡。</div></div>'}`;
   watchFit(main); acadFocus(main);
 }
 function renderGuestAccount(main){
@@ -8264,16 +8311,21 @@ async function drawAcademy(main, cs){
   const link = (url, cls, label, act, id) => (CONFIG.MODE==='live' && url && url!=='#')
     ? `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener"${act==='zoom'?` data-cid="${esc(id)}"`:''}>${label}</a>` : `<button class="btn ${cls}" data-act="${act}" data-id="${id}">${label}</button>`;
   const modeTag = c => c.mode==='hybrid' ? '<span class="pill mode-both">線上＋現場</span>' : isOnsite(c) ? '<span class="pill mode-onsite">📍 現場</span>' : '<span class="pill mode-online">💻 線上</span>';
+  let half = '', two = false;   // 同一天有 BOM 又有別堂：上半場、下半場；two＝左右兩張卡（2026-12-29）
+  const ttlHTML = c => esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;').replace(/第\s*(\d+)\s*堂/g,'第&nbsp;$1&nbsp;堂');
+  const isDet = c => (S.acadDet || (S.acadDet = new Set())).has(c.id) || ACAD_FOCUS === c.id;
   let dayCi = 0;   // 同一天同一個顏色（2026-12-09 使用者）
   const card = c => { const isUp = !courseOver(c, T), tk = c.myTicket, full = c.capacity && c.taken>=c.capacity;
     const showOnsite = view==='onsite' && isOnsite(c), showOnline = view==='online', tp = teacherPhoto(c.teacher);
     const ci = dayCi, left = calDiff(T, c.date), cnt = !isUp ? '' : left > 1 ? `⏳ 還有 ${left} 天` : left === 1 ? '⏳ 明天' : '';   // 🎨 每堂一個顏色（綠藍橘紫）、倒數天數（2026-12-09）
     const live = showOnline && isUp && c.zoom && zoomOpen(c, T), dO = (S.acadDet || (S.acadDet = new Set())).has(c.id) || ACAD_FOCUS === c.id, dd = parseYmd(c.date);
+    const liveHTML = live ? `<div class="ac-live">${link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id)}<div class="zn-tip">${txs('zoom.nameTip')}</div></div>` : '';   // 左右小卡：點進去，最上面就是（2026-12-29）
     const tag = c.date===T && isUp ? '<span class="nw-cnt">🔴 今天</span>' : cnt ? `<span class="nw-cnt">${cnt}</span>` : !isUp ? '<span class="nw-cnt past">已結束</span>' : '';
-    return `<div class="card course ac-fold cc-col${ci}" id="crs-${esc(c.id)}"><details class="ac-d" data-id="${esc(c.id)}"${dO?' open':''}><summary>${c.poster?`<img class="nw-cover" src="${esc(posterSrc(c.poster, 800))}" alt="${esc(c.title)} 海報" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}
+    const kd = courseKind(c);
+    return `<div class="card course ac-fold cc-col${ci}${kd ? ' k-' + kd : ''}${dO ? ' opn' : ''}" id="crs-${esc(c.id)}"><details class="ac-d" data-id="${esc(c.id)}"${dO?' open':''}><summary>${kindBand(c, half, two)}${c.poster?`<img class="nw-cover" src="${esc(posterSrc(c.poster, 800))}" alt="${esc(c.title)} 海報" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:two?kindPh(c):''}
       <div class="nw-chead"><div class="nw-cdate cc-tm" aria-label="${esc(fullZh(c.date)+' '+(c.time||''))}">${tmBlk(c)}</div>
-      <div class="nw-cm"><h3 class="c-title">${esc(c.title).replace(/\s*\/\s*/g,'&nbsp;/&nbsp;')}</h3>${c.mustMe?` <span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
-      <div class="ac-x">
+      <div class="nw-cm"><h3 class="c-title">${ttlHTML(c)}</h3>${c.mustMe?` <span class="pill must" data-tx="acad.tagMust">${txh('acad.tagMust')}</span>`:''}</div><span class="nw-more">詳情 <b>▾</b></span></div></summary>
+      <div class="ac-x">${two ? liveHTML : ''}
       <div class="ac-tp${tp?' has-t':''}"><div class="c-main"><div class="nw-pills cc-pills">${c.time?`<span class="nw-pill g">🕖 ${esc(c.time)}</span>`:''}${c.teacher?`<span class="nw-pill b">👤 ${esc(c.teacher)}</span>`:''}<span class="nw-pill o">${c.mode==='hybrid'?'💻 線上＋📍 現場':isOnsite(c)?'📍 現場':'💻 線上'}</span></div></div>${tp}</div>
       ${c.poster?posterBtnHTML(c):''}
       ${showOnsite&&onsiteIntro(c.intro)?`<div class="c-intro">${introBlocks(onsiteIntro(c.intro))}</div>`:''}
@@ -8296,7 +8348,7 @@ async function drawAcademy(main, cs){
       </div>
       ${showOnline && !c.sprintOnly && !c.single ? courseActsHTML(c, T) : ''}
       ${showOnline && c.shareCount ? `<div class="hint">已有 ${c.shareCount} 位夥伴交課後心得</div>` : ''}</div></details>
-      ${live?`<div class="ac-live">${link(c.zoom,'btn-primary','▶ 按此進入','zoom',c.id)}<div class="zn-tip">${txs('zoom.nameTip')}</div></div>`:''}</div>`; };
+      ${two ? '' : liveHTML}</div>`; };
   // 我的學習：我報名、還沒上完的現場課（入場 QR 一鍵打開）
   const mine = cs.filter(c=>c.myTicket && c.date>=T).sort((a,b)=>a.date<b.date?-1:1);
   const mlTm = c => { const m = String(c.time||'').match(/\d{1,2}\s*[:：]\s*\d{2}/g) || [], z = s => s.replace(/\s/g,'').replace('：',':');
@@ -8328,12 +8380,18 @@ async function drawAcademy(main, cs){
     return `<div class="cf-dh"><b>${y}${d.getMonth()+1} 月 ${d.getDate()} 日</b><span>週${WD[d.getDay()]}</span>${cd}<i aria-hidden="true"></i></div>`; };
   // 2026-12-09 22:13 使用者選「日期分組＋色塊卡」：每天一個日期標題，同一天的課放在下面，每堂都是色塊卡（點「詳情」展開）
   // 22:34 使用者：「同一天的課程同一個顏色，然後跟之前那樣連在一起」→ 同一天的課放進同一個色框，一列一列、細線隔開
-  const listHTML = arr => { let h = '', day = '', k = -1, inG = false;
-    for (const c of arr) {
-      if (c.date !== day) { if (inG) h += '</div>'; day = c.date; k++; dayCi = k % 4; h += dayHead(c.date) + `<div class="card cc-day cc-col${dayCi}">`; inG = true; }
+  // 2026-12-29 使用者選第 2 種：有 BOM 或衝刺班的那天，兩堂放左右兩張卡（藍、金）；其他的課照舊一天一色（綠、青綠，不跟藍金撞）。衝刺班後面的月份摺成一行
+  const monHTML = x => `<button class="mon-fold" data-act="acad-mon" data-m="${x.m}" aria-expanded="${x.open}">${monFoldText(x)}<span class="mf-x">${x.open ? '收起來 ▴' : '打開 ▾'}</span></button>`;
+  const listHTML = arr => { const ms = sprintMonths(arr), shut = new Set(ms.filter(x => !x.open).flatMap(x => x.list)), show = arr.filter(c => !shut.has(c)); let h = '', day = '', k = -1, inG = false, ds = [], box = '';
+    const end = () => { if (inG) h += '</div>'; inG = false; }, shutBox = () => { if (box) h += monEndHTML(box) + '</div>'; box = ''; };
+    const mons = m => { if (box && (!m || box < m)) shutBox(); while (ms.length && (!m || ms[0].m <= m)) { const x = ms.shift(); shutBox(); h += monHTML(x); if (x.open) { box = x.m; h += `<div class="mon-box${S.acadMonIn === x.m ? ' in' : ''}" data-m="${x.m}">`; if (!m || m > x.m) shutBox(); } } };
+    for (const c of show) {
+      if (c.date !== day) { end(); mons(c.date.slice(0,7)); day = c.date; k++; ds = show.filter(x => x.date === day); const kd = ds.some(courseKind); two = kd && ds.length > 1;
+        dayCi = kd ? 3 : k % 2 * 3; h += dayHead(c.date) + `<div class="card cc-day ${kd ? 'kd' + (two ? ' two' + (ds.length === 3 ? ' n3' : '') + (ds.some(isDet) ? ' one' : '') : '') : 'cc-col' + dayCi}">`; inG = true; }
+      half = ds.length > 1 && courseKind(ds[0]) === 'bom' && courseKind(ds[1]) !== 'bom' ? (c === ds[0] ? '上半場' : '下半場') : '';
       h += card(c);
     }
-    if (inG) h += '</div>'; return h; };
+    end(); half = ''; two = false; mons(''); S.acadMonIn = ''; return h; };
   const nOn = cs.filter(c=>isOnline(c) && !courseOver(c, T)).length, nSite = cs.filter(c=>isOnsite(c) && !courseOver(c, T)).length, nRp = replayList(cs, T).length, nNote = inSprint() ? noteTodo(cs, T).length : 0;   // 不用寫心得的人：不算「可補心得」
   const emptyK = view==='online' ? 'acad.emptyOnline' : 'acad.emptyOnsite';
   const sw = `<div class="acad-switch${canReplay() ? '' : ' n3'}" role="tablist">
@@ -8357,6 +8415,28 @@ async function drawAcademy(main, cs){
 let ACAD = [], ACAD_FOCUS = '';
 /* ---------- 課程卡下面的一排按鈕（2026-11-30 01:07 使用者：「直接在課卡提供 進入zoom、分享給朋友、我要請假、我要寫心得」）
  *  進入 Zoom 還是在上面最大顆；下面一排：📤 分享給朋友（訪客模式打開才有、衝刺班的課沒有）、🙋 我要請假、✍️ 寫心得（上完課才按得到）。 */
+/** 這堂是哪一種：衝刺班必到的課＝spr；7 點 BOM（課表自動建的 K 開頭，或課名、說明寫 BOM）＝bom；其他＝'' */
+const courseKind = c => c.must ? 'spr' : /^K\d{6}/.test(c.id) || /BOM/i.test((c.title||'') + (c.intro||'')) ? 'bom' : '';
+const KIND_ZH = { bom:'BOM', spr:'衝刺班' };
+const kTm = c => (String(c.time||'').replace(/：/g,':').match(/\d{1,2}:\d{2}/g) || []);
+const kindBand = (c, half, two) => { const k = courseKind(c), m = two ? kTm(c) : []; return k || half || two ? `<div class="k-band">${half && (k || two) ? `<em>${half}</em>` : ''}<span class="k-nm">${KIND_ZH[k] || (two ? esc(c.title) : half)}</span>${m.length ? `<span class="k-tm"><b>${m[0]}</b>${m[1] ? `<span>～${m[1]}</span>` : ''}</span>` : ''}${two ? '<i class="k-ar" aria-hidden="true">▾</i>' : ''}</div>` : ''; };
+/** 左右兩張卡時，沒有海報的那一堂放一塊色塊，兩邊一樣高：「星期一晚上／BOM／7:00～8:15」 */
+const kindPh = c => { const k = courseKind(c), m = kTm(c), h = m.length ? +m[0].split(':')[0] : -1, t = x => { const [a,b] = x.split(':'); return (+a > 12 ? +a - 12 : +a) + ':' + b; };
+  return `<div class="k-ph" aria-hidden="true"><small>星期${WD[parseYmd(c.date).getDay()]}${h < 0 ? '' : h < 12 ? '早上' : h < 18 ? '下午' : '晚上'}</small>${k ? `<b>${KIND_ZH[k]}</b>` : `<b class="s">${esc(c.title)}</b>`}${m.length ? `<small>${t(m[0])}${m[1] ? '～' + t(m[1]) : ' 開始'}</small>` : ''}</div>`; };
+/** 📂 衝刺班照月份摺起來（2026-12-28 使用者：「收起來，然後過了一月再開啟二月」「不是不見喔」）：
+ *  還有課的第一個月照常打開，後面的月份各留一行；第一個月都上完了，下一個月自己打開。
+ *  自己報名過的那堂（有票）不摺；從連結、跑馬燈點進來的那堂，那個月先打開。list＝還沒上完的課。 */
+function sprintMonths(list){
+  const spr = list.filter(c => c.must).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0), on = S.acadMon || (S.acadMon = {});
+  return [...new Set(spr.map(c => c.date.slice(0,7)))].slice(1).map(m => { const l = spr.filter(c => c.date.slice(0,7) === m && !c.myTicket);
+    if (ACAD_FOCUS && l.some(c => c.id === ACAD_FOCUS)) on[m] = true;
+    return { m, list:l, open: !!on[m] }; }).filter(x => x.list.length);
+}
+const monFoldText = x => { const d = c => +c.date.slice(5,7) + '/' + +c.date.slice(8), l = x.list;
+  return `<span class="mf-t"><b>${+x.m.slice(5)} 月衝刺班</b><small>${l.length} 堂・${d(l[0])}${l.length > 1 ? '～' + d(l[l.length-1]) : ''}</small></span>`; };
+/** 那個月最下面的「收起來」：看完不用滑回上面；收好以後畫面回到那個月那一行 */
+const monEndHTML = (m, guest) => `<button type="button" class="mon-end"${guest ? '' : ' data-act="acad-mon"'} data-m="${m}">${+m.slice(5)} 月衝刺班收起來 ▴</button>`;
+const monBack = m => { const e = document.querySelector(`.mon-fold[data-m="${m}"],.mon-d[data-m="${m}"]>.mon-fold`); if (e) e.scrollIntoView({ block:'center' }); };
 const canShare = c => GUEST_ON && !c.must && !c.sprintOnly && !S.guest;
 /** 有參加衝刺班（進行中的活動）的人，才有「請假、看回放、寫心得」（2026-11-30 10:27 使用者：「訪客還是其他人就不會看到請假、寫心得、看回放，只有參加衝刺班的人需要」） */
 const inSprint = () => { const T = todayStr(), list = (S.acts && S.acts.length) ? S.acts : (S.act ? [{ ...S.act, joined: S.joined }] : []);
@@ -8699,7 +8779,9 @@ function watchFit(box){
    ・看海報：黑底整張，左右滑換下一張；「放大看」另開大圖，可以兩指放大、長按存到手機。
    ===================================================================== */
 const posterSrc = (u, w) => /^https:\/\/drive\.google\.com\/thumbnail\?/.test(u||'') ? String(u).replace(/([?&]sz=)w\d+/, '$1w' + w) : (u || '');
-document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('ac-d')) return; const o = S.acadDet || (S.acadDet = new Set()); if (d.open) o.add(d.dataset.id); else o.delete(d.dataset.id); }, true);   // 🎓 學院課卡「詳情」開著的記住（2026-12-09）
+document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('mon-d')) (S.acadMon || (S.acadMon = {}))[d.dataset.m] = d.open; }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.mon-d>.mon-end'); if (b) { b.parentNode.open = false; monBack(b.dataset.m); } });   // 📂 訪客：衝刺班某個月開著的記住（2026-12-28）
+document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('ac-d')) return; const cd = d.closest('.two>.card.course'); if (cd) { cd.classList.toggle('opn', d.open); cd.parentNode.classList.toggle('one', !!cd.parentNode.querySelector('details[open]')); } const o = S.acadDet || (S.acadDet = new Set()); if (d.open) o.add(d.dataset.id); else o.delete(d.dataset.id); }, true);   // 🎓 學院課卡「詳情」開著的記住（2026-12-09）
 const posterBtnHTML = c => `<button class="c-poster" data-act="poster-open" data-ids="${esc(c.id)}" aria-label="看海報：${esc(c.title)}">
     <img src="${esc(posterSrc(c.poster, 800))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-tag">🔍 看完整海報</span></button>`;
 const normTitle = t => String(t||'').replace(/[／]/g,'/').replace(/[\s　、，,.。:：!！?？「」『』（）()]/g,'').toLowerCase();
@@ -14482,6 +14564,10 @@ document.addEventListener('click', async e=>{
     case 'dep-refund': { const on = el.dataset.on === '1';
       if (on && !await confirmBox(`確定已經把保證金 NT$${(+el.dataset.fee).toLocaleString()} 退給「${el.dataset.name}」了嗎？\n退了之後他還是在班上，照常打卡。`, '已退')) break;
       el.disabled = true; try { await api.adminDepositRefund(el.dataset.aid, el.dataset.id, on); toast(on?'已標記退還':'已取消退還','ok'); QuickCache.dropPrefix('adm'); renderAdmin($('#main')); } catch(err){ el.disabled = false; toast(errText(err),'err'); } break; }
+    case 'acad-mon': { const o = S.acadMon || (S.acadMon = {}), m = el.dataset.m, main = $('#main'), low = el.classList.contains('mon-end'); o[m] = !o[m]; S.acadMonIn = o[m] ? m : '';   // 📂 衝刺班某個月：打開／往上收起來
+      const b = !o[m] && main.querySelector(`.mon-box[data-m="${m}"]`); if (b) { b.classList.add('up'); await new Promise(r => setTimeout(r, 160)); if (S.tab !== 'academy') break; }
+      drawAcademy(main, ACAD); if (low) monBack(m); break; }
+
     case 'acad-fold': { const o = S.acadOpen || (S.acadOpen = new Set()), id = el.dataset.id; if (o.has(id)) o.delete(id); else o.add(id); drawAcademy($('#main'), ACAD); break; }
     case 'reg-hide': regTopSet(true); break;
     case 'reg-unhide': regTopSet(false); break;
