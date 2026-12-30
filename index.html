@@ -1060,6 +1060,130 @@ body.play-on .bubbles{display:none}
 .acct-head .ah-name{font-size:22px;font-weight:800;line-height:1.3}
 .acct-head .ah-tw{font-size:15px;color:var(--muted)}
 .acct-head .ah-go{font-size:30px;color:var(--muted);line-height:1}
+/* ===== 🪪 資格認證（會員卡）2026-12-29 小秘書：「我收到錢。和對方的資格是由我確認的話，你幫我設計一個他的資格認證」 ===== */
+.card.qc{position:relative;overflow:hidden;padding:18px 16px 16px;border:2px solid #E3C265;text-align:center;
+  background:radial-gradient(120% 60% at 50% 0%,#FFF9E6 0%,rgba(255,249,230,0) 70%),linear-gradient(170deg,#FFFFFF 0%,#FCF7EA 60%,#F6EBCF 100%)}
+.card.qc::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,161,59,.42);border-radius:inherit;pointer-events:none}
+.card.qc.off{border-color:#CBD3DC;background:linear-gradient(170deg,#fff,#F3F5F8)}
+.card.qc.off::before{border-color:rgba(138,151,165,.35)}
+.qc-top{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:18px;color:#7A5A00;letter-spacing:.06em}
+.qc-top img{width:36px;height:36px;border-radius:50%}
+.qc.off .qc-top{color:#4C5A69}
+.qc-me{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;text-align:left}
+.qc-me .avatar{width:58px;height:58px;flex:0 0 58px}
+.qc-nm{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.qc-tw{font-size:15px;color:var(--muted);margin-top:2px}
+.qc-list{display:grid;gap:9px;text-align:left}
+.qc-q{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(122,90,0,.10),0 6px 16px rgba(122,90,0,.10)}
+.qc-seal{width:46px;height:46px;flex:0 0 46px}
+.qc-qt{flex:1;min-width:0}
+.qc-qt b{display:block;font-size:19px;font-weight:800;line-height:1.3;color:#2B2208;overflow-wrap:anywhere;text-wrap:balance}
+.qc-qt span{display:block;font-size:15px;color:#6B5A2A;margin-top:1px;overflow-wrap:anywhere}
+.qc-st{flex:0 0 auto;font-size:15px;font-weight:800;border-radius:999px;padding:4px 12px;background:linear-gradient(135deg,#F7DE94,#D9AE45);color:#4A3500;white-space:nowrap}
+.qc-q.no{background:rgba(255,255,255,.75);box-shadow:none;border:2px dashed #C3CCD6}
+.qc-q.no .qc-qt b{color:var(--text)}.qc-q.no .qc-qt span{color:var(--muted)}
+.qc-q.no .qc-st{background:var(--bad-soft);color:var(--bad)}
+.qc-q.wait{border-color:#E9BE62;background:#FFFBF0}.qc-q.wait .qc-st{background:#FBE3AE;color:#6B4700}
+.qc-by{font-size:15px;color:#7A6A3A;margin-top:12px}
+.qc-qr{display:flex;align-items:center;gap:16px;justify-content:center;width:100%;margin-top:14px;padding:14px 0 0;border:0;border-top:1px solid rgba(201,161,59,.35);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.qc-qr:active{transform:scale(.98)}
+.qc.off .qc-qr{border-top-color:var(--line)}
+.qc-qr .ticket-qr{width:132px;margin:0;flex:0 0 132px;padding:8px;overflow:hidden;border-radius:16px}
+.qc-qr .ticket-qr svg{display:block;transform:scale(1.16)}
+.qc-qr p{margin:0;font-size:17px;font-weight:700;line-height:1.55}
+.qc-qr p small{display:block;font-size:15px;font-weight:600;color:var(--brand);margin-top:4px}
+.qc>.btn{margin-top:14px}
+.qc-big{text-align:center}.qc-big .ticket-qr{width:min(80vw,330px)}.qc-big p{font-size:18px;font-weight:700;line-height:1.6;margin:0 0 4px}
+/* 我繳的、我交的 */
+.ql h3,.qp h3{margin:0 0 2px}
+.ql-r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ql-r:last-child{border-bottom:0;padding-bottom:2px}
+.ql-ic{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--brand-soft)}
+.ql-m{flex:1;min-width:0}.ql-m b{display:block;font-size:17px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ql-m span{display:block;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.ql-a{flex:0 0 auto;text-align:right}.ql-a b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.ql-a span{font-size:15px;font-weight:700;color:var(--ok);white-space:nowrap}.ql-a span.w{color:var(--pend)}.ql-a span.n{color:var(--bad)}.ql-a span.b{color:var(--muted)}
+.ql-empty{color:var(--muted);font-size:16px;line-height:1.6;padding:8px 0 2px}
+.ql-sk{height:58px;border-radius:14px;margin-top:10px}
+/* 收費制度 */
+.qp-r{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.qp-r:last-of-type{border-bottom:0}
+.qp-r b{font-size:18px;font-weight:800}.qp-r em{font-style:normal;font-size:20px;font-weight:800;color:#8A6100;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qp-r em small{font-size:15px;font-weight:700;margin-left:2px}
+.qp-r span{grid-column:1/-1;font-size:15px;color:var(--muted);line-height:1.55;margin-top:2px}
+.qp .link-btn{min-height:48px;width:100%}
+/* 首頁一行小提醒 */
+.qh{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 12px 10px 14px;min-height:58px;border:1px solid #EBCB7D;border-radius:18px;background:#FFF8E4;color:#4A3500;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(122,90,0,.08);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.qh:active{transform:scale(.98)}
+.qh-i{font-size:22px}.qh-t{flex:1;min-width:0;font-size:16px;line-height:1.4}.qh-t b{font-weight:800;display:block}
+.qh-g{flex:0 0 auto;font-size:15px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:8px 14px;white-space:nowrap}
+/* 功能選單最上面：名字下面直接寫目前的資格（2026-12-29 小秘書：「這裡最上面是不是 直接幫我多她目前的資格是什麼」「還有衝刺班」） */
+.card.acct-card{padding:0;overflow:hidden;border-radius:20px}
+.acct-card .acct-head{padding:10px 14px;gap:12px;background:none}
+.acct-q{display:flex;align-items:center;gap:8px;width:100%;padding:9px 14px 11px;border:0;border-top:1px solid #EAEFF6;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.acct-card button{-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease}
+.acct-card button:active{background:#F3F7FC}
+.acct-q em{font-style:normal;font-size:14px;color:var(--muted);flex:0 0 auto}
+.acct-q .aq-l{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.acct-q .ah-go{font-size:24px;line-height:1;color:var(--muted)}
+.aq{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 9px;border-radius:10px;background:linear-gradient(180deg,#FFF8E2,#FBEBBB);box-shadow:inset 0 0 0 1px #E9CF8A;font-size:15px;font-weight:800;color:#6A4708;white-space:nowrap}
+.aq small{font-size:14px;font-weight:700;color:#7F5B13}
+.aq.no{background:#fff;box-shadow:inset 0 0 0 1.5px #E3B5B5;color:var(--text)}.aq.no small{color:var(--bad)}
+.aq.wait{background:#FFFBF0;box-shadow:inset 0 0 0 1.5px #E9BE62;color:var(--text)}.aq.wait small{color:var(--pend)}
+/* 🏁 衝刺班標誌：放在名字旁邊，跟國旗差不多高（2026-12-29 小秘書：「跟國旗拿樣的大小 差不多」「有辦法寫衝刺班？」「長一點沒關係」「立體感」） */
+.sp-logo{display:inline-block;height:18px;width:auto;vertical-align:middle;flex:0 0 auto}
+.qc-nm .sp-logo{height:22px;margin-left:6px;position:relative;top:-.08em}
+@media (prefers-reduced-motion:reduce){.qh,.qc-qr{transition:none}}
+/* 後台：收帳・資格認證（2026-12-29） */
+.qa-bar{margin:0 0 12px}
+.qa-tabs{display:grid;grid-template-columns:1fr 1.45fr 1.2fr 1fr;gap:6px}
+.qa-tab,.qa-mon button{min-height:48px;border:0;border-radius:999px;padding:0 4px;background:#fff;color:var(--brand-dark);font:inherit;font-size:17px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(20,60,110,.08);transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.qa-tab:active,.qa-mon button:active{transform:scale(.97)}
+.qa-tab.on{background:var(--brand);color:#fff}
+.qa-mon{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.qa-mon button{flex:1;padding:0 10px;font-size:16px}.qa-mon button.on{background:var(--brand-soft);box-shadow:inset 0 0 0 2px var(--brand)}
+.qa-sheet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ok)}.qa-sheet.bad{color:var(--bad)}
+.qa-sheet button{min-height:40px;border:1px solid var(--brand-line);border-radius:999px;background:#fff;color:var(--brand-dark);font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}
+.py-box.gold{background:linear-gradient(135deg,#F9E7B0,#EDCF82)}.py-box.gold .n,.py-box.gold .a{color:#5E4300}.py-box.gold.on{border-color:#A97F1E}
+.py-gh.gold{background:linear-gradient(135deg,#D9AE45,#A97F1E 60%,#8A6410)}
+.py-gh.pend{background:linear-gradient(135deg,#D9972A,#A86E00 60%,#8A5A00)}
+.py-wrap.st-cert>.py-row{background:linear-gradient(135deg,#FFFDF6,#FBF3DC);border-left-color:#C9A13B}
+.py-row .py-item{font-size:15px;color:var(--text);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-cert .py-main{gap:5px}
+.qa-top{display:flex;align-items:baseline;gap:8px;justify-content:space-between}.qa-top .py-sub{flex:0 0 auto}
+.qa-chips{display:flex;gap:6px;flex-wrap:wrap}
+.qa-chip{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800;border-radius:999px;padding:3px 10px 3px 5px;background:linear-gradient(135deg,#FBEBBB,#EBCB7D);color:#4A3500;white-space:nowrap}
+.qa-chip svg{width:19px;height:19px;flex:0 0 19px}
+.qa-kind{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--brand-soft);align-self:center}
+.qa-kind button{min-height:40px;border:0;border-radius:999px;background:none;padding:0 14px;font:inherit;font-size:16px;font-weight:700;color:var(--brand-dark);cursor:pointer;touch-action:manipulation}
+.qa-kind button.on{background:#fff;box-shadow:0 1px 4px rgba(20,60,110,.18)}
+.py-km.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qs-g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.qs-g button,.qs-s button{min-height:58px;border:2px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:17px;font-weight:700;color:var(--text);cursor:pointer;touch-action:manipulation;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.qs-g button:active,.qs-s button:active{transform:scale(.97)}
+.qs-g button small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.qs-s{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.qs-g button.on,.qs-s button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.qs-b{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #E3C265;border-radius:16px;padding:12px 14px;margin-top:16px;background:linear-gradient(170deg,#FFFDF6,#FBF4E0)}
+.qs-b>div{display:flex;align-items:center;gap:10px;min-width:0;font-size:18px;font-weight:800}.qs-b .qc-seal{width:40px;height:40px;flex:0 0 40px}
+.qs-b small{display:block;font-size:14px;font-weight:600;color:#6B5A2A}.qs-b>b{flex:0 0 auto;font-size:21px;text-align:right;color:#5E4300;font-variant-numeric:tabular-nums}
+@media (min-width:560px){.qs-g{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:559px){.qa-kind{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.qa-kind button{min-height:46px}.qa-sheet button{flex:1 1 auto}.qa-sheet>span{flex:1 1 100%}}
+@media (min-width:1024px){
+  body.adm-desk.qa-on[data-asub="adminPay"] #main{grid-template-rows:auto auto auto minmax(0,1fr);grid-template-columns:minmax(410px,1fr) 2.2fr;gap:10px}
+  body.adm-desk[data-asub="adminPay"] .qa-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  body.adm-desk[data-asub="adminPay"] .qa-tabs{display:flex;gap:8px}
+  body.adm-desk[data-asub="adminPay"] .qa-tab{min-height:44px;padding:0 20px}
+  body.adm-desk[data-asub="adminPay"] .qa-mon{margin:0}
+  body.adm-desk[data-asub="adminPay"] .qa-mon button{min-height:44px;padding:0 16px}
+  body.adm-desk[data-asub="adminPay"] .qa-kind button{min-height:34px}
+  body.adm-desk[data-asub="adminPay"] .qa-sheet{margin-top:6px;gap:8px;flex-wrap:nowrap;white-space:nowrap;font-size:13px}
+  body.adm-desk[data-asub="adminPay"] .qa-sheet button{min-height:34px;font-size:13px;padding:0 10px}
+  body.adm-desk[data-asub="adminPay"] .qa-tools{position:relative}
+  body.adm-desk[data-asub="adminPay"] .qa-tools .py-key{border:0;padding:0;margin:0}
+  body.adm-desk[data-asub="adminPay"] .qa-tools .py-kh{padding-right:290px;align-items:center;min-height:42px}
+  body.adm-desk[data-asub="adminPay"] .qa-tools #py-q{position:absolute;right:14px;top:10px;width:270px;min-height:42px;height:42px;font-size:16px}
+}
 /* 2026-11-26 08:17 使用者：上面個人資料這一區縮小一點（看到就知道是自己，主要用下面的功能）→ 小一號、兩行就好 */
 .card.acct-head{padding:10px 14px;gap:12px;border-radius:20px}
 .acct-head .avatar{width:52px;height:52px;font-size:22px}
@@ -3622,6 +3746,15 @@ function mockFeeSum(){
   if (mode === 'remind') return { ...base, state:'trial', nextRemind:true, remind:{ month:nx, kind:'director', owe:300, until:nUntil, late:false, text:txt(nx, false, nUntil) } };
   return { ...base, state:'paid' };
 }
+/** 🪪 示範版：目前的資格（跟後端 77_Cert.gs 的 certHome_ 一樣的欄位；Demo.feeMode：visitor／due 沒繳、wait 等確認、remind 下個月可以繳、sprint 保證金沒繳） */
+function mockCerts(m){
+  if (!m || m.status === 'guest') return [];
+  const T = todayStr(), ym = T.slice(0,7), a = MockDB.activity, mode = S.role === 'admin' ? '' : Demo.feeMode, no = mode === 'visitor' || mode === 'due', end = k => ymd(new Date(+k.slice(0,4), +k.slice(5,7), 0));
+  const t = S.role === 'admin' ? '管理員' : m.title && MEMBER_TITLES[m.title] || '皇家主任', free = S.role === 'admin' || !!m.title;
+  const L = [{ k:'dir', t, st: no ? 'no' : mode === 'wait' ? 'wait' : 'ok', to: no || mode === 'wait' || free ? '' : end(Demo.year ? ymAddJs(ym, 12) : ym), month:ym, fee:300, until: no ? ym + '-07' : '', late: mode === 'visitor' }];
+  if (S.role !== 'admin' && a && mockJoined(m)) L.push({ k:'sprint', t:a.name, st: mode === 'sprint' ? 'no' : 'ok', to:a.end, fee:a.fee||2000, owe: mode === 'sprint' ? (a.fee||2000) : 0, got: mode === 'sprint' ? 0 : (a.fee||2000) });
+  return L;
+}
 const mockGuestLike = me => me.status === 'guest' || (Demo.feeMode === 'visitor' && S.role !== 'admin');
 function mockReactors(likes){ return [...likes.entries()].reverse().slice(0,40).map(([id,r])=>{ const m = MockDB.byId[id] || { name:'（已離開）', color:'#8A97A5' }; return { id, r, name:m.name, avatarUrl:m.avatarUrl||'', color:m.color }; }); }
 function mockCounts(m){ const c={}; m.forEach(t=>{ c[t]=(c[t]||0)+1; }); return c; }
@@ -3656,11 +3789,11 @@ const MockApi = {
   async getHome(){ await this._wait(); const me=this._me(), joined = mockJoined(me), T = todayStr();
     if (me.status==='guest') return { feedOpen:false, me:{ ...mockMe(me), role:'guest', status:'guest' }, guest:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null,   // 👥 訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:null, texts: { ...(MockDB.texts || {}) } };
-    if (Demo.feeMode === 'visitor' && S.role !== 'admin') return { feedOpen:false, me:mockMe(me), guest:true, visitor:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null, paid: Demo.paid || [],   // 💳 示範版：沒繳場地費＝訪客
+    if (Demo.feeMode === 'visitor' && S.role !== 'admin') return { certs: mockCerts(me), feedOpen:false, me:mockMe(me), guest:true, visitor:true, guestFee:MockDB.guestFee||100, activity:null, acts:[], joined:false, reg:null, todayDone:false, progress:null, paid: Demo.paid || [],   // 💳 示範版：沒繳場地費＝訪客
       honors:[], dreams:[], teamCount:0, links: MockDB.links.filter(l=>l.kind==='notice' && !l.hidden).map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', badges:{}, fee:mockFeeSum(), texts: { ...(MockDB.texts || {}) } };
     if (Demo.feeBlocked) return { me:mockMe(me), activity:null, joined:false, reg:null, todayDone:false, progress:null, honors:[], dreams:[], teamCount:0, links:[], badges:{},   // 示範版：沒繳月費（測試用）
       fee:{ state:'blocked', month:T.slice(0,7), fee:300, dueDay:5, next:{ month:ymAddJs(T.slice(0,7),1), state:'none' } }, feeLocked:true, feedOpen: mockFeedOpen(me) };
-    return { me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), paid: Demo.paid || [], todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
+    return { certs: mockCerts(me), me:mockMe(me), feedOpen: mockFeedOpen(me), basic: !!(Demo.basic && S.role !== 'admin' && !mockJoined(me)), activity:MockDB.activity, joined, reg:mockRegStatus(me), paid: Demo.paid || [], todayDone: MockDB.posts.some(p=>p.authorId===me.id && p.status==='active' && !p.courseId && p.actionDate===T),
       progress: joined ? computeDays(me.id, MockDB.activity) : null, honors:mockHonorBoard().strip, dreams:mockDreamsHome(), teamCount: mockDownline(me.id).length,
       links: MockDB.links.map(l=>({...l})), marquee: MockDB.marqueeMode || 'v', marqueeTimes: MockDB.marqueeTimes || 'loop', marqueeNext: MockDB.marqueeNext || 'Y', texts: { ...(MockDB.texts || {}) },   // 示範版：切換管理員檢視時不重拿首頁，所以全部給（夥伴畫面本來就只顯示開放中的）
       ...(Demo.feeMode && S.role !== 'admin' ? { fee: mockFeeSum() } : {}),   // 💳 示範版：寬限中、月底提醒
@@ -4000,6 +4133,24 @@ const MockApi = {
     t.checkedInAt = Date.now();
     return { result:'ok', member:who, paidNow:!!payNow && fee>0, fee, at:t.checkedInAt };
   },
+  async cardMine(){ await this._wait(); const me = this._me(), certs = mockCerts(me), T = todayStr(), ym = T.slice(0,7), dir = certs.find(c=>c.k==='dir'), sp = certs.find(c=>c.k==='sprint'), log = [], ago = n => ymd(new Date(parseYmd(T).getTime() - n*864e5));   // 🪪 示範版：會員卡
+    if (dir && dir.st === 'wait') log.push({ k:'fee', from:ym, to:ym, st:'wait', date:ago(0), amount:300, method:'transfer', last5:'27183' });
+    if (dir && dir.st === 'ok' && dir.to) log.push({ k:'fee', from:ym, to:dir.to.slice(0,7), st:'ok', date:ago(1), amount: Demo.year ? 3900 : 300, method:'transfer', last5:'' });
+    if (me.status !== 'guest') log.push({ k:'trip', t:'護照', trip:'沖繩團', st:'ok', date:ago(2), amount:0, method:'' });
+    if (sp && sp.st === 'ok') log.push({ k:'act', t:sp.t + '・保證金', st:'ok', date:ago(7), amount:sp.got, method:'cash', last5:'' });
+    MockDB.tickets.filter(t=>t.memberId===me.id && t.status==='active').forEach(t=>{ const c = MockDB.courses.find(x=>x.id===t.courseId) || {}, v = mockTicketView(t, false);
+      if (t.paidAt) log.push({ k:'one', t:'單堂課程', course:c.title||'', cdate:c.date||'', st:'ok', date:ymd(new Date(t.paidAt)), amount:t.paidAmount, method:t.payMethod });
+      else if (v.fee && c.date >= T) log.unshift({ k:'one', t:'單堂課程', course:c.title||'', cdate:c.date||'', st:'no', date:'', amount:v.fee });
+      if (me.status === 'guest' && c.date >= T) certs.push({ k:'one', t:'單堂', course:c.title||'', to:c.date, st:t.paidAt?'ok':'no', fee:v.fee }); });
+    const ok = certs.some(c=>c.st==='ok'), a = MockDB.activity;
+    return { today:T, name:me.name, certs, ok, by: ok && log.some(x=>x.st==='ok') ? ago(1) : '', log, price:{ start: ym.slice(0,4) + '-01', fee:300, guest:MockDB.guestFee||100, sprint: a && a.fee ? { name:a.name, fee:a.fee, from:a.start, to:a.end, step:a.refundStep||0, one:0 } : null }, guest: me.status === 'guest' }; },
+  async adminCertList(activityId, month){   // 🪪 示範版：後台收帳・資格認證
+    const T = todayStr(), base = T.slice(0,7), m = month || base, pay = await this.adminPayList(activityId), fee = await this.adminFeeList(m), guest = await this.adminGuestList(), cert = {};
+    fee.enforce = true; fee.start = base; fee.rows.forEach(r=>{ const ok = r.free || ['paid','exempt'].includes(r.state), n = r.cell && r.cell.includes('3600') && !r.cov[m] ? 11 : 0; let k = base; if (ok && !n) while (r.cov[ymAddJs(k,1)] === 'paid') k = ymAddJs(k,1);
+      if (n) k = ymAddJs(base, n); cert[r.id] = { st: ok ? 'ok' : r.state === 'pending' ? 'wait' : 'no', to: ok && !r.free ? ymd(new Date(+k.slice(0,4), +k.slice(5,7), 0)) : '', next: ok ? ymAddJs(k,1) : base, free: !!r.free, at: ok && !r.free ? (r.cell && !r.cov[m] ? (r.cell.includes('12/15') ? (+T.slice(0,4)-1) + '-12-15' : base + '-03') : T) : '' };
+      if (!ok && r.state !== 'pending') { r.state = 'due'; r.until = base + '-07'; } });
+    guest.guests.forEach(g=>g.tickets.forEach(t=>{ const x = MockDB.tickets.find(y=>y.ticketId===t.ticketId); t.paidAt = x && x.paidAt || null; }));
+    return { today:T, base, month:m, months:[base, ymAddJs(base,1), ymAddJs(base,2)], pay, fee, guest, cert }; },
   async getFee(){ await this._wait(); const T = todayStr(), ym = T.slice(0,7), nx = ymAddJs(ym,1);
     if (Demo.feeMode) { const sm = mockFeeSum(); return { summary:sm, fee:300, dueDay:7, payInfo:'請轉帳到：○○銀行（012）帳號 1234-5678-9012，或把現金交給管理員。',
       months:[{month:ym,state:sm.state==='trial'?'trial':sm.state==='paid'?'paid':'none',method:'',last5:''},{month:nx,state:'none',method:'',last5:''}] }; }
@@ -4634,6 +4785,8 @@ const GasApi = {
   adminCheckin(courseId, code, payNow, method){ return this.call('admin.checkin', {courseId, code, payNow:!!payNow, method}, {retry:1}); },
   adminDashboard(activityId){ return this.call('admin.dashboard', activityId ? {activityId} : {}); },
   getFee(){ return this.call('fee.get', {}); },
+  cardMine(){ return this.call('card.mine', {}); },   // 🪪 會員卡：我的資格認證、我繳的、收費制度（2026-12-29）
+  adminCertList(activityId, month){ return this.call('admin.cert.list', { ...(activityId ? {activityId} : {}), ...(month ? {month} : {}) }); },   // 🪪 後台收帳・資格認證
   payNoteSeen(ids){ return this.call('paynote.seen', { ids }); },   // ✅「已收到」小卡看過了（2026-12-29）
   adminTree(){ return this.call('admin.tree', {}); },
   adminRoster(){ return this.call('admin.roster', {}); },
@@ -4732,7 +4885,7 @@ const QC_DROP = {
   'admin.course.save':['courses','admcourses'], 'admin.course.hide':['courses','admcourses'],
   'admin.link.save':['admlinks'], 'admin.link.hide':['admlinks'], 'admin.link.move':['admlinks']
 };
-const QC_ADMIN_READS = ['admin.sim.list','admin.pay.list','admin.guest.list','admin.walk.probe','admin.manual.fastPut','admin.manual.fastDone','admin.walk.list','admin.security.get','admin.dashboard','admin.member','admin.course.tickets','admin.reg.list','admin.roster','admin.tree','admin.fee.list','admin.course.all','admin.link.all'];   // 只是「看」：不要清掉暫存（2026-11-24 使用者：後台會 LAG）
+const QC_ADMIN_READS = ['admin.cert.list','admin.sim.list','admin.pay.list','admin.guest.list','admin.walk.probe','admin.manual.fastPut','admin.manual.fastDone','admin.walk.list','admin.security.get','admin.dashboard','admin.member','admin.course.tickets','admin.reg.list','admin.roster','admin.tree','admin.fee.list','admin.course.all','admin.link.all'];   // 只是「看」：不要清掉暫存（2026-11-24 使用者：後台會 LAG）
 const QuickCache = {
   mem: {}, busy: {}, at: {},
   key(k){ return 'qc:' + ((S.me && S.me.id) || '_') + ':' + k; },
@@ -5601,7 +5754,7 @@ const FEE_WHAT = '<div class="fee-what"><div>✅ APP 全部功能：上課、回
    能按的：看動態（照片、影片、留言、誰按心情）、更新、皇家學院報名／取消、看入場 QR、海報、公告、登出。後端也只開放這些（95_Guest.gs）。 */
 let GUEST_ON = true;    // 2026-11-30 01:40 使用者看完說「可以，你去吧」→ 打開。   // 入口開關：使用者看過畫面、說可以才打開（登入頁按鈕、申請時切換、後台卡片）。後端第 53 版以後才有訪客功能
 const GUEST_OK = new Set(['hseg','life-open','hm-news','hm-nwtab','hm-reload','drive-view','ap-kind','login-guest','show-more','photo','video-play','comments','rx-who','feed-refresh','feed-more','more-hint','logout','logout-all','back','app-reload','notice-open',
-  'poster-open','g-reg','g-cancel','my-ticket','acad-fold']);
+  'poster-open','g-reg','g-cancel','my-ticket','acad-fold', 'member-card','card-qr']);   // 會員卡（資格認證）：訪客、沒繳場地費的主任也打得開（2026-12-29）
 const FEE_LOCK_OK = new Set(['fee-open','show-more','photo','video-play','comments','rx-who','feed-refresh','logout','logout-all','more-hint']);
 const VISITOR_OK = new Set([...GUEST_OK, 'fee-open', 'push-on', 'push-off', 'push-go', 'news-open']);   // 💳 沒繳場地費的主任（訪客）：訪客能按的＋繳費、開啟提醒、如新專區
 /** 💳 訪客按到上鎖的功能：說明繳了就恢復，可以直接繳 */
@@ -5683,7 +5836,9 @@ async function openFeeSheet(){
     if (dep) return;
     feeFormBind(bg.querySelector('#fee-form'), info, F, draw, async r => {
       if ((S.feeLocked || S.visitor) && r.summary && r.summary.state !== 'blocked') { toast('已送出，等管理員確認；功能都打開了','ok'); setTimeout(() => location.reload(), 900); return; }
-      info = r; S.fee = r.summary; toast('已送出，等管理員確認','ok'); QuickCache.dropPrefix('home'); draw(); if (S.tab==='account' && !S.sub) renderAccount($('#main')); });
+      info = r; S.fee = r.summary; toast('已送出，等管理員確認','ok'); QuickCache.dropPrefix('home'); QuickCache.dropPrefix('card'); draw();
+      const dc = certDir(); if (dc && dc.st === 'no' && (r.months || []).some(m => m.month === dc.month && m.state === 'pending')) dc.st = 'wait';   // 🪪 目前的資格：等確認
+      if (S.tab==='account' && !S.sub) renderAccount($('#main')); else if (S.sub==='memberCard') renderMemberCard($('#main')); else if (S.tab==='home' && !S.sub) { const q = $('.qh'); if (q) q.outerHTML = feeBannerHTML(); } });
   };
   bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); feeSheetOpen = false; } });
   document.body.appendChild(bg); draw();
@@ -5699,15 +5854,7 @@ function adminPeekAfter(before){
     if (b) b.outerHTML = html || ''; else if (html && $('#main')) $('#main').insertAdjacentHTML('afterbegin', html); }
   if (S.newApplicants > before) toast(`有 ${S.newApplicants} 位新夥伴申請加入`, 'ok');
 }
-/** 首頁最上面的提醒：這個月還沒繳（還在期限內）、月底提醒下個月 */
-function feeBannerHTML(){
-  const f = S.fee; if (!f || f.state==='off') return '';
-  const r = f.remind, btn = k => k === 'sprint' ? '怎麼繳' : '繳場地費';
-  if (f.state==='due' && !f.quiet) return `<div class="notice err fee-banner"><span><span class="fb-t">💳 ${feeWhat(f)}還沒繳</span>，${f.until ? feeMD(f.until) : f.dueDay + ' 號'} 前要繳喔</span><button class="btn btn-sm btn-primary" data-act="fee-open">${btn(f.kind)}</button></div>`;
-  if (f.state==='owe' && r) return `<div class="notice err fee-banner"><span><span class="fb-t">💳 ${feeWhat(f)}還沒繳</span>，${f.until ? feeMD(f.until) + ' 已過，' : ''}記得繳喔</span><button class="btn btn-sm btn-primary" data-act="fee-open">繳場地費</button></div>`;   // 💳 2026-12-29 衝刺班：只提醒、不變訪客
-  if (f.nextRemind && r) return `<div class="notice ${r.kind === 'sprint' || r.dep ? 'err' : 'info'} fee-banner"><span>💳 ${esc(r.text.replace(/^記得繳\s*/, ''))}，記得繳喔</span><button class="btn btn-sm btn-outline" data-act="fee-open">${btn(r.kind)}</button></div>`;
-  return '';
-}
+/* 首頁最上面的提醒：改成一行小提醒，點了到會員卡（feeBannerHTML 移到 renderMemberCard 那一段；2026-12-29） */
 /** 💳 每天打開 APP 第一次：跳「皇家小幫手提醒您：記得繳…」（推播的小卡已經跳過就不再跳） */
 function feeDailyPop(){
   const r = S.fee && S.fee.remind;
@@ -5795,7 +5942,7 @@ function feePersonSheet(d, r, onDone){
   });
   document.body.appendChild(bg); draw();
 }
-async function adminFeeSheet(month){
+async function adminFeeSheet(month, onClose){
   let d; try { d = await api.adminFeeList(month); } catch(err){ return toast(errText(err),'err'); }
   const bg = document.createElement('div'); bg.className='sheet-bg';
   const order = { blocked:0, none:1, owe:1, due:2, pending:3, paid:4, sprint:5, exempt:6, trial:7, off:8 };
@@ -5835,7 +5982,7 @@ async function adminFeeSheet(month){
         ${late?'<button class="btn btn-outline mt" data-copy>複製「還沒繳」的名單</button>':''}</div></div>`;
   };
   bg.addEventListener('click', async e=>{
-    if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); return; }
+    if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); if (onClose) onClose(); return; }
     const mb = e.target.closest('[data-m]'); if (mb) { try { d = await api.adminFeeList(mb.dataset.m); draw(); } catch(err){ toast(errText(err),'err'); } return; }
     if (e.target.closest('[data-copy]')) { const t = d.rows.filter(r=>['none','blocked','due','owe'].includes(r.state)).map(r=>r.name).join('\n'); try { await navigator.clipboard.writeText(t); toast('已複製','ok'); } catch(_){ toast(t); } return; }
     const rl = e.target.closest('[data-reload]');
@@ -6278,7 +6425,7 @@ async function homeRefresh(){
   else await loadFeed(true);
   return false;
 }
-function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.visitor=!!h.visitor; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); document.body.classList.toggle('visitor-on', S.visitor); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.paid=h.paid||[]; if (S.paid.length) paidPopSoon(900); S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
+function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; document.body.classList.toggle('basic-on', S.basic); S.guest=!!h.guest; S.visitor=!!h.visitor; S.guestFee=h.guestFee||100; document.body.classList.toggle('guest-on', S.guest); document.body.classList.toggle('visitor-on', S.visitor); S.me=h.me; S.act=h.activity; S.fee=h.fee||null; S.certs=h.certs||[]; S.feeLocked=!!h.feeLocked; S.newApplicants=h.newApplicants||0; S.paid=h.paid||[]; if (S.paid.length) paidPopSoon(900); S.badges=h.badges||null; S.progress=h.progress; S.honors=h.honors||[]; S.dreams=h.dreams||[]; S.links=h.links||[]; S.marquee=h.marquee==='h'?'h':'v'; S.marqueeTimes=h.marqueeTimes==='3'?'3':'loop'; S.marqueeNext = h.marqueeNext !== 'N';
   S.acts = h.acts || []; S.joined = h.joined !== false; S.lockFrom = h.lockFrom || '2027-01-01'; S.reg = h.reg || null; S.teamCount = h.teamCount || 0; S.todayDone = h.todayDone != null ? !!h.todayDone : !!(h.progress && h.progress.todayDone); if (h.texts) setTexts(h.texts); setTopTitle(); setTimeout(() => nextLoad(), 1200); }
 /** 底部第二顆按鈕：有參加進行中的衝刺班＝「我的進度」；其他人（或活動結束後）＝「我的成長」 */
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
@@ -8061,6 +8208,7 @@ function renderGuestAccount(main){
   main.innerHTML = `<div class="card center g-acct">${avatarHTML(me,'xl')}<div class="g-name">${esc(me.name)}</div><div class="pill gray">👥 一般訪客</div>
       <div class="muted mt">可以看如新、皇家的活動訊息，報名皇家學院的課程。</div>
       <button class="btn btn-primary mt" data-act="tab" data-tab="academy">📚 我報名的課程</button>
+      <button class="btn btn-ghost mt" data-act="member-card">🪪 會員卡・我繳的費用</button>
       <button class="btn btn-outline mt" data-act="logout">登出</button></div>`;
 }
 function renderAcademy(main){
@@ -9355,10 +9503,8 @@ function renderAccount(main){
   if (S.guest) return renderGuestAccount(main);   // 👥 訪客：只有名字和登出
   const me = S.me, admin = me.role==='admin';
   main.innerHTML = `
-    <button class="card acct-head" data-act="acct-settings">${avatarHTML(me,'lg')}<span class="ah-t">
-      <span class="ah-l1"><span class="ah-name">${esc(me.name)}${badgeHTML(me.id)}</span>${admin?'<span class="pill ok">👑 管理員</span>':''}${me.title&&MEMBER_TITLES[me.title]?`<span class="pill gold-pill">${MEMBER_TITLES[me.title]}</span>`:''}</span>
-      <span class="ah-tw">${NU_IC}${me.tw ? '如新帳號&ensp;'+esc(me.tw) : '如新帳號　還沒填'}</span></span><span class="ah-go" aria-hidden="true">›</span></button>
-    ${S.fee && (!['exempt','trial','off','sprint'].includes(S.fee.state) || S.fee.nextRemind) ? `<button class="card entry-card one-row" data-act="fee-open"><span>💳 皇家主任場地費</span><span class="muted">${S.fee.nextRemind && ['paid','pending','trial','exempt','sprint'].includes(S.fee.state) ? monthZh(S.fee.next.month) + ' ' + feePill('none') : monthZh(S.fee.month) + ' ' + feePill(S.fee.state)} ›</span></button>` : ''}
+    ${acctHeadHTML(me, admin)}
+    ${!certsNow().length && S.fee && (!['exempt','trial','off','sprint'].includes(S.fee.state) || S.fee.nextRemind) ? `<button class="card entry-card one-row" data-act="fee-open"><span>💳 皇家主任場地費</span><span class="muted">${S.fee.nextRemind && ['paid','pending','trial','exempt','sprint'].includes(S.fee.state) ? monthZh(S.fee.next.month) + ' ' + feePill('none') : monthZh(S.fee.month) + ' ' + feePill(S.fee.state)} ›</span></button>` : ''}
     <div class="card app-card"><div class="app-grid" id="app-grid">${appTilesHTML()}</div>
       <button class="link-btn tiles-edit-link" data-act="tiles-edit">↕ 排列圖示</button>
       <div class="tile-bar hidden" id="tile-bar"><div class="muted">按住圖示，拖到想放的位置。<br>或先點一個，再點要放的位置。</div>
@@ -10145,7 +10291,7 @@ const BASIC_TILES = ['news', 'tickets', 'card', 'settings', 'rules', 'nushop'];
 const BASIC_NO = new Set(['compose-today', 'share-course', 'rc-open', 'scope', 'vote-open', 'vote-tile', 'team', 'honors', 'dreams', 'walk-open', 'play-open',
   'health-open', 'venue-open', 'manual-open', 'catalog-open', 'trip-open', 'hsr-open', 'my-rank', 'm3-open']);
 function basicTile(x){
-  if (S.visitor) return x.key === 'news' ? x : { ...x, act:'visitor-lock', href:'', k:'', tag:'🔒', off:false, lk:true };   // 💳 沒繳場地費：如新專區照常，其他上鎖，點了說明怎麼繳
+  if (S.visitor) return x.key === 'news' || x.key === 'card' ? x : { ...x, act:'visitor-lock', href:'', k:'', tag:'🔒', off:false, lk:true };   // 💳 沒繳場地費：如新專區照常，其他上鎖，點了說明怎麼繳
   return S.basic && !BASIC_TILES.includes(x.key) ? { ...x, act:'basic-lock', href:'', k:'', tag:'🔒', off:false, lk:true } : x; }
 async function basicLocked(){
   const r = S.reg;
@@ -11332,17 +11478,124 @@ function renderSettings(main){
       <button class="btn btn-outline mt" data-act="logout">登出</button>
       <button class="link-btn danger mt" data-act="logout-all">換手機或不放心？登出所有裝置</button></details>`;
 }
-/** 會員卡（2026-11-25 使用者：每人一個專屬條碼，以後報到、取票都掃這個）
- *  QR 裡只有系統編號＋防偽碼，沒有 TW、姓名；卡上給本人看的是「如新帳號 TW…」（09:33 使用者指定寫法；同戶別的 B 只在後台）。 */
+/* =====================================================================
+   🪪 資格認證（會員卡）2026-12-29
+   認證＝收款紀錄算出來的（後端 77_Cert.gs）：她在場地費試算表寫了、或在收帳表按收到，就是已認證。
+   S.certs：首頁帶回來的簡表（功能選單名字下面、首頁一行提醒）；會員卡頁再拿一次完整的（我繳的、收費制度）。
+   ===================================================================== */
+const QSEAL = (on = true) => { const pts = []; for (let i = 0; i < 32; i++) { const r = i % 2 ? 20.2 : 23, a = Math.PI * i / 16; pts.push((24 + r * Math.cos(a)).toFixed(2) + ',' + (24 + r * Math.sin(a)).toFixed(2)); }
+  return on ? `<svg class="qc-seal" viewBox="0 0 48 48" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="#D3A638"/><polygon points="${pts.join(' ')}" fill="#FFF3C9" opacity=".38" transform="translate(2.4 2.4) scale(.9)"/><circle cx="24" cy="24" r="17.6" fill="#CB9A2B"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4"/><path d="M16.5 24.5l5.2 5.2 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    : `<svg class="qc-seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#B4BFCA" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M24 15v11M24 32.2v.1" stroke="#8A97A5" stroke-width="4" stroke-linecap="round"/></svg>`; };
+const SP_LOGO = 'data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjYgMjAiIHdpZHRoPSIxMzIwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InBmIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkY4QTVDIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNFRTNCMzEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBODBDMjgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icHMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4QTVBMTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1RTNBMDYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icHIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY4REMiLz48c3RvcCBvZmZzZXQ9IjAuMyIgc3RvcC1jb2xvcj0iI0ZGRDc2NiIvPjxzdG9wIG9mZnNldD0iMC42MiIgc3RvcC1jb2xvcj0iI0M5OEExQiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y2Q0Y2QiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMDgiLz48L2xpbmVhckdyYWRpZW50PjxnIGlkPSJ3ZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA4LjkpIHNrZXdYKC04KSB0cmFuc2xhdGUoMCAtOC45KSI+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkuNDAgMTMuOTUpIHNjYWxlKDAuMDEzMyAtMC4wMTMzKSIgZD0iTTcyNyA4MDFIOTU0VjY4M0g3MjdaTTcxMiA1NDVIOTc1VjQyNUg3MTJaTTI5NiA2NzRINzA5VjU3MkgyOTZaTTMxMyAyMDJINjg5VjEwN0gzMTNaTTQ0OCA3NjggNTUyIDc4NVYxN0g0NDhaTTM5NiAzNTFWMzEzSDYwMVYzNTFaTTM5NiA0NThWNDIxSDYwMVY0NThaTTMwNSA1MzRINjk2VjIzOEgzMDVaTTI4NyA1NlEzNDAgNTggNDA4IDYxUTQ3NiA2NCA1NTEgNjhRNjI2IDcyIDcwMiA3NUw3MDEgLTIwUTYzMCAtMjUgNTU4IC0zMFE0ODcgLTM0IDQyMCAtMzhRMzU0IC00MiAyOTkgLTQ1Wk02NDAgODQzIDcwMSA3NDhRNjQ2IDczNiA1ODEgNzI4UTUxNiA3MjAgNDQ5IDcxNlEzODIgNzExIDMyMCA3MTBRMzE4IDcyOSAzMTAgNzU2UTMwMSA3ODIgMjkzIDgwMVEzNTMgODA1IDQxNiA4MTBRNDc5IDgxNiA1MzggODI0UTU5NiA4MzMgNjQwIDg0M1pNNzg0IDQ4MEg5MDdWNDRROTA3IDEgOTAwIC0yNlE4OTIgLTU0IDg2NSAtNjlRODM5IC04NCA4MDYgLTg4UTc3MiAtOTIgNzI4IC05MlE3MjYgLTY2IDcxNiAtMzBRNzA3IDYgNjk2IDMzUTcxOCAzMiA3NDAgMzJRNzYyIDMyIDc2OSAzMlE3NzcgMzIgNzgwIDM1UTc4NCAzOCA3ODQgNDVaTTE4MSA4NTMgMzAwIDgwOFEyNTggNzQyIDE5OCA2NzZRMTM5IDYwOSA4MSA1NjJRNzQgNTc2IDYyIDU5NVE1MSA2MTQgMzggNjMzUTI2IDY1MiAxNiA2NjRRNDcgNjg4IDc4IDcyMFExMTAgNzUzIDEzOCA3ODhRMTY1IDgyMyAxODEgODUzWk0xOTUgNjM5IDMxMCA1OThRMjgyIDUzOCAyNDQgNDc0UTIwNSA0MTEgMTYzIDM1NFExMjEgMjk3IDc5IDI1NFE3MyAyNjkgNjAgMjkyUTQ4IDMxNSAzNCAzMzhRMjEgMzYyIDEwIDM3NlE2MiA0MjUgMTEyIDQ5NlExNjIgNTY2IDE5NSA2MzlaTTEyOCA0MTAgMjQ4IDUzMFY1MjlWLTkzSDEyOFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMy4xMCAxMy45NSkgc2NhbGUoMC4wMTMzIC0wLjAxMzMpIiBkPSJNNDEgNzQ3SDU2MFY2MjlINDFaTTI0NCA4NDNIMzY1Vi04OUgyNDRaTTQzOSA1NjRINTU0VjM3NFE1NTQgMzQwIDU0NyAzMThRNTQwIDI5NyA1MTggMjg0UTQ5NyAyNzEgNDcxIDI2OFE0NDUgMjY1IDQxMSAyNjVRNDA4IDI4OSA0MDAgMzE4UTM5MSAzNDYgMzgxIDM2N1EzOTYgMzY2IDQxMCAzNjZRNDI0IDM2NiA0MjkgMzY3UTQzNSAzNjcgNDM3IDM2OVE0MzkgMzcxIDQzOSAzNzdaTTI1MyAzNDkgMzM5IDMwNlEzMDkgMjQxIDI2OCAxNzRRMjI4IDEwNyAxODAgNDhRMTMyIC0xMCA4MCAtNDlRNzEgLTIyIDUyIDEzUTM0IDQ4IDE4IDczUTY2IDEwNSAxMTAgMTUwUTE1NSAxOTYgMTkyIDI0OFEyMzAgMzAwIDI1MyAzNDlaTTM0NSAyNzNRMzU5IDI2NyAzODIgMjU0UTQwNSAyNDEgNDMyIDIyNVE0NTggMjA5IDQ4NCAxOTNRNTExIDE3NyA1MzIgMTY0UTU1MyAxNTIgNTYzIDE0NUw0OTQgMzBRNDc0IDQ4IDQ0NiA3MlE0MTggOTUgMzg3IDExOVEzNTYgMTQzIDMyOCAxNjRRMzAwIDE4NiAyNzggMjAxWk02NiA1NjRINDgxVjQ1MEgxODBWMjc3SDY2Wk01OTkgNzQ3SDcyNVYxNzhINTk5Wk04MTAgODMySDkzOFY2NFE5MzggMTAgOTI2IC0yMFE5MTUgLTUwIDg4NCAtNjVRODUzIC04MiA4MDYgLTg3UTc1OSAtOTIgNjk0IC05MVE2OTIgLTcyIDY4NSAtNDhRNjc4IC0yMyA2NzAgMlE2NjEgMjYgNjUyIDQ0UTY5NCA0MiA3MzIgNDJRNzcxIDQxIDc4NiA0MlE3OTkgNDIgODA0IDQ3UTgxMCA1MiA4MTAgNjVaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDYuODAgMTMuOTUpIHNjYWxlKDAuMDEzMyAtMC4wMTMzKSIgZD0iTTYwNiA3OTNIOTU0VjY3M0g2MDZaTTU1MyA2MUg5NjlWLTYxSDU1M1pNNjE3IDQ0MEg5NDRWMzIySDYxN1pNNzI4IDc0NUg4NTRWMEg3MjhaTTQ3MCA4NTJINTg3VjQxNVE1ODcgMzM3IDU4MCAyNjRRNTcyIDE5MiA1NTAgMTI3UTUyOSA2MiA0ODYgNlE0NDMgLTQ5IDM3MSAtOTNRMzYzIC03OSAzNDggLTYwUTMzNCAtNDIgMzE4IC0yNVEzMDIgLTggMjg5IDJRMzUwIDM4IDM4NiA4NFE0MjIgMTI5IDQ0MCAxODJRNDU4IDIzNCA0NjQgMjk0UTQ3MCAzNTMgNDcwIDQxNVpNMzUgNzkzSDM0MlY2NzNIMzVaTTQ0IDQ2NkgzMThWMzQ4SDQ0Wk0xNSAxMDZRNzcgMTE2IDE2MCAxMzRRMjQ0IDE1MSAzMjkgMTY5TDM0MiA1M1EyNjUgMzQgMTg1IDE2UTEwNSAtMiAzOCAtMTdaTTEyNSA3NDRIMjQ2Vjk5TDEyNSA4MFpNMzA5IDU5MSA0MDYgNjI5UTQyNyA1OTIgNDUwIDU1MFE0NzIgNTA3IDQ5MSA0NjdRNTEwIDQyNyA1MjIgMzk1TDQyMSAzNDlRNDEwIDM4MiAzOTIgNDI0UTM3MyA0NjUgMzUyIDUwOVEzMzAgNTUzIDMwOSA1OTFaIi8+PC9nPjxsaW5lYXJHcmFkaWVudCBpZD0idGYiIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDOURCRjUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYmQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNDOEQ2RUMiLz48c3RvcCBvZmZzZXQ9IjAuNCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0FGQzBEQyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJmciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRjBBMCIvPjxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjRkZEMDREIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjI5QTFBIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImZsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGQkQwIi8+PHN0b3Agb2Zmc2V0PSIwLjQiIHN0b3AtY29sb3I9IiNGRkQyM0YiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRjZBMUYiLz48L2xpbmVhckdyYWRpZW50PjxnIGlkPSJyayIgc3Ryb2tlPSJub25lIj48cGF0aCBkPSJNLTIuNzAwLjYtNS43MDAgNC4yMDAtNS4xMDAgNy0yLjIwMCA1ek0yLjcwMC42IDUuNzAwIDQuMjAwIDUuMTAwIDcgMi4yMDAgNXpNMC05LjQwMEMyLjcwMC03IDMuNzAwLTMuNTAwIDMuNDAwLS4yIDMuMjAwIDIuMjAwIDIuNzAwIDQgMi4yMDAgNS40MDBoLTQuNDAwQy0yLjcwMCA0LTMuMjAwIDIuMjAwLTMuNDAwLS4yLTMuNzAwLTMuNTAwLTIuNzAwLTcgMC05LjQwMHoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExIDguNDAwKSByb3RhdGUoNDIpIHNjYWxlKC44OCkiLz48L2c+PC9kZWZzPjxyZWN0IHg9Ii4zIiB5PSIyIiB3aWR0aD0iNjUuNCIgaGVpZ2h0PSIxNy44MDAiIHJ4PSI1IiBmaWxsPSJ1cmwoI3BzKSIvPjxyZWN0IHg9Ii4zIiB5PSIuMiIgd2lkdGg9IjY1LjQiIGhlaWdodD0iMTcuNjAwIiByeD0iNSIgZmlsbD0idXJsKCNwcikiLz48cmVjdCB4PSIxLjE1MCIgeT0iMS4wNTAiIHdpZHRoPSI2My43IiBoZWlnaHQ9IjE1LjkwMCIgcng9IjQuMjAwIiBmaWxsPSJ1cmwoI3BmKSIvPjxwYXRoIGQ9Ik01LjIwMCAxLjUwMGg1NS42YTMuNzAwIDMuNzAwIDAgMCAxIDMuNzAwIDMuNzAwdjEuMzAwYy0xOS44IDIuMjAwLTM5LjYgMS45MDAtNjMuMCAuM1Y1LjIwMGEzLjcwMCAzLjcwMCAwIDAgMSAzLjcwMC0zLjcwMHoiIGZpbGw9InVybCgjcGcpIi8+PGcgZmlsbD0iIzZFMDQxOCIgc3Ryb2tlPSIjNkUwNDE4Ij48dXNlIGhyZWY9IiNyayIgeD0iMC4wMCIgeT0iMS4wMCIvPjx1c2UgaHJlZj0iI3JrIiB4PSIwLjAwIiB5PSIwLjg5Ii8+PHVzZSBocmVmPSIjcmsiIHg9IjAuMDAiIHk9IjAuNzgiLz48dXNlIGhyZWY9IiNyayIgeD0iMC4wMCIgeT0iMC42NyIvPjx1c2UgaHJlZj0iI3JrIiB4PSIwLjAwIiB5PSIwLjU2Ii8+PHVzZSBocmVmPSIjcmsiIHg9IjAuMDAiIHk9IjAuNDQiLz48dXNlIGhyZWY9IiNyayIgeD0iMC4wMCIgeT0iMC4zMyIvPjx1c2UgaHJlZj0iI3JrIiB4PSIwLjAwIiB5PSIwLjIyIi8+PHVzZSBocmVmPSIjcmsiIHg9IjAuMDAiIHk9IjAuMTEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEgOC40MDApIHJvdGF0ZSg0Mikgc2NhbGUoLjg4KSI+PHBhdGggZD0iTS0yIDUuMjAwQy0yLjEwMCA3LjYwMC0uOSA5LjEwMCAwIDEwLjYwMC45IDkuMTAwIDIuMTAwIDcuNjAwIDIgNS4yMDB6IiBmaWxsPSJ1cmwoI2ZsKSIvPjxwYXRoIGQ9Ik0tMi43MDAuNi01LjcwMCA0LjIwMC01LjEwMCA3LTIuMjAwIDV6TTIuNzAwLjYgNS43MDAgNC4yMDAgNS4xMDAgNyAyLjIwMCA1eiIgZmlsbD0idXJsKCNmcikiLz48cGF0aCBkPSJNMC05LjQwMEMyLjcwMC03IDMuNzAwLTMuNTAwIDMuNDAwLS4yIDMuMjAwIDIuMjAwIDIuNzAwIDQgMi4yMDAgNS40MDBoLTQuNDAwQy0yLjcwMCA0LTMuMjAwIDIuMjAwLTMuNDAwLS4yLTMuNzAwLTMuNTAwLTIuNzAwLTcgMC05LjQwMHoiIGZpbGw9InVybCgjYmQpIi8+PHBhdGggZD0iTTAtOS40MDBjMS40MDAgMS4yMDAgMi4zMDAgMi43MDAgMi44NTAgNC4zMDBoLTUuNzAwYy41NS0xLjYwMCAxLjQ1MC0zLjEwMCAyLjg1MC00LjMwMHoiIGZpbGw9InVybCgjZnIpIi8+PGNpcmNsZSBjeT0iLTEuNTAwIiByPSIxLjkwMCIgZmlsbD0iIzBFM0Y5MyIvPjxjaXJjbGUgY3k9Ii0xLjUwMCIgcj0iMS4yMDAiIGZpbGw9IiM2Q0M0RkYiLz48L2c+PGcgZmlsbD0iIzZFMDQxOCIgc3Ryb2tlPSIjNkUwNDE4Ij48dXNlIGhyZWY9IiN3ZCIgeD0iMC4wMCIgeT0iMS4xNSIvPjx1c2UgaHJlZj0iI3dkIiB4PSIwLjAwIiB5PSIxLjAyIi8+PHVzZSBocmVmPSIjd2QiIHg9IjAuMDAiIHk9IjAuODkiLz48dXNlIGhyZWY9IiN3ZCIgeD0iMC4wMCIgeT0iMC43NyIvPjx1c2UgaHJlZj0iI3dkIiB4PSIwLjAwIiB5PSIwLjY0Ii8+PHVzZSBocmVmPSIjd2QiIHg9IjAuMDAiIHk9IjAuNTEiLz48dXNlIGhyZWY9IiN3ZCIgeD0iMC4wMCIgeT0iMC4zOCIvPjx1c2UgaHJlZj0iI3dkIiB4PSIwLjAwIiB5PSIwLjI2Ii8+PHVzZSBocmVmPSIjd2QiIHg9IjAuMDAiIHk9IjAuMTMiLz48L2c+PHVzZSBocmVmPSIjd2QiIGZpbGw9InVybCgjdGYpIi8+PC9zdmc+';
+const spLogoHTML = () => `<img class="sp-logo" src="${SP_LOGO}" alt="衝刺班" width="66" height="20">`;
+/** 有效到哪天：平常只寫月日；離今天半年以上又跨年才寫年份（1/31、2027/12/31） */
+const certTo = ymd => !ymd ? '' : (ymd.slice(0,4) !== todayStr().slice(0,4) && diffDays(todayStr(), ymd) > 180 ? ymd.slice(0,4) + '/' : '') + feeMD(ymd);
+const certName = c => c.k === 'sprint' ? '衝刺班' : c.t;
+/** 首頁給的簡表：現在的資格 */
+const certsNow = () => (S.certs || []).filter(c => c.k === 'dir' || c.k === 'sprint');
+const certDir = () => certsNow().find(c => c.k === 'dir');
+const certSprintOk = () => certsNow().some(c => c.k === 'sprint' && c.st === 'ok');
+/** 場地費那幾個月怎麼寫：1 月／1～3 月；不是今年、也不是明年就寫年份 */
+const certMonths = (a, b) => { const y = +a.slice(0,4), now = +todayStr().slice(0,4), pre = y < now ? y + ' 年 ' : '';
+  return pre + (a === b ? monthZh(a) : a.slice(0,4) === b.slice(0,4) ? `${+a.slice(5,7)}～${+b.slice(5,7)} 月` : `${a.slice(0,4)}/${+a.slice(5,7)}～${b.slice(0,4)}/${+b.slice(5,7)} 月`); };
+const nt = n => (+n || 0).toLocaleString();
+
+/** 功能選單最上面：名字、如新帳號（→設定）；下面一列「目前資格」（→會員卡） */
+function certRowHTML(){
+  const L = certsNow(); if (!L.length) return '';
+  return `<button class="acct-q" data-act="member-card" aria-label="目前資格，打開會員卡"><em>目前資格</em><span class="aq-l">${L.map(c => c.st === 'ok'
+    ? `<span class="aq">${c.t === '管理員' ? '👑 ' : ''}${esc(certName(c))}${c.to ? `<small>到 ${certTo(c.to)}</small>` : ''}</span>`
+    : `<span class="aq ${c.st === 'wait' ? 'wait' : 'no'}">${esc(certName(c))}<small>${c.st === 'wait' ? '等確認' : '還沒認證'}</small></span>`).join('')}</span><span class="ah-go" aria-hidden="true">›</span></button>`;
+}
+function acctHeadHTML(me, admin){
+  const row = certRowHTML(), pill = `${admin?'<span class="pill ok">👑 管理員</span>':''}${me.title&&MEMBER_TITLES[me.title]?`<span class="pill gold-pill">${MEMBER_TITLES[me.title]}</span>`:''}`;
+  return `<div class="card acct-card"><button class="acct-head" data-act="acct-settings">${avatarHTML(me,'lg')}<span class="ah-t">
+      <span class="ah-l1"><span class="ah-name">${esc(me.name)}${badgeHTML(me.id)}</span>${certSprintOk() ? spLogoHTML() : ''}${row ? '' : pill}</span>
+      <span class="ah-tw">${NU_IC}${me.tw ? '如新帳號&ensp;'+esc(me.tw) : '如新帳號　還沒填'}</span></span><span class="ah-go" aria-hidden="true">›</span></button>${row}</div>`;
+}
+
+/** 會員卡上一個資格 */
+function certQHTML(c){
+  let d = '', st = c.st;
+  if (st === 'ok') d = c.k === 'one' ? `${esc(c.course)}<br>${mdZh(c.to)}` : c.to ? `有效到 ${c.to.slice(0,4) !== todayStr().slice(0,4) && diffDays(todayStr(), c.to) > 180 ? c.to.slice(0,4) + '/' : ''}${mdZh(c.to)}` : '長期有效';
+  else if (c.k === 'one') d = `${esc(c.course)}<br>${mdZh(c.to)}・${nt(c.fee)} 元還沒收到`;
+  else if (c.k === 'sprint') d = st === 'wait' ? '報名送出了，管理員確認後就會認證' : c.got ? `保證金還差 ${nt(c.owe)} 元` : `保證金 ${nt(c.owe || c.fee)} 元還沒收到`;
+  else d = st === 'wait' ? (c.check ? '正在核對場地費，請晚一點再看' : '管理員確認後就會認證') : `${monthZh(c.month)}場地費還沒收到${c.until ? `<br>${c.late ? `${feeMD(c.until)} 已經過了${S.visitor ? '，繳了馬上恢復' : ''}` : `${feeMD(c.until)} 前要繳`}` : ''}`;
+  return `<div class="qc-q ${st === 'ok' ? '' : st === 'wait' ? 'no wait' : 'no'}">${QSEAL(st === 'ok')}<div class="qc-qt"><b>${esc(c.t)}</b><span>${d}</span></div><div class="qc-st">${{ ok:'已認證', wait: c.check ? '核對中' : '等確認', no:'還沒認證' }[st]}</div></div>`;
+}
+const QL_IC = { fee:'💳', act:'🏁', one:'🎫', trip:'🧳', venue:'🏛' };
+function certLogHTML(x){
+  const way = PAY_NAME[x.method] || '', md = x.date ? mdZh(x.date).replace(/（.*/, '') : '';
+  const t = x.k === 'fee' ? `主任場地費・${certMonths(x.from, x.to)}` : esc(x.t);
+  const d = [x.k === 'one' && x.course ? esc(x.course) : '', x.k === 'venue' && x.cdate ? feeMD(x.cdate) + ' 使用' : '',
+    x.st === 'ok' ? (md ? md + ' 收到' : '已收到') + (way ? '・' + way : '') : x.st === 'back' ? (md ? md + ' ' : '') + '退給你' : x.st === 'wait' ? (md ? md + ' 送出' : '已送出') + (way ? '・' + way : '') + (x.last5 ? ' ' + esc(x.last5) : '') : esc(x.due || ''),
+    x.k === 'trip' && x.trip ? esc(x.trip) : ''].filter(Boolean).join('・');
+  return `<div class="ql-r"><span class="ql-ic" aria-hidden="true">${QL_IC[x.k] || '💰'}</span><div class="ql-m"><b>${t}</b><span>${d}</span></div><div class="ql-a">${x.amount ? `<b>${nt(x.amount)} 元</b>` : ''}<span class="${{ ok:'', wait:'w', no:'n', back:'b' }[x.st]}">${{ ok:'✓ 已收到', wait:'等確認', no:'還沒繳', back:'已退款' }[x.st]}</span></div></div>`;
+}
+/** 收費制度：金額、期間照後台的設定 */
+function certPriceHTML(p, guest){
+  if (!p) return '';
+  const s = p.sprint, y = String(p.start || ''), F = S.fee || {};
+  return `<div class="card qp"><h3>收費制度</h3>${y ? `<div class="muted small">${+y.slice(0,4)} 年 ${+y.slice(5,7)} 月 1 日起</div>` : ''}
+    <div class="qp-r"><b>皇家主任</b><em>${nt(p.fee)} 元<small>／每個月</small></em><span>場地費，整年度每月繳。APP 全部功能，每週一 BOM 免費參加。</span></div>
+    ${s ? `<div class="qp-r"><b>衝刺班</b><em>${nt(s.fee)} 元<small>／${{ 1:'一', 2:'兩', 3:'三' }[Math.round(diffDays(s.from, s.to) / 30)] ? { 1:'一', 2:'兩', 3:'三' }[Math.round(diffDays(s.from, s.to) / 30)] + '個月' : '一期'}</small></em><span>保證金，${feeMD(s.from)}～${feeMD(s.to)}。${s.step ? `達標退 ${nt(s.step)} 元，最多退 ${nt(s.fee)} 元。` : ''}衝刺班是額外的，主任場地費照繳。</span></div>` : ''}
+    <div class="qp-r"><b>單堂</b><em>${nt(p.guest)} 元<small>／每一堂</small></em><span>想上哪堂繳哪堂。${s && s.one ? `衝刺班的課 ${nt(s.one)} 元。` : ''}</span></div>
+    ${!guest && F.state && !['off', 'exempt'].includes(F.state) ? '<button class="link-btn" data-act="fee-open">看場地費每個月繳了沒 ›</button>' : ''}</div>`;
+}
+/** 會員卡（2026-11-25 使用者：每人一個專屬條碼，以後報到、取票都掃這個；2026-12-29 加資格認證、我繳的、收費制度）
+ *  QR 裡只有系統編號＋防偽碼，沒有 TW、姓名；卡上給本人看的是「如新帳號 TW…」。名字、QR 先出來，其他的後面補上。 */
 function renderMemberCard(main){
-  const me = S.me;
-  main.innerHTML = `<div class="card mcard">
-      <div class="mc-top"><img src="${LOGO}" alt=""><span>皇家團隊・會員卡</span></div>
-      <div class="mc-me">${avatarHTML(me,'lg')}<div class="mc-t"><div class="mc-name">${esc(me.name)}${badgeHTML(me.id)}</div><div class="mc-tw">${NU_IC}${me.tw ? '如新帳號&ensp;'+esc(me.tw) : '如新帳號　還沒填'}</div></div></div>
-      ${me.card ? `<div class="ticket-qr mc-qr">${qrSVG(me.card)}<img class="qr-logo" src="${LOGO}" alt=""></div>
-        <div class="mc-say">報到、取票、領東西時，<br>給工作人員掃這個 QR。</div>` : '<div class="notice info mt">會員卡還在準備中，請稍後再打開一次。</div>'}
+  const seq = S.navSeq; let d = QuickCache.get('card'), bad = '';
+  const draw = () => {
+    if (S.navSeq !== seq || !main.isConnected) return;
+    const me = S.me, L = d ? d.certs : certsNow(), dir = L.find(c => c.k === 'dir'), sp = L.find(c => c.k === 'sprint'), ok = L.some(c => c.st === 'ok'), f = S.fee || {}, r = f.remind || {};
+    const guest = d ? d.guest : S.guest && !S.visitor;
+    // 還沒收到的，放在「我繳的」最上面
+    const owe = !d ? [] : [dir && dir.st === 'no' ? { k:'fee', from:dir.month, to:dir.month, st:'no', amount:dir.fee, due: dir.until ? (dir.late ? feeMD(dir.until) + ' 已經過了' : feeMD(dir.until) + ' 前') : '' } : null,
+      sp && sp.st === 'no' ? { k:'act', t: sp.t + '・保證金', st:'no', amount: sp.owe, due: sp.got ? `已收 ${nt(sp.got)} 元，還差這些` : '' } : null].filter(Boolean);
+    let btn = '';
+    if (dir && dir.st === 'no') btn = `<button class="btn btn-primary" data-act="fee-open">繳 ${monthZh(dir.month)}場地費 ${nt(dir.fee || f.fee)} 元</button>`;
+    else if (sp && sp.st === 'no' && (f.kind === 'sprint' || r.kind === 'sprint')) btn = '<button class="btn btn-primary" data-act="fee-open">看保證金怎麼繳</button>';
+    else if (dir && dir.st === 'ok' && f.nextRemind && r.kind === 'director' && r.month > dir.month) btn = `<button class="btn btn-outline" data-act="fee-open">繳 ${monthZh(r.month)}場地費 ${nt(r.owe || f.fee)} 元</button>`;
+    else if (guest) btn = '<button class="btn btn-primary" data-act="tab" data-tab="academy">看可以報名的課</button>';
+    main.innerHTML = `<div class="card qc${ok ? '' : ' off'}">
+      <div class="qc-top"><img src="${LOGO}" alt="">皇家團隊資格認證</div>
+      <div class="qc-me">${avatarHTML(me,'lg')}<div><div class="qc-nm">${esc(me.name)}${badgeHTML(me.id)}${L.some(c => c.k === 'sprint' && c.st === 'ok') ? spLogoHTML() : ''}</div>${guest ? '<div class="qc-tw">一般訪客</div>' : `<div class="qc-tw">${NU_IC}${me.tw ? '如新帳號&ensp;'+esc(me.tw) : '如新帳號　還沒填'}</div>`}</div></div>
+      ${L.length ? `<div class="qc-list">${L.map(certQHTML).join('')}</div>` : guest && d ? '<div class="qc-by">想上哪堂繳哪堂，繳了這裡就會出現認證。</div>' : ''}
+      ${btn}
+      ${d && d.by && L.every(c => c.st === 'ok') && L.some(c => c.to) ? `<div class="qc-by">${mdZh(d.by)}收到，管理員已確認</div>` : ''}
+      ${me.card ? `<button class="qc-qr" data-act="card-qr" aria-label="放大 QR"><span class="ticket-qr">${qrSVG(me.card)}</span><p>報到、取票、領東西，<br>給工作人員掃這個。<small>點一下放大 QR</small></p></button>` : guest ? '' : '<div class="notice info mt">QR 還在準備中，請稍後再打開一次。</div>'}
     </div>
-    <div class="hint center">掃不到的話，把手機螢幕調亮一點。<br>這張卡只有你自己看得到。</div>`;
+    <div class="card ql"><h3>我繳的、我交的</h3>${!d ? (bad ? `<div class="notice err mt">${esc(bad)}</div><button class="btn btn-outline mt" data-act="member-card">再試一次</button>` : '<div class="skeleton ql-sk"></div><div class="skeleton ql-sk"></div>')
+      : owe.concat(d.log).map(certLogHTML).join('') || '<div class="ql-empty">還沒有紀錄。<br>收到的每一筆，都會出現在這裡。</div>'}</div>
+    ${certPriceHTML(d && d.price, guest)}`;
+  };
+  draw();
+  const got = v => { d = v; bad = ''; if (!v.guest) S.certs = v.certs.filter(c => c.k !== 'one'); draw(); };
+  qget('card', () => api.cardMine(), () => got(QuickCache.get('card'))).then(v => { if (v !== d) got(v); }).catch(e => { if (!d) { bad = errText(e); draw(); } });
+}
+/** 會員卡的 QR 放大 */
+function openCardQR(){
+  if (!S.me || !S.me.card) return;
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>會員卡 QR</h3><button data-x>關閉</button></div>
+    <div class="sheet-b qc-big"><div class="ticket-qr">${qrSVG(S.me.card)}<img class="qr-logo" src="${LOGO}" alt=""></div><p>${esc(S.me.name)}</p><div class="hint">掃不到的話，把手機螢幕調亮一點。</div></div></div>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); });
+  document.body.appendChild(bg);
+}
+/** 首頁一行小提醒：還沒認證、等確認、下個月可以繳了（同一時間只出現一條） */
+function feeBannerHTML(){
+  const f = S.fee; if (!f || f.state === 'off') return '';
+  const r = f.remind, dir = certDir(), amt = n => `${nt(n)} 元`;
+  const row = (t, s, g) => `<button class="qh" data-act="member-card"><span class="qh-i" aria-hidden="true">🪪</span><span class="qh-t"><b>${t}</b>${s}</span><span class="qh-g">${g}</span></button>`;
+  const by = (u, late) => u ? (late ? `，${feeMD(u)} 已經過了` : `，${feeMD(u)} 前`) : '';
+  if (r && ((f.state === 'due' && !f.quiet) || f.state === 'owe' || f.nextRemind)) {
+    if (r.kind === 'sprint') return row('衝刺班資格還沒認證', `保證金 ${amt(r.owe)}${by(r.until, r.late)}`, '去看看');
+    const until = dir && dir.st === 'ok' && dir.to && r.month > dir.month ? `主任資格到 ${certTo(dir.to)}` : `主任資格還沒認證`;
+    return row(until, `${monthZh(r.month)}場地費 ${amt(r.owe || f.fee)}${by(r.until, r.late || r.over)}${r.dep ? `<br>衝刺班保證金 ${amt(r.dep)}` : ''}`, '去看看');
+  }
+  if (dir && dir.st === 'wait' && !dir.check) return row('資格等管理員確認', '場地費已送出，照常能用', '看會員卡');
+  return '';
 }
 /** 換了大頭照、徽章：重畫現在這一頁 */
 function rerenderAcct(){ const m = $('#main'); if (S.sub==='settings') renderSettings(m); else if (S.tab==='account' && !S.sub) renderAccount(m); }
@@ -11943,10 +12196,241 @@ const PY_WHY = { A1:'A 做到一個月', B:'做到 B', A2:'A 做到兩個月' };
 const pyDue = r => r.toRefund != null ? r.toRefund : r.reached && r.state === 'paid' ? PY.d.act.fee || 0 : 0;
 const pyMd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? mdZh(s) : '';
 const pyAid = () => S.admin.actId || (ADM && ADM.act && ADM.act.id) || undefined;
+/* ---------- 🪪 收帳・資格認證（2026-12-29 小秘書：「我收到錢。和對方的資格是由我確認的話」；選「可以，記到錢就認證」）
+   分頁：全部｜皇家主任｜衝刺班｜單堂。「衝刺班」就是原本整個收帳表（退保證金、名單外、只打名字、複製到 Excel 都在）。
+   資料 PY.c＝admin.cert.list（場地費名單 fee、衝刺班 pay、單堂 guest、每個人認證到哪天 cert）；收款照用原本的動作。 ---------- */
+Object.assign(PY, { tab:'all', mon:'', qf:'all', c:null, qk:{ kind:'fee', name:'', pick:null, amt:'', at:false, m:'cash' } });
+const QA_TABS = [['all','全部'], ['dir','皇家主任'], ['sprint','衝刺班'], ['one','單堂']];
+const QA_WAY = { cash:'💵 現金', transfer:'🏦 轉帳' };
+const qaYuan = n => `${nt(n)} 元`;
+/** 拿資料：新後端一次拿齊；後端還是舊版就照原本的收帳表 */
+async function qaLoad(){
+  try { const c = await api.adminCertList(pyAid(), PY.mon); PY.c = c; PY.d = c.pay; if (PY.mon && !c.months.includes(PY.mon)) PY.mon = ''; }
+  catch(err){ if (!/UNKNOWN_ACTION|NOT_FOUND|BAD_REQUEST/.test(String(err && (err.code || err.message)))) throw err; PY.c = null; PY.d = await api.adminPayList(pyAid()); }
+}
+function qaTabsHTML(){
+  const C = PY.c; if (!C) return '';
+  return `<div class="qa-bar"><div class="qa-tabs" role="group" aria-label="看哪一種">${QA_TABS.map(([k, t]) => `<button class="qa-tab${PY.tab === k ? ' on' : ''}" data-py="ztab" data-k="${k}" aria-pressed="${PY.tab === k}">${t}</button>`).join('')}
+    </div>${PY.tab === 'all' || PY.tab === 'dir' ? `<div class="qa-mon"><span>場地費看</span>${C.months.map(m => `<button class="${m === C.month ? 'on' : ''}" data-py="zmon" data-m="${m}" aria-pressed="${m === C.month}">${monthZh(m)}</button>`).join('')}</div>` : ''}</div>`;
+}
+/** 場地費：這個月還沒收到（含等確認）嗎；不用看的（試用期、不在場地費頁上的衝刺班）回 '' */
+const qaFeeSt = r => r.state === 'pending' ? 'pending' : ['none', 'blocked', 'due', 'owe'].includes(r.state) ? (PY.c.fee.enforce ? 'unpaid' : '') : ['paid', 'exempt'].includes(r.state) || r.free || r.title ? 'ok' : '';
+const qaOneTk = () => (PY.c.guest.guests || []).flatMap(g => (g.tickets || []).map(t => ({ g, t }))).filter(x => x.t.fee > 0 && x.t.date);
+/** 整理成兩堆：todo＝一筆一筆還沒收到的；ok＝一個人一格，有哪些資格、到哪天 */
+function qaSplit(all){
+  const C = PY.c, F = C.fee, T = C.today, M = C.month, tab = all ? 'all' : PY.tab, todo = [], who = new Map();
+  const add = (key, x, chip, at, src) => { let p = who.get(key); if (!p) who.set(key, p = { key, name:x.name || x.tw, tw:x.tw || '', av:x, chips:[], at:'', src:[] }); p.chips.push(chip); p.src.push(src); if (at && at > p.at) p.at = at; };
+  if (tab === 'all' || tab === 'dir') F.rows.forEach(r => {
+    const st = qaFeeSt(r), c = C.cert[r.id] || {}, nm = r.title && MEMBER_TITLES[r.title] || '主任';
+    if (st === 'ok') return add('m:' + r.id, r, nm + (c.free || r.state === 'exempt' && !c.to ? '' : ` ${c.st === 'ok' && c.to >= M ? certTo(c.to) : monthZh(M)}`), c.at || '', { t:'fee', k:r.id });
+    if (!st) return;
+    const miss = F.sheet && F.sheet.ok && !r.sheetName ? (r.pair === '-' ? '不在場地費名單' : '試算表找不到這個名字') : '';
+    todo.push({ t:'fee', w:'m:' + r.id, k:r.id, st, name:r.name, tw:r.tw, av:r, what:`主任場地費・${monthZh(M)}`, amt:F.fee, btn:'認證主任',
+      sub: st === 'pending' ? (r.method === 'cash' ? '說要付現金' : '轉帳' + (r.last5 ? '・後五碼 ' + r.last5 : '')) : [r.state === 'blocked' ? '過了期限，現在是訪客' : r.state === 'owe' ? '過了期限，只提醒' : r.until ? `寬限到 ${feeMD(r.until)}` : F.dueDay ? `${+M.slice(5,7)}/${F.dueDay} 前` : '', miss].filter(Boolean).join('・') });
+  });
+  if (tab === 'all') { const a = C.pay.act; if (a) C.pay.rows.forEach(r => {
+    if (r.state === 'paid') return add(r.key, r, `衝刺班 ${certTo(a.end)}`, r.pays.reduce((d, x) => x.date > d ? x.date : d, ''), { t:'sprint', k:r.key });
+    if (!pyLeft(r)) return;
+    todo.push({ t:'sprint', w:r.key, k:r.key, st:r.state, name:r.name || r.tw, tw:r.tw, av:r, what: a.feeMode === 'deposit' ? '衝刺班保證金' : '衝刺班報名費', amt:pyLeft(r), btn:'認證衝刺班',
+      sub: r.state === 'pending' && r.apply ? payText(r.apply.method, r.apply.last5) : r.state === 'part' ? `已收 ${qaYuan(r.paid)}，還差這些` : r.inApp ? '保證金還沒收到' : '還沒加入 APP' });
+  }); }
+  if (tab === 'all' || tab === 'one') qaOneTk().forEach(({ g, t }) => {
+    if (t.paid) { if (t.date >= T || tab === 'one') add('m:' + g.id, g, `單堂 ${feeMD(t.date)}`, t.paidAt ? ymd(new Date(t.paidAt)) : '', { t:'one', k:t.ticketId, n:t.title }); return; }
+    if (t.date < T && !t.checkedIn && !t.cancelReq) return;   // 過去的課、沒繳也沒來：不列
+    todo.push({ t:'one', w:'m:' + g.id, k:t.ticketId, st: t.cancelReq ? 'cancel' : 'unpaid', name:g.name, tw:g.phone || '', av:g, what:`單堂・${feeMD(t.date)} ${t.title}`, amt:t.fee, btn:'認證單堂', sub: t.cancelReq ? '他申請取消這堂' : t.date < T ? '已經上完課，還沒收到' : g.phone || '還沒收到' });
+  });
+  const q = all ? '' : PY.q.trim().toUpperCase(), hit = x => !q || String(x.name || '').toUpperCase().includes(q) || String(x.tw || '').toUpperCase().includes(q), rk = { pending:0, part:1, unpaid:1, cancel:2 };
+  return { todo: todo.filter(hit).sort((a, b) => rk[a.st] - rk[b.st] || ['fee','sprint','one'].indexOf(a.t) - ['fee','sprint','one'].indexOf(b.t) || String(a.name).localeCompare(String(b.name), 'zh-Hant')),
+    ok: [...who.values()].filter(hit).sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : String(a.name).localeCompare(String(b.name), 'zh-Hant')) };
+}
+const qaAv = x => x.key ? pyAv(x) : avatarHTML(x);
+function qaTodoHTML(r){
+  const pend = r.st === 'pending', cancel = r.st === 'cancel';
+  return `<div class="py-wrap st-${pend ? 'pending' : 'unpaid'}${cancel ? '' : ' has-q'}"><button class="py-row st-${pend ? 'pending' : 'unpaid'}" data-py="zopen" data-t="${r.t}" data-k="${esc(r.k)}">${qaAv(r.av)}
+    <span class="py-main"><span class="py-name"><span class="nw">${esc(r.name)}</span></span><span class="py-item">${esc(r.what)}</span><span class="py-sub">${esc(r.sub)}</span></span>
+    <span class="py-amt"><span class="pill ${pend ? 'pend' : cancel ? 'gray' : 'bad'}">${pend ? '等妳確認' : cancel ? '申請取消' : '還沒繳'}</span><b>${qaYuan(r.amt)}</b></span></button>${cancel ? '' : `<button class="py-quick" data-py="zget" data-t="${r.t}" data-k="${esc(r.k)}">✅ 收到 ${nt(r.amt)}，${r.btn}</button>`}</div>`;
+}
+function qaOkHTML(p){
+  return `<div class="py-wrap st-cert"><button class="py-row" data-py="zwho" data-k="${esc(p.key)}">${qaAv(p.av)}<span class="py-main"><span class="qa-top"><span class="py-name"><span class="nw">${esc(p.name)}</span></span>${p.at ? `<span class="py-sub">${feeMD(p.at)} 收到</span>` : ''}</span>
+    <span class="qa-chips">${p.chips.map(t => `<span class="qa-chip">${QSEAL(true).replace(' class="qc-seal"', '')}${esc(t)}</span>`).join('')}</span></span></button></div>`;
+}
+function qaListHTML(){
+  const { todo, ok } = qaSplit(), f = PY.qf, T = f === 'pending' ? todo.filter(r => r.st === 'pending') : f === 'todo' ? todo.filter(r => r.st !== 'pending') : todo;
+  const G = [f !== 'ok' ? { c: f === 'pending' ? 'pend' : 'bad', t: f === 'pending' ? '⏳ 等妳確認' : f === 'todo' ? '🔴 還沒繳' : '⏳ 等妳確認、還沒繳', n:T.length, u:'筆', h:T.map(qaTodoHTML).join(''), none: PY.q.trim() ? '沒有符合的人' : '都收到了 🎉' } : null,
+    f === 'all' || f === 'ok' ? { c:'gold', t:'🏅 已認證', n:ok.length, u:'人', h:ok.map(qaOkHTML).join(''), none: PY.q.trim() ? '沒有符合的人' : '還沒有人認證' } : null].filter(Boolean);
+  return `<div class="py-board" style="--gn:${G.length}">${G.map(g => `<section class="py-grp" aria-label="${g.t.slice(2).trim()}"><div class="py-gh ${g.c}">${g.t}<b>${g.n}</b> ${g.u}</div>${g.n ? `<div class="py-gl">${g.h}</div>` : `<div class="py-gnone">${g.none}</div>`}</section>`).join('')}</div>`;
+}
+function qaPaint(main){
+  const C = PY.c, F = C.fee, q0 = PY.q; PY.q = ''; const { todo, ok } = qaSplit(); PY.q = q0;
+  const pend = todo.filter(r => r.st === 'pending'), rest = todo.filter(r => r.st !== 'pending'), sum = L => L.reduce((n, r) => n + (r.st === 'cancel' ? 0 : r.amt), 0), sh = F.sheet, feeTab = PY.tab !== 'one';
+  const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? '剛剛' : m < 60 ? `${m} 分鐘前` : `${Math.round(m / 60)} 小時前`; };
+  const box = (f, cls, k, n, u, a) => `<button class="py-box ${cls}${PY.qf === f ? ' on' : ''}" data-py="zf" data-f="${f}" aria-pressed="${PY.qf === f}"><span class="k">${k}</span><span class="n">${n}<small> ${u}</small></span><span class="a">${a}</span></button>`;
+  main.innerHTML = `${qaTabsHTML()}<div class="card py-head"><h2>💰 收帳・資格認證</h2>
+      <div class="muted small">收到錢按一下，資格就認證好了。<br>${feeTab ? '寫進場地費試算表，也會自動認證。' : '繳哪一堂，就認證那一堂。'}</div>
+      ${!feeTab || !sh ? '' : `<div class="qa-sheet${sh.ok && !sh.stale ? '' : ' bad'}"><span>${sh.ok ? `📗 ${ago(sh.at)}讀過試算表` : '⚠️ 讀不到場地費試算表'}</span><button data-py="zreload">↻ 重新讀</button><button data-py="zfee">配對名字・設免費</button></div>`}</div>
+    <div class="py-sum">${box('pending', 'pend', '⏳ 等妳確認', pend.length, '筆', pend.length ? qaYuan(sum(pend)) : '沒有')}
+      ${box('todo', 'bad', '🔴 還沒繳', rest.length, '筆', rest.length ? '還差 ' + qaYuan(sum(rest)) : '都收了')}
+      ${box('ok', 'gold', '🏅 已認證', ok.length, '人', PY.tab === 'one' ? '已收到' : '資格生效中')}
+      ${box('all', 'gray', '👥 全部', new Set([...todo.map(r => r.w), ...ok.map(p => p.key)]).size, '人', PY.tab === 'one' ? '單堂' : monthZh(C.month))}</div>
+    <div class="card py-tools qa-tools">${qaKeyHTML()}
+      <input class="inp" id="py-q" placeholder="🔍 找名字或 TW" value="${esc(PY.q)}" inputmode="search" autocomplete="off"></div>
+    <div id="py-list">${qaListHTML()}</div>
+    ${PLAY_BACK('回到後台')}`;
+}
+/* ⚡ 直接記一筆：場地費／衝刺班／單堂（衝刺班照原本那一套） */
+const qaKind = () => PY.tab === 'dir' ? 'fee' : PY.tab === 'one' ? 'one' : PY.tab === 'sprint' ? 'sprint' : PY.qk.kind;
+function qaKindSeg(){   // 只有「全部」要先選是哪一種錢
+  if (!PY.c || PY.tab !== 'all') return '';
+  return `<div class="qa-kind" role="group" aria-label="收哪一種錢">${[['fee','場地費'],['sprint','衝刺班'],['one','單堂']].filter(x => x[0] !== 'sprint' || PY.d.act).map(([k, t]) => `<button type="button" class="${PY.qk.kind === k ? 'on' : ''}" data-py="zkind" data-k="${k}" aria-pressed="${PY.qk.kind === k}">${t}</button>`).join('')}</div>`;
+}
+function qaKeyHTML(){
+  const kind = qaKind(), K = PY.qk; if (kind === 'sprint') return pyKeyHTML();
+  const tip = kind === 'fee' ? '打名字 → 收到多少 → 按「記下」' : '打名字 → 點那一堂 → 按「記下」';
+  return `<div class="py-key" id="py-key"><div class="py-kh">⚡ 直接記一筆${qaKindSeg()}<span>${tip}</span></div>
+    <div class="py-kr"><div class="py-kn"><input class="inp" id="qak-n" placeholder="打名字或 TW" value="${esc(K.name)}" autocomplete="off" enterkeyhint="done" aria-label="誰繳錢"><div class="py-ks" id="qak-s">${qaSugHTML()}</div></div>
+      <label class="py-kaw"><input class="inp py-ka" id="qak-a" inputmode="numeric" value="${esc(K.amt || String(kind === 'fee' ? PY.c.fee.fee : PY.c.guest.fee || ''))}"${kind === 'one' ? ' readonly' : ''} aria-label="收到多少"><em>元</em></label>
+      <div class="seg py-km two" role="group" aria-label="怎麼付的">${['cash','transfer'].map(m => `<button type="button" data-py="zm" data-m="${m}" class="${K.m === m ? 'on' : ''}" aria-pressed="${K.m === m}">${QA_WAY[m]}</button>`).join('')}</div>
+      <button class="btn btn-primary py-kgo" data-py="zgo">✓ 記下</button></div>
+    <div class="py-kmsg" id="qak-msg" aria-live="polite"></div></div>`;
+}
+/** 打的字 → 符合的人（場地費＝APP 裡的夥伴；單堂＝有報名、還沒收到的那一堂） */
+function qaCands(){
+  const q = PY.qk.name.trim().toUpperCase(), nk = pyNk(PY.qk.name); if (!q) return [];
+  const hit = x => String(x.name || '').toUpperCase().includes(q) || String(x.tw || x.phone || '').toUpperCase().includes(q);
+  if (qaKind() === 'fee') return PY.c.fee.rows.filter(r => hit(r) && !r.free && !r.title).slice(0, 8).map(r => ({ v:r.id, name:r.name, av:r, exact:pyNk(r.name) === nk, st:qaFeeSt(r), to:(PY.c.cert[r.id] || {}).to }));
+  return qaOneTk().filter(({ g, t }) => hit(g) && !t.paid && !t.cancelReq).slice(0, 8).map(({ g, t }) => ({ v:t.ticketId, name:g.name, av:g, exact:false, note:`${feeMD(t.date)} ${t.title}`, amt:t.fee }));
+}
+function qaSugHTML(){
+  const K = PY.qk; if (!K.name.trim() || K.pick) return '';
+  return qaCands().map((c, i) => `<button type="button" data-py="zpick" data-i="${i}">${avatarHTML(c.av)}${esc(c.name)}${c.note ? `<small>${esc(c.note)}</small>` : c.st === 'ok' ? `<small class="pill ok">${c.to ? '到 ' + certTo(c.to) : '已認證'}</small>` : c.st === 'pending' ? '<small class="pill pend">等確認</small>' : '<small class="pill bad">還沒繳</small>'}</button>`).join('');
+}
+const qaSug = () => { const b = $('#qak-s'); if (b) b.innerHTML = qaSugHTML(); };
+const qaMsg = (t, cls) => { const b = $('#qak-msg'); if (b) { b.textContent = t; b.className = 'py-kmsg' + (cls ? ' ' + cls : ''); } };
+function qaPick(c){
+  const K = PY.qk; K.pick = { v:c.v, name:c.name }; K.name = c.name; if (c.amt) K.amt = String(c.amt);
+  const n = $('#qak-n'), a = $('#qak-a'); if (n) n.value = c.name; if (a && K.amt) a.value = K.amt; qaSug();
+  qaMsg(c.note ? `${c.name}・${c.note}` : qaFeeSay());
+}
+/** 場地費從哪個月開始記：接在他已經認證到的後面；沒認證就從現在要收的那個月 */
+function qaMonths(id, n){
+  const c = PY.c.cert[id] || {}, r = PY.c.fee.rows.find(x => x.id === id) || { cov:{} }, out = []; let k = c.next || PY.c.base;
+  for (let i = 0; i < 40 && out.length < n; i++, k = ymAddJs(k, 1)) if (!['paid', 'exempt'].includes((r.cov || {})[k])) out.push(k);
+  return out;
+}
+const qaEnd = ms => { const k = ms[ms.length - 1]; return ymd(new Date(+k.slice(0,4), +k.slice(5,7), 0)); };
+function qaFeeSay(){
+  const K = PY.qk, fee = PY.c.fee.fee, amt = +String(K.amt || fee), n = amt / fee; if (!K.pick || qaKind() !== 'fee') return '';
+  if (!(amt > 0) || n !== Math.floor(n)) return `場地費一個月 ${nt(fee)} 元，金額要是 ${nt(fee)} 的倍數`;
+  if (n > 12) return '一次最多記 12 個月';
+  const ms = qaMonths(K.pick.v, n); return `${K.pick.name}：${certMonths(ms[0], ms[ms.length - 1])}場地費，主任認證到 ${certTo(qaEnd(ms))}`;
+}
+async function qaGo(btn){
+  const K = PY.qk, kind = qaKind();
+  if (!K.pick) {
+    if (!K.name.trim()) { qaMsg('先打名字或 TW', 'err'); const n = $('#qak-n'); if (n) n.focus(); return; }
+    const cs = qaCands(), ex = cs.filter(c => c.exact);
+    if (ex.length === 1) qaPick(ex[0]);
+    else { qaSug(); return qaMsg(cs.length === 1 ? `是「${cs[0].name}」嗎？請在下面點一下名字` : cs.length ? '請在下面點一下是哪一位' : kind === 'fee' ? 'APP 裡沒有這個名字。還沒加入的人，場地費請先寫在妳的試算表。' : '沒有這個人還沒繳的單堂。請他先在 APP 報名那一堂。', 'err'); }
+  }
+  const p = K.pick, fee = PY.c.fee.fee, amt = +String(K.amt || fee), n = amt / fee;
+  if (kind === 'fee' && (!(amt > 0) || n !== Math.floor(n) || n > 12)) return qaMsg(qaFeeSay(), 'err');
+  btn.disabled = true; const t0 = btn.textContent; btn.innerHTML = '<span class="spinner"></span> 記錄中…';
+  try {
+    let say;
+    if (kind === 'fee') { const ms = qaMonths(p.v, n); await api.adminFeeSet(p.v, ms, 'paid', K.m); say = `已記下 ${p.name} ${qaYuan(amt)}（${PAY_NAME[K.m]}），主任認證到 ${certTo(qaEnd(ms))}`; }
+    else { await api.adminTicketPay(p.v, K.m); say = `已記下 ${p.name} ${qaYuan(+K.amt)}（${PAY_NAME[K.m]}），單堂認證好了`; }
+    PY.qk = { kind:K.kind, name:'', pick:null, amt:'', at:false, m:K.m }; await pyReload(say);
+    const x = $('#qak-n'); if (x) x.focus();
+  } catch(err){ btn.disabled = false; btn.textContent = t0; qaMsg(errText(err), 'err'); }
+}
+/** 收到場地費：幾個月、怎麼付 → 認證到哪天 */
+function qaFeeSheet(r){
+  const C = PY.c, fee = C.fee.fee, pend = r.state === 'pending', F = { n:1, m: pend && r.method === 'transfer' ? 'transfer' : 'cash' };
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  const body = () => { const ms = qaMonths(r.id, F.n);
+    return `<div class="py-who">${avatarHTML(r)}<div class="py-wi"><div class="py-name">${esc(r.name)}</div><div class="muted small">${esc(r.tw || '')}</div></div></div>
+    ${pend ? `<div class="notice pend mt">他說付好了：<b>${r.method === 'cash' ? '現金' : '轉帳' + (r.last5 ? '，後五碼 ' + esc(r.last5) : '')}</b></div>` : ''}
+    <div class="py-h">收到幾個月</div><div class="qs-g">${[[1,'1 個月'],[3,'3 個月'],[6,'半年'],[12,'1 年']].map(([n, t]) => `<button type="button" data-z="n" data-n="${n}" class="${F.n === n ? 'on' : ''}" aria-pressed="${F.n === n}">${t}<small>${qaYuan(n * fee)}</small></button>`).join('')}</div>
+    <div class="py-h">怎麼付的</div><div class="qs-s">${['cash','transfer'].map(m => `<button type="button" data-z="m" data-m="${m}" class="${F.m === m ? 'on' : ''}" aria-pressed="${F.m === m}">${QA_WAY[m]}</button>`).join('')}</div>
+    <div class="qs-b"><div>${QSEAL(true)}<span>皇家主任<small>${certMonths(ms[0], ms[ms.length - 1])}場地費</small></span></div><b><small>有效到</small>${certTo(qaEnd(ms))}</b></div>
+    <div id="qs-err" class="notice err hidden mt"></div>
+    <button class="btn btn-primary mt pyq-ok" data-z="ok">✅ 收到 ${qaYuan(F.n * fee)}，認證主任</button>
+    ${pend ? '<button class="btn btn-ghost mt" data-z="no">沒收到錢，退回給他</button>' : ''}`; };
+  bg.innerHTML = `<div class="sheet py-sheet" role="dialog" aria-modal="true" aria-label="收到錢，認證資格"><div class="sheet-h"><h3>💰 收到錢・認證資格</h3><button data-x>關閉</button></div><div class="sheet-b"></div></div>`;
+  const paint = () => { $('.sheet-b', bg).innerHTML = body(); };
+  bg.addEventListener('click', async e => {
+    if (e.target === bg || e.target.closest('[data-x]')) return bg.remove();
+    const b = e.target.closest('[data-z]'); if (!b || b.disabled) return; const z = b.dataset.z;
+    if (z === 'n') { F.n = +b.dataset.n; return paint(); }
+    if (z === 'm') { F.m = b.dataset.m; return paint(); }
+    const t0 = b.textContent, fail = err => { b.disabled = false; b.textContent = t0; const x = $('#qs-err', bg); x.textContent = errText(err); x.classList.remove('hidden'); };
+    if (z === 'no') { if (!await confirmBox(`退回「${r.name}」說付好的這一筆？\n他會看到還沒繳，可以再送一次。`, '退回', true)) return;
+      b.disabled = true; try { await api.adminFeeSet(r.id, C.month, 'none'); bg.remove(); pyReload(`已退回 ${r.name} 的那一筆`); } catch(err){ fail(err); } return; }
+    const ms = qaMonths(r.id, F.n); if (r.state === 'pending' && !ms.includes(C.month)) ms.unshift(C.month);
+    b.disabled = true; b.innerHTML = '<span class="spinner"></span> 記錄中…';
+    try { await api.adminFeeSet(r.id, ms, 'paid', F.m); bg.remove(); pyReload(`已記下 ${r.name} ${qaYuan(F.n * fee)}（${PAY_NAME[F.m]}），主任認證到 ${certTo(qaEnd(ms))}`); } catch(err){ fail(err); }
+  });
+  document.body.appendChild(bg); paint();
+}
+/** 單堂：收到／改回還沒收 */
+function qaOneSheet(id){
+  const x = qaOneTk().find(o => o.t.ticketId === id); if (!x) return; const { g, t } = x, F = { m:'cash' };
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  const body = () => `<div class="py-who">${avatarHTML(g)}<div class="py-wi"><div class="py-name">${esc(g.name)}</div><div class="muted small">${g.director ? '皇家主任' : '一般訪客'}${g.phone ? `・<a href="tel:${esc(g.phone)}">${esc(g.phone)}</a>` : ''}</div></div></div>
+    <div class="qs-b"><div>${QSEAL(t.paid)}<span>${esc(t.title)}<small>${mdZh(t.date)}${t.time ? ' ' + esc(t.time) : ''}</small></span></div><b>${qaYuan(t.fee)}</b></div>
+    ${t.cancelReq ? '<div class="notice pend mt">他申請取消這一堂。<br>要退費或取消，請到「課程管理」那堂課的名單處理。</div>' : ''}
+    ${t.paid ? `<div class="notice ok mt">✅ 已收到${t.paidAt ? '・' + feeMD(ymd(new Date(t.paidAt))) : ''}，單堂認證好了</div>${t.checkedIn ? '' : '<button class="btn btn-ghost mt" data-z="undo">按錯了，改回還沒收</button>'}`
+      : `<div class="py-h">怎麼付的</div><div class="qs-s">${['cash','transfer'].map(m => `<button type="button" data-z="m" data-m="${m}" class="${F.m === m ? 'on' : ''}" aria-pressed="${F.m === m}">${QA_WAY[m]}</button>`).join('')}</div>
+        <button class="btn btn-primary mt pyq-ok" data-z="ok">✅ 收到 ${qaYuan(t.fee)}，認證單堂</button>`}
+    <div id="qs-err" class="notice err hidden mt"></div>`;
+  bg.innerHTML = `<div class="sheet py-sheet" role="dialog" aria-modal="true" aria-label="單堂課程"><div class="sheet-h"><h3>🎫 單堂課程</h3><button data-x>關閉</button></div><div class="sheet-b"></div></div>`;
+  const paint = () => { $('.sheet-b', bg).innerHTML = body(); };
+  bg.addEventListener('click', async e => {
+    if (e.target === bg || e.target.closest('[data-x]')) return bg.remove();
+    const b = e.target.closest('[data-z]'); if (!b || b.disabled) return; const z = b.dataset.z;
+    if (z === 'm') { F.m = b.dataset.m; return paint(); }
+    if (z === 'undo' && !await confirmBox(`改回「還沒收」？\n${g.name} 就不能進這堂課的教室。`, '改回', true)) return;
+    b.disabled = true; const t0 = b.textContent; b.innerHTML = '<span class="spinner"></span> 記錄中…';
+    try { await api.adminTicketPay(id, F.m, z === 'undo'); bg.remove(); pyReload(z === 'undo' ? '已改回還沒收' : `已記下 ${g.name} ${qaYuan(t.fee)}（${PAY_NAME[F.m]}），單堂認證好了`); }
+    catch(err){ b.disabled = false; b.textContent = t0; const x = $('#qs-err', bg); x.textContent = errText(err); x.classList.remove('hidden'); }
+  });
+  document.body.appendChild(bg); paint();
+}
+/** 點一個人：看、改那一種的紀錄 */
+function qaOpen(t, k){
+  if (t === 'one') return qaOneSheet(k);
+  if (t === 'sprint') { const r = PY.d.rows.find(x => x.key === k); if (r) pySheet(r); return; }
+  const r = PY.c.fee.rows.find(x => x.id === k); if (r) feePersonSheet(PY.c.fee, r, () => pyReload());
+}
+async function qaClick(k, el){
+  const main = $('#main'), D = el.dataset;
+  if (k === 'ztab') { if (PY.tab === D.k) return; PY.tab = D.k; PY.q = ''; PY.qf = 'all'; PY.f = 'all'; Object.assign(PY.qk, { name:'', pick:null, amt:'' }); pyPaint(main); const l = $('#py-list'); if (l) l.scrollTop = 0; return; }
+  if (k === 'zf') { PY.qf = PY.qf === D.f ? 'all' : D.f; return pyPaint(main); }
+  if (k === 'zmon') { if (PY.c.month === D.m) return; PY.mon = D.m; el.innerHTML = '<span class="spinner"></span>'; return pyReload(); }
+  if (k === 'zreload') { el.disabled = true; el.textContent = '讀取中…'; try { const d = await api.adminFeeReload(PY.c.month), ok = d.sheet && d.sheet.ok && !d.sheet.stale; return pyReload(ok ? '已重新讀取試算表' : '還是讀不到，請看分頁名稱'); } catch(err){ el.disabled = false; el.textContent = '↻ 重新讀'; return toast(errText(err), 'err'); } }
+  if (k === 'zfee') return adminFeeSheet(PY.c.month, () => { if (S.sub === 'adminPay') pyReload(); });
+  if (k === 'zopen') return qaOpen(D.t, D.k);
+  if (k === 'zget') { if (D.t === 'fee') { const r = PY.c.fee.rows.find(x => x.id === D.k); if (r) qaFeeSheet(r); } else if (D.t === 'one') qaOneSheet(D.k); else { const r = PY.d.rows.find(x => x.key === D.k); if (r) pyQuick(r); } return; }
+  if (k === 'zwho') { const q0 = PY.q; PY.q = ''; const p = qaSplit().ok.find(x => x.key === D.k); PY.q = q0; if (!p) return;
+    if (p.src.length === 1) return qaOpen(p.src[0].t, p.src[0].k);
+    const v = await choiceBox(`${p.name}\n要看哪一個？`, p.src.map((s, i) => ({ v:String(i), label:{ fee:'💳 主任場地費', sprint:'🏁 衝刺班保證金', one:'🎫 單堂・' + (s.n || '') }[s.t], cls:'btn-outline' }))); if (v !== '') qaOpen(p.src[+v].t, p.src[+v].k); return; }
+  const redo = () => { const b = $('#py-key'); if (b) b.outerHTML = qaKeyHTML(); };
+  if (k === 'zkind') { PY.qk = { kind:D.k, name: PY.qk.kind === 'sprint' ? PY.k.name : PY.qk.name, pick:null, amt:'', at:false, m:PY.qk.m }; if (D.k === 'sprint') PY.k = { name:PY.qk.name, pick:null, amt:'', m:PY.k.m, l5:'', sure:'' }; redo(); return; }
+  if (k === 'zm') { PY.qk.m = D.m; el.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === el); x.setAttribute('aria-pressed', x === el); }); return; }
+  if (k === 'zpick') { const c = qaCands()[+D.i]; if (c) qaPick(c); return; }
+  if (k === 'zgo') return qaGo(el);
+}
+function qaInput(e){
+  const K = PY.qk;
+  if (e.target.id === 'qak-n') { K.name = e.target.value; K.pick = null; if (qaKind() === 'one') K.amt = ''; qaMsg(''); qaSug(); return true; }
+  if (e.target.id === 'qak-a') { K.amt = e.target.value.replace(/[^\d]/g, ''); if (K.pick) qaMsg(qaFeeSay()); return true; }
+  return false;
+}
 async function renderAdminPay(main){
   main.onclick = pyClick; main.oninput = pyInput; main.onchange = null; main.onkeydown = pyKeyDown;
-  if (!PY.d) main.innerHTML = '<div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';
-  try { PY.d = await api.adminPayList(pyAid()); }
+  document.body.classList.toggle('qa-on', !!PY.c);
+  if (PY.c) pyPaint(main); else main.innerHTML = '<div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:120px;margin-top:12px"></div>';   // 看過的先畫出來，背景再拿新的
+  try { await qaLoad(); }
   catch(err){ if (S.sub !== 'adminPay') return; main.innerHTML = `<div class="card center muted">${esc(errText(err))}</div>${PLAY_BACK('回到後台')}`; return; }
   if (S.sub !== 'adminPay') return;
   pyPaint(main);
@@ -12005,6 +12489,7 @@ function pyQuick(r){
     <div class="pyq-seg">${['cash','transfer','linepay'].map(m => `<button type="button" data-q="m" data-m="${m}" class="${F.method === m ? 'on' : ''}" aria-pressed="${F.method === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>
     ${F.method === 'transfer' ? `<label class="lbl" for="pyq-l5">匯款帳號後五碼<span class="muted small">（可以不填）</span></label><input class="inp" id="pyq-l5" inputmode="numeric" maxlength="5" placeholder="例如：12345" value="${esc(F.last5)}">` : ''}
     ${r.state === 'pending' ? '<div class="notice pend mt">他還在等確認，記下收款會一起核准報名。</div>' : ''}
+    ${PY.c && a.end ? `<div class="qs-b"><div>${QSEAL(true)}<span>衝刺班<small>收到就認證</small></span></div><b><small>有效到</small>${certTo(a.end)}</b></div>` : ''}
     <div id="pyq-err" class="notice err hidden mt"></div>
     <button class="btn btn-primary mt pyq-ok" data-q="ok">✅ 確認收到 ${pyMoney(amt)}</button>`;
   bg.innerHTML = `<div class="sheet py-sheet" role="dialog" aria-modal="true" aria-label="收到錢"><div class="sheet-h"><h3>💰 收到錢</h3><button data-x>關閉</button></div><div class="sheet-b"></div></div>`;
@@ -12038,11 +12523,13 @@ function pyListHTML(){
     ${g.rs.length ? `<div class="py-gl">${g.rs.map(pyRowHTML).join('')}</div>` : `<div class="py-gnone">${g.none}</div>`}</section>`).join('')}</div>`;
 }
 function pyPaint(main){
+  document.body.classList.toggle('qa-on', !!PY.c);
+  if (PY.c && PY.tab !== 'sprint') return qaPaint(main);   // 🪪 全部、皇家主任、單堂（2026-12-29）；衝刺班＝下面原本的收帳表
   const d = PY.d, a = d.act, s = d.sum;
-  if (!a) { main.innerHTML = `<div class="card center muted">目前沒有活動。</div>${PLAY_BACK('回到後台')}`; return; }
+  if (!a) { main.innerHTML = `${qaTabsHTML()}<div class="card center muted">目前沒有活動。</div>${PLAY_BACK('回到後台')}`; return; }
   const dep = a.feeMode === 'deposit', fw = dep ? '保證金' : '報名費', out = d.rows.filter(r => r.state === 'out').length;
   const box = (f, cls, k, n, amt) => `<button class="py-box ${cls}${PY.f === f ? ' on' : ''}" data-py="f" data-f="${f}" aria-pressed="${PY.f === f}"><span class="k">${k}</span><span class="n">${n}<small> 人</small></span><span class="a">${amt}</span></button>`;
-  main.innerHTML = `<div class="card py-head"><h2>💰 收帳・${fw}</h2>
+  main.innerHTML = `${qaTabsHTML()}<div class="card py-head"><h2>💰 收帳・${fw}</h2>
       <div class="muted small">${esc(a.name)}<br><span class="nw">${fw} ${pyMoney(a.fee)}／人</span>${dep ? `<br>${esc(refundBrief(a))}` : ''}</div>
       <div class="py-net"><span>手上的${fw}</span><b>${pyMoney(s.net)}</b></div>
       ${s.refundAmt ? `<div class="muted small">已收 ${pyMoney(s.paidAmt)} − 已退 ${pyMoney(s.refundAmt)}</div>` : ''}</div>
@@ -12064,8 +12551,8 @@ function pyInput(e){
   if (id === 'pyk-n') { K.name = e.target.value; K.pick = null; K.sure = ''; pyKeyMsg(''); pyKeyMembers(); return pyKeySug(); }
   if (id === 'pyk-a') { K.amt = e.target.value.replace(/[^\d]/g, ''); K.at = !!K.amt; K.sure = ''; return; }
   if (id === 'pyk-l5') { K.l5 = e.target.value.replace(/\D/g, ''); return; }
-  if (id !== 'py-q') return;
-  PY.q = e.target.value; const l = $('#py-list'); if (l) l.innerHTML = pyListHTML();
+  if (qaInput(e) || id !== 'py-q') return;
+  PY.q = e.target.value; const l = $('#py-list'); if (l) l.innerHTML = PY.c && PY.tab !== 'sprint' ? qaListHTML() : pyListHTML();
 }
 /* ⚡ 直接記一筆（2026-12-14 使用者：「這邊讓我可以直接 key 名單＋收現金還是轉帳」）：
    打名字或 TW → 下面跳出符合的人（名單上的、還沒報名的夥伴、新的人）→ 點一下或直接按「記下」。
@@ -12074,7 +12561,7 @@ const pyNk = s => String(s || '').replace(/[\s　]+/g, '');
 const pyNameOk = nk => nk.length >= 2 && nk.length <= 20 && !/[0-9０-９<>@:\/\\=+]/.test(nk) && /[㐀-鿿A-Za-z]/.test(nk);
 function pyKeyHTML(){
   const K = PY.k, fee = PY.d.act.fee || 0;
-  return `<div class="py-key" id="py-key"><div class="py-kh">⚡ 直接記一筆<span>打名字 → 選怎麼付 → 按「記下」</span></div>
+  return `<div class="py-key" id="py-key"><div class="py-kh">⚡ 直接記一筆${qaKindSeg()}<span>打名字 → 選怎麼付 → 按「記下」</span></div>
     <div class="py-kr"><div class="py-kn"><input class="inp" id="pyk-n" placeholder="打名字或 TW，例如：陳宜君" value="${esc(K.name)}" autocomplete="off" enterkeyhint="done" aria-label="誰繳錢"><div class="py-ks" id="pyk-s">${pyKeySugHTML()}</div></div>
       <label class="py-kaw"><input class="inp py-ka" id="pyk-a" inputmode="numeric" value="${esc(K.amt || String(pyKeyLeft() || fee))}" aria-label="收到多少"><em>元</em></label>
       <div class="seg py-km" role="group" aria-label="怎麼付的">${['cash','transfer','linepay'].map(m => `<button type="button" data-py="km" data-m="${m}" class="${K.m === m ? 'on' : ''}" aria-pressed="${K.m === m}">${PAY_IC[m]} ${PAY_NAME[m]}</button>`).join('')}</div>
@@ -12146,6 +12633,7 @@ async function pyKeyGo(btn){
   } catch(err){ btn.disabled = false; btn.textContent = t0; pyKeyMsg(errText(err), 'err'); }
 }
 function pyKeyDown(e){
+  if (e.target.id === 'qak-n' || e.target.id === 'qak-a') { if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; e.preventDefault(); const b = $('[data-py="zgo"]'); if (b && !b.disabled) qaGo(b); return; }
   if (e.target.id !== 'pyk-n' && e.target.id !== 'pyk-a' && e.target.id !== 'pyk-l5') return;
   if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
   e.preventDefault(); const b = $('[data-py="kgo"]'); if (b && !b.disabled) pyKeyGo(b);
@@ -12153,12 +12641,13 @@ function pyKeyDown(e){
 async function pyReload(msg){
   if (msg) toast(msg, 'ok');
   QuickCache.dropPrefix('adm');
-  try { PY.d = await api.adminPayList(pyAid()); } catch(err){ return toast(errText(err), 'err'); }
+  try { await qaLoad(); } catch(err){ return toast(errText(err), 'err'); }
   if (S.sub === 'adminPay') pyPaint($('#main'));
 }
 async function pyClick(e){
   const el = e.target.closest('[data-py]'); if (!el) return;
   const k = el.dataset.py, main = $('#main');
+  if (k[0] === 'z') return qaClick(k, el);   // 🪪 資格認證那幾個分頁
   if (k === 'f') { PY.f = PY.f === el.dataset.f && el.dataset.f !== 'all' ? 'all' : el.dataset.f; pyPaint(main); return; }
   if (k === 'open') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pySheet(r); return; }
   if (k === 'quick') { const r = PY.d.rows.find(x => x.key === el.dataset.k); if (r) pyQuick(r); return; }
@@ -12315,9 +12804,9 @@ async function pyAdd(){
 async function drawPaySum(){
   const box = $('#adm-pay-sum'); if (!box) return;
   let d; try { d = await api.adminPayList(pyAid()); } catch(_){ box.innerHTML = ''; return; }
-  const b = $('#adm-pay-sum'); if (!b || !d.sum) return; const s = d.sum;
-  PY.d = d;
-  b.innerHTML = `<span class="pill ok">已收齊 ${s.paidN}</span><span class="pill pend">等確認 ${s.pendN}</span><span class="pill bad">還沒收 ${s.unpaidN}</span>${d.act && d.act.feeMode === 'deposit' && (s.toRefundN || s.refundN) ? `<span class="pill late">要退 ${s.toRefundN}・已退 ${s.refundN}</span>` : ''}
+  const b = $('#adm-pay-sum'); if (!b) return; if (!d.sum) { b.innerHTML = ''; return; } const s = d.sum;
+  PY.d = d; if (PY.c) PY.c.pay = d;
+  b.innerHTML = `<span class="pill gray">🏁 衝刺班</span><span class="pill ok">已收齊 ${s.paidN}</span><span class="pill pend">等確認 ${s.pendN}</span><span class="pill bad">還沒收 ${s.unpaidN}</span>${d.act && d.act.feeMode === 'deposit' && (s.toRefundN || s.refundN) ? `<span class="pill late">要退 ${s.toRefundN}・已退 ${s.refundN}</span>` : ''}
     <div class="py-mini-net">手上 <b>${pyMoney(s.net)}</b></div>`;
 }
 
@@ -13189,8 +13678,8 @@ async function renderAdmin(main){
       <button class="stat pend" data-act="stat-list" data-k="pending"><div class="v">${s.pending}</div><div class="k">待審核</div></button>
     </div>
     <div class="adm-body"><div class="adm-side">
-    ${act&&act.fee>0 ? `<div class="card" id="adm-pay"><h3>💰 收帳・${act.feeMode==='deposit'?'保證金':'報名費'}</h3><div class="muted small">${act.feeMode==='deposit'?`保證金 NT$${act.fee.toLocaleString()}。${esc(refundBrief(act))}。`:`報名費 NT$${act.fee.toLocaleString()}。`}<br>現金、轉帳、LINE Pay 都可以記，<br>只有你看得到。</div>
-      <div id="adm-pay-sum"><span class="muted small">讀取中…</span></div><button class="btn btn-primary btn-sm mt" data-act="admin-pay">打開收帳表</button></div>` : ''}
+    <div class="card" id="adm-pay"><h3>💰 收帳・資格認證</h3><div class="muted small">場地費、衝刺班、單堂都在這一頁。<br>收到錢按一下，資格就認證好了。</div>
+      <div id="adm-pay-sum"><span class="muted small">讀取中…</span></div><button class="btn btn-primary btn-sm mt" data-act="admin-pay">打開收帳表</button></div>
     ${todayStr() <= SIM_SHOW_UNTIL ? `<div class="card" id="adm-sim"><h3>📶 泰國網卡</h3><div class="muted small">7 天 15G・一張 200 元・網卡在機場發。<br>大家用連結登記，你在這裡收錢、發卡。</div><button class="btn btn-primary btn-sm mt" data-act="admin-sim">打開網卡名單</button></div>` : ''}
     <div class="card"><h3>📋 夥伴總表</h3><div class="muted mb">每個人是誰、誰的下線、哪一條線，<br>這個月月費、參加了哪些班，<br>一張表看完。</div>
       <button class="btn btn-primary btn-sm" data-act="admin-roster">看夥伴總表</button></div>
@@ -14127,6 +14616,7 @@ document.addEventListener('click', async e=>{
     case 'vote-open': VOTE.preview = ''; VOTE.back = ''; go(S.tab, {sub:'vote'}); break;
     case 'acct-settings': go('account', {sub:'settings'}); break;
     case 'member-card': go('account', {sub:'memberCard'}); break;
+    case 'card-qr': openCardQR(); break;   // 🪪 會員卡 QR 放大
     case 'manual-open': go('account', {sub:'manual'}); break;
     case 'man-cat': S.manCat = +el.dataset.i; go('account', {sub:'manualCat'}); break;
     case 'man-open': { const c = S.man && S.man.cats[S.manCat], d = c && c.items.find(x=>x.id===el.dataset.id); if (d) { S.manDoc = d; go('account', {sub:'manualView'}); } break; }
