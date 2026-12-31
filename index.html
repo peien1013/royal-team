@@ -3707,7 +3707,7 @@ function mockFeedOpen(m){
 }
 function mockFeedGuard(p, me){ if (p && p.authorId !== me.id && !mockFeedOpen(me)) throw new Error('FEED_LOCKED'); }
 function mockRegStatus(m){
-  const a = MockDB.activity, T = todayStr(), soon = !!a.regStart && T < a.regStart, open = a.joinMode!=='all' && !soon && T<=a.end && (!a.regDeadline || T<=a.regDeadline);   // regStart：幾號才開放報名（2026-11-28）
+  const a = MockDB.activity, T = todayStr(), soon = !!a.regStart && T < a.regStart, open = a.joinMode!=='all' && !soon && T<=a.end && (!a.regDeadline || T<=a.regDeadline || !!a.regLate);   // regStart：幾號才開放報名（2026-11-28）
   if (mockJoined(m)) return { status:'joined', canApply:false, deadline:a.regDeadline||'' };
   if (MockDB.reg.pending.has(m.id)) return { status:'pending', canApply:false, deadline:a.regDeadline||'', mine:MockDB.reg.pending.get(m.id) };
   return { status: MockDB.reg.rejected.has(m.id) ? 'rejected' : 'none', canApply:open, deadline:a.regDeadline||'', opensOn: soon && a.joinMode!=='all' ? a.regStart : '', fee:a.fee||0, payInfo:'請轉帳到：○○銀行（012）帳號 1234-5678-9012，或把現金交給管理員。管理員確認收到後就會核准報名。' };
@@ -4061,7 +4061,7 @@ const MockApi = {
       { id:'E4', kind:'other', title:'愛河晨間健走', date:addDays(T,27), end:addDays(T,27), time:'07:00', place:'高雄愛河之心', note:'', poster:'', url:'https://example.com/' } ];
     const nc = mockNews().filter(x => x.kind === 'course' && !x.deleted && !x.hidden).map(x => ({ id:x.id, kind:'company', title:x.title, date:x.date, end:x.date, time:x.time, place:x.place,
       note:[x.body].concat(x.links.map(l => '📎 ' + l.t + '\n' + l.u)).filter(Boolean).join('\n\n'), poster:'', url: x.links.length ? x.links[0].u : '', news:true }));   // 🏢 如新活動也放進行事曆
-    return { acts:[a].map(x=>({ id:x.id, name:x.name, start:x.start, end:x.end, regStart: x.joinMode==='list' ? (x.regStart||'') : '', regDeadline: x.joinMode==='list' ? (x.regDeadline||'') : '' })), events: [...MockDB.calEvents, ...nc].sort((p, q) => p.date < q.date ? -1 : p.date > q.date ? 1 : 0) };
+    return { acts:[a].map(x=>({ id:x.id, name:x.name, start:x.start, end:x.end, regStart: x.joinMode==='list' ? (x.regStart||'') : '', regDeadline: x.joinMode==='list' ? (x.regDeadline||'') : '', regLate: x.joinMode==='list' && !!x.regLate })), events: [...MockDB.calEvents, ...nc].sort((p, q) => p.date < q.date ? -1 : p.date > q.date ? 1 : 0) };
   },
   async getSchedule(){
     await this._wait();
@@ -7003,17 +7003,19 @@ async function drawTeamPick(){
   const sel = $('#tp-sel'); if (sel) sel.addEventListener('change', e=>{ S.teamRoot = e.target.value; S.feed = { items:[], cursor:0, done:false, loading:false }; renderHome($('#main')); });
 }
 /* 🏁 衝刺班報名放首頁最上面（2026-12-29 使用者：「他們好像找不到報名的地方」「設定在首頁一進來就看到」）
-   ・誰看得到：還沒報名、現在可以報名的夥伴（報名期間；已參加、審核中、訪客、公司專員、皇家CEO 都沒有）。截止隔天自己不見。
+   ・誰看得到：還沒報名、現在可以報名的夥伴（報名期間；已參加、審核中、訪客、公司專員、皇家CEO 都沒有）。截止隔天自己不見；
+     活動設了「過了截止日繼續收」（後端 regLate，2026-12-31）就留著：照樣寫原本的截止日，只是不寫還有幾天、每天那次也不再跳出來。
    ・「以後不要再出現提示」（「不是不參加。是不要看到提示」）：只是這支手機的首頁不再提示，不記成不參加；
      之後照樣可以報：「我的成長」最上面、首頁「皇家活動」的「報名中」。記在手機裡，照人＋活動分開記。 */
 const regTopKey = () => `${S.me ? S.me.id : ''}:${S.act ? S.act.id : ''}`;
-const regCan = () => !!(S.act && S.reg && S.reg.canApply && !S.guest && !S.feeLocked && !(S.reg.deadline && todayStr() > S.reg.deadline));
+const regPast = () => !!(S.reg && S.reg.deadline && todayStr() > S.reg.deadline);   // 截止日過了
+const regCan = () => !!(S.act && S.reg && S.reg.canApply && !S.guest && !S.feeLocked && (!regPast() || S.act.regLate));
 const regTopHid = () => (store('royal_reg_hide') || []).includes(regTopKey());
 function regTopHTML(){
   if (!regCan() || S.reg.status !== 'none' || regTopHid()) return '';
   const a = S.act, d = S.reg.deadline, n = d ? calDiff(todayStr(), d) : null;
   return `<div class="card rgt"><b>🏁 ${esc(a.name)}</b>
-    ${d ? `<span class="rgt-d"><span class="nw">報名到 ${calMDW(d)}</span><span class="nw">・${n <= 0 ? '今天最後一天' : `還有 ${n} 天`}</span></span>` : '<span class="rgt-d"></span>'}
+    ${d ? `<span class="rgt-d"><span class="nw">報名到 ${calMDW(d)}</span>${n < 0 ? '' : `<span class="nw">・${n === 0 ? '今天最後一天' : `還有 ${n} 天`}</span>`}</span>` : '<span class="rgt-d"></span>'}
     <button class="btn rgt-go" data-act="reg-apply">我要報名 ›</button>
     <button class="rgt-no" data-act="reg-hide">以後不要再出現提示</button></div>`;
 }
@@ -7027,7 +7029,7 @@ function regTopSet(hide){
 }
 /** 每天第一次打開首頁：跳出來提醒一次（按過「以後不要再出現提示」、報名了、截止了就不跳） */
 function regTopPop(){
-  if (!S.session || S.tab !== 'home' || S.sub || document.visibilityState !== 'visible' || !regTopHTML()) return;
+  if (!S.session || S.tab !== 'home' || S.sub || document.visibilityState !== 'visible' || !regTopHTML() || regPast()) return;
   const T = todayStr(); if (store('royal_reg_pop') === T) return;
   if (CONFIG.MODE === 'live' && !FRESH.homeJ) { setTimeout(regTopPop, 800); return; }   // 畫面是上一次存的：等最新的回來再決定（已經核准的人不要又跳）
   if (document.querySelector('.sheet-bg,.dialog-bg')) { setTimeout(regTopPop, 4000); return; }
@@ -7322,7 +7324,7 @@ const ACT_POSTERS = { 'ACT-SPRINT-2701': [ { f:'sprint2701-1', t:'11 位特邀�
 const actPosters = a => (ACT_POSTERS[a.id] || []).map((p, i) => ({ id:`${a.id}#${i+1}`, title:a.name, tag:p.t, poster:`promo/${p.f}.jpg`, thumb:`promo/${p.f}-s.jpg`, cap:`${p.t}・報名到 ${calMDW(a.regDeadline)}` }));
 function hmRegHTML(a, T){
   const ps = actPosters(a), ids = ps.map(p => p.id).join(',');
-  const row = `<span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} <span class="nw">報名中</span></b><small>報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(T, a.regDeadline)} 天</small></span><span aria-hidden="true">›</span>`;
+  const row = `<span class="hr-ic" aria-hidden="true">📝</span><span class="hr-t"><b>${esc(a.name)} <span class="nw">報名中</span></b><small>報名到 ${calMDW(a.regDeadline)}${T > a.regDeadline ? '' : `・還有 ${calDiff(T, a.regDeadline)} 天`}</small></span><span aria-hidden="true">›</span>`;
   if (!ps.length) return `<button class="card hm-reg" data-act="hm-cal" data-d="${T}">${row}</button>`;
   return `<div class="card hm-reg has-ps"><button class="hr-row" data-act="hm-cal" data-d="${T}">${row}</button>
     <div class="hm-ps">${ps.map((p, i) => `<button data-act="poster-open" data-ids="${esc(ids)}" data-at="${i}" aria-label="看海報：${esc(p.tag)}"><img src="${esc(p.thumb)}" alt="" width="540" height="764" decoding="async"><span>${esc(p.tag)}</span></button>`).join('')}</div>${regCan() && S.act.id === a.id && !regTopHTML() ? '<button class="btn hr-go" data-act="reg-apply">🏁 我要報名 ›</button>' : ''}</div>`;
@@ -7335,7 +7337,7 @@ function drawHomeRoyal(body){
     const noCal = S.guest || S.basic;   // 👥 訪客、🔒 只繳場地費：沒有行事曆，點了到皇家學院
     const rows = calEvRows(T, to, 'royal', T).map(h => h.replace(/data-act="rc-day"/g, noCal ? 'data-act="tab" data-tab="academy"' : 'data-act="hm-cal"'));
     CAL.f = f;
-    const reg = (CAL.data.acts || []).filter(a => a.regStart && a.regDeadline && a.regStart <= T && T <= a.regDeadline);
+    const reg = (CAL.data.acts || []).filter(a => a.regStart && a.regDeadline && a.regStart <= T && (T <= a.regDeadline || (a.regLate && T <= a.end)));
     body.innerHTML = `${reg.map(a => hmRegHTML(a, T)).join('')}
       <section class="hm-sec hs-ro"><div class="hm-sh"><b>👑 接下來的皇家課程・活動</b>${rows.length ? `<span class="hm-n">${rows.length}</span>` : ''}</div>
       ${rows.length ? `<div class="hm-rows">${rows.slice(0, HM_RO_MAX).join('')}</div>${rows.length > HM_RO_MAX ? `<button class="btn btn-ghost hm-all" data-act="rc-open" data-from="home">還有 ${rows.length - HM_RO_MAX} 件，到行事曆看 ›</button>` : ''}`
@@ -9284,8 +9286,8 @@ function calDayHTML(){
   if (TW_FEST[s]) out.push(`<div class="rc-it gov" style="--k:${CAL_K.fest.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_K.fest.c}">🏮 農曆節慶</span></div>
       <b class="rc-it-t">${esc(TW_FEST_FULL[TW_FEST[s]] || TW_FEST[s])}</b><div class="rc-ln">不放假，只是標出來提醒</div></div>`);
   if (D) D.acts.forEach(a => {
-    if (a.regStart && a.regDeadline && a.regStart <= s && s <= a.regDeadline && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
-      out.push(`<div class="rc-it" style="--k:${CAL_N.event.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_N.event.c}">${CAL_N.event.ic} ${CAL_N.event.t}</span><span class="rc-og og-royal md">👑 皇家</span></div><b class="rc-it-t">📝 ${esc(a.name)} 報名中</b><div class="rc-ln">報名到 ${calMDW(a.regDeadline)}・還有 ${calDiff(s, a.regDeadline)} 天</div></div>`);
+    if (a.regStart && a.regDeadline && a.regStart <= s && (s <= a.regDeadline || (a.regLate && s === todayStr() && s <= a.end)) && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
+      out.push(`<div class="rc-it" style="--k:${CAL_N.event.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_N.event.c}">${CAL_N.event.ic} ${CAL_N.event.t}</span><span class="rc-og og-royal md">👑 皇家</span></div><b class="rc-it-t">📝 ${esc(a.name)} 報名中</b><div class="rc-ln">報名到 ${calMDW(a.regDeadline)}${s > a.regDeadline ? '' : `・還有 ${calDiff(s, a.regDeadline)} 天`}</div></div>`);
     if (a.start <= s && s <= a.end && !(D.items.get(s)||[]).some(x => x.src==='act' && x.id===a.id))
       out.push(`<div class="rc-it" style="--k:${CAL_N.event.c}"><div class="rc-it-top"><span class="rc-tag" style="background:${CAL_N.event.c}">${CAL_N.event.ic} ${CAL_N.event.t}</span><span class="rc-og og-royal md">👑 皇家</span></div><b class="rc-it-t">🔥 ${esc(a.name)} 第 ${calDiff(a.start, s) + 1} 天</b><div class="rc-ln">活動 ${calMDW(a.start)}～${calMDW(a.end)}</div></div>`);
   });
