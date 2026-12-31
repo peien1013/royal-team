@@ -5805,11 +5805,11 @@ function feeFormHTML(info, F){
 /** 表單的點擊：換月份、換付款方式、送出。成功時呼叫 done(info) */
 function feeFormBind(box, info, F, redraw, done){
   box.onclick = async e => {
-    const l = $('#fee-last5'); if (l) F.last5 = l.value.replace(/\D/g,'');
+    const l = box.querySelector('#fee-last5'); if (l) F.last5 = l.value.replace(/\D/g,'');   // 只看這一張單（2026-12-31：疊了兩張時讀到後面那張空白的，送不出去也看不到錯在哪）
     const fm = e.target.closest('[data-fm]'); if (fm){ F.month = fm.dataset.fm; return redraw(); }
     const fp = e.target.closest('[data-fp]'); if (fp){ F.payMethod = fp.dataset.fp; return redraw(); }
     const b = e.target.closest('[data-fs="send"]'); if (!b) return;
-    const err = m => { const x = $('#fee-err'); x.textContent = m; x.classList.remove('hidden'); };
+    const err = m => { const x = box.querySelector('#fee-err'); x.textContent = m; x.classList.remove('hidden'); };
     if (F.payMethod==='transfer' && !/^\d{5}$/.test(F.last5)) return err(errText(new Error('BAD_LAST5')));
     b.disabled = true; b.innerHTML = '<span class="spinner"></span> 送出中…';
     try { done(await api.feeApply({ month:F.month, payMethod:F.payMethod, last5: F.payMethod==='transfer' ? F.last5 : '' })); }
@@ -5890,9 +5890,16 @@ async function renderFeeLockFull(){
 }
 /** 「我的帳號」或首頁提醒：打開繳費單 */
 async function openFeeSheet(){
-  let info; try { info = await api.getFee(); } catch(e){ feeSheetOpen = false; return toast(errText(e),'err'); }
+  if (document.querySelector('.fee-sheet-bg')) return;   // 2026-12-31：按下去要等一兩秒，大家會再按一次 → 不再疊第二張
+  const bg = document.createElement('div'); bg.className = 'sheet-bg fee-sheet-bg'; feeSheetOpen = true; let ready = false;
+  const close = () => { bg.remove(); feeSheetOpen = false; };
+  bg.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>💳 繳費</h3><button data-x>關閉</button></div><div class="sheet-b center" style="padding:44px 16px 56px"><span class="spinner" style="border-color:#cfe0f0;border-top-color:var(--brand);width:32px;height:32px"></span><div class="muted mt">讀取中…</div></div></div>';
+  bg.addEventListener('click', e=>{ if ((e.target===bg && ready) || e.target.closest('[data-x]')) close(); });   // 還在讀的時候又按一下（按到外面），不要關掉
+  document.body.appendChild(bg);
+  let info; try { info = await api.getFee(); } catch(e){ close(); return toast(errText(e),'err'); }
+  if (!bg.isConnected) return;   // 還在讀就關掉了
+  ready = true;
   const F = { month: ['due','blocked','owe'].includes(info.summary.state) ? info.summary.month : info.summary.next.month, payMethod:'transfer', last5:'' };
-  const bg = document.createElement('div'); bg.className='sheet-bg'; feeSheetOpen = true;
   const sm = info.summary || {}, dep = (sm.kind === 'sprint' && ['due','blocked'].includes(sm.state)) || (sm.remind && sm.remind.kind === 'sprint' && !['due','blocked'].includes(sm.state));
   const depAmt = (sm.remind && sm.remind.owe) || sm.owe || 2000;
   const depOwe = (['due','blocked','owe'].includes(sm.state) && sm.dep) || (sm.remind && sm.remind.dep) || 0;   // 💳 2026-12-29：場地費、衝刺班保證金都還沒繳
@@ -5911,8 +5918,7 @@ async function openFeeSheet(){
       const dc = certDir(); if (dc && dc.st === 'no' && (r.months || []).some(m => m.month === dc.month && m.state === 'pending')) dc.st = 'wait';   // 🪪 目前的資格：等確認
       if (S.tab==='account' && !S.sub) renderAccount($('#main')); else if (S.sub==='memberCard') renderMemberCard($('#main')); else if (S.tab==='home' && !S.sub) { const q = $('.qh'); if (q) q.outerHTML = feeBannerHTML(); } });
   };
-  bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]')) { bg.remove(); feeSheetOpen = false; } });
-  document.body.appendChild(bg); draw();
+  draw();
 }
 /** 管理員首頁最上面：有新夥伴申請加入（2026-11-24 使用者：有新夥伴要申請，跳通知給我看） */
 function applyBannerHTML(){
