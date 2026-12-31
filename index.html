@@ -437,6 +437,43 @@ body[data-hb="nu"] .hm-tint .t-nu,body[data-hb="ro"] .hm-tint .t-ro,body[data-hb
 .hm-rows .rc-row{min-height:58px}
 .hm-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .hm-btns .btn{white-space:nowrap;background:#fff}
+/* 🚄 1/19 高鐵回程登記（首頁入口＋APP 內登記頁） */
+.h9{position:relative;margin:0 0 12px;border-radius:20px;overflow:hidden;color:#35107F;font-variant-numeric:tabular-nums}
+.h9 button,.h9-bar button,.h9-bar a{font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.h9 button:active,.h9-bar button:active{transform:scale(.97)}
+.h9-btns{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.h9-go,.h9-q{min-height:58px;border-radius:16px;border:0;font-weight:900!important;font-size:20px!important;white-space:nowrap;padding:0 8px}
+.h9-go{background:linear-gradient(180deg,#FFDF80,#F2AE3C);color:#35107F;box-shadow:0 6px 16px rgba(226,150,30,.35)}
+.h9-q{background:#F0E8FD;color:#4A14A6;font-size:17px!important}
+.h9-nt{margin:10px 0 0;font-size:15px;line-height:1.5;text-align:center;color:#5B3F96}
+.h9-tr{display:grid;grid-template-columns:52px 1fr 78px;align-items:center;gap:6px;padding:11px 0}
+.h9-tr+.h9-tr{border-top:1px dashed #CDB7EE}
+.h9-tr .no{white-space:nowrap;font-size:16px;font-weight:800;color:#6A3FC0}
+.h9-tr .tm{display:flex;align-items:center;justify-content:center;gap:7px;font-size:clamp(20px,6vw,25px);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.h9-tr .tm i{flex:none;width:22px;height:2px;background:#A07BE0;position:relative}
+.h9-tr .tm i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #A07BE0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.h9-tr .pr{font-size:clamp(16px,4.6vw,18px);font-weight:900;color:#5A14BD;white-space:nowrap}
+/* A 海報 */
+.h9.a{background:#fff;box-shadow:0 8px 24px rgba(74,28,154,.18)}
+.h9.a .top{position:relative;height:158px;background:#BFD3FF url(promo/hsr-0119.webp) left bottom/cover}
+.h9.a .top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 25%,rgba(247,243,255,.78) 62%)}
+.h9.a .h9-tt{position:absolute;z-index:1;right:16px;top:50%;transform:translateY(-50%);text-align:right}
+.h9.a .h9-tt b{display:block;font-size:29px;font-weight:900;line-height:1.2;letter-spacing:-.02em;color:#43109C}
+.h9.a .h9-tt span{display:block;margin-top:3px;font-size:17px;font-weight:800}
+.h9.a .h9-tt em{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:9px;background:#43109C;color:#FFE08A;font-style:normal;font-size:16px;font-weight:800}
+.h9.a .bd{padding:5px 16px 14px}.h9.a .h9-btns{margin-top:6px}
+/* APP 內登記頁 */
+.h9-pg{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#F6F1FF}
+.h9-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:linear-gradient(100deg,#2A0A6B,#5A1FBE);color:#fff}
+.h9-bar button,.h9-bar a{flex:none;display:flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;padding:0 14px;border:0;border-radius:15px;background:rgba(255,255,255,.17);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.h9-bar b{flex:1;min-width:0;text-align:center;font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h9-fr{position:relative;flex:1;min-height:0}
+.h9-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.h9-fr .cat-wait{color:#5B3F96}
+@media (prefers-reduced-motion:reduce){.h9 button,.h9-bar button{transition:none}}
+.h9.a .h9-tt b,.h9.a .h9-tt span{text-shadow:0 0 10px #fff,0 0 4px #fff}
+.h9-tr .pr{text-align:right;line-height:1.25}.h9-tr .pr small{display:block;font-size:14px;font-weight:800;color:#8A4B00}
+@media (max-width:374px){.h9-tr{grid-template-columns:52px 1fr 70px;gap:3px}.h9-tr .no{font-size:15px}.h9-tr .tm{gap:5px;font-size:20px}.h9-tr .tm i{width:14px}.h9-tr .pr{font-size:16px}}
 /* 🏁 首頁最上面的衝刺班報名（2026-12-29） */
 .card.rgt{background:linear-gradient(140deg,#0B2C55 0%,#0B4F92 60%,#0B72C4 100%);color:#fff;border:0;box-shadow:0 10px 28px rgba(11,44,85,.28);padding:16px 16px 6px;text-align:center}   /* 要寫 .card.rgt：後面還有一條 .card 會把底色蓋成白的 */
 .rgt b{display:block;color:#FFE08A;font-size:22px;font-weight:900;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
@@ -1240,7 +1277,7 @@ body.play-on .bubbles{display:none}
 .app-tile .ao{position:absolute;top:-6px;left:calc(50% + 12px);font-size:11px;line-height:1;font-weight:700;color:#fff;background:#8A8F98;border-radius:999px;padding:3px 6px;white-space:nowrap;pointer-events:none}   /* 2026-11-25 20:17 使用者：分段沒分好 → 「未開放」改成圖示右上角的小標籤，不再多佔一行（每排一樣高） */
 .trip-list{display:grid;gap:10px}
 .hsr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hsr-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border-radius:20px;background:#FFF4EC;border:2px solid #F2B68C;color:#7A3A0E;text-decoration:none;text-align:center;padding:12px}
+.hsr-big{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border-radius:20px;background:#FFF4EC;border:2px solid #F2B68C;color:#7A3A0E;text-decoration:none;text-align:center;padding:12px}
 .hsr-big.q{background:#EAF2FD;border-color:#9DBFEF;color:#174A8B}
 .hsr-big .ic{font-size:40px;line-height:1}.hsr-big b{font-size:21px}.hsr-big small{font-size:14px;opacity:.85}
 .hsr-big:active{transform:scale(.97)}
@@ -6743,7 +6780,7 @@ function go(tab, opts={}){
   if (tab !== 'home' || S.sub) hmTint('');   // 🎨 背板淡色只在首頁四格
   setNav(); window.scrollTo(0,0);
   document.body.classList.toggle('play-on', ['play','walk','walkAdmin'].includes(S.sub));   // 健康遊樂場的頁面：換成遊樂園背景
-  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen','m3'].includes(S.sub));
+  document.body.classList.toggle('fv-on', ['catalog','manualView','rulesView','voteScreen','m3','h9'].includes(S.sub));
   if (S.sub !== 'm3' && window.M3_AC) m3Sleep();   // 🔊 離開一起滑滑：聲音關掉
   offBarSync();   // 📴 沒有網路：下面出現「先玩一起滑滑」
   if (S.sub !== 'voteScreen') clearInterval(VOTE.timer);   // 大螢幕每 4 秒更新：離開就停   // 目錄、手冊閱讀：滿版（上面標題列、下面導覽列先藏起來）
@@ -6781,6 +6818,7 @@ function go(tab, opts={}){
   if (S.sub==='venueAdmin') return renderVenueAdmin(main);
   if (S.sub==='adminPay') return renderAdminPay(main);   // 💰 收帳・保證金（2026-12-01）
   if (S.sub==='adminSim') return renderAdminSim(main);   // 📶 泰國網卡（2026-12-01）
+  if (S.sub==='h9') return renderH9(main);   // 🚄 高鐵登記
   if (S.sub==='catalog') return renderCatalog(main);
   if (S.sub==='rulesView') return renderRulesView(main);
   if (S.sub==='manual') return renderManual(main);
@@ -9499,16 +9537,38 @@ const tripShort = t => String(t||'').replace(/^\s*\d{4}\s*/, '').replace(/(之�
 function tripLinks(kind){ const all = (S.links||[]).filter(l=>l.kind===kind); return { open: all.filter(l=>!l.hidden), all }; }
 /** 我的高鐵（2026-11-25 使用者：「讓夥伴直覺式的使用，登記入口、查詢入口」）
  *  打開高鐵網頁時用 # 帶名字（只在手機上，不會送到伺服器）：登記時名字填好；查詢直接看到三格狀態和車卡。 */
+/* =====================================================================
+   🚄 1/19 高鐵回程登記（2026-12-31 使用者：「皇家APP 那邊也幫我設計」「還是可以直接在APP裡面 登記」「都是一起的」）
+   ・放在功能選單「高鐵」裡面（10:41 使用者：「不用放到入口」「我最後面有做一個高鐵裡面」），首頁不放。登記截止（H9.until）隔天自動變回原本的兩個大按鈕。
+   ・點了在 APP 裡面打開同一個登記網頁，資料進同一張試算表；APP 不另存一份。
+   ・網頁和 APP 在同一個網域（peien1013.github.io），名字用 # 帶過去，不會送到伺服器。
+   ===================================================================== */
+const H9 = { until:'2027-01-06', day:'1/19（二）', trains:[ { no:'849', dep:'18:11', arr:'20:25', off:'77 折', p:'1,145' }, { no:'165', dep:'21:31', arr:'23:05', off:'77 折', p:'1,145' } ], half:'745' };
+const h9Link = () => { const { open, all } = tripLinks('hsr'); return open[0] || (isAdminMe() ? all[0] : null) || null; };
+function h9HTML(){
+  const T = todayStr(); if (T > H9.until) return '';
+  const dl = `登記到 ${calMDW(H9.until)}`;
+  const btns = `<div class="h9-btns"><button class="h9-go" data-act="h9-open" data-k="reg">我要登記</button><button class="h9-q" data-act="h9-open" data-k="q">查我的車票</button></div>`;
+  const note = `<p class="h9-nt">敬老、愛心、孩童票 ${H9.half} 元<br>優惠票要滿 11 人以上才能成團</p>`;
+  return `<section class="h9 a"><div class="top"><div class="h9-tt"><b>高鐵回程登記</b><span>${H9.day} 台北 → 左營</span><em>${dl}</em></div></div>
+    <div class="bd">${H9.trains.map(t => `<div class="h9-tr"><span class="no">${t.no} 次</span><span class="tm">${t.dep}<i></i>${t.arr}</span><span class="pr"><small>${t.off}</small>${t.p} 元</span></div>`).join('')}${btns}${note}</div></section>`;
+}
+function renderH9(main){
+  const l = h9Link(); if (!l) { go('home'); return; }
+  const src = String(l.url).split('#')[0] + '#' + (S.h9k === 'q' ? 'q' : 'reg') + '&name=' + encodeURIComponent((S.me && S.me.name) || '');
+  main.innerHTML = `<div class="h9-pg"><div class="h9-bar"><button data-act="h9-back">‹ 返回</button><b>高鐵回程登記</b><a href="${esc(src)}" target="_blank" rel="noopener" aria-label="用瀏覽器開">↗</a></div>
+    <div class="h9-fr"><div class="cat-wait">登記頁載入中…</div><iframe src="${esc(src)}" title="高鐵車票登記與查詢"></iframe></div></div>`;
+}
 function hsrSheet(){
   const { open, all } = tripLinks('hsr'), admin = isAdminMe(), l = open[0] || (admin ? all[0] : null); if (!l) return;
   const base = String(l.url).split('#')[0], nm = encodeURIComponent((S.me && S.me.name) || '');
   const bg = document.createElement('div'); bg.className='sheet-bg';
   bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-h"><h3>🚄 我的高鐵</h3><button data-x>關閉</button></div>
     <div class="sheet-b">${l.hidden ? '<div class="notice info small mb">還沒開放，夥伴看不到這個圖示。<br>要開放登記時，到後台按「開放」。</div>' : ''}
-      <div class="hsr-two">
-        <a class="hsr-big" href="${esc(base)}#reg&name=${nm}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✍️</span><b>我要登記</b><small>名字已經幫你填好</small></a>
-        <a class="hsr-big q" href="${esc(base)}#q&name=${nm}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎫</span><b>查我的車票</b><small>付款、取票、車廂座位</small></a>
-      </div>
+      ${h9HTML() || `<div class="hsr-two">
+        <button class="hsr-big" data-act="h9-open" data-k="reg"><span class="ic" aria-hidden="true">✍️</span><b>我要登記</b><small>名字已經幫你填好</small></button>
+        <button class="hsr-big q" data-act="h9-open" data-k="q"><span class="ic" aria-hidden="true">🎫</span><b>查我的車票</b><small>付款、取票、車廂座位</small></button>
+      </div>`}
       <div class="muted small mt center">幫家人登記的也查得到；<br>家人用自己的名字也查得到。</div>
       ${admin ? '<button class="btn btn-outline mt" data-act="admin-links">到後台設定</button>' : ''}</div></div>`;
   bg.addEventListener('click', e=>{ if (e.target===bg || e.target.closest('[data-x]') || e.target.closest('a,[data-act]')) setTimeout(()=>bg.remove(), 0); });
@@ -14911,6 +14971,8 @@ document.addEventListener('click', async e=>{
     case 'tiles-reset': S.me.tiles = []; clearTimeout(tileSaveT); api.meTilesSet([]).catch(()=>{}); $('#app-grid').innerHTML = appTilesHTML(); break;
     case 'trip-open': tripSheet(el.dataset.k); break;
     case 'hsr-open': hsrSheet(); break;
+    case 'h9-open': S.h9k = el.dataset.k; S.h9from = S.tab; go(S.tab, {sub:'h9'}); break;
+    case 'h9-back': go(S.h9from || 'home'); break;
     case 'trip-link': return;   // 只有一個連結：讓瀏覽器直接打開
     case 'ln-new': openLinkEdit(null, el.dataset.k); break;
     case 'ln-edit': { const l = (ADML && ADML.links || []).find(x=>x.id===el.dataset.id); if (l) openLinkEdit(l); break; }
