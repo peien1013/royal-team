@@ -1674,7 +1674,7 @@ h1,h2,h3,p,.hint,.muted,.small,.notice,.announce,.toast,.dialog p,.sheet-b,.mt,.
 .notes-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:17px}.notes-head .big{font-size:26px;color:var(--brand-dark)}
 .note-row{padding:10px 0;border-top:1px solid #eef2f6}.note-row .nt{display:block;font-size:17px}
 .note-row .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.note-row .meta .muted{text-wrap:wrap}
-.note-row.upcoming{opacity:.6}
+.note-row.upcoming,.note-row.before{opacity:.6}
 /* 很窄的螢幕（例如 Android 系統字放大）：按鈕字可以換行、選單字縮小，不會把畫面撐寬 */
 @media (max-width:340px){
   .btn,.chipbar button,.acad-switch button,.acad-switch small,.seg button{white-space:normal}
@@ -3678,8 +3678,8 @@ function mockMeet(memberId, act){
   const T = todayStr(), plan = MockDB.courses.filter(c=>!c.hidden && c.mustAttend && c.date>=act.start && c.date<=act.end).sort((a,b)=>a.date<b.date?-1:1);
   const sum = { total:plan.length, attend:0, leave:0, makeup:0, open:0, upcoming:0, strikes:0, max:act.strikeMax||3, noteDays:act.noteDays ?? 7 };
   sum.items = plan.map(c=>{ const att = mockAttended(c.id, memberId), lv = mockLeaveOf(c.id, memberId), due = addDays(c.date, sum.noteDays), at = mockNoteAt(c.id, memberId); let st;
-    if (att) st = 'attend'; else if (c.date >= T) st = lv ? 'leave' : 'upcoming'; else if (lv) st = at && at >= c.date && at <= due ? 'makeup' : (T <= due ? 'open' : 'nomakeup'); else st = 'absent';
-    if (st==='attend') sum.attend++; if (lv) sum.leave++; if (st==='makeup') sum.makeup++; if (st==='open') sum.open++; if (st==='leave'||st==='upcoming') sum.upcoming++; if (st==='absent'||st==='nomakeup') sum.strikes++;
+    const since = (MockDB.regSince||{})[memberId] || ''; if (att) st = 'attend'; else if (since && mockClassStart(c) < since) st = 'before'; else if (c.date >= T) st = lv ? 'leave' : 'upcoming'; else if (lv) st = at && at >= c.date && at <= due ? 'makeup' : (T <= due ? 'open' : 'nomakeup'); else st = 'absent';
+    if (st==='attend') sum.attend++; if (lv && st!=='before') sum.leave++; if (st==='makeup') sum.makeup++; if (st==='open') sum.open++; if (st==='leave'||st==='upcoming') sum.upcoming++; if (st==='absent'||st==='nomakeup') sum.strikes++;
     return { id:c.id, title:c.title, date:c.date, time:c.time||'', due, status:st, reason: lv ? lv.reason : '', noteAt:at }; });
   sum.left = Math.max(0, sum.max - sum.strikes); sum.out = sum.strikes >= sum.max; return sum;
 }
@@ -4042,7 +4042,7 @@ const MockApi = {
     return MockDB.courses.filter(c=>!c.hidden).map(c=>({ mode:'online', venue:'', fee:0, capacity:0, ...c,
       ...(c.replay ? (u => u < T ? { replayUntil:u, replayGone:true, replay: admin ? c.replay : '', replayPass: admin ? (c.replayPass||'') : '' } : { replayUntil:u })(addDays(c.date, 14)) : {}),
       ...(c.mustAttend && mockMeetActs(me, c.date).length ? (lv => ({ must:true, mustMe:true, myLeave: lv ? { reason:lv.reason, at:lv.at, byAdmin: lv.by !== me.id } : null,
-        leaveOpen: mockNowHm() < mockClassStart(c), attended: mockAttended(c.id, me.id), makeupDue: addDays(c.date, MockDB.activity.noteDays ?? 7) }))(mockLeaveOf(c.id, me.id))
+        leaveOpen: mockNowHm() < mockClassStart(c), attended: mockAttended(c.id, me.id), ...(!mockAttended(c.id, me.id) && (MockDB.regSince||{})[me.id] && mockClassStart(c) < MockDB.regSince[me.id] ? { beforeJoin:true } : {}), makeupDue: addDays(c.date, MockDB.activity.noteDays ?? 7) }))(mockLeaveOf(c.id, me.id))
         : { must: !!c.mustAttend, mustMe:false, ...(!c.mustAttend ? (lv => ({ myLeave: lv ? { reason:lv.reason, at:lv.at, byAdmin: lv.by !== me.id } : null, leaveOpen: mockNowHm() < mockClassStart(c) }))(mockLeaveOf(c.id, me.id)) : {}),
           ...(mockSprintClass(c) && !mockSprintFree(c, me) ? { replay:'', replayPass:'', single: c.fee>0, ...(mockSinglePaid(c, me) ? {} : { zoom:'', sprintOnly:true }) } : {}) }),
       ...(mockSprintClass(c) && mockSprintFree(c, me) && c.fee>0 ? { mateFee:c.fee, fee:0 } : {}),
@@ -8130,7 +8130,8 @@ function casesHTML(c, admin){
 }
 /** 衝刺班週一會議紀錄（我的進度、後台夥伴頁共用；2026-11-28） */
 const MEET_ST = { attend:['✓ 出席','ok'], leave:['🙋 已請假','pend'], upcoming:['還沒上','gray'], makeup:['✓ 請假已補心得','ok'],
-  open:['請假：要補心得','pend'], nomakeup:['✗ 請假沒補心得','bad'], absent:['✗ 沒來也沒請假','bad'] };
+  open:['請假：要補心得','pend'], nomakeup:['✗ 請假沒補心得','bad'], absent:['✗ 沒來也沒請假','bad'],
+  before:['加入前，不算','gray'] };   // 核准加入衝刺班以前的課（2026-12-31）
 function meetHTML(mt, admin){
   if (!mt || !mt.total) return '';
   return `<div class="notes-box mt meet-box"><div class="notes-head"><b>📅 週一會議</b><span class="nw">違規 <b class="big${mt.strikes?' bad':''}">${mt.strikes}</b> / ${mt.max} 次</span></div>
@@ -8688,6 +8689,7 @@ function acadFocus(main){
 function meetCardHTML(c, T){
   const up = c.date >= T, due = c.makeupDue || addDays(c.date, 7), lv = c.myLeave;
   if (c.attended) return `<div class="meet-st ok">✓ 這堂有出席</div>`;
+  if (c.beforeJoin) return `<div class="hint">這堂在你加入衝刺班以前，不算缺席</div>`;
   if (up) {
     if (lv) return `<div class="meet-st leave"><b>🙋 已請假</b>${lv.reason?`（${esc(lv.reason)}）`:''}${lv.byAdmin?'・管理員登記':''}
       <div class="small">上完課後看回放、寫心得就算補課（${mdZh(due)} 前）</div></div>`;   // 「我要請假／取消請假」在課程卡下面那一排（2026-11-30）
@@ -13544,7 +13546,7 @@ function drawAdminClass(main){
         <div class="stat"><div class="v">${guests.length}</div><div class="k">沒進 APP 的人</div></div>
         <div class="stat"><div class="v">${absent.length}</div><div class="k">${c.must?'衝刺班沒來':'夥伴沒來'}</div></div>${showLv?`<div class="stat"><div class="v">${leaves.length}</div><div class="k">請假</div></div>`:''}</div>
       <div class="muted small mt">夥伴在 APP 按「按此進入」（或首頁「進入教室」）就自動記到（上課當天才算）。還沒進 APP 的人：下課後把 Zoom 的參加者名單貼到下面。</div>
-      ${c.must?'<div class="notice info small mt">📌 這堂是衝刺班必到：「沒來」只列衝刺班的人；沒來又沒請假的人會記 1 次違規。點名字可以「記成有來」或「幫他請假」。</div>':''}</div>
+      ${c.must?'<div class="notice info small mt">📌 這堂是衝刺班必到：「沒來」只列衝刺班的人；沒來又沒請假的人會記 1 次違規。上課時還沒加入衝刺班的人不列、不算。點名字可以「記成有來」或「幫他請假」。</div>':''}</div>
     <div class="card"><div class="seg" role="group" aria-label="看誰">${[['in','有來 '+joins.length],['out',(c.must?'沒來 ':'夥伴沒來 ')+absent.length]].concat(showLv?[['lv','請假 '+leaves.length]]:[]).map(([k,t])=>`<button data-act="att-view" data-v="${k}" class="${view===k?'on':''}">${t}</button>`).join('')}</div>
       <div class="att-grid mt">${view==='in' ? (joins.map(chip).join('') || '<div class="muted">還沒有人</div>') : view==='lv' ? (leaves.map(lvChip).join('') || '<div class="muted">沒有人請假</div>') : (absent.map(ab).join('') || '<div class="muted">夥伴都到了 🎉</div>')}</div>
       ${view==='lv' ? '' : `<button class="btn btn-ghost btn-sm mt" data-act="att-copy" style="width:auto">📋 複製${view==='in'?'有來':'沒來'}的名單</button>`}</div>
