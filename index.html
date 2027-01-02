@@ -1040,6 +1040,18 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.6}
 .class-banner .zn-tip{background:rgba(255,255,255,.18);color:#fff;margin-top:8px}
 @keyframes cb-pulse{0%,100%{opacity:0}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.class-banner.live::before{animation:none}}
+/* 兩間教室分顏色（2027-01-02 使用者選「兩個都改」）：BOM 藍、衝刺班金，按鈕直接寫哪一間 */
+.class-banner .cb-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.class-banner .cb-k{font-size:27px;font-weight:900;line-height:1.1;letter-spacing:.02em}
+.class-banner.cb-bom{background:linear-gradient(135deg,#0B5FA5,#1E88E5);box-shadow:0 6px 18px rgba(11,95,165,.3)}
+.class-banner.cb-bom .btn-class{color:#0B5FA5}
+.class-banner.cb-bom::before{box-shadow:0 0 0 4px rgba(30,136,229,.5),0 6px 26px rgba(30,136,229,.55)}
+.class-banner.cb-spr{background:linear-gradient(135deg,#F8D978,#E0A526);color:#4A2F00;box-shadow:0 6px 18px rgba(184,134,11,.3)}
+.class-banner.cb-spr .cb-tag{background:rgba(255,255,255,.6)}
+.class-banner.cb-spr .cb-sub{opacity:1}
+.class-banner.cb-spr .btn-class{color:#5E3C00}
+.class-banner.cb-spr .zn-tip{background:rgba(255,255,255,.5);color:#4A2F00}
+.class-banner.cb-spr::before{box-shadow:0 0 0 4px rgba(224,165,38,.6),0 6px 26px rgba(224,165,38,.6)}
 /* 後台課程管理 */
 .cs-row{align-items:flex-start}.cs-row.is-hidden>.info{opacity:.55}
 .cs-btns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}.cs-btns .btn{width:auto;white-space:nowrap}
@@ -3298,7 +3310,9 @@ const TXT = {
   'home.feed':       ['home', '動態牆標題', '團隊動態'],
   'home.feedTeam':   ['home', '動態牆標題（看自己團隊時）', '我的團隊動態'],
   'home.feedAll':    ['home', '動態牆標題（訪客、還沒繳月費的人）', '全部動態'],
-  'home.classBtn':   ['home', '上課當天的大按鈕', '▶ 進入教室'],
+  'home.classBtn':   ['home', '上課當天的大按鈕（BOM、衝刺班以外的課）', '▶ 進入教室'],
+  'home.classBtnBom': ['home', '上課當天的大按鈕：BOM', '▶ 進入 BOM 教室'],
+  'home.classBtnSpr': ['home', '上課當天的大按鈕：衝刺班', '▶ 進入衝刺班教室'],
   'zoom.nameTip':    ['home', '進 Zoom 按鈕下面的提醒（首頁、皇家學院都有）', '✏️ Zoom 名字請用本名，主持人在等候室才認得出你'],
   'home.classSoon':  ['home', '上課當天：快開始了的標籤', '⏰ 快開始了'],
   'home.classLive':  ['home', '上課當天：上課中的標籤', '🔴 上課中'],
@@ -6958,7 +6972,7 @@ function classTimes(c){ const all = String(c.time||'').match(/\d{1,2}\s*[:：]\s
 const zlOn = c => !!c.zoomLive && !c.zoomEnded && Date.now() - c.zoomLive < 40*60000;
 function todayClasses(cs){
   const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes();
-  return (cs||[]).filter(c => c.date===T && c.zoom && c.zoom!=='#' && c.mode!=='onsite' && !c.zoomEnded)   // 🔚 Zoom 下課了就收（2026-12-14）
+  return (cs||[]).filter(c => c.date===T && c.zoom && c.zoom!=='#' && c.mode!=='onsite' && !c.zoomEnded && (!S.guest || c.guestPaid))   // 🔚 Zoom 下課了就收（2026-12-14）
     .map(c => ({ c, ...classTimes(c), now })).filter(x => (x.st==null || now >= x.st - 15 || x.c.openAt) && (x.en==null || now <= x.en + 15 || zlOn(x.c)))   // 上課前 15 分鐘才出現（11/28 00:18 使用者：「太早出來啦，大約前 15 分鐘再開啟就好」）、下課 15 分鐘後收起來
     .sort((a,b) => ((a.en!=null && a.now > a.en) - (b.en!=null && b.now > b.en)) || (a.st??0) - (b.st??0));   // 週一 20:15～20:30：BOM 下課了就換衝刺班（2026-11-28）
 }
@@ -6967,10 +6981,11 @@ function classBannerHTML(cs){ const L = todayClasses(cs); return L.filter((x, i)
 function classBannerOne(x){
   const c = x.c, late = x.en!=null && x.now > x.en && zlOn(c), soon = x.st!=null && x.now >= x.st - 15, started = x.st!=null && x.now >= x.st;
   const tag = started ? txs('home.classLive') : soon ? txs('home.classSoon') : `📺 今天 ${esc(c.time||'')}`;
-  const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">${txs('home.classBtn')}</a>`
-    : `<button class="btn btn-class" data-act="zoom" data-id="${esc(c.id)}">${txs('home.classBtn')}</button>`;
-  return `<div class="class-banner${soon?' live':''}"><span class="cb-tag">${tag}</span><b>${esc(c.title)}</b>
-    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}${esc(c.time||'')}${late?'<span class="nw">（延長中）</span>':''}</div>${btn}<div class="zn-tip cb-tip">${txs('zoom.nameTip')}</div></div>`;
+  const kd = courseKind(c), word = txs({ bom:'home.classBtnBom', spr:'home.classBtnSpr' }[kd] || 'home.classBtn');   // 兩間分清楚，不會按錯間（2027-01-02）
+  const btn = CONFIG.MODE==='live' ? `<a class="btn btn-class" href="${esc(c.zoom)}" target="_blank" rel="noopener" data-cid="${esc(c.id)}">${word}</a>`
+    : `<button class="btn btn-class" data-act="${S.guest ? 'g-zoom' : 'zoom'}" data-id="${esc(c.id)}">${word}</button>`;
+  return `<div class="class-banner${soon?' live':''}${kd ? ' cb-' + kd : ''}">${kd ? `<div class="cb-hd"><span class="cb-k">${KIND_ZH[kd]}</span><span class="cb-tag">${tag}</span></div>` : `<span class="cb-tag">${tag}</span>`}<b>${esc(c.title)}</b>
+    <div class="cb-sub">${c.teacher?`講師：${esc(c.teacher)}・`:''}<span class="nw">${esc(c.time||'')}</span>${late?'<span class="nw">（延長中）</span>':''}${S.guest?'<span class="nw">・✓ 已繳費</span>':''}</div>${btn}<div class="zn-tip cb-tip">${txs('zoom.nameTip')}</div></div>`;
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.session && S.tab==='home' && !S.sub) fillClassBanner(); });
 /* 開著首頁等上課：每分鐘用手上的課表再算一次（不另外跟後台拿）→ 前 15 分鐘自動出現、時間到變「上課中」、下課後收起來 */
@@ -6981,6 +6996,8 @@ setInterval(() => {
   const cs = QuickCache.get('courses'); if (!cs) return;
   { const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes();   // 快上課的那一個小時：每 2 分鐘問一次課表，管理員提早「🔓 打開教室」這裡才看得到
     if (cs.some(c => c.date===T && c.zoom && c.mode!=='onsite' && !c.openAt && (st => st!=null && now >= st - 75 && now < st - 15)(classTimes(c).st)) && !QuickCache.fresh('courses', 120000)) { fillClassBanner(); return; } }
+  if (S.guest) { const T = todayStr(), d = new Date(), now = d.getHours()*60 + d.getMinutes();   // 👥 已報名、等管理員按「已收款」：上課前 75 分鐘到下課，每 2 分鐘問一次
+    if (cs.some(c => c.date===T && !c.guestPaid && !c.zoomEnded && (c.myTickets||[]).length && (x => x.st!=null && now >= x.st - 75 && now <= x.en)(classTimes(c))) && !QuickCache.fresh('courses', 120000)) { fillClassBanner(); return; } }
   const h = classBannerHTML(cs); if (h !== b._h) { b._h = h; b.innerHTML = h; }
 }, 60000);
 /* 🔚 Zoom 下課了就收（2026-12-14 22:39 使用者：「我的 ZOOM 已經下課了 APP 首頁上還有加入課程，可以自動偵測就關掉嗎」）
@@ -7188,10 +7205,11 @@ function renderHome(main){
     if (!S.feed.items.length || S.feed.scope !== 'all') loadFeed(true); else drawFeed();
     return;
   }
-  const top = S.guest ? launchTopHTML() + (S.visitor ? visitorBannerHTML() : guestBannerHTML())
-    : `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div>${launchTopHTML()}<div id="reg-top">${regTopHTML()}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
+  const clsTop = `<div id="class-banner">${classBannerHTML(CONFIG.MODE==='live' ? QuickCache.get('courses') : null)}</div>`;   // 👥 訪客付完單堂，首頁也有進教室的按鈕（2027-01-02）
+  const top = S.guest ? clsTop + launchTopHTML() + (S.visitor ? visitorBannerHTML() : guestBannerHTML())
+    : `${clsTop}${launchTopHTML()}<div id="reg-top">${regTopHTML()}</div><div id="vote-banner">${voteVisible() ? voteBannerHTML(QuickCache.get('vote:cur')) : ''}</div><div id="sprint3">${sprint3HTML(QuickCache.get('courses'))}</div>${applyBannerHTML()}${feeBannerHTML()}`;
   main.innerHTML = `${top}${hsegHTML()}<div id="hm-body" class="hm-body"></div>`;
-  if (!S.guest) { fillClassBanner(); fillVoteBanner(); }
+  fillClassBanner(); if (!S.guest) fillVoteBanner();
   drawHomeSeg();
 }
 
