@@ -2845,6 +2845,8 @@ body.fg-on .login{background:rgba(255,255,255,.95);box-shadow:0 24px 60px rgba(0
 .mon-end{display:block;width:100%;margin:12px 0 0;padding:12px;min-height:52px;border:1.5px dashed #D9A11E;border-radius:16px;background:#FFFBEF;color:#6E4600;font:inherit;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.mon-end:active{transform:scale(.98)}
 .mon-box{transition:opacity 160ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)}.mon-box.up{opacity:0;transform:translateY(-24px)}.mon-box.in{animation:monIn 240ms cubic-bezier(.23,1,.32,1)}@keyframes monIn{from{opacity:0;transform:translateY(-16px)}}
 .mon-d .x1,.mon-d[open] .x0{display:none}.mon-d[open] .x1{display:inline}.mon-d[open]>summary{margin-bottom:14px}
+.mon-fold.mx{border-color:transparent;background:linear-gradient(100deg,#E6F1FC 0%,#F3F6F6 45%,#FFF3D2 80%) padding-box,linear-gradient(100deg,#0B72C4 0%,#5E9AB0 45%,#E2B84A 75%) border-box;color:#123A5E}.mon-fold.mx .mf-t small{color:#3F4F5E}
+.mon-fold.bl{border-color:#8CC0EA;background:linear-gradient(180deg,#F5FAFF,#E3F0FC);color:#0A4E8C}.mon-fold.bl .mf-t small{color:#33566F}.mon-fold.bl .mf-x{border-color:#8CC0EA}
 @media (max-width:380px){.kd.two{gap:8px}.k-ph b{font-size:28px}}
 @media (max-width:330px){.kd .nw-chead .c-title{font-size:17px}.kd .pill.must{font-size:13px;padding-left:6px;padding-right:6px}.mon-fold{padding:10px 12px;gap:8px}.mon-fold .mf-t b{font-size:18px}.mon-fold .mf-x{padding:7px 10px}}
 @media (prefers-reduced-motion:reduce){.mon-fold,.mon-end,.mon-box{transition:none}.mon-box.in{animation:none}}
@@ -6602,8 +6604,9 @@ function applyHome(h){ S.feedOpen = h.feedOpen !== false; S.basic = !!h.basic; d
 const growthMode = () => !(S.joined && S.act && S.progress && !S.progress.ended);
 function setTopTitle(){
   const t = $('#tb-title'), sub = $('#tb-sub'); if (!t) return;
-  // 🏆 衝刺班金框＋跑馬燈只掛在首頁「打卡動態」（2026-12-15 使用者：「那個提醒不用掛在首頁，感覺很亂」「就放在打卡動態的首頁上就好，不用每個地方都掛著」）
-  const here = tbHere(), hasAct = here && !!(S.act && S.act.name);
+  // 🏆 衝刺班金框只掛在首頁「打卡動態」（2026-12-15 使用者：「那個提醒不用掛在首頁，感覺很亂」「就放在打卡動態的首頁上就好，不用每個地方都掛著」）
+  // 📢 跑馬燈：首頁四格都有（2027-01-02 使用者：「全部都要出現跑馬燈」）；金框照舊只在「打卡動態」
+  const here = tbHere(), gold = tbGold(), hasAct = gold && !!(S.act && S.act.name);
   t.textContent = hasAct ? S.act.name : '皇家團隊';
   t.classList.toggle('act', hasAct); sub.classList.toggle('hidden', !hasAct);
   const T = todayStr(), live = hasAct && S.act.end >= T;   // 活動還沒結束：金框看板
@@ -6613,13 +6616,15 @@ function setTopTitle(){
   const ns = here ? marqueeItems() : [], mq = $('#tb-marq');
   if (mq) {
     mq.classList.toggle('hidden', !ns.length); t.classList.toggle('hidden', !!ns.length);
-    if (ns.length) { sub.classList.remove('hidden'); sub.textContent = hasAct ? '🏆 ' + S.act.name : '🏆 皇家團隊'; drawMarquee(ns); }
+    if (ns.length) { sub.classList.remove('hidden'); sub.textContent = hasAct ? '🏆 ' + S.act.name : gold ? '🏆 皇家團隊' : '皇家團隊'; drawMarquee(ns); }
     else mqStop();
   }
   requestAnimationFrame(fitTopTitle);
 }
-/** 標題列要不要掛衝刺班金框＋跑馬燈：只有首頁「打卡動態」那一格 */
-function tbHere(){ return S.tab === 'home' && !S.sub && homeSeg() === 'feed'; }
+/** 標題列要不要放跑馬燈：首頁四格都放，其他頁不放 */
+function tbHere(){ return S.tab === 'home' && !S.sub; }
+/** 標題列要不要掛衝刺班金框：只有首頁「打卡動態」那一格 */
+function tbGold(){ return tbHere() && homeSeg() === 'feed'; }
 const nowHmStr = () => { const d = new Date(); return todayStr() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
 const endZh = v => v ? `${mdZh(v.slice(0,10))} ${v.slice(11,16)}` : '';
 /** 自己寫的公告；⏰ 設了「幾點收起來」的，時間過了就不播（開著 APP 也會自己收；2026-11-30 11:47 使用者：「時間過了就收起來」） */
@@ -8334,8 +8339,9 @@ function sprint3HTML(cs){
     const over = (n ? n.missed + n.late : 0) + (m ? m.items.filter(i=>i.status==='nomakeup').length : 0);
     if (todo.length) cells.push(s3Cell('todo', '📚', '課後心得', `<span class="s3-v"><b>${todo.length}</b> 堂沒交</span>`, `${mdShort(todo[0].due)} 前要交`, '寫心得 ›',
       `data-act="share-course" data-id="${esc(todo[0].id)}" data-title="${esc(todo[0].title)}"`, over ? `<span class="s3-warn">有 ${over} 堂過期了</span>` : ''));
-    else cells.push(s3Cell(over ? 'bad' : 'ok', '📚', '課後心得', n ? `<span class="s3-v"><b>${n.done}</b> / ${n.required}</span>` : '<span class="s3-v"><b>✓</b></span>',
-      over ? `有 ${over} 堂過期了` : '都交了 👍', '看進度 ›', 'data-act="tab" data-tab="progress"'));
+    else { const sent = (n ? n.done : 0) + (m ? m.makeup : 0);   // 真的有交過才寫「都交了」（2027-01-02 使用者：「衝刺班的課後心得為什麼顯示都交了?」還沒上課、沒請假的人本來就沒有要交的）
+      cells.push(s3Cell(over ? 'bad' : 'ok', '📚', '課後心得', n ? `<span class="s3-v"><b>${n.done}</b> / ${n.required}</span>` : over || sent ? '<span class="s3-v"><b>✓</b></span>' : '<span class="s3-v when">目前<br>不用交</span>',
+        over ? `有 ${over} 堂過期了` : sent ? '都交了 👍' : n ? '還沒上課' : '請假才要補', '看進度 ›', 'data-act="tab" data-tab="progress"')); }
   }
   if (a.meetReq) {
     const now = new Date(), hm = now.getHours()*60 + now.getMinutes();
@@ -8441,12 +8447,12 @@ function guestCourseHTML(c, T){
     ${c.intro?`<div class="c-intro">${introBlocks(c.intro)}</div>`:''}
     <div class="btns">${st}</div></div>`;
 }
-/** 訪客的課程：衝刺班後面的月份一樣摺成一行（2026-12-28）；開著的月份記住，報名完重畫不會又收起來 */
+/** 訪客的課程：後面的課一樣照月份收成一行（2026-12-28、2027-01-02）；開著的月份記住，報名完重畫不會又收起來 */
 function guestListHTML(list, T){
-  const ms = sprintMonths(list), inM = new Set(ms.flatMap(x => x.list)); let h = '';
+  const ms = laterMonths(list), inM = new Set(ms.flatMap(x => x.list)); let h = '';
   const mons = m => { while (ms.length && (!m || ms[0].m <= m)) { const x = ms.shift();
-    h += `<details class="mon-d" data-m="${x.m}"${x.open ? ' open' : ''}><summary class="mon-fold">${monFoldText(x)}<span class="mf-x"><span class="x0">打開 ▾</span><span class="x1">收起來 ▴</span></span></summary>${x.list.map(c => guestCourseHTML(c, T)).join('')}${monEndHTML(x.m, true)}</details>`; } };
-  for (const c of list) if (!inM.has(c)) { const m = c.date.slice(0,7); mons(c.must ? addDays(m + '-01', -1).slice(0,7) : m); h += guestCourseHTML(c, T); }   // 自己報名過的那堂放在那個月的上面，剛按完報名還在原來的位置
+    h += `<details class="mon-d" data-m="${x.m}"${x.open ? ' open' : ''}><summary class="${monCls(x)}">${monFoldText(x)}<span class="mf-x"><span class="x0">打開 ▾</span><span class="x1">收起來 ▴</span></span></summary>${x.list.map(c => guestCourseHTML(c, T)).join('')}${monEndHTML(x, true)}</details>`; } };
+  for (const c of list) if (!inM.has(c)) { const m = c.date.slice(0,7); mons(addDays(m + '-01', -1).slice(0,7)); h += guestCourseHTML(c, T); }   // 自己報名過的那堂放在那個月的上面，剛按完報名還在原來的位置
   mons(''); return h;
 }
 async function renderGuestAcademy(main){
@@ -8648,13 +8654,13 @@ async function drawAcademy(main, cs){
     return `<div class="cf-dh"><b>${y}${d.getMonth()+1} 月 ${d.getDate()} 日</b><span>週${WD[d.getDay()]}</span>${cd}<i aria-hidden="true"></i></div>`; };
   // 2026-12-09 22:13 使用者選「日期分組＋色塊卡」：每天一個日期標題，同一天的課放在下面，每堂都是色塊卡（點「詳情」展開）
   // 22:34 使用者：「同一天的課程同一個顏色，然後跟之前那樣連在一起」→ 同一天的課放進同一個色框，一列一列、細線隔開
-  // 2026-12-29 使用者選第 2 種：有 BOM 或衝刺班的那天，兩堂放左右兩張卡（藍、金）；其他的課照舊一天一色（綠、青綠，不跟藍金撞）。衝刺班後面的月份摺成一行
-  const monHTML = x => `<button class="mon-fold" data-act="acad-mon" data-m="${x.m}" aria-expanded="${x.open}">${monFoldText(x)}<span class="mf-x">${x.open ? '收起來 ▴' : '打開 ▾'}</span></button>`;
-  const listHTML = arr => { const ms = sprintMonths(arr), shut = new Set(ms.filter(x => !x.open).flatMap(x => x.list)), show = arr.filter(c => !shut.has(c)); let h = '', day = '', k = -1, inG = false, ds = [], box = '';
-    const end = () => { if (inG) h += '</div>'; inG = false; }, shutBox = () => { if (box) h += monEndHTML(box) + '</div>'; box = ''; };
-    const mons = m => { if (box && (!m || box < m)) shutBox(); while (ms.length && (!m || ms[0].m <= m)) { const x = ms.shift(); shutBox(); h += monHTML(x); if (x.open) { box = x.m; h += `<div class="mon-box${S.acadMonIn === x.m ? ' in' : ''}" data-m="${x.m}">`; if (!m || m > x.m) shutBox(); } } };
+  // 2026-12-29 使用者選第 2 種：有 BOM 或衝刺班的那天，兩堂放左右兩張卡（藍、金）；其他的課照舊一天一色（綠、青綠，不跟藍金撞）。後面的課照月份收成一行（2027-01-02）
+  const monHTML = x => `<button class="${monCls(x)}" data-act="acad-mon" data-m="${x.m}" aria-expanded="${x.open}">${monFoldText(x)}<span class="mf-x">${x.open ? '收起來 ▴' : '打開 ▾'}</span></button>`;
+  const listHTML = arr => { const ms = laterMonths(arr), shut = new Set(ms.filter(x => !x.open).flatMap(x => x.list)), show = arr.filter(c => !shut.has(c)); let h = '', day = '', k = -1, inG = false, ds = [], box = null;
+    const end = () => { if (inG) h += '</div>'; inG = false; }, shutBox = () => { if (box) h += monEndHTML(box) + '</div>'; box = null; };
+    const mons = m => { if (box && (!m || box.m < m)) shutBox(); while (ms.length && (!m || ms[0].m <= m)) { const x = ms.shift(); shutBox(); h += monHTML(x); if (x.open) { box = x; h += `<div class="mon-box${S.acadMonIn === x.m ? ' in' : ''}" data-m="${x.m}">`; if (!m || m > x.m) shutBox(); } } };
     for (const c of show) {
-      if (c.date !== day) { end(); mons(c.date.slice(0,7)); day = c.date; k++; ds = show.filter(x => x.date === day); const kd = ds.some(courseKind); two = kd && ds.length > 1;
+      if (c.date !== day) { end(); if (day) mons(c.date.slice(0,7)); day = c.date; k++; ds = show.filter(x => x.date === day); const kd = ds.some(courseKind); two = kd && ds.length > 1;
         dayCi = kd ? 3 : k % 2 * 3; h += dayHead(c.date) + `<div class="card cc-day ${kd ? 'kd' + (two ? ' two' + (ds.length === 3 ? ' n3' : '') + (ds.some(isDet) ? ' one' : '') : '') : 'cc-col' + dayCi}">`; inG = true; }
       half = ds.length > 1 && courseKind(ds[0]) === 'bom' && courseKind(ds[1]) !== 'bom' ? (c === ds[0] ? '上半場' : '下半場') : '';
       h += card(c);
@@ -8677,7 +8683,7 @@ async function drawAcademy(main, cs){
     ${up.length?listHTML(up):`<div class="card center"><div style="font-size:40px">🎓</div><div class="muted" data-tx="${emptyK}">${txh(emptyK)}</div></div>`}
     ${view==='online' && canReplay() ? `<div class="rp-go${inSprint() ? '' : ' one'}"><div class="rp-go-h" data-tx="acad.pastHead">${txh('acad.pastHead')}</div>
       <button class="rp-go-b" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">▶️</span><b>看回放</b><small>${nRp ? nRp + ' 部影片' : '上過的課錄影'}</small></button>
-      ${inSprint() ? `<button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${nNote ? '還有 ' + nNote + ' 堂' : '都交了 👍'}</small></button>` : ''}</div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
+      ${inSprint() ? `<button class="rp-go-b nt${nNote?' hot':''}" data-act="acad-view" data-v="replay"><span class="ic" aria-hidden="true">📝</span><b>補心得</b><small>${noteBtnText(cs, T, nNote)}</small></button>` : ''}</div>` : ''}`;   // 2026-11-30 02:25 使用者：「回放和補心得可以做成按鈕式的嗎，點進去連過去」
   acadFocus(main);
 }
 let ACAD = [], ACAD_FOCUS = '';
@@ -8691,19 +8697,23 @@ const kindBand = (c, half, two) => { const k = courseKind(c), m = two ? kTm(c) :
 /** 左右兩張卡時，沒有海報的那一堂放一塊色塊，兩邊一樣高：「星期一晚上／BOM／7:00～8:15」 */
 const kindPh = c => { const k = courseKind(c), m = kTm(c), h = m.length ? +m[0].split(':')[0] : -1, t = x => { const [a,b] = x.split(':'); return (+a > 12 ? +a - 12 : +a) + ':' + b; };
   return `<div class="k-ph" aria-hidden="true"><small>星期${WD[parseYmd(c.date).getDay()]}${h < 0 ? '' : h < 12 ? '早上' : h < 18 ? '下午' : '晚上'}</small>${k ? `<b>${KIND_ZH[k]}</b>` : `<b class="s">${esc(c.title)}</b>`}${m.length ? `<small>${t(m[0])}${m[1] ? '～' + t(m[1]) : ' 開始'}</small>` : ''}</div>`; };
-/** 📂 衝刺班照月份摺起來（2026-12-28 使用者：「收起來，然後過了一月再開啟二月」「不是不見喔」）：
- *  還有課的第一個月照常打開，後面的月份各留一行；第一個月都上完了，下一個月自己打開。
- *  自己報名過的那堂（有票）不摺；從連結、跑馬燈點進來的那堂，那個月先打開。list＝還沒上完的課。 */
-function sprintMonths(list){
-  const spr = list.filter(c => c.must).sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0), on = S.acadMon || (S.acadMon = {});
-  return [...new Set(spr.map(c => c.date.slice(0,7)))].slice(1).map(m => { const l = spr.filter(c => c.date.slice(0,7) === m && !c.myTicket);
+/** 📂 還沒到的課先收起來（2027-01-02 使用者：「時間還沒到 都先收起來」「1/11 的也都先收起來」）：
+ *  只有最近一個上課日照常打開，後面的課（BOM、衝刺班、其他）照月份各留一行；那一天的課都上完了，下一個上課日自己出來。
+ *  自己報名過的那堂（有票）不收；從連結、跑馬燈點進來的那堂，那個月先打開。list＝照日期排好的課（訪客的會多今天剛下課的，不算最近）。 */
+function laterMonths(list){
+  const on = S.acadMon || (S.acadMon = {}), T = todayStr(), d0 = (list.find(c => !courseOver(c, T)) || {}).date || '', rest = list.filter(c => c.date > d0 && !c.myTicket);
+  return [...new Set(rest.map(c => c.date.slice(0,7)))].map(m => { const l = rest.filter(c => c.date.slice(0,7) === m);
     if (ACAD_FOCUS && l.some(c => c.id === ACAD_FOCUS)) on[m] = true;
-    return { m, list:l, open: !!on[m] }; }).filter(x => x.list.length);
+    return { m, list:l, open: !!on[m] }; });
 }
+/** 那一行叫什麼：2 月衝刺班／2 月 BOM／1 月 BOM・衝刺班；有別的課就寫「2 月的課」 */
+const monKinds = x => { const k = new Set(x.list.map(courseKind)); return k.has('') ? '' : k.size > 1 ? 'mx' : k.has('spr') ? 'spr' : 'bom'; };
+const monName = x => +x.m.slice(5) + ' 月' + { mx:' BOM・衝刺班', spr:'衝刺班', bom:' BOM', '':'的課' }[monKinds(x)];
+const monCls = x => 'mon-fold' + ({ mx:' mx', spr:'' }[monKinds(x)] ?? ' bl');
 const monFoldText = x => { const d = c => +c.date.slice(5,7) + '/' + +c.date.slice(8), l = x.list;
-  return `<span class="mf-t"><b>${+x.m.slice(5)} 月衝刺班</b><small>${l.length} 堂・${d(l[0])}${l.length > 1 ? '～' + d(l[l.length-1]) : ''}</small></span>`; };
+  return `<span class="mf-t"><b>${monName(x)}</b><small>${l.length} 堂・${d(l[0])}${l[l.length-1].date !== l[0].date ? '～' + d(l[l.length-1]) : ''}</small></span>`; };
 /** 那個月最下面的「收起來」：看完不用滑回上面；收好以後畫面回到那個月那一行 */
-const monEndHTML = (m, guest) => `<button type="button" class="mon-end"${guest ? '' : ' data-act="acad-mon"'} data-m="${m}">${+m.slice(5)} 月衝刺班收起來 ▴</button>`;
+const monEndHTML = (x, guest) => `<button type="button" class="mon-end"${guest ? '' : ' data-act="acad-mon"'} data-m="${x.m}">${monName(x)}收起來 ▴</button>`;
 const monBack = m => { const e = document.querySelector(`.mon-fold[data-m="${m}"],.mon-d[data-m="${m}"]>.mon-fold`); if (e) e.scrollIntoView({ block:'center' }); };
 const canShare = c => GUEST_ON && !c.must && !c.sprintOnly && !S.guest;
 /** 有參加衝刺班（進行中的活動）的人，才有「請假、看回放、寫心得」（2026-11-30 10:27 使用者：「訪客還是其他人就不會看到請假、寫心得、看回放，只有參加衝刺班的人需要」） */
@@ -8898,6 +8908,10 @@ const replayList = (cs, T) => (cs||[]).filter(c => c.replay && !c.replayGone && 
 const noteTodo = (cs, T) => { const vid = new Set(replayList(cs, T).map(c => c.id));
   return (cs||[]).filter(c => !c.hidden && isOnline(c) && c.date && c.date <= T && courseOver(c, T) && diffDays(c.date, T) <= 14 && !c.myNoteAt && !vid.has(c.id))
     .sort((a,b) => a.date<b.date ? 1 : a.date>b.date ? -1 : 0); };
+/** 「補心得」按鈕下面那行：14 天內上過的課每堂都交了，才寫「都交了」；還沒上過課、或有回放還沒寫的，照實寫（2027-01-02） */
+const noteBtnText = (cs, T, left) => { if (left) return '還有 ' + left + ' 堂';
+  const past = (cs||[]).filter(c => !c.hidden && isOnline(c) && c.date && courseOver(c, T) && diffDays(c.date, T) <= 14);
+  return !past.length ? '上完課再寫' : past.every(c => c.myNoteAt) ? '都交了 👍' : '看完回放再寫'; };
 /** 影片保留到哪天（後端給 replayUntil；舊資料沒有就用上課日＋14 天） */
 const rpUntil = c => c.replayUntil || addDays(c.date, 14);
 function rpKeepHTML(c, T){
